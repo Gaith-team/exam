@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evidence-Based Nursing</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--accent:#0f766e;--c2:#ca8a04;--c3:#be123c;--c4:#334155;--bg:#f5f7f4;--bg2:#e6ece8;--card:#fff;--text:#14231f;--text2:#46605a;--text3:#7a928b;--bc:rgba(20,60,50,.12);--rgb:15,118,110;--grad:linear-gradient(135deg,#134e4a 0%,#0f766e 45%,#ca8a04 100%)}
+[data-theme="dark"]{--bg:#0a1311;--bg2:#12201d;--card:#172a26;--text:#e8f4f0;--text2:#b4cfc8;--text3:#7fa097;--bc:rgba(255,255,255,.1);--accent:#2dd4bf;--c2:#facc15;--c3:#fb7185;--c4:#94a3b8;--rgb:45,212,191}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Outfit','Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:999;background:linear-gradient(90deg,var(--accent),var(--c2),var(--c3))}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:2px solid var(--accent)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:15px}
+.logo{width:34px;height:34px;border-radius:6px;background:linear-gradient(135deg,#0f766e,#ca8a04);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.tb{width:38px;height:38px;border-radius:6px;border:1px solid var(--bc);background:var(--card);cursor:pointer;font-size:16px}
+.hero{margin-top:60px;background:var(--grad);padding:40px 20px 70px;text-align:center;color:#fff;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 30px))}
+.hero h1{font-size:clamp(22px,4.5vw,34px);font-weight:900}
+.hero p{font-size:14px;opacity:.9;margin-top:6px}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 70px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:-14px 0 28px}
+.toc a{font-size:12px;font-weight:700;text-decoration:none;color:var(--text2);background:var(--card);border:1px solid var(--bc);padding:6px 11px;border-radius:6px;transition:.2s}
+.toc a:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.sec{margin-bottom:34px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:14px 16px;border-radius:10px;background:var(--card);border:1px solid var(--bc);border-top:4px solid var(--sc)}
+.pg{background:var(--sc);color:#fff;border-radius:5px;padding:3px 11px;font-size:12px;font-weight:900;white-space:nowrap}
+.sh h2{font-size:18px;font-weight:900}
+.sub{margin:18px 4px 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-weight:900;font-size:15px;color:var(--sc);direction:ltr}
+.sub small{font-family:'Cairo';font-size:13px;color:var(--text3);font-weight:600;direction:rtl}
+.it{background:var(--card);border:1px solid var(--bc);border-radius:10px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 10px rgba(var(--rgb),.07)}
+.en{padding:13px 16px;font-size:15px;font-weight:700;line-height:1.65;direction:ltr;text-align:left;background:rgba(var(--rgb),.06);border-left:5px solid var(--sc)}
+.en pre{font-family:inherit;white-space:pre-wrap}
+.ar{padding:11px 16px;font-family:'Cairo',sans-serif;font-size:15px;direction:rtl;text-align:right;color:var(--text);border-right:5px solid var(--c4)}
+.ex{margin:0 14px 13px;padding:10px 14px;font-family:'Cairo',sans-serif;font-size:14px;direction:rtl;text-align:right;color:var(--text2);background:rgba(202,138,4,.1);border-radius:8px;border-right:4px solid var(--c2)}
+.ex b{color:var(--c2);margin-left:6px}
+.pyr{margin:6px 0 14px;display:flex;flex-direction:column;align-items:center;gap:3px;direction:ltr}
+.pyr div{padding:9px 6px;text-align:center;font-weight:700;font-size:13px;color:#fff;border-radius:3px}
+footer{text-align:center;padding:22px;background:var(--bg2);border-top:2px solid var(--accent);font-weight:700;font-size:14px}
+footer span{color:var(--accent)}
+#top{position:fixed;bottom:18px;right:18px;width:42px;height:42px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s}
+#top.show{opacity:1;pointer-events:auto}
+@media(max-width:480px){.en,.ar{font-size:14px}.brand span{display:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><div class="brand"><div class="logo">GT</div><span>GHAITH TEAM</span></div><button class="tb" id="tb" aria-label="theme">🌙</button></nav>
+<div class="hero"><h1>🔬 Levels of Evidence</h1><p>Evidence-Based Nursing</p></div>
+<div class="wrap"><div class="toc" id="toc"></div><div id="app"></div></div>
+<footer>GHAITH <span>TEAM</span></footer>
+<button id="top" aria-label="top">↑</button>
+<script>
+/* item: [en, ar, ex] | heading: ["#", en, ar] | diagram: ["D", en, ar, ex] | pyramid: ["P"] */
+const S=[
+{p:"40",t:"Introduction",i:[
+["Evidence is published in a wide range of sources including journals, books, research reports, and increasingly directly onto websites.","الدليل العلمي بيتنشر في أماكن كتير زي المجلات والكتب والتقارير البحثية، ودلوقتي بقى بيتنشر على المواقع مباشرة.","بحث تلاقيه في مجلة علمية، ونفس النوع من المعلومات تلاقيه على موقع رسمي."],
+["Sources may contain different types of information, such as: clinical guidelines, systematic reviews, controlled trials or qualitative research.","المصادر دي ممكن يبقى فيها أنواع معلومات مختلفة زي: إرشادات إكلينيكية، مراجعات منهجية، تجارب مضبوطة، أو بحث نوعي.","كتاب واحد ممكن تلاقي فيه guideline وجنبه ملخص لمراجعة منهجية."],
+["Using the evidence means that the nurse has the ability to apply research in a practical way.","استخدام الدليل معناه إن الممرض يعرف يطبّق البحث في الشغل الفعلي.","قرأت بحث عن تغيير وضعية المريض، وبعدها طبقته فعلاً على مرضاك في الـ ICU."],
+["Levels of evidence (sometimes called hierarchy of evidence) are assigned to studies based on the methodological quality of their design, validity, and applicability to patient care.","مستويات الدليل (واسمها كمان hierarchy of evidence) بتتحدد للدراسات حسب جودة تصميمها، وصحتها، ومدى تطبيقها على رعاية المريض.","دراسة متصممة كويس ونتيجتها تنفع تتطبق على المريض، مستواها أعلى من دراسة تصميمها ضعيف."],
+["These decisions give the “grade (or strength) of recommendation”.","القرارات دي هي اللي بتدّي درجة (أو قوة) التوصية.","كل ما الدليل أقوى، التوصية اللي بتطلع منه بتبقى أقوى."],
+["When searching for evidence-based information, one should select the highest level of evidence possible—systematic reviews or meta-analysis.","وانت بتدوّر على معلومة مبنية على دليل، اختار أعلى مستوى دليل ممكن: المراجعات المنهجية أو الميتا أناليسيس.","عايز تعرف أحسن طريقة لمنع قرح الفراش؟ ابدأ بمراجعة منهجية قبل ما تقرأ تجربة واحدة."],
+["Systematic reviews, meta-analysis, and critically-appraised topics/articles have all gone through an evaluation process: they have been “filtered”.","المراجعات المنهجية والميتا أناليسيس والمقالات المقيّمة نقدياً كلها عدّت على عملية تقييم، يعني اتعملها “فلترة”.","زي المية اللي عدّت على فلتر قبل ما توصلك: اتنضفت."],
+["Information that has not been critically appraised is considered “unfiltered”.","المعلومة اللي ماتقيّمتش نقدياً بتتعتبر “unfiltered” (مش مفلترة).","زي مقال على موقع ومفيش حد راجعه علمياً: ممكن يبقى صح وممكن لأ."],
+["#","Definition of Level of Evidence","تعريف مستوى الدليل"],
+["Level of evidence refers to the position of a study or body of evidence within an established evidence hierarchy according to the methodological characteristics of the research design and its ability to provide reliable answers to a specific clinical question.","مستوى الدليل هو مكان الدراسة (أو مجموعة الأدلة) جوه هرم الأدلة، حسب مواصفات تصميم البحث ومدى قدرته إنه يجاوب على سؤال إكلينيكي معين بإجابة موثوقة.","الدراسة زي طالب، والهرم زي ترتيب الفصل: مكانها بيتحدد بتصميمها وقدرتها تجاوب سؤالك بثقة."],
+["The concept of levels of evidence provides a framework for distinguishing among different types of evidence according to their methodological strength and suitability for answering specific clinical questions.","فكرة مستويات الدليل بتدّيك إطار تفرّق بيه بين أنواع الأدلة حسب قوتها المنهجية ومناسبتها للإجابة عن أسئلة إكلينيكية معينة.","زي جدول بيقولك أنهي نوع دليل يصلح لأنهي سؤال."]
+]},
+{p:"41",t:"Level of Evidence vs. Quality",i:[
+["In evidence-based nursing, the level of evidence provides an initial indication of the strength of the research design, but it should not be interpreted independently of methodological quality.","في التمريض المبني على الدليل، مستوى الدليل بيدّيك إشارة مبدئية لقوة تصميم البحث، بس مينفعش تفسّره لوحده من غير ما تبص على جودة المنهجية.","زي الشهادة: بتقولك المستوى المبدئي، بس مش بتضمنلك الشخص شاطر في الشغل."],
+["Level of evidence is not synonymous with quality of evidence.","مستوى الدليل مش هو نفسه جودة الدليل.","RCT مستواها عالي، لكن لو اتنفذت غلط جودتها وحشة."],
+["A study may have a theoretically strong design but still provide weak evidence because of:","ممكن دراسة تصميمها قوي نظرياً بس دليلها ضعيف بسبب الحاجات دي:","عربية موديلها حديث بس صيانتها زفت: على الورق ممتازة وفي الواقع مش مضمونة."],
+["High risk of bias","احتمال كبير للتحيّز (إن النتايج تتشوّه).","الباحث عارف مين في مجموعة العلاج فبيقيّم لصالحها."],
+["Poor implementation","التنفيذ كان وحش.","خطة التجربة ممتازة بس الممرضين مطبّقوش البروتوكول صح."],
+["Incomplete data","بيانات ناقصة.","نص المرضى اختفوا في نص الدراسة ومحدش عارف حصلهم إيه."],
+["Imprecise estimates","التقديرات مش دقيقة.","النتيجة بتقول العلاج بيقلل الألم من 5% لـ 60%: المدى واسع جداً."],
+["Indirectness","الدليل مش مباشر على سؤالك.","الدراسة على أطفال وانت بتسأل عن كبار السن."],
+["Inconsistency","نتايج الدراسات متضاربة.","دراسة بتقول الدوا بينفع ودراسة تانية بتقول لأ."],
+["#","Definition of hierarchy of evidence","تعريف هرم الأدلة"],
+["The hierarchy of evidence (also known as the evidence-based pyramid) is depicted as a triangular representation of the levels of evidence with the strongest evidence at the top which progresses down through evidence with decreasing strength.","هرم الأدلة (واسمه كمان evidence-based pyramid) بيتعرض على شكل مثلث لمستويات الدليل: الأقوى فوق، وكل ما تنزل القوة بتقل.","زي ترتيب الجوايز: الذهبية فوق، وكل ما تنزل القيمة بتقل."]
+]},
+{p:"42",t:"Why Is Evidence Arranged in a Pyramid?",i:[
+["Why is evidence arranged in a pyramid? The pyramid reflects differences in:","ليه الأدلة متترتبة في هرم؟ لأن الهرم بيعكس الفروق في:","زي ما بتقارن بين مرشحين على أساس كذا معيار."],
+["Research design","تصميم البحث.","تجربة عشوائية مقابل مجرد وصف حالات."],
+["Methodological control","التحكم المنهجي.","في RCT الباحث بيتحكم في مين ياخد إيه؛ في الاستبيان لأ."],
+["Risk of bias","خطر التحيّز.","كل ما التحكم أقل، التحيّز أكتر."],
+["Ability to establish causal relationships","القدرة على إثبات علاقة سبب ونتيجة.","تقدر تقول إن البرنامج هو اللي حسّن الالتزام بالدوا، مش مجرد صدفة."],
+["Precision of estimates","دقة التقديرات.","نتيجة من 2000 مريض أدق من نتيجة من 10 مرضى."],
+["Extent of evidence synthesis","مدى تجميع الأدلة مع بعض.","المراجعة المنهجية بتجمّع دراسات كتير؛ دراسة واحدة مفردة."],
+["Generally, evidence near the top may provide stronger evidence for certain clinical questions.","بشكل عام، الدليل اللي قريب من القمة ممكن يدّي دليل أقوى لأسئلة إكلينيكية معينة.","لسؤال “العلاج ده بيفيد ولا لأ؟” RCT أقوى من رأي خبير."],
+["#","Purposes of Evidence Hierarchies","أغراض هرم الأدلة"],
+["Evidence hierarchies should be considered conceptual frameworks rather than absolute rankings. Evidence hierarchies are used to:","هرم الأدلة لازم يتاخد كإطار فكري مش ترتيب مطلق. وبيُستخدم في:","زي خريطة إرشادية مش قانون صارم."],
+["Organize different types of research evidence.","تنظيم أنواع الأدلة البحثية المختلفة.","زي ما ترتّب الكتب على رفوف حسب النوع."],
+["Identify designs that are more appropriate for particular clinical questions.","تحديد التصاميم الأنسب لأسئلة إكلينيكية معينة.","سؤال عن تجربة المرضى مع المرض؟ بحث نوعي أنسب من RCT."],
+["Reduce inappropriate reliance on unsupported practices.","تقليل الاعتماد غير المناسب على ممارسات مفيش عليها دليل.","بدل ما تقول “إحنا متعودين نعمل كده”، بتدوّر على دليل."],
+["Facilitate the development of clinical guidelines and recommendations.","تسهيل تطوير الإرشادات والتوصيات الإكلينيكية.","اللجنة بتبني الـ guideline على الأدلة الأقوى الأول."],
+["Guide evidence-based clinical decision-making.","توجيه القرار الإكلينيكي المبني على الدليل.","بتختار بين علاجين بناءً على قوة الدليل ليهم."],
+["Support critical appraisal.","دعم التقييم النقدي.","وانت بتقيّم مقال، بتسأل: تصميمه إيه ومستواه فين في الهرم؟"]
+]},
+{p:"43",t:"Primary vs. Secondary Evidence",i:[
+["Another important way to classify evidence is according to whether the source presents original research or synthesizes existing research.","طريقة تانية مهمة لتصنيف الدليل: هل المصدر بيقدّم بحث أصلي ولا بيجمّع بحث موجود قبل كده.","كاتب قعد يجمع بيانات بنفسه ≠ كاتب قرا عشر دراسات ولخّصهم."],
+["#","Primary Research","البحث الأولي"],
+["Primary studies collect and analyze original data.","الدراسات الأولية بتجمع وتحلل بيانات أصلية.","باحث وزّع استبيان على الممرضين وحلل ردودهم."],
+["Randomized controlled trials.","التجارب العشوائية المضبوطة.","مرضى اتقسموا بالقرعة لمجموعتين؛ واحدة بتاخد التدخل."],
+["Cohort studies.","دراسات الأتراب (الكوهورت).","متابعة ممرضين بيشتغلوا نايت شيفت مع ممرضين مش بيشتغلوه."],
+["Case-control studies.","دراسات الحالات والشواهد.","مقارنة مرضى حصلهم قرح فراش بمرضى ماحصلهمش."],
+["Cross-sectional studies.","الدراسات المقطعية.","استبيان في يوم واحد لمعرفة معلومات الممرضين."],
+["Qualitative studies.","الدراسات النوعية.","مقابلات مع مريضات عن تجربتهم."],
+["#","Secondary Research","البحث الثانوي"],
+["Secondary evidence analyzes or summarizes evidence from existing studies.","الدليل الثانوي بيحلل أو بيلخّص أدلة من دراسات موجودة بالفعل.","زي ملخص بيجمع نتايج عشر تجارب في ورقة واحدة."],
+["Systematic reviews.","المراجعات المنهجية.","مراجعة بتجمع كل التجارب عن تغيير وضعية المريض."],
+["Meta-analyses.","الميتا أناليسيس.","دمج أرقام التجارب إحصائياً للخروج برقم واحد."],
+["Some evidence-based guidelines.","بعض الإرشادات المبنية على الدليل.","guideline اتعملت بعد مراجعة منهجية."],
+["#","Comparison Table","جدول المقارنة"],
+["Primary: Collects original data  |  Secondary: Uses existing studies","الأولي بيجمع بيانات أصلية، والثانوي بيستخدم دراسات موجودة.","الأولي بتنزل الميدان؛ الثانوي بتقعد تقرا وتجمّع."],
+["Primary: Conducted by researchers  |  Secondary: Synthesizes previous research","الأولي بيعمله باحثين، والثانوي بيجمّع بحث سابق.","الباحثين في الأولي بيعملوا التجربة؛ في الثانوي بيجمعوا نتايج غيرهم."],
+["Primary: Example: RCT  |  Secondary: Example: systematic review","مثال الأولي: RCT. ومثال الثانوي: مراجعة منهجية.","RCT = تجربة جديدة؛ systematic review = تجميع تجارب قديمة."],
+["Primary: Answers a specific research question  |  Secondary: Integrates evidence from multiple studies","الأولي بيجاوب على سؤال بحثي محدد، والثانوي بيدمج أدلة من دراسات كتير.","الأولي: “هل البرنامج ده بيحسّن الالتزام؟” والثانوي: “إيه رأي كل الدراسات في الموضوع ده؟”"]
+]},
+{p:"44",t:"Pyramid of Evidence (Level of Hierarchy)",i:[
+["A traditional hierarchy of evidence generally places evidence in the following order:","الهرم التقليدي للأدلة بيرتّب الأدلة عادةً بالترتيب ده:","زي قايمة ترتيب من الأقوى للأضعف."],
+["Level I – Evidence from a systematic review or meta-analysis of all relevant randomized controlled trials (RCTs) or evidence-based clinical practice guidelines based on a systematic review of RCTs or 3 or more RCTs of decent quality with comparable results.","المستوى الأول: دليل من مراجعة منهجية أو ميتا أناليسيس لكل تجارب الـ RCT المتعلقة بالموضوع، أو إرشادات إكلينيكية مبنية على مراجعة منهجية لـ RCTs، أو 3 تجارب RCT أو أكتر بجودة معقولة ونتايجها متقاربة.","تلات تجارب كويسة كلهم قالوا إن البرنامج بيحسّن الالتزام بالدوا = المستوى الأول."],
+["Level II – Evidence obtained from at least 1 well-designed RCT","المستوى التاني: دليل من تجربة RCT واحدة على الأقل متصممة كويس.","تجربة واحدة محكمة على برنامج تثقيف ممرضين."],
+["Level III – Evidence obtained from well-designed controlled trials without randomization","المستوى التالت: دليل من تجارب مضبوطة متصممة كويس لكن من غير عشوائية.","مستشفى طبّقت برنامج وقارنت بمستشفى تانية من غير قرعة."],
+["Level IV – Evidence from well-designed case-control or cohort studies","المستوى الرابع: دليل من دراسات حالات وشواهد أو كوهورت متصممة كويس.","متابعة مجموعة ممرضين لسنين، أو مقارنة مرضى بقرح بمرضى من غير."],
+["Level V – Evidence from a systematic review of descriptive and qualitative studies (meta-syntheses)","المستوى الخامس: دليل من مراجعة منهجية لدراسات وصفية ونوعية (meta-syntheses).","تجميع عدة دراسات نوعية عن تجربة مريضات الكيماوي."],
+["Level VI – Evidence from a single or descriptive or qualitative study","المستوى السادس: دليل من دراسة واحدة وصفية أو نوعية.","استبيان واحد بيوصف معلومات الأمهات عن الرضاعة."],
+["Level VII – Evidence from the opinion of authorities or reports of expert committees.","المستوى السابع: دليل من رأي الخبراء أو تقارير لجان الخبراء.","لجنة خبراء أصدرت توصية من غير بحث جديد."]
+]},
+{p:"45",t:"Level 1: Systematic Reviews and Meta-Analyses",i:[
+["P"],
+["#","Level 1: Systematic Reviews and Meta-Analyses","المستوى الأول: المراجعات المنهجية والميتا أناليسيس"],
+["#","Definition","التعريف"],
+["A systematic review is a structured review that uses predefined methods to identify, select, critically appraise, and synthesize relevant studies addressing a specific research question.","المراجعة المنهجية هي مراجعة منظمة بتستخدم طرق متحددة مسبقاً علشان تحدد وتختار وتقيّم نقدياً وتجمّع الدراسات المتعلقة بسؤال بحثي معين.","زي تحقيق بخطوات ثابتة من الأول: بتدوّر، بتختار، بتقيّم، وبتجمّع، من غير ما تنتقي اللي يعجبك."],
+["A meta-analysis is a statistical technique used to quantitatively combine the results of multiple studies.","الميتا أناليسيس هي أسلوب إحصائي بيدمج نتايج دراسات كتير بالأرقام.","خمس دراسات كل واحدة طلعت رقم، والميتا أناليسيس بتطلّع رقم واحد مجمّع."]
+]},
+{p:"46",t:"Systematic Reviews: Strength, Advantages & Limitations",i:[
+["#","Why is it considered strong evidence?","ليه بتتعتبر دليل قوي؟"],
+["A systematic review can:","المراجعة المنهجية تقدر:","هي أقوى لأنها بتبص على الصورة كلها مش حتة منها."],
+["Include multiple studies","تضم دراسات كتير.","مش دراسة واحدة بس."],
+["Use explicit inclusion and exclusion criteria","تستخدم معايير واضحة للإدخال والاستبعاد.","تقرر قبل ما تبدأ: دراسات RCT بس، وعلى البالغين بس."],
+["Search multiple databases","تدوّر في أكتر من قاعدة بيانات.","PubMed وCINAHL وغيرهم مش واحدة بس."],
+["Assess study quality","تقيّم جودة الدراسات.","تستبعد دراسة جودتها ضعيفة."],
+["Examine consistency between studies","تفحص مدى اتفاق الدراسات مع بعض.","هل كل الدراسات قالت نفس الكلام؟"],
+["Provide an overall synthesis of evidence","تدّي تجميع عام للأدلة.","خلاصة واحدة بتقول الصورة الكاملة."],
+["A meta-analysis may increase statistical power by combining data from several studies.","الميتا أناليسيس ممكن تزوّد القوة الإحصائية بدمج بيانات من دراسات كتير.","عشر دراسات صغيرة مع بعض كأنها دراسة كبيرة على آلاف المرضى."],
+["#","Example","مثال من المحاضرة"],
+["Does regular repositioning reduce pressure injuries among hospitalized patients?","هل تغيير وضعية المريض بانتظام بيقلل قرح الفراش عند المرضى في المستشفى؟","ده السؤال البحثي اللي هتتبني عليه المراجعة."],
+["A systematic review may identify several randomized controlled trials evaluating repositioning schedules.","المراجعة المنهجية ممكن تلاقي كذا RCT بتقيّم جداول مختلفة لتغيير الوضعية.","تجربة بتقلب كل ساعتين، وتانية كل 4 ساعات، وتالتة بمرتبة خاصة."],
+["The review can synthesize their findings to determine the overall effect.","المراجعة تقدر تجمّع نتايجهم علشان تحدد التأثير الكلي.","بعد التجميع تقول: التقليب المنتظم فعلاً بيقلل القرح."],
+["#","Advantages","المميزات"],
+["Comprehensive evidence synthesis","تجميع شامل للأدلة.","كل الأدلة في مكان واحد."],
+["Reduces dependence on a single study","بتقلل الاعتماد على دراسة واحدة.","متبنيش قرارك على دراسة واحدة ممكن تكون غلط."],
+["May increase precision","ممكن تزوّد الدقة.","الأرقام بتبقى أقرب للحقيقة."],
+["Can identify inconsistencies between studies","تقدر تكشف التناقضات بين الدراسات.","تلاقي دراستين نتايجهم عكس بعض وتدوّر ليه."],
+["Can identify gaps in research","تقدر تكشف الفجوات في البحث.","تلاقي إن مفيش ولا دراسة عن موضوع معين."],
+["#","Limitations","العيوب"],
+["The quality of a systematic review depends on:","جودة المراجعة المنهجية بتعتمد على:","المراجعة زي السلسلة: بتقوى بأضعف حلقة فيها."],
+["Quality of included studies","جودة الدراسات اللي دخلت المراجعة.","لو الدراسات وحشة، المراجعة هتبقى وحشة."],
+["Search strategy","استراتيجية البحث.","لو دوّرت في قاعدة بيانات واحدة هتفوتك دراسات."],
+["Inclusion criteria","معايير الإدخال.","لو المعايير ضيقة أوي هتستبعد دراسات مهمة."]
+]},
+{p:"47",t:"Limitations (cont.) & Level 2: Randomized Controlled Trials",i:[
+["Risk-of-bias assessment","تقييم خطر التحيّز.","لو ماقيّمتش التحيّز في كل دراسة، هتاخد نتايج مشوّهة."],
+["Statistical methods","الطرق الإحصائية.","طريقة الدمج الغلط بتطلّع رقم غلط."],
+["Heterogeneity among studies","اختلاف الدراسات عن بعض.","دراسات مختلفة في العينة والعلاج: صعب تدمجهم."],
+["#","Level 2: Randomized Controlled Trials","المستوى التاني: التجارب العشوائية المضبوطة"],
+["A Randomized Controlled Trial (RCT) is an experimental study in which participants are randomly allocated to different groups, usually including an intervention group and a control group.","الـ RCT دراسة تجريبية بيتوزع فيها المشاركين عشوائياً على مجموعات، وغالباً بتشمل مجموعة تدخّل ومجموعة ضابطة.","زي القرعة: اللي يطلع اسمه ياخد البرنامج، واللي لأ ياخد الرعاية العادية."],
+["Randomization reduces the possibility that differences in outcomes are caused by differences between participants rather than by the intervention.","العشوائية بتقلل احتمال إن الفروق في النتايج تكون بسبب اختلاف المشاركين نفسهم مش بسبب التدخل.","من غير قرعة ممكن الأصحّ يتجمعوا في مجموعة، فالنتيجة تتحسن من غير ما البرنامج له دخل."],
+["D","Participants\n↓\nRandomization\n↙        ↘\nIntervention      Control\n↓              ↓\nOutcome        Outcome\n↘        ↙\nComparison","المشاركين بيتقسموا عشوائياً لمجموعتين، بعدين بنقيس النتيجة في كل واحدة وبنقارن.","زي سباق بين فريقين اتقسموا بالقرعة وبعدين بنقارن الوقت."],
+["#","Example","مثال من المحاضرة"],
+["A researcher wants to determine whether a nurse-led educational program improves medication adherence.","باحث عايز يعرف هل برنامج تثقيفي بيقوده الممرضين بيحسّن الالتزام بالدوا.","ده سؤال التجربة."],
+["Participants are randomly assigned to:","المشاركين بيتوزعوا عشوائياً على:","القرعة هي اللي بتقرر."],
+["Intervention group → receives the educational program","مجموعة التدخل ← بتاخد البرنامج التثقيفي.","المرضى دول بيحضروا جلسات التثقيف."],
+["Control group → receives usual care","المجموعة الضابطة ← بتاخد الرعاية المعتادة.","المرضى دول بيتعاملوا زي العادي من غير برنامج."],
+["Medication adherence is measured after the intervention.","الالتزام بالدوا بيتقاس بعد التدخل.","بتعدّ الجرعات اللي أخدوها فعلاً وتقارن المجموعتين."]
+]},
+{p:"48",t:"RCT Strengths & Limitations / Level 3: Quasi-Experimental",i:[
+["#","Strengths","نقاط القوة"],
+["Randomization","العشوائية.","القرعة بتخلّي المجموعتين متشابهتين."],
+["Greater control over variables","تحكم أكبر في المتغيرات.","الباحث بيضبط الظروف زي ما هو عايز."],
+["Strong design for intervention effectiveness","تصميم قوي لاختبار فعالية التدخل.","أنسب تصميم تسأل بيه “البرنامج ده بينفع؟”"],
+["Can reduce selection bias","ممكن تقلل تحيّز الاختيار.","محدش بيختار مين ياخد العلاج."],
+["Supports causal inference when well conducted","بتدعم الاستنتاج السببي لو اتنفذت كويس.","تقدر تقول البرنامج هو سبب التحسن."],
+["#","Limitations","العيوب"],
+["Can be expensive","ممكن تبقى غالية.","محتاجة فريق وتمويل ومتابعة."],
+["May require substantial time","ممكن تاخد وقت كبير.","شهور وسنين لحد ما تخلص."],
+["Ethical limitations may exist","ممكن يبقى فيه قيود أخلاقية.","مينفعش تحرم مجموعة من علاج ضروري."],
+["Some interventions cannot be randomized","في تدخلات مينفعش تتوزع عشوائياً.","مينفعش توزع الناس عشوائياً على إنهم يشتغلوا نايت شيفت ولا لأ."],
+["Results may not always generalize to all populations","النتايج ممكن متنطبقش على كل الفئات.","التجربة على شباب، فمش لازم تنطبق على كبار السن."],
+["#","Level 3: Quasi-Experimental Studies","المستوى التالت: الدراسات شبه التجريبية"],
+["A quasi-experimental study evaluates an intervention but lacks one or more elements of a true randomized controlled trial, particularly random assignment.","الدراسة شبه التجريبية بتقيّم تدخّل بس ناقصها عنصر أو أكتر من الـ RCT الحقيقية، وأهمهم التوزيع العشوائي.","زي RCT من غير قرعة."],
+["#","Example","مثال من المحاضرة"],
+["A hospital introduces a hand-hygiene educational program in one nursing unit and compares infection rates before and after implementation.","مستشفى طبّقت برنامج تثقيف لغسل الإيدين في وحدة تمريض واحدة وقارنت معدلات العدوى قبل وبعد التطبيق.","قارنت عدوى الـ ICU قبل البرنامج وبعده."],
+["There is an intervention, but nurses were not randomly assigned.","فيه تدخّل، بس الممرضين ماتوزعوش عشوائياً.","الوحدة اتختارت بالإدارة مش بالقرعة."],
+["#","Common quasi-experimental designs","التصاميم الشائعة"],
+["One-group pretest-posttest","مجموعة واحدة، قياس قبل وقياس بعد.","تقيس معلومات الممرضين قبل الدورة وبعدها."],
+["Non-equivalent control group","مجموعة ضابطة غير مكافئة.","قارنت وحدة طبّقت البرنامج بوحدة تانية مش بالضرورة شبهها."],
+["Before-and-after studies","دراسات قبل وبعد.","معدل العدوى قبل التدخل وبعده."],
+["Interrupted time-series designs","تصميم السلاسل الزمنية المقطوعة.","تقيس العدوى كل شهر لفترة طويلة، وتشوف التغير بعد ما البرنامج يبدأ."]
+]},
+{p:"49",t:"Quasi-Experimental (cont.) & Level 4: Cohort Studies",i:[
+["#","Strengths","نقاط القوة"],
+["Useful when randomization is impractical","مفيدة لما التوزيع العشوائي مش عملي.","مينفعش تقسم وحدات المستشفى بالقرعة."],
+["Can evaluate real-world interventions","تقدر تقيّم تدخلات في الواقع الفعلي.","بتقيّم برنامج شغال فعلاً في المستشفى."],
+["Useful in educational and clinical settings","مفيدة في البيئات التعليمية والإكلينيكية.","بتقيّم طريقة تدريس جديدة لطلبة التمريض."],
+["#","Limitations","العيوب"],
+["Greater risk of confounding","خطر أكبر للمتغيرات المشوّشة.","الوحدة اللي طبّقت البرنامج ممكن تكون أصلاً أحسن."],
+["Selection bias may occur","ممكن يحصل تحيّز في الاختيار.","اللي اختار الوحدة ممكن يكون اختار الأحسن."],
+["Causal conclusions are generally less secure than in well-designed RCTs","الاستنتاجات السببية بشكل عام أقل أماناً من RCT متصممة كويس.","بتقول “غالباً” بدل “أكيد”."],
+["#","Level 4: Cohort Studies","المستوى الرابع: دراسات الأتراب (الكوهورت)"],
+["A cohort study follows a group of individuals over time to examine the relationship between an exposure and an outcome.","دراسة الكوهورت بتتابع مجموعة أفراد عبر الزمن علشان تفحص العلاقة بين تعرّض (exposure) ونتيجة (outcome).","تتابع ناس بتدخّن وناس مش بتدخّن لسنين وتشوف مين اتصاب بمرض."],
+["Participants may be classified according to exposure.","ممكن يتصنّف المشاركين حسب التعرّض.","مجموعة اتعرضت، ومجموعة لأ."],
+["D","Exposed group ─────────→ Outcome\n                              or\n                         No outcome\nUnexposed group ────────→ Outcome\n                              or\n                         No outcome","المجموعة المتعرضة والمجموعة غير المتعرضة بيتم متابعتهم، ولكل مجموعة ممكن تحصل النتيجة أو لأ.","نتابع المتعرضين وغير المتعرضين، ونعدّ مين حصلهم المرض ومين لأ."],
+["#","Example","مثال من المحاضرة"],
+["Researchers follow nurses who regularly work night shifts and nurses who do not work night shifts to investigate the development of a particular health outcome.","باحثين بيتابعوا ممرضين بيشتغلوا نايت شيفت بانتظام وممرضين مش بيشتغلوه، علشان يدرسوا ظهور نتيجة صحية معينة.","التعرّض هنا هو النايت شيفت، والنتيجة هي المشكلة الصحية اللي بيدوّروا عليها."]
+]},
+{p:"50",t:"Cohort Types / Level 5: Case-Control Studies",i:[
+["#","Types","الأنواع"],
+["Prospective cohort: Participants are followed forward from exposure to outcome.","كوهورت مستقبلي: بيتتابع المشاركين لقدام من التعرّض لحد النتيجة.","تبدأ النهارده وتتابعهم خمس سنين."],
+["Retrospective cohort: Researchers use existing records to examine past exposure and subsequent outcomes.","كوهورت رجعي: الباحثين بيستخدموا سجلات موجودة علشان يدرسوا التعرّض اللي حصل قبل كده والنتايج اللي جت بعده.","تفتح ملفات المستشفى القديمة وتشوف مين اشتغل نايت شيفت وإيه اللي حصله بعدها."],
+["#","Strengths","نقاط القوة"],
+["Establishes temporal sequence","بتثبت الترتيب الزمني.","التعرّض حصل الأول وبعدين النتيجة."],
+["Can study multiple outcomes","تقدر تدرس نتايج متعددة.","من النايت شيفت تدرس ضغط، سكر، واضطراب نوم مع بعض."],
+["Useful for studying risk factors","مفيدة في دراسة عوامل الخطر.","تعرف إيه اللي بيزوّد احتمال المرض."],
+["Useful when exposure is uncommon","مفيدة لما التعرّض نادر.","تتابع ناس اتعرضوا لمادة كيميائية نادرة."],
+["#","Limitations","العيوب"],
+["Time-consuming, particularly prospective studies","بتاخد وقت، خصوصاً المستقبلية.","لازم تستنى سنين."],
+["Can be expensive","ممكن تبقى غالية.","متابعة ناس كتير لسنين بتكلّف."],
+["Loss to follow-up may occur","ممكن يحصل فقد في المتابعة.","ناس بتسيب الدراسة أو بتنقل."],
+["Confounding can affect results","المتغيرات المشوّشة ممكن تأثر على النتايج.","ممكن الممرضين بتوع النايت شيفت أكبر في السن، والسن هو اللي ليه تأثير."],
+["#","Level 5: Case-Control Studies","المستوى الخامس: دراسات الحالات والشواهد"],
+["A case-control study begins with individuals who have an outcome and compares them with individuals who do not have that outcome.","دراسة الحالات والشواهد بتبدأ بناس عندهم النتيجة وبتقارنهم بناس معندهمش النتيجة دي.","نبدأ بمرضى عندهم المرض ونقارنهم بناس سليمة."],
+["D","Cases\nHave outcome\n↓\nLook backward\n↓\nPrevious exposure\n\nControls\nDo not have outcome\n↓\nLook backward\n↓\nPrevious exposure","الحالات (عندهم النتيجة) والشواهد (معندهمش) بنبص لورا في تاريخ كل مجموعة علشان نعرف اتعرضوا لإيه.","زي المحقق: يبدأ من النتيجة ويرجع يدوّر على السبب."]
+]},
+{p:"51",t:"Case-Control (cont.) & Level 6: Cross-Sectional",i:[
+["#","Example","مثال من المحاضرة"],
+["Researchers identify: Patients who developed pressure injuries / Patients who did not develop pressure injuries","الباحثين بيحددوا مرضى حصلهم قرح فراش ومرضى ماحصلهمش.","الأولانيين هم الحالات، والتانيين هم الشواهد."],
+["They then investigate previous risk factors or exposures.","وبعدين بيدوّروا على عوامل الخطر أو التعرّضات اللي حصلت قبل كده.","بيسألوا: مين كان بيتقلب؟ مين كان عنده سوء تغذية؟"],
+["#","Strengths","نقاط القوة"],
+["Useful for rare outcomes","مفيدة للنتايج النادرة.","مرض نادر مش هتلاقي له حالات كتير في كوهورت."],
+["Usually faster than cohort studies","غالباً أسرع من الكوهورت.","البيانات موجودة فعلاً من الماضي."],
+["Can examine multiple exposures","تقدر تفحص تعرضات متعددة.","تدرس عدة عوامل خطر لنفس المرض."],
+["Often less expensive","غالباً أرخص.","مفيش متابعة سنين."],
+["#","Limitations","العيوب"],
+["Recall bias","تحيّز التذكّر.","المريض اللي مرض بيفتكر الماضي بشكل مختلف عن السليم."],
+["Selection bias","تحيّز الاختيار.","ممكن تختار شواهد مش شبه الحالات."],
+["Cannot directly calculate incidence in the same way as a cohort study","مينفعش تحسب معدل الحدوث (incidence) مباشرة زي الكوهورت.","عشان انت اخترت الحالات من الأول، فمش عارف النسبة الحقيقية في المجتمع."],
+["Temporal relationships may be difficult to establish","ممكن يصعب إثبات الترتيب الزمني.","مش دايماً واضح أنهي حصل الأول: التعرض ولا المرض."],
+["#","Level 6: Cross-Sectional Studies","المستوى السادس: الدراسات المقطعية"],
+["#","Definition","التعريف"],
+["A cross-sectional study examines exposure and outcome at a particular point in time.","الدراسة المقطعية بتفحص التعرّض والنتيجة في نقطة زمنية معينة.","زي صورة واحدة بتتاخد في لحظة."],
+["It provides a snapshot of a population.","بتدّي لقطة (snapshot) عن مجتمع معين.","شكل الممرضين النهاردة، مش على مدى سنين."],
+["#","Example","مثال من المحاضرة"],
+["A researcher surveys 500 nurses at one point in time to determine:","باحث بيعمل استبيان على 500 ممرض في وقت واحد علشان يعرف:","استبيان واحد في يوم واحد."],
+["Their knowledge of infection prevention","معرفتهم بمنع العدوى.","اختبار صغير عن خطوات منع العدوى."],
+["Their attitudes toward hand hygiene","اتجاهاتهم نحو نظافة الإيدين.","هل شايفينها مهمة ولا بيعتبروها روتين؟"],
+["Their reported hand-hygiene practices","ممارساتهم في نظافة الإيدين زي ما بيقولوا.","بيقولوا هم بيغسلوا إيدهم كام مرة."]
+]},
+{p:"52",t:"Cross-Sectional (cont.) & Descriptive Studies",i:[
+["#","Strengths","نقاط القوة"],
+["Relatively quick","سريعة نسبياً.","استبيان في يوم أو أسبوع."],
+["Relatively inexpensive","رخيصة نسبياً.","مفيش متابعة طويلة."],
+["Useful for estimating prevalence","مفيدة لتقدير الانتشار (prevalence).","نسبة الممرضين اللي عندهم مشكلة معينة النهارده."],
+["Useful for describing populations","مفيدة لوصف المجتمعات.","توصف السن والخبرة والمعرفة."],
+["#","Limitations","العيوب"],
+["Usually cannot establish temporal sequence","غالباً مبتقدرش تثبت الترتيب الزمني.","مش عارف مين الأول: التعرّض ولا النتيجة."],
+["Limited ability to establish causality","قدرة محدودة على إثبات السببية.","تلاقي علاقة بس مش تقدر تقول مين السبب."],
+["Exposure and outcome are measured at approximately the same time","التعرّض والنتيجة بيتقاسوا تقريباً في نفس الوقت.","بتسأل عن الاتنين في نفس الاستبيان."],
+["#","Descriptive Studies","الدراسات الوصفية"],
+["#","Definition","التعريف"],
+["Descriptive research describes characteristics, behaviours, experiences, or conditions within a population.","البحث الوصفي بيوصف الخصائص أو السلوكيات أو الخبرات أو الحالات في مجتمع معين.","مجرد وصف: إيه اللي موجود؟"],
+["Examples include:","من أمثلتها:","كلها بتصف وبس."],
+["Surveys","الاستبيانات.","استبيان عن رضا المرضى."],
+["Descriptive cross-sectional studies","الدراسات المقطعية الوصفية.","وصف مستوى معرفة طلبة التمريض في يوم معين."],
+["Case reports","تقارير الحالة.","تقرير عن مريض واحد بحالة نادرة."],
+["Case series","سلسلة حالات.","تقرير عن عشر مرضى بنفس الحالة."],
+["#","Example","مثال من المحاضرة"],
+["A researcher describes the level of knowledge about breastfeeding among first-time mothers.","باحث بيوصف مستوى المعرفة عن الرضاعة عند الأمهات لأول مرة.","هو بس بيقولك مستوى المعرفة إيه، مش بيشرح ليه."],
+["The study may report:","الدراسة ممكن تعرض:","الأرقام اللي بتوصف الوضع."],
+["Mean knowledge score","متوسط درجة المعرفة.","المتوسط 14 من 20."],
+["Percentage with adequate knowledge","نسبة اللي عندهم معرفة كافية.","60% عندهم معرفة كافية."],
+["Sources of information","مصادر المعلومات.","من الدكتور، من النت، ولا من الأهل؟"],
+["Demographic characteristics","الخصائص الديموغرافية.","السن والتعليم والسكن."],
+["However, the study may not establish that one factor caused another.","لكن الدراسة ممكن متثبتش إن عامل سبّب عامل تاني.","مينفعش تقول التعليم هو السبب في زيادة المعرفة."]
+]},
+{p:"53",t:"Qualitative Research",i:[
+["Qualitative research explores people’s:","البحث النوعي بيستكشف عند الناس:","بيسأل “إزاي” و”ليه” مش “كام”."],
+["Experiences","الخبرات.","اللي مرّوا بيه."],
+["Perceptions","التصورات.","إزاي شايفين الموضوع."],
+["Beliefs","المعتقدات.","اللي مقتنعين بيه."],
+["Feelings","المشاعر.","حاسّين بإيه."],
+["Attitudes","الاتجاهات.","موقفهم من الحاجة."],
+["Behaviors","السلوكيات.","بيتصرفوا إزاي."],
+["Social experiences","الخبرات الاجتماعية.","علاقتهم بالمجتمع حواليهم."],
+["#","Common methods include:","الطرق الشائعة"],
+["Interviews","المقابلات.","جلسة وجهاً لوجه مع مريضة."],
+["Focus groups","مجموعات النقاش.","مجموعة ممرضين بيتناقشوا مع بعض."],
+["Observation","الملاحظة.","الباحث بيراقب الممرضين وهم شغالين."],
+["Narrative methods","الأساليب السردية.","المريض بيحكي قصته بنفسه."],
+["#","Example","مثال من المحاضرة"],
+["Research question: How do women experience breastfeeding difficulties during the first six weeks after delivery?","سؤال البحث: إزاي بتعيش السيدات صعوبات الرضاعة في أول ستة أسابيع بعد الولادة؟","السؤال عن التجربة مش عن الأرقام."],
+["Researchers may conduct in-depth interviews and identify themes from participants’ experiences.","الباحثين ممكن يعملوا مقابلات متعمقة ويستخرجوا محاور (themes) من تجارب المشاركات.","تتكرر عند أغلبهم فكرة “الألم” و”القلق إن اللبن مش كفاية”."],
+["Qualitative evidence can help nurses understand:","الدليل النوعي ممكن يساعد الممرضين يفهموا:","بيدّيك الصورة الإنسانية."],
+["Patient experiences","تجارب المرضى.","إحساس المريض وهو بيتعالج."],
+["Cultural perspectives","وجهات النظر الثقافية.","إزاي الثقافة بتأثر على قرار العلاج."],
+["Barriers to care","عوائق الرعاية.","ليه المريض مش بيلتزم بالعلاج؟"],
+["Patient preferences","تفضيلات المريض.","بيفضّل أنهي طريقة؟"],
+["Emotional responses","الاستجابات العاطفية.","خوف، حزن، قلق."],
+["Experiences with chronic illness","التجارب مع المرض المزمن.","العيش مع السكر لسنين."]
+]},
+{p:"54",t:"Qualitative (cont.) & Expert Opinion",i:[
+["For example: What is the lived experience of women receiving chemotherapy?","مثال: إيه التجربة المعاشة للسيدات اللي بياخدوا كيماوي؟","السؤال بيدوّر على الإحساس والتجربة الحقيقية."],
+["#","Expert Opinion","رأي الخبراء"],
+["#","Definition","التعريف"],
+["Expert opinion refers to recommendations or judgments based primarily on the knowledge and professional experience of experts rather than systematic research evidence.","رأي الخبراء هو توصيات أو أحكام مبنية أساساً على معرفة وخبرة مهنية للخبراء، مش على دليل بحثي منهجي.","دكتور خبرته 30 سنة بيقولك “أنا بنصح بكده”."],
+["Examples include:","من أمثلته:","كلها آراء مهنية."],
+["Expert consensus","إجماع الخبراء.","اللجنة اتفقت على توصية."],
+["Professional recommendations","التوصيات المهنية.","نقابة التمريض أصدرت توصية."],
+["Clinical experience","الخبرة الإكلينيكية.","ممرضة قديمة بتقول “أنا شايفة ده بينفع”."],
+["Expert commentary","تعليق الخبراء.","دكتور بيكتب رأيه في مقال."],
+["#","Advantages","المميزات"],
+["Can provide guidance when research evidence is limited","ممكن يدّي إرشاد لما الأدلة البحثية محدودة.","مفيش بحث كفاية؟ رأي الخبير أحسن من مفيش."],
+["Useful for emerging clinical problems","مفيد للمشاكل الإكلينيكية الجديدة.","مرض جديد لسه مفيش عنه أبحاث."],
+["Can incorporate extensive clinical experience","ممكن يشمل خبرة إكلينيكية واسعة.","خبرة سنين في الميدان."],
+["#","Limitations","العيوب"],
+["Greater potential for personal bias","احتمال أكبر للتحيّز الشخصي.","الخبير ممكن يميل لطريقة اتعوّد عليها."],
+["May not be reproducible","ممكن مايتكررش بنفس النتيجة.","خبير تاني ممكن يقول عكسه."],
+["May lack systematic empirical evidence","ممكن ينقصه دليل تجريبي منهجي.","مفيش أرقام ولا تجربة تثبت الكلام."],
+["Can be influenced by individual experience","ممكن يتأثر بالخبرة الفردية.","خبرة الخبير في مستشفى معينة مش لازم تنطبق على كل المستشفيات."]
+]},
+{p:"55",t:"Factors That Affect the Strength of Evidence",i:[
+["#","Factors That Affect the Strength of Evidence","العوامل اللي بتأثر على قوة الدليل"],
+["The strength of evidence can be influenced by:","قوة الدليل ممكن تتأثر بـ:","سبع عوامل لازم تبصّ عليها."],
+["Study design: Different designs provide different levels of control over bias.","تصميم الدراسة: التصاميم المختلفة بتدّي مستويات مختلفة من التحكم في التحيّز.","RCT بتتحكم في التحيّز أكتر من الاستبيان."],
+["Risk of bias: Bias can systematically distort results.","خطر التحيّز: التحيّز ممكن يشوّه النتايج بشكل منتظم.","ميزان مضبوط غلط هيقرا غلط في كل مرة."],
+["Sample size: Adequate sample size can improve precision.","حجم العينة: العينة الكافية بتحسّن الدقة.","1000 مريض أدق من 10."],
+["Consistency: Similar findings across studies increase confidence.","الاتساق: النتايج المتشابهة بين الدراسات بتزوّد الثقة.","خمس دراسات قالوا نفس الكلام = ثقة أكتر."],
+["Precision: Narrow confidence intervals generally indicate greater precision.","الدقة: فترات الثقة الضيقة بشكل عام بتدل على دقة أكبر.","نتيجة بتقول بين 40% و45% أدق من بين 10% و80%."],
+["Directness: Evidence should directly address the population, intervention, comparison, and outcomes of interest.","المباشرة: الدليل لازم يتناول بشكل مباشر الفئة والتدخل والمقارنة والنتايج اللي انت مهتم بيها.","الدليل على الأطفال مش مباشر لو سؤالك على كبار السن."],
+["Applicability: Evidence should be relevant to the clinical setting and patient population.","قابلية التطبيق: الدليل لازم يكون مناسب للبيئة الإكلينيكية وفئة المرضى.","دراسة في مستشفى مجهّزة جداً مش لازم تنفع في وحدة قليلة الموارد."],
+["#","Common Errors in Using the Evidence Pyramid","أخطاء شائعة في استخدام هرم الأدلة"],
+["Choosing evidence solely because it is at the top of the pyramid.","اختيار الدليل بس لأنه في قمة الهرم.","مراجعة منهجية ضعيفة مش أحسن من RCT قوية."],
+["Assuming every meta-analysis is high quality.","افتراض إن كل ميتا أناليسيس جودتها عالية.","ممكن تكون بتدمج دراسات وحشة."],
+["Assuming an RCT is always free from bias.","افتراض إن الـ RCT دايماً خالية من التحيّز.","ممكن يحصل فيها فقد متابعة أو تنفيذ ضعيف."],
+["Considering qualitative research weak evidence.","اعتبار البحث النوعي دليل ضعيف.","هو مش ضعيف، هو بيجاوب على نوع تاني من الأسئلة."],
+["Confusing association with causation.","الخلط بين الارتباط والسببية.","لو الناس اللي بتشرب شاي كتير بتتعب أكتر، مش معناه إن الشاي هو السبب."]
+]},
+{p:"56",t:"Applying Levels of Evidence in Nursing",i:[
+["The nurse can follow these steps:","الممرض يقدر يتبع الخطوات دي:","سبع خطوات بالترتيب."],
+["#","Step 1: Identify the clinical question","الخطوة 1: حدد السؤال الإكلينيكي"],
+["Define the patient, intervention, comparison, and outcome when appropriate.","حدد المريض، التدخل، المقارنة، والنتيجة لما يكون مناسب.","هل العلاج X بيحسّن الألم أكتر من العلاج Y عند مرضى ICU؟"],
+["#","Step 2: Search for evidence","الخطوة 2: دوّر على الدليل"],
+["Search reliable databases and sources.","دوّر في قواعد بيانات ومصادر موثوقة.","مواقع علمية مش منتدى."],
+["#","Step 3: Identify the study design","الخطوة 3: حدد تصميم الدراسة"],
+["Determine whether the article is:","حدد المقال ده من النوع ايه:","اقرا قسم “Methods”."],
+["RCT","تجربة عشوائية مضبوطة.","فيه قرعة ومجموعتين."],
+["Cohort","كوهورت.","متابعة مجموعتين لقدام."],
+["Case-control","حالات وشواهد.","بيبدأ من الناس اللي عندهم المرض."],
+["Cross-sectional","مقطعية.","استبيان في وقت واحد."],
+["Qualitative","نوعية.","مقابلات وموضوعات."],
+["Systematic review","مراجعة منهجية.","بتجمّع دراسات سابقة."],
+["#","Step 4: Determine the evidence level","الخطوة 4: حدد مستوى الدليل"],
+["Use the evidence hierarchy specified by the relevant framework.","استخدم هرم الأدلة اللي حدده الإطار المعتمد.","زي ما بتفتح جدول التصنيف وتحط الدراسة في مكانها."],
+["#","Step 5: Appraise methodological quality","الخطوة 5: قيّم الجودة المنهجية"],
+["Assess risk of bias and study limitations.","قيّم خطر التحيّز وحدود الدراسة.","اسأل: فيه فقد متابعة؟ التنفيذ كان صح؟"],
+["#","Step 6: Determine applicability","الخطوة 6: حدد قابلية التطبيق"],
+["Ask whether the evidence applies to the patient and clinical setting.","اسأل: هل الدليل ده بيتطبق على مريضي وبيئة شغلي؟","دراسة على شباب في دولة متقدمة هل تنفع مريضك المسن عندنا؟"],
+["#","Step 7: Integrate the evidence","الخطوة 7: ادمج الدليل"],
+["Combine evidence with:","ادمج الدليل مع:","الدليل لوحده مش كفاية."],
+["Clinical expertise","الخبرة الإكلينيكية.","خبرتك أنت في المريض."],
+["Patient preferences","تفضيلات المريض.","المريض يوافق على الطريقة؟"],
+["Resources","الموارد.","الإمكانيات المتاحة عندك."],
+["Clinical context","السياق الإكلينيكي.","حالة المريض والظروف حواليه."]
+]}
+];
+
+const COLS=['#0f766e','#ca8a04','#be123c','#334155'];
+const PYR=[["Systematic reviews & meta-analyses of RCTs","28%"],["Randomized controlled trials (RCTs)","46%"],["Cohort studies","60%"],["Case-control studies","74%"],["Cross-sectional studies","87%"],["Expert opinion & narrative reviews","100%"]];
+const PC=['#ca8a04','#a3a31a','#65a30d','#16a34a','#0f9f74','#0f766e'];
+const app=document.getElementById('app'),toc=document.getElementById('toc');
+S.forEach((s,k)=>{
+  const c=COLS[k%4];let n=0,h='';
+  s.i.forEach(x=>{
+    if(x[0]==='P'){h+='<div class="pyr">'+PYR.map((r,j)=>`<div style="width:${r[1]};background:${PC[j]}">${r[0]}</div>`).join('')+'</div>';}
+    else if(x[0]==='#'){h+=`<div class="sub">${x[1]}<small>${x[2]}</small></div>`;}
+    else if(x[0]==='D'){n++;h+=`<div class="it"><div class="en"><pre>${x[1]}</pre></div><div class="ar">${x[2]}</div><div class="ex"><b>💡 عشان تفهمها:</b>${x[3]}</div></div>`;}
+    else{n++;h+=`<div class="it"><div class="en">${x[0]}</div><div class="ar">${x[1]}</div><div class="ex"><b>💡 عشان تفهمها:</b>${x[2]}</div></div>`;}
+  });
+  app.insertAdjacentHTML('beforeend',`<section class="sec" id="s${k}" style="--sc:${c}"><div class="sh"><span class="pg">Page ${s.p}</span><h2>${s.t}</h2></div>${h}</section>`);
+  toc.insertAdjacentHTML('beforeend',`<a href="#s${k}">${s.p}</a>`);
+});
+const tb=document.getElementById('tb'),top_=document.getElementById('top');
+function th(t){document.documentElement.setAttribute('data-theme',t);tb.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('theme',t)}catch(e){}}
+let cur='light';try{cur=localStorage.getItem('theme')||'light'}catch(e){}
+th(cur);tb.onclick=()=>{cur=cur==='dark'?'light':'dark';th(cur)};
+addEventListener('scroll',()=>{const d=document.documentElement,p=d.scrollTop/(d.scrollHeight-d.clientHeight)*100;document.getElementById('bar').style.width=p+'%';top_.classList.toggle('show',d.scrollTop>500)});
+top_.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body>
+</html>
