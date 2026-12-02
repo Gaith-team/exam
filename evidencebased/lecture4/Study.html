@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHAITH TEAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--accent:#0f766e;--accent-rgb:15,118,110;--c2:#ca8a04;--c3:#be123c;--c4:#334155;
+--grad:linear-gradient(135deg,#134e4a 0%,#0f766e 45%,#ca8a04 100%);--grad-soft:linear-gradient(135deg,#0f766e,#ca8a04);
+--bg:#f5f7f4;--bg2:#e6ece8;--card:#fff;--text:#14231f;--text2:#46605a;--text3:#7a928b;--bc:rgba(20,60,50,.12);--r:10px;--tr:all .25s ease}
+[data-theme="dark"]{--bg:#0a1311;--bg2:#12201d;--card:#172a26;--text:#e8f4f0;--text2:#b4cfc8;--text3:#7fa097;--bc:rgba(255,255,255,.09);--accent:#2dd4bf;--accent-rgb:45,212,191;--c2:#facc15;--c3:#fb7185;--c4:#94a3b8}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Outfit','Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s}
+#prog-bar{position:fixed;top:0;left:0;height:3px;z-index:999;width:0;background:linear-gradient(90deg,var(--accent),var(--c2),var(--c3),var(--c4))}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:64px;background:rgba(245,247,244,.94);backdrop-filter:blur(16px);border-bottom:2px solid var(--accent)}
+[data-theme="dark"] nav{background:rgba(10,19,17,.95)}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:900}
+.logo{width:34px;height:34px;border-radius:6px;background:var(--grad-soft);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900}
+.theme-btn{width:38px;height:38px;border-radius:6px;border:1px solid var(--bc);background:var(--card);cursor:pointer;font-size:15px}
+.nav-count{font-size:12px;font-weight:700;color:var(--text2);border:1px solid var(--bc);background:var(--card);padding:7px 14px;border-radius:6px}
+.hero{margin-top:64px;background:var(--grad);padding:36px 24px 70px;text-align:center;position:relative;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 34px))}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 28px)}
+.hero>*{position:relative}
+.hero-icon{width:68px;height:68px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 14px;border:1.5px solid rgba(255,255,255,.35);transform:rotate(45deg)}
+.hero-icon span{transform:rotate(-45deg)}
+.hero h1{font-size:clamp(20px,4vw,30px);font-weight:900;color:#fff;margin-bottom:6px}
+.hero p{font-size:13px;color:rgba(255,255,255,.9)}
+.shell{max-width:760px;margin:0 auto;padding:10px 18px 80px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 26px}
+.toc a{font-size:12px;font-weight:700;text-decoration:none;color:var(--text2);background:var(--card);border:1px solid var(--bc);border-radius:20px;padding:6px 13px;transition:var(--tr)}
+.toc a:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.sec{margin-bottom:34px}
+.sec-h{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bc);border-left:6px solid var(--accent);border-radius:var(--r);padding:14px 18px;margin-bottom:14px;box-shadow:0 4px 18px rgba(var(--accent-rgb),.1)}
+.sec-h .ic{font-size:24px}.sec-h h2{font-size:17px;font-weight:900}
+.sec:nth-of-type(4n+2) .sec-h{border-left-color:var(--c2)}.sec:nth-of-type(4n+3) .sec-h{border-left-color:var(--c3)}.sec:nth-of-type(4n) .sec-h{border-left-color:var(--c4)}
+.sub{margin:20px 4px 10px;font-size:14px;font-weight:900;color:var(--accent);display:flex;align-items:center;gap:8px}
+.sub::before{content:'';width:22px;height:3px;background:var(--grad-soft);border-radius:2px}
+.item{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);margin-bottom:12px;overflow:hidden;transition:var(--tr)}
+.item:hover{box-shadow:0 6px 20px rgba(var(--accent-rgb),.14);transform:translateY(-2px)}
+.en{padding:14px 18px;font-size:14.5px;font-weight:700;line-height:1.7;direction:ltr;text-align:left;background:rgba(var(--accent-rgb),.06);border-left:4px solid var(--accent)}
+.ar{padding:12px 18px;font-family:'Cairo',sans-serif;font-size:14.5px;line-height:1.9;direction:rtl;text-align:right;color:var(--text);border-top:1px dashed var(--bc)}
+.ar b.lb,.ex b.lb{color:var(--c3);font-weight:700}
+.ex{margin:0 14px 14px;padding:11px 14px;font-family:'Cairo',sans-serif;font-size:13.5px;line-height:1.9;direction:rtl;text-align:right;color:var(--text2);background:rgba(202,138,4,.09);border-radius:8px;border-right:4px solid var(--c2)}
+.ex b.lb{color:var(--c2)}
+footer{background:var(--bg2);border-top:2px solid var(--accent);padding:22px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fb{font-size:14px;font-weight:700}.fb span{color:var(--accent)}
+.tg{display:flex;align-items:center;gap:5px;text-decoration:none;color:#229ED9;font-size:12px;font-weight:600}
+#top{position:fixed;bottom:20px;right:20px;width:42px;height:42px;border-radius:50%;border:none;background:var(--grad-soft);color:#fff;cursor:pointer;font-size:16px;box-shadow:0 4px 14px rgba(var(--accent-rgb),.4)}
+@media(max-width:480px){nav{padding:0 14px}.nav-brand span{display:none}.hero{padding:30px 16px 64px}}
+</style>
+</head>
+<body>
+<div id="prog-bar"></div>
+<nav>
+  <div class="nav-brand"><div class="logo">GT</div><span>GHAITH TEAM</span></div>
+  <div style="display:flex;gap:8px;align-items:center"><div class="nav-count" id="cnt"></div><button class="theme-btn" id="themeBtn">🌙</button></div>
+</nav>
+<div class="hero">
+  <div class="hero-icon"><span>🔬</span></div>
+  <h1>Critical Appraisal</h1>
+  <p>Evidence-Based Nursing</p>
+</div>
+<div class="shell">
+  <div class="toc" id="toc"></div>
+  <div id="app"></div>
+</div>
+<footer>
+  <div class="fb">GHAITH <span>TEAM</span></div>
+  <a href="https://t.me/nursing2bu" target="_blank" class="tg"><i class="fa-brands fa-telegram"></i> @nursing2bu</a>
+</footer>
+<button id="top" aria-label="Top">↑</button>
+<script>
+const D=[];
+function S(t,ic,it){D.push({t,ic,it});}
+S('Introduction','📘',[
+[`Critical appraisal is an essential part of evidence-based practice and allows us to assess the quality of research evidence and decide whether a reported piece of research is good enough to be used in decision making.`,
+`الـ critical appraisal جزء أساسي من الـ evidence-based practice، وبيخلّينا نقيّم جودة الدليل العلمي ونقرر هل البحث ده كويس كفاية نبني عليه قرار ولا لأ.`,
+`زي ما تشتري موبايل: مش بتصدّق إعلان الشركة وخلاص، بتقرا تقييمات وتتأكد إنه كويس. كده البحث بنفحصه قبل ما نستخدمه مع المريض.`],
+[`Critical appraisal enables healthcare professionals to determine whether the evidence is trustworthy, whether the results are meaningful, and whether the findings can be appropriately applied to a particular patient or clinical setting.`,
+`بيساعد الفريق الطبي يعرف 3 حاجات: الدليل ده موثوق ولا لأ، والنتايج ليها معنى ولا لأ، وينفع نطبّقه على مريض معيّن أو مكان شغل معيّن ولا لأ.`,
+`دراسة عن دواء اتعملت على شباب أصحّاء، وإنت شغال في ICU مع كبار سن. لازم تسأل: موثوقة؟ نتيجتها مهمة؟ تنفع على مرضاي؟`],
+[`It is an essential component of evidence-based practice because not all published research provides evidence of sufficient quality to guide clinical decisions.`,
+`ده ضروري لأن مش كل بحث منشور جودته كويسة تكفي نبني عليها قرارات إكلينيكية.`,
+`إن البحث اتنشر مش معناه إنه صح؛ زي كلام الفيسبوك، فيه الصح وفيه الضعيف، فلازم نفرّز.`]
+]);
+S('Definition of critical appraisal','📖',[
+[`Critical appraisal is the process of carefully and systematically examining research to judge its validity, trustworthiness, and its value and relevance in a particular context.`,
+`هو عملية فحص البحث بدقة وبترتيب (systematic) عشان نحكم على صحته (validity) وإنه موثوق، وقيمته ومدى ارتباطه بالموقف اللي إحنا فيه.`,
+`زي ما الدكتور بيراجع نتيجة تحليل خطوة خطوة قبل ما يعتمد عليها، إحنا بنراجع البحث بنفس الأسلوب.`],
+[`Critical appraisal is a systematic process of examining and evaluating research evidence to determine its methodological quality, validity, reliability, significance, and applicability to clinical practice.`,
+`عملية منظمة بنفحص فيها الدليل العلمي ونقيّمه عشان نعرف: جودة طريقة البحث، وصحته (validity)، وثباته (reliability)، وأهميته، وإمكانية تطبيقه في الشغل الإكلينيكي.`,
+`كأنك بتقيّم طالب بخمس معايير: مذاكرته، صدقه، ثباته، أهميته، وينفع يشتغل ولا لأ. هنا نفس الفكرة بس على البحث.`],
+[`Critical appraisal means carefully judging the quality and usefulness of evidence before using it in practice.`,
+`يعني نحكم بحرص على جودة الدليل وفايدته قبل ما نستخدمه في الشغل.`,
+`زي ما بتشوف تاريخ صلاحية الدوا قبل ما تدّيه للمريض، بتشوف جودة الدليل قبل ما تطبّقه.`],
+[`What is critical appraisal? (figure): Validity – Trustworthiness of results – Value and relevance.`,
+`الصورة بتلخّص التعريف في 3 كلمات: Validity (صحة البحث)، Trustworthiness of results (النتايج موثوقة)، Value and relevance (قيمته وارتباطه بالموقف).`,
+`3 أسئلة بتسألها: البحث اتعمل صح؟ أصدّق نتايجه؟ ينفع ليا أنا؟`]
+]);
+S('Purposes of Critical Appraisal','🎯',[
+[`The main purposes of critical appraisal are to:`,`دي الأهداف الأساسية من الـ critical appraisal، هنمشي عليها واحد واحد:`,`زي ما تقول: أهداف الفحص الطبي الدوري، وبعدين تعدّدها.`],
+[`Determine whether research findings are trustworthy.`,`نعرف نتايج البحث موثوقة ولا لأ.`,`دراسة بتقول إن عشبة بتعالج الضغط، بس اتعملت على 5 أشخاص؟ نتيجتها مش موثوقة.`],
+[`Identify potential bias.`,`نكتشف أي bias (تحيّز) محتمل يقدر يبوّظ النتايج.`,`لو الباحث هو اللي اختار المرضى الأحسن للمجموعة اللي بتاخد الدوا، النتيجة هتطلع أحسن من الحقيقة، ده تحيّز.`],
+[`Evaluate the quality of the research methodology.`,`نقيّم جودة طريقة البحث (methodology).`,`البحث زي بيت: لو الأساس (الطريقة) ضعيف، كل اللي فوقه ضعيف.`],
+[`Determine the importance of research findings.`,`نعرف النتايج دي مهمة قد إيه.`,`دوا بيخفّض الحرارة 0.1 درجة بس، فرق موجود لكن مش مهم.`],
+[`Assess the applicability of findings to clinical practice.`,`نقيّم هل ينفع نطبّق النتايج في الشغل الإكلينيكي.`,`طريقة نجحت في مستشفى أجنبي فيه إمكانيات كبيرة، هل تنفع عندنا في الوحدة؟`],
+[`Support safe and effective clinical decisions.`,`ندعم قرارات إكلينيكية آمنة وفعّالة.`,`قبل ما تغيّر بروتوكول العناية بالمريض، تتأكد من الدليل عشان القرار يبقى آمن.`],
+[`Avoid inappropriate use of weak evidence.`,`نتجنّب استخدام دليل ضعيف بشكل غلط.`,`متغيّرش طريقة شغل في القسم بسبب مقال رأي واحد من غير أبحاث قوية.`]
+]);
+S('Advantages of critical appraisal','✅',[
+[`<b>Improves the quality of clinical decisions</b><br>It helps nurses make decisions based on trustworthy evidence.`,`بيحسّن جودة القرارات الإكلينيكية: بيساعد الممرضين ياخدوا قرارات مبنية على دليل موثوق.`,`بدل ما تقول "كده بنعمل من زمان"، تقول "الدليل بيقول كذا".`],
+[`<b>Identifies high-quality evidence</b><br>It helps nurses distinguish strong evidence from weak or poorly conducted research.`,`بيحدّد الدليل عالي الجودة: يفرّق لك بين الدليل القوي والبحث الضعيف أو اللي اتعمل غلط.`,`زي ما بتفرّق بين مصدر دوا أصلي ومصدر مشكوك فيه.`],
+[`<b>Reduces the risk of bias</b><br>It helps nurses recognize factors that may distort research findings.`,`بيقلّل خطر الـ bias: بيخلّيك تلاحظ العوامل اللي ممكن تشوّه نتايج البحث.`,`تلاحظ إن البحث ممّول من شركة بتبيع الدوا نفسه، فتاخد بالك أكتر.`],
+[`<b>Improves patient safety</b><br>It reduces the risk of applying inappropriate or unreliable interventions.`,`بيحسّن سلامة المريض: بيقلّل خطر تطبيق تدخّلات مش مناسبة أو مش موثوقة.`,`متطبّقش إجراء على مريض الـ CCU غير بعد ما تتأكد إن دليله قوي.`],
+[`<b>Supports effective nursing interventions</b><br>It helps nurses select interventions that are supported by appropriate evidence.`,`بيدعم التدخّلات التمريضية الفعّالة: يساعدك تختار تدخّلات عليها دليل مناسب.`,`بين طريقتين للعناية بقرح الفراش، تختار اللي دليلها أقوى.`],
+[`<b>Promotes appropriate use of research findings</b><br>It helps nurses determine whether research findings are relevant to their patients and clinical settings.`,`بيشجّع الاستخدام الصح لنتايج الأبحاث: يعرّفك هل النتايج تخص مرضاك ومكان شغلك ولا لأ.`,`بحث عن أطفال مش بالضرورة يتطبّق على مرضى كبار سن.`],
+[`<b>Identifies research limitations</b><br>It helps nurses recognize weaknesses in study design, sampling, measurement, and data analysis.`,`بيكشف حدود البحث: تلاقي نقط الضعف في تصميم الدراسة، واختيار العيّنة، والقياس، وتحليل البيانات.`,`مثلاً: عيّنة صغيرة، أو أداة قياس مش دقيقة، أو إحصاء غلط.`],
+[`<b>Improves interpretation of research results</b><br>It helps nurses understand the meaning and importance of research findings rather than relying only on reported conclusions.`,`بيحسّن تفسير النتايج: تفهم معنى النتايج وأهميتها بدل ما تعتمد بس على استنتاج الباحث.`,`الباحث كاتب "الدوا ممتاز"، وإنت تفتح الأرقام وتشوف هو فعلاً ممتاز ولا لأ.`],
+[`<b>Supports efficient use of healthcare resources</b><br>It helps healthcare professionals select interventions that are supported by evidence and appropriate for available resources.`,`بيدعم استغلال موارد الرعاية الصحية صح: نختار تدخّلات عليها دليل ومناسبة للإمكانيات المتاحة.`,`متشتريش جهاز غالي لو الدليل مش بيثبت فايدته.`],
+[`<b>Strengthens professional nursing practice</b><br>It develops nurses' ability to use research evidence systematically in clinical practice.`,`بيقوّي المهنة التمريضية: بيطوّر قدرة الممرض يستخدم الأبحاث بشكل منظم في شغله.`,`كل ما بتتمرّن عليه، بتتحوّل لممرض بيشتغل بالعلم مش بالعادة.`]
+]);
+S('Disadvantages / Limitations of Critical Appraisal','⚠️',[
+[`Although critical appraisal is essential for evidence-based practice, it has some limitations:`,`رغم إن الـ critical appraisal مهم جداً، له شوية عيوب وحدود:`,`زي أي أداة كويسة، ليها مشاكل وإنت لازم تعرفها.`],
+[`<b>Time-consuming</b> – Critical appraisal requires time to examine research methods and findings carefully.`,`بياخد وقت: لأنك لازم تفحص طرق البحث والنتايج بدقة.`,`فحص بحث واحد ممكن ياخد ساعات، وإنت في نص الشيفت.`],
+[`<b>Requires research knowledge</b> – Nurses need basic knowledge of research methods and statistics to appraise evidence correctly.`,`محتاج معرفة بالبحث: لازم تعرف أساسيات طرق البحث والإحصاء عشان تقيّم صح.`,`لو مش فاهم يعني إيه p-value، مش هتعرف تقيّم نتيجة الدراسة.`],
+[`<b>Requires critical thinking skills</b> – Inexperienced practitioners may find it difficult to identify methodological problems or bias.`,`محتاج مهارة تفكير نقدي: الممارس قليل الخبرة ممكن يصعب عليه يلاقي مشاكل الطريقة أو الـ bias.`,`طالب جديد ممكن يقرا البحث ويصدّقه كله من غير ما يلاحظ إن فيه مشكلة.`],
+[`<b>May be difficult to interpret complex studies</b> – Advanced statistical methods and research designs can be challenging for undergraduate nurses.`,`ممكن يصعب تفسير الدراسات المعقدة: الإحصاء المتقدم والتصاميم المعقدة بتبقى صعبة على طلاب البكالوريوس.`,`دراسة فيها تحليلات إحصائية معقدة، طالب في سنة تانية هيتوه فيها.`],
+[`<b>Risk of subjective judgment</b> – Different reviewers may reach different conclusions when interpreting some aspects of a study.`,`خطر الحكم الشخصي: مراجعين مختلفين ممكن يوصلوا لاستنتاجات مختلفة في نفس الدراسة.`,`زي مصححين اتنين ممكن يدّوا درجتين مختلفتين لنفس الإجابة.`],
+[`<b>Limited access to research evidence</b> – Some high-quality studies may be unavailable because of subscription fees or restricted access.`,`الوصول للأبحاث محدود: بعض الدراسات الممتازة مش متاحة بسبب الاشتراكات أو القيود.`,`بحث كويس ومحتاج تدفع فلوس عشان تفتحه.`],
+[`<b>Quality of available evidence may be poor</b> – Critical appraisal cannot overcome weaknesses that exist in the available research evidence.`,`جودة الدليل المتاح ممكن تبقى ضعيفة: الـ appraisal بيكشف الضعف لكن مش بيصلّحه.`,`الميزان بيقول إنك تخنت، لكنه مش بينزّل وزنك؛ بيكشف بس.`],
+[`<b>Requires continuous updating</b> – New research may change previous conclusions, so evidence needs to be reassessed regularly.`,`محتاج تحديث مستمر: بحث جديد ممكن يغيّر استنتاج قديم، فلازم نعيد التقييم كل فترة.`,`إجراء كان بيتعمل من 10 سنين وجه بحث جديد يقول إنه مش مفيد.`],
+[`<b>May delay clinical decision-making</b> – Extensive appraisal may take time when a clinical decision is needed quickly.`,`ممكن يأخّر القرار الإكلينيكي: لو القرار مطلوب بسرعة، التقييم الطويل هيأخّره.`,`مريض بيتدهور قدامك، مش وقت تقعد تفحص 5 أبحاث.`],
+[`<b>Limited applicability</b> – Evidence from a well-designed study may not always be directly applicable to every patient, healthcare setting, or population.`,`قابلية التطبيق محدودة: دراسة ممتازة ممكن مش بالضرورة تتطبّق على كل مريض أو مكان أو مجتمع.`,`دراسة قوية في دولة غنية، مش شرط تنجح في مستشفى إمكانياته أقل.`]
+]);
+S('The Critical Appraisal Process','🧭',[
+[`Critical appraisal can be organized into three major questions:`,`ممكن نرتّب الـ critical appraisal في 3 أسئلة رئيسية:`,`الـ 3 أسئلة دي هي الهيكل اللي هنمشي عليه: صحيح؟ نتايجه إيه؟ ينفع نطبّقه؟`],
+[`<b>1. Is the evidence valid?</b>`,`1. هل الدليل valid (صحيح)؟`,`هو البحث اتعمل صح من الأول؟`],
+[`Validity asks whether the study was conducted correctly and whether its results are likely to be true.`,`الـ validity بتسأل: هل الدراسة اتعملت صح، ونتايجها غالباً حقيقية؟`,`زي ما تسأل: الامتحان اتصحّح صح ولا فيه غلط في التصحيح؟`],
+[`<b>2. What are the results?</b>`,`2. إيه هي النتايج؟`,`بعد ما نتأكد إنه صح، نبص على الأرقام.`],
+[`This involves examining:`,`ده معناه إننا هنفحص الحاجات دي:`,`4 حاجات بنبص عليها في النتايج.`],
+[`The magnitude of the effect`,`حجم التأثير (قد إيه الدوا أثّر).`,`دوا خفّض الضغط 30 نقطة غير دوا خفّضه نقطتين.`],
+[`Statistical significance`,`الدلالة الإحصائية (النتيجة مش صدفة).`,`النتيجة مش جت بالحظ، الإحصاء بيقول كده.`],
+[`Clinical significance`,`الأهمية الإكلينيكية (فارقة مع المريض فعلاً).`,`ممكن النتيجة تبقى مهمة إحصائياً، لكن مش مهمة للمريض.`],
+[`Precision of the findings`,`دقة النتايج (قد إيه الرقم قريب من الحقيقة).`,`نتيجة بين 10 و90 مش دقيقة، لكن بين 48 و52 دقيقة.`],
+[`<b>3. Are the results applicable?</b>`,`3. هل النتايج قابلة للتطبيق؟`,`ينفع أستخدمها هنا؟`],
+[`This asks whether the evidence can reasonably be applied to:`,`ده بيسأل: هل الدليل ممكن يتطبّق بشكل معقول على:`,`4 جهات لازم الدليل يناسبها.`],
+[`The patient`,`المريض.`,`عمره وحالته تشبه اللي في الدراسة؟`],
+[`The clinical setting`,`مكان الشغل الإكلينيكي.`,`وحدة العناية المركزة غير الأقسام العادية.`],
+[`The healthcare system`,`النظام الصحي.`,`نظام المستشفيات الحكومية غير الخاصة.`],
+[`The available resources`,`الموارد المتاحة.`,`إجراء محتاج جهاز مش موجود عندنا، يبقى مش قابل للتطبيق.`]
+]);
+S('Principles of Critical Appraisal','🧱',[
+[`Critical appraisal is based on three major principles:`,`الـ critical appraisal قايم على 3 مبادئ رئيسية:`,`زي ما العربية ليها 3 عجلات: Validity و Reliability و Applicability.`],
+'#1. Validity',
+[`Validity refers to the extent to which a study accurately measures or answers what it was designed to investigate.`,`الـ validity معناها: الدراسة قاست أو جاوبت فعلاً على اللي اتصمّمت عشانه، بدقة.`,`ميزان المفروض يقيس الوزن. لو بيقيس حاجة تانية، يبقى مش valid.`],
+[`The main question is: Are the results of the study valid?`,`السؤال الأساسي: هل نتايج الدراسة valid؟`,`هل الدراسة قاست اللي كانت عايزة تقيسه ولا لأ؟`],
+[`Validity can be considered from two perspectives:`,`الـ validity ننظر لها من زاويتين:`,`داخلية (جوه الدراسة) وخارجية (برّه الدراسة).`],
+'#A. Internal Validity',
+[`Internal validity refers to the extent to which the observed findings are attributable to the factors being studied rather than to systematic errors, bias, or other confounding factors.`,`الـ internal validity معناها: النتايج اللي ظهرت سببها العامل اللي بندرسه فعلاً، مش أخطاء منتظمة أو bias أو عوامل مشوّشة (confounding).`,`لو المرضى اتحسّنوا بعد الدوا، لازم نتأكد إن السبب الدوا نفسه، مش حاجة تانية زي تغيير الأكل.`],
+[`When a study has good internal validity, there is greater confidence that the observed effect is related to the intervention or exposure being investigated.`,`لما الـ internal validity تبقى كويسة، ثقتنا بتزيد إن التأثير مرتبط فعلاً بالتدخّل أو التعرّض اللي بندرسه.`,`تبقى متأكد إن الدوا هو اللي عمل التحسّن.`],
+[`Important considerations include:`,`اعتبارات مهمة بنسأل عنها:`,`دي أسئلة الفحص الداخلي للبحث.`],
+[`Was the research question clearly defined?`,`هل سؤال البحث كان محدد وواضح؟`,`سؤال زي "هل التمارين بتحسّن الصحة؟" عام قوي، غير "هل المشي 30 دقيقة يخفّض ضغط الدم؟".`],
+[`Was an appropriate study design used?`,`هل استُخدم تصميم دراسة مناسب؟`,`لو بتختبر دوا، تجربة عشوائية (RCT) أنسب من مجرد مقابلات.`],
+[`Were participants selected using appropriate criteria?`,`هل المشاركين اتختاروا بمعايير مناسبة؟`,`لو بتدرس مرضى السكر، تختار مرضى سكر فعلاً.`],
+[`Were participants appropriately allocated to study groups?`,`هل المشاركين اتوزّعوا على المجموعات بشكل مناسب؟`,`التوزيع بالقرعة أعدل من إن الباحث يختار.`],
+[`Were the groups comparable at baseline?`,`هل المجموعات كانت متشابهة في البداية؟`,`لو مجموعة كلها شباب والتانية كلها كبار سن، المقارنة مش عادلة.`],
+[`Was a control or comparison group used when appropriate?`,`هل استُخدمت مجموعة ضابطة أو مقارنة لما يلزم؟`,`مجموعة بتاخد الدوا ومجموعة لا، عشان نشوف الفرق.`],
+[`Were appropriate methods used to minimize bias?`,`هل استُخدمت طرق مناسبة لتقليل الـ bias؟`,`زي العشوائية والتعمية (blinding).`],
+[`Were valid and reliable measurement methods used?`,`هل استُخدمت طرق قياس valid و reliable؟`,`ترمومتر دقيق بيدّي نفس القراءة كل مرة.`],
+[`Was follow-up adequate and sufficiently complete?`,`هل المتابعة كانت كافية وكاملة؟`,`لو نص المشاركين اختفى قبل نهاية الدراسة، النتايج متتصدّقش.`],
+[`Were outcomes assessed objectively?`,`هل النتايج اتقيّمت بموضوعية؟`,`قياس بجهاز أكتر موضوعية من رأي شخص.`],
+[`Were assessors blinded when appropriate?`,`هل المقيّمين كانوا blinded (مش عارفين مين في أنهي مجموعة) لما يلزم؟`,`اللي بيقيس النتيجة ميعرفش مين خد الدوا ومين خد الدوا الوهمي.`],
+'#B. External Validity',
+[`External validity refers to the extent to which study findings can be generalized or applied to other patients, populations, settings, or circumstances.`,`الـ external validity معناها: قد إيه نقدر نعمّم نتايج الدراسة على مرضى أو مجتمعات أو أماكن أو ظروف تانية.`,`تجربة اتعملت على ناس في بلد، هل تنفع على ناس في بلد تاني؟`],
+[`Important considerations include:`,`اعتبارات مهمة بنسأل عنها:`,`دي أسئلة التعميم.`],
+[`Are the study participants similar to the target patients?`,`هل المشاركين في الدراسة شبه المرضى اللي أنا بعالجهم؟`,`لو الدراسة على أطفال وإنت بتشتغل مع كبار، مش مشابهين.`],
+[`Is the clinical setting comparable to the study setting?`,`هل مكان الشغل عندي شبه مكان الدراسة؟`,`مستشفى جامعي كبير غير وحدة صحية صغيرة.`],
+[`Is the intervention feasible in the local context?`,`هل التدخّل ممكن ينفّذ في ظروفنا المحلية؟`,`لو محتاج جهاز مش موجود، مش feasible.`],
+[`Are the characteristics of the healthcare system sufficiently similar?`,`هل خصائص النظام الصحي متشابهة كفاية؟`,`نظام التأمين والإمكانيات بيفرق من دولة لدولة.`],
+[`Can the findings reasonably be transferred to the intended population?`,`هل ممكن بشكل معقول ننقل النتايج للفئة اللي عايزينها؟`,`ننقل نتيجة بحث على مرضى القلب لمرضى القلب عندنا.`],
+[`Validity (figure): Internal Validity – relates to how well a study is designed and conducted. External Validity – relates to how applicable the findings are in the real world.`,`الصورة بتوضّح: Internal validity = الدراسة اتصمّمت واتنفّذت كويس قد إيه. External validity = النتايج تنفع في الواقع قد إيه.`,`الأولى: الامتحان اتعمل صح؟ التانية: اللي اتعلّمته ينفع في الشغل الحقيقي؟`],
+'#2. Reliability',
+[`Reliability refers to the consistency and stability of a measurement or research method.`,`الـ reliability معناها: ثبات واستقرار القياس أو طريقة البحث.`,`ميزان كل ما تقيس عليه يدّيك نفس الرقم، يبقى reliable.`],
+[`A reliable instrument or measurement procedure produces similar results when used repeatedly under similar conditions.`,`الأداة أو الإجراء الـ reliable بيدّي نتايج متشابهة لما يتكرّر في ظروف متشابهة.`,`ترمومتر بيقيس نفس الشخص 3 مرات ويدّي 37 كل مرة.`],
+[`When appraising reliability, consider:`,`وإنت بتقيّم الـ reliability، فكّر في:`,`دي أسئلة الثبات.`],
+[`Is the measurement instrument standardized?`,`هل أداة القياس معيارية (standardized)؟`,`استبيان معروف ومستخدم على نطاق واسع.`],
+[`Has its reliability been established?`,`هل ثباتها اتثبت قبل كده؟`,`في دراسات سابقة أثبتت إن الأداة بتدّي نتايج ثابتة.`],
+[`Does it produce consistent results?`,`هل بتدّي نتايج متسقة؟`,`نفس الحالة، نفس النتيجة.`],
+[`Are data collection procedures clearly described?`,`هل خطوات جمع البيانات متوصّفة بوضوح؟`,`أي باحث يقدر يكرّر نفس الخطوات.`],
+[`Were the same measurement procedures used across study groups?`,`هل نفس إجراءات القياس استُخدمت مع كل المجموعات؟`,`مجموعة تتقاس بجهاز ومجموعة بالنظر، ده بيبوّظ المقارنة.`],
+'#3. Applicability',
+[`Applicability refers to the extent to which research findings can be appropriately used for a specific patient, population, or clinical setting.`,`الـ applicability معناها: قد إيه ينفع نستخدم نتايج البحث لمريض أو مجتمع أو مكان إكلينيكي معيّن.`,`وصفة نجحت مع واحد، هل تنفع معايا أنا؟`],
+[`The main question is: Can the results be applied to my patients and practice setting?`,`السؤال الأساسي: هل ينفع أطبّق النتايج على مرضاي وفي مكان شغلي؟`,`دي الـ "بس ينفع عندي؟" بتاعت أي بحث.`],
+[`Applicability depends on several factors:`,`الـ applicability بتعتمد على عوامل كتير:`,`دي 8 عوامل بنفكّر فيها.`],
+[`Similarity between the study population and the target patients.`,`التشابه بين مجتمع الدراسة والمرضى اللي بنستهدفهم.`,`نفس السن ونفس المرض.`],
+[`Relevance of the intervention to the clinical problem.`,`ارتباط التدخّل بالمشكلة الإكلينيكية.`,`التدخّل بيعالج مشكلة المريض فعلاً.`],
+[`Feasibility of implementing the intervention.`,`إمكانية تنفيذ التدخّل.`,`ينفع نعمله في الشيفت بالتمريض المتاح.`],
+[`Availability of required resources.`,`توفّر الموارد المطلوبة.`,`الأجهزة والأدوية موجودة.`],
+[`Clinical importance of the outcomes.`,`الأهمية الإكلينيكية للنتايج.`,`النتيجة بتفرق مع المريض في حياته.`],
+[`Potential benefits and harms.`,`الفوايد والأضرار المحتملة.`,`دوا بيعالج بس عنده أعراض جانبية خطيرة.`],
+[`Patient values, preferences, and needs.`,`قيم المريض وتفضيلاته واحتياجاته.`,`مريض يرفض إجراء لأسباب شخصية، لازم نحترم ده.`],
+[`Compatibility with the local clinical environment.`,`التوافق مع بيئة الشغل المحلية.`,`الإجراء يتماشى مع بروتوكولات المستشفى.`]
+]);
+S('Guidelines for Critical Appraisal','📋',[
+[`The specific questions used during critical appraisal depend on the type of research being evaluated. However, most appraisal processes examine the validity of the evidence, the study results, and their applicability.`,`الأسئلة المحددة بتختلف حسب نوع البحث، لكن غالباً التقييم بيفحص: صحة الدليل، ونتايج الدراسة، وقابليتها للتطبيق.`,`زي ما أي فحص بيبص على 3 حاجات: صح؟ النتيجة؟ ينفع؟`],
+'#A. Appraisal of Study Validity',
+'#1. Research Question',
+[`Determine whether the research question is:`,`نحدّد هل سؤال البحث:`,`4 مواصفات لسؤال كويس.`],
+[`Clearly stated.`,`واضح ومكتوب صراحة.`,`ميتفهمش بأكتر من معنى.`],
+[`Focused and answerable.`,`محدّد وممكن نجاوب عليه.`,`سؤال عن حاجة ممكن نقيسها.`],
+[`Relevant to the clinical problem.`,`مرتبط بالمشكلة الإكلينيكية.`,`بيخدم مشكلة بنقابلها في الشغل.`],
+[`Appropriately structured according to the type of research question.`,`متركّب صح حسب نوع السؤال.`,`سؤال العلاج غير سؤال التشخيص.`],
+[`For intervention questions, the PICO framework may be useful:`,`في أسئلة التدخّلات، إطار PICO بيفيد:`,`قالب جاهز بتكتب بيه السؤال.`],
+[`P – Population`,`P: المجتمع / المرضى.`,`مرضى السكر.`],
+[`I – Intervention`,`I: التدخّل.`,`برنامج تثقيف صحي.`],
+[`C – Comparison`,`C: المقارنة.`,`الرعاية العادية.`],
+[`O – Outcome`,`O: النتيجة.`,`مستوى السكر في الدم.`],
+[`PICO(T) (figure): P – Population/Problem: Who are the patients and what will be studied? · I – Intervention: What specific intervention will be implemented? · C – Comparison: What alternative(s) will be used to compare results to the treatment intervention? · O – Outcome: What will be measured and how? What is the identified goal? · T – Timeframe: How long will the interventions be implemented and data collected?`,`الصورة بتشرح كل حرف: P مين المرضى وإيه اللي بيتدرس. I إيه التدخّل المحدد. C إيه البدائل اللي هنقارن بيها. O إيه اللي هيتقاس وإيه الهدف. T المدة اللي هيتطبّق فيها التدخّل وتتجمع فيها البيانات.`,`مثلاً: P مرضى الـ ICU، I وضعية معينة، C الوضعية العادية، O قرح الفراش، T أسبوعين.`],
+'#2. Selection Criteria',
+[`Assess whether:`,`نقيّم هل:`,`4 أسئلة عن اختيار المشاركين.`],
+[`Inclusion and exclusion criteria are clearly defined.`,`معايير الإدخال والاستبعاد محددة بوضوح.`,`مين يدخل الدراسة ومين لأ.`],
+[`Participant selection is consistent with the research question.`,`اختيار المشاركين يتماشى مع سؤال البحث.`,`سؤال عن الأطفال يبقى المشاركين أطفال.`],
+[`The selected population is appropriate.`,`المجتمع المختار مناسب.`,`فئة تمثّل المرضى اللي بنهتم بيهم.`],
+[`The study design is appropriate for the research question.`,`تصميم الدراسة مناسب لسؤال البحث.`,`سؤال عن تأثير دوا يحتاج تصميم تجريبي.`],
+'#3. Literature Search',
+[`For reviews and evidence syntheses, determine whether:`,`في المراجعات وتجميع الأدلة، نحدّد هل:`,`دي أسئلة عن البحث في المراجع.`],
+[`The search strategy is clearly described.`,`استراتيجية البحث موصوفة بوضوح.`,`نعرف الباحث دوّر إزاي.`],
+[`Appropriate databases and sources were searched.`,`اتدوّر في قواعد بيانات ومصادر مناسبة.`,`زي PubMed و CINAHL.`],
+[`Search terms and selection procedures are adequately reported.`,`كلمات البحث وإجراءات الاختيار متسجّلة كفاية.`,`أي حد يقدر يكرّر البحث بنفس الكلمات.`],
+[`There is a possibility that relevant studies were missed.`,`فيه احتمال إن دراسات مهمة فاتت.`,`لو دوّر في قاعدة بيانات واحدة بس، ممكن يفوّت كتير.`],
+[`Publication bias was considered.`,`اتحسب حساب الـ publication bias.`,`الأبحاث اللي نتايجها إيجابية بتتنشر أكتر.`],
+'#4. Methodological Quality',
+[`Consider whether:`,`فكّر هل:`,`9 أسئلة عن جودة الطريقة.`],
+[`The sample size is adequate.`,`حجم العيّنة كافي.`,`عيّنة 10 أشخاص بس مش كفاية.`],
+[`An appropriate comparison group was used when necessary.`,`استُخدمت مجموعة مقارنة مناسبة عند اللزوم.`,`من غير مقارنة منعرفش الدوا اتحسّن بسببه ولا لأ.`],
+[`Randomization was used when appropriate.`,`استُخدم التوزيع العشوائي لما يلزم.`,`بالقرعة.`],
+[`Participants were comparable at baseline.`,`المشاركين متشابهين في البداية.`,`نفس السن ونفس شدة المرض تقريباً.`],
+[`Appropriate measures were used to reduce bias.`,`استُخدمت إجراءات مناسبة لتقليل الـ bias.`,`blinding وعشوائية.`],
+[`Data collection procedures were clearly described.`,`إجراءات جمع البيانات موصوفة بوضوح.`,`خطوات واضحة تتكرّر.`],
+[`Outcome measures were valid and reliable.`,`مقاييس النتايج valid و reliable.`,`أدوات دقيقة وثابتة.`],
+[`Follow-up was sufficient.`,`المتابعة كانت كافية.`,`مدة كافية تظهر فيها النتيجة.`],
+[`Missing data were appropriately addressed.`,`البيانات الناقصة اتعاملوا معاها صح.`,`لو مريض ساب الدراسة، الباحث يشرح هيتعامل مع بياناته إزاي.`]
+]);
+S('B. Interpretation of Study Results','📊',[
+[`After determining that the study is methodologically sound, the next step is to examine and interpret its findings.`,`بعد ما نتأكد إن طريقة الدراسة سليمة، الخطوة اللي بعدها إننا نفحص النتايج ونفسّرها.`,`الأول تتأكد إن الامتحان اتصحّح صح، وبعدين تبص على الدرجة.`],
+[`Important questions include:`,`أسئلة مهمة بنسأل عنها:`,`هنقسّمها لـ 5 محاور.`],
+'#Data Collection',
+[`How were the data collected?`,`البيانات اتجمّعت إزاي؟`,`بمقابلة ولا استبيان ولا ملاحظة؟`],
+[`Were appropriate and standardized methods used?`,`هل استُخدمت طرق مناسبة ومعيارية؟`,`أدوات معروفة ومتفق عليها.`],
+[`Were the methods consistent across participants or groups?`,`هل الطرق كانت ثابتة مع كل المشاركين أو المجموعات؟`,`كل المرضى اتقاسوا بنفس الطريقة.`],
+'#Statistical Analysis',
+[`Were appropriate statistical tests used?`,`هل استُخدمت اختبارات إحصائية مناسبة؟`,`لكل نوع بيانات اختبار يناسبه.`],
+[`Were the analyses consistent with the research design and type of data?`,`هل التحليلات متوافقة مع تصميم البحث ونوع البيانات؟`,`مينفعش نستخدم اختبار بيانات رقمية على بيانات وصفية.`],
+[`Were measures of effect and uncertainty reported when appropriate?`,`هل اتعرض مقياس التأثير ومقياس عدم اليقين لما يلزم؟`,`يقول حجم التأثير ومعاه هامش الخطأ.`],
+'#Precision of Results',
+[`How precise are the findings?`,`النتايج دقيقة قد إيه؟`,`رقم قريب من الحقيقة ولا واسع؟`],
+[`Were confidence intervals reported where appropriate?`,`هل اتعرضت فترات الثقة (confidence intervals) لما يلزم؟`,`مثلاً: التحسّن 20% (من 15 لـ 25).`],
+[`Is the estimated effect sufficiently precise to support clinical interpretation?`,`هل التأثير المقدّر دقيق كفاية يدعم التفسير الإكلينيكي؟`,`لو المدى ضيّق، نثق أكتر.`],
+'#Presentation of Results',
+[`Are the findings clearly presented?`,`هل النتايج معروضة بوضوح؟`,`مرتبة ومفهومة.`],
+[`Are tables and figures understandable?`,`هل الجداول والرسومات مفهومة؟`,`عناوين واضحة وأرقام مقروءة.`],
+[`Are the results reported separately from the authors' interpretation?`,`هل النتايج مكتوبة منفصلة عن تفسير الباحثين؟`,`الأرقام لوحدها، ورأي الباحث لوحده.`],
+[`Were all important outcomes reported?`,`هل كل النتايج المهمة اتعرضت؟`,`ميخبّيش النتايج السلبية.`],
+'#Clinical Significance',
+[`Statistical significance does not necessarily indicate that a finding is clinically important. Therefore, determine:`,`الدلالة الإحصائية مش معناها بالضرورة إن النتيجة مهمة إكلينيكياً. عشان كده لازم نحدّد:`,`دوا بيخفّض الحرارة نص درجة، إحصائياً فارق، لكن المريض مش هيحس.`],
+[`Is the magnitude of the effect clinically meaningful?`,`هل حجم التأثير له معنى إكلينيكي؟`,`فرق يحسّه المريض ولا لأ.`],
+[`Does the finding have practical importance for patients?`,`هل النتيجة ليها أهمية عملية للمرضى؟`,`بتحسّن حياتهم فعلاً؟`],
+[`Do the benefits justify the potential risks or disadvantages?`,`هل الفوايد تبرّر المخاطر أو العيوب المحتملة؟`,`فايدة صغيرة مع ضرر كبير مش مقبولة.`]
+]);
+S('C. Applicability to Clinical Practice','🏥',[
+[`After interpreting the results, determine whether the evidence can be applied to the intended clinical population and setting.`,`بعد تفسير النتايج، نحدّد هل الدليل ينفع يتطبّق على الفئة والمكان الإكلينيكي اللي إحنا قصدنا بيهم.`,`آخر خطوة: ينفع في وحدتي؟`],
+[`Ask:`,`اسأل:`,`8 أسئلة.`],
+[`Are the study participants sufficiently similar to my patients?`,`هل المشاركين في الدراسة شبه مرضاي كفاية؟`,`نفس الفئة العمرية والحالة.`],
+[`Is the intervention feasible in my setting?`,`هل التدخّل ممكن في مكاني؟`,`ينفع يتنفّذ هنا.`],
+[`Are the necessary resources available?`,`هل الموارد اللازمة متاحة؟`,`الجهاز والدوا والعدد الكافي من التمريض.`],
+[`Are the outcomes relevant to my patients?`,`هل النتايج تخص مرضاي؟`,`النتيجة اللي اتقاست تهمّ مرضاي.`],
+[`Have important benefits and harms been considered?`,`هل اتحسبت الفوايد والأضرار المهمة؟`,`الدراسة ذكرت الأعراض الجانبية.`],
+[`Do the potential benefits outweigh the potential risks?`,`هل الفوايد المحتملة أكبر من المخاطر المحتملة؟`,`الفايدة أكبر من الضرر.`],
+[`Are the findings sufficiently detailed to support clinical implementation?`,`هل النتايج مفصّلة كفاية تدعم التطبيق الإكلينيكي؟`,`فيه تفاصيل كفاية تخلّيك تنفّذ التدخّل بنفس طريقته.`],
+[`Are the intervention and outcomes consistent with patient preferences and values?`,`هل التدخّل والنتايج متوافقين مع تفضيلات المريض وقيمه؟`,`المريض موافق ويشوف النتيجة تهمّه.`]
+]);
+S('Critical Appraisal of a Controlled Study','🧪',[
+[`When critically appraising a controlled study, the following questions can guide the assessment:`,`لما نقيّم دراسة controlled، الأسئلة دي بتوجّه التقييم:`,`12 سؤال، كأنهم checklist.`],
+[`1. Did the study address a clearly focused clinical or research question?`,`1. هل الدراسة عالجت سؤال إكلينيكي أو بحثي محدد وواضح؟`,`سؤال واضح من أول سطر.`],
+[`2. Were participants appropriately allocated to the intervention and comparison groups?`,`2. هل المشاركين اتوزّعوا صح على مجموعة التدخّل ومجموعة المقارنة؟`,`توزيع عادل.`],
+[`3. If randomization was not used, could this have introduced selection bias?`,`3. لو مستخدموش العشوائية، هل ده ممكن يكون سبّب selection bias؟`,`لو الباحث اختار بنفسه، ممكن يختار الأصحّ للمجموعة اللي بتاخد الدوا.`],
+[`4. Were inclusion and exclusion criteria clearly defined?`,`4. هل معايير الإدخال والاستبعاد واضحة؟`,`مين دخل ومين خرج ولماذا.`],
+[`5. Were the groups comparable at the beginning of the study?`,`5. هل المجموعات كانت متشابهة في بداية الدراسة؟`,`نفس السن والحالة تقريباً.`],
+[`6. Were valid and reliable measurement methods used?`,`6. هل استُخدمت طرق قياس valid و reliable؟`,`أدوات دقيقة وثابتة.`],
+[`7. Were outcome measurements performed consistently across groups?`,`7. هل قياس النتايج اتعمل بنفس الطريقة مع كل المجموعات؟`,`نفس الجهاز ونفس التوقيت.`],
+[`8. Were outcome assessors blinded when appropriate?`,`8. هل مقيّمي النتايج كانوا blinded لما يلزم؟`,`ميعرفوش مين خد التدخّل.`],
+[`9. Was follow-up sufficiently complete?`,`9. هل المتابعة كانت كاملة بشكل كافي؟`,`قليل جداً اللي سابوا الدراسة.`],
+[`10. Were potential sources of bias adequately addressed?`,`10. هل مصادر الـ bias المحتملة اتعالجت كفاية؟`,`الباحث اتحكّم في العوامل اللي ممكن تشوّه النتيجة.`],
+[`11. Is the magnitude of the effect clinically meaningful?`,`11. هل حجم التأثير له معنى إكلينيكي؟`,`فارق يحسّه المريض.`],
+[`12. Can the findings be applied to the target patient population and clinical setting?`,`12. هل النتايج ممكن تتطبّق على فئة المرضى المستهدفة وعلى مكان الشغل؟`,`ينفع عندنا.`]
+]);
+S('Types of Critical Appraisal','🗂️',[
+[`Different types of research require different appraisal approaches.`,`أنواع البحث المختلفة محتاجة طرق تقييم مختلفة.`,`مفيش طريقة واحدة تناسب كل الأبحاث، زي ما كل مرض ليه فحص مخصوص.`],
+'#1. Appraisal of Quantitative Research',
+[`Quantitative research uses numerical data and statistical analysis.`,`البحث الكمّي (quantitative) بيستخدم بيانات رقمية وتحليل إحصائي.`,`قياس ضغط الدم لـ 100 مريض وتحليل الأرقام.`],
+[`Examples include:`,`من أمثلته:`,`4 أنواع.`],
+[`Randomized controlled trials.`,`تجارب عشوائية مضبوطة (RCT).`,`توزيع المرضى بالقرعة على دوا ودوا وهمي.`],
+[`Cohort studies.`,`دراسات الأتراب (cohort): بنتابع مجموعة مع الوقت.`,`نتابع مدخّنين وغير مدخّنين 10 سنين.`],
+[`Case-control studies.`,`دراسات الحالات والشواهد: نقارن ناس عندهم المرض بناس معندهمش.`,`نقارن مرضى سرطان رئة بناس أصحّاء ونسأل عن التدخين.`],
+[`Cross-sectional studies.`,`دراسات مقطعية: لقطة في وقت واحد.`,`استبيان عن نسبة السكر عند طلبة الكلية النهاردة.`],
+[`Key areas of appraisal include:`,`أهم محاور التقييم:`,`7 محاور.`],
+[`Research design.`,`تصميم البحث.`,`مناسب للسؤال؟`],
+[`Sampling and sample size.`,`اختيار العيّنة وحجمها.`,`كفاية وتمثّل المجتمع؟`],
+[`Bias and confounding.`,`الـ bias والعوامل المشوّشة (confounding).`,`فيه حاجة تانية ممكن تكون سبب النتيجة؟`],
+[`Data collection methods.`,`طرق جمع البيانات.`,`دقيقة وموحّدة؟`],
+[`Statistical analysis.`,`التحليل الإحصائي.`,`الاختبار مناسب؟`],
+[`Validity and reliability.`,`الـ validity والـ reliability.`,`الأداة بتقيس الصح وبثبات.`],
+[`Clinical significance of the findings.`,`الأهمية الإكلينيكية للنتايج.`,`فرق يحسّه المريض.`],
+'#2. Appraisal of Qualitative Research',
+[`Qualitative research explores experiences, perceptions, beliefs, behaviors, and meanings.`,`البحث الكيفي (qualitative) بيستكشف التجارب والتصورات والمعتقدات والسلوكيات والمعاني.`,`نسأل الممرضين عن إحساسهم تجاه ضغط الشغل.`],
+[`Examples include:`,`من أمثلته:`,`3 أنواع.`],
+[`In-depth interviews.`,`مقابلات معمّقة.`,`نقعد مع ممرض ساعة نسمع تجربته.`],
+[`Focus groups.`,`مجموعات نقاش (focus groups).`,`8 ممرضين يتناقشوا مع بعض.`],
+[`Qualitative observations.`,`ملاحظات كيفية.`,`نراقب سلوك الممرضين في الشيفت ونكتب وصف.`],
+[`Key areas of appraisal include:`,`أهم محاور التقييم:`,`7 محاور.`],
+[`Credibility.`,`المصداقية: النتايج تعبّر عن تجارب المشاركين فعلاً.`,`المشارك يقرا النتيجة ويقول: ده كلامي.`],
+[`Dependability.`,`الاعتمادية: ثبات العملية البحثية مع الوقت.`,`لو اتكرّرت، تطلع نتايج متقاربة.`],
+[`Confirmability.`,`القابلية للتأكيد: النتايج من المشاركين مش من رأي الباحث.`,`ممكن حد تاني يراجع البيانات ويوصل لنفس النتيجة.`],
+[`Transferability.`,`القابلية للنقل: ينفع النتايج تتنقل لسياقات تانية.`,`نتايج من مستشفى ينفع تفيد مستشفى تاني مشابه.`],
+[`Appropriateness of the qualitative methodology.`,`مناسبة المنهجية الكيفية للسؤال.`,`لو بتسأل عن "إحساس"، الكيفي أنسب.`],
+[`Researcher influence and reflexivity.`,`تأثير الباحث على النتايج، وإنه يراجع نفسه (reflexivity).`,`الباحث يعترف إن خلفيته ممكن تأثّر على فهمه.`],
+[`Transparency of data collection and analysis.`,`الشفافية في جمع البيانات وتحليلها.`,`الباحث يشرح خطواته بالتفصيل.`],
+'#3. Appraisal of Systematic Reviews and Meta-Analyses',
+[`A systematic review uses a structured and comprehensive method to identify, select, critically appraise, and synthesize studies addressing a specific research question.`,`الـ systematic review طريقة منظمة وشاملة بنحدّد بيها الدراسات ونختارها ونقيّمها وبنجمّع نتايجها عشان نجاوب سؤال بحثي معيّن.`,`بدل ما تقرا بحث واحد، بتلمّ كل الأبحاث عن نفس الموضوع وتحلّلها بنظام.`],
+[`A meta-analysis is a statistical method that combines quantitative results from multiple studies to produce a pooled estimate of effect when appropriate.`,`الـ meta-analysis طريقة إحصائية بتجمع النتايج الرقمية من دراسات كتير وتطلّع تقدير موحّد للتأثير لما يكون مناسب.`,`جمع نتايج 10 دراسات عن دوا في رقم واحد.`],
+[`Key areas of appraisal include:`,`أهم محاور التقييم:`,`10 محاور.`],
+[`Clarity of the review question.`,`وضوح سؤال المراجعة.`,`سؤال محدد.`],
+[`Search strategy.`,`استراتيجية البحث.`,`دوّروا فين وبأنهي كلمات.`],
+[`Inclusion and exclusion criteria.`,`معايير الإدخال والاستبعاد.`,`أي دراسات دخلت وأي دراسات اتشالت.`],
+[`Selection of studies.`,`اختيار الدراسات.`,`الاختيار تم بنظام وبأكتر من شخص.`],
+[`Methodological quality of included studies.`,`الجودة المنهجية للدراسات المشمولة.`,`لو الدراسات نفسها ضعيفة، المراجعة ضعيفة.`],
+[`Risk of bias.`,`خطر الـ bias.`,`تقييم تحيّز كل دراسة.`],
+[`Consistency of findings.`,`اتساق النتايج.`,`الدراسات بتقول نفس الاتجاه ولا متضاربة.`],
+[`Appropriateness of statistical methods.`,`مناسبة الطرق الإحصائية.`,`الجمع الإحصائي سليم.`],
+[`Precision of pooled estimates.`,`دقة التقديرات المجمّعة.`,`الرقم النهائي ضيّق ولا واسع.`],
+[`Applicability of the findings.`,`قابلية تطبيق النتايج.`,`ينفع عندنا.`],
+'#4. Appraisal of Clinical Guidelines',
+[`Clinical guidelines provide recommendations intended to support healthcare decisions.`,`الـ clinical guidelines بتدّي توصيات تدعم القرارات الصحية.`,`بروتوكول المستشفى لعلاج الجلطة.`],
+[`Appraisal should consider:`,`التقييم لازم ياخد في اعتباره:`,`6 حاجات.`],
+[`Quality of the evidence supporting recommendations.`,`جودة الدليل اللي بيدعم التوصيات.`,`التوصية مبنية على أبحاث قوية.`],
+[`Transparency of the guideline development process.`,`شفافية عملية إعداد الإرشادات.`,`معروف مين كتبها وعلى أي أساس.`],
+[`Applicability to the intended population.`,`مناسبتها للفئة المستهدفة.`,`إرشاد للكبار مش للأطفال.`],
+[`Benefits and potential harms.`,`الفوايد والأضرار المحتملة.`,`الإرشاد بيذكر الاتنين.`],
+[`Resource implications.`,`تبعاتها على الموارد.`,`محتاجة ميزانية وأجهزة؟`],
+[`Conflicts of interest.`,`تضارب المصالح.`,`لو الكاتب شغّال مع شركة دوا، لازم يكون معلن.`],
+'#5. Appraisal of Diagnostic Studies',
+[`Diagnostic studies evaluate the ability of a test to identify a disease or condition.`,`الدراسات التشخيصية بتقيّم قدرة اختبار على اكتشاف مرض أو حالة.`,`اختبار سريع للإنفلونزا: بيكتشف فعلاً؟`],
+[`Important considerations include:`,`اعتبارات مهمة:`,`7 اعتبارات.`],
+[`Sensitivity.`,`الحساسية: الاختبار يلقط المرضى فعلاً.`,`اختبار حساس بيطلّع إيجابي لأغلب المصابين.`],
+[`Specificity.`,`النوعية: الاختبار ميطلّعش إيجابي للأصحّاء.`,`الاختبار المحدد بيطلّع سلبي للأصحّاء.`],
+[`Positive predictive value.`,`القيمة التنبؤية الإيجابية: لو الاختبار إيجابي، احتمال إنه فعلاً مريض.`,`نتيجة إيجابية، إيه احتمال إنه مريض بجد؟`],
+[`Negative predictive value.`,`القيمة التنبؤية السلبية: لو الاختبار سلبي، احتمال إنه فعلاً سليم.`,`نتيجة سلبية، إيه احتمال إنه سليم؟`],
+[`Diagnostic accuracy.`,`الدقة التشخيصية: مجموع صحة الاختبار.`,`قد إيه الاختبار بيصيب عموماً.`],
+[`Appropriate reference or gold-standard comparison.`,`مقارنة بمرجع مناسب أو gold standard.`,`نقارن الاختبار السريع بالتحليل المعملي الأدق.`],
+[`Applicability to the target population.`,`قابلية التطبيق على الفئة المستهدفة.`,`الاختبار اتجرّب على ناس شبه مرضانا.`],
+'#6. Appraisal of Economic Evaluations',
+[`Economic evaluations assess the relationship between healthcare costs and outcomes.`,`التقييمات الاقتصادية بتقيّم العلاقة بين التكلفة والنتايج الصحية.`,`دوا غالي بيدّي نتيجة أحسن، يستاهل ولا لأ؟`],
+[`They may include:`,`ممكن تشمل:`,`3 أنواع.`],
+[`Cost-effectiveness analysis.`,`تحليل التكلفة والفعالية.`,`تكلفة كل حالة شفاء.`],
+[`Cost-utility analysis.`,`تحليل التكلفة والمنفعة (utility): بيحسب جودة الحياة.`,`تكلفة السنة اللي بيعيشها المريض بصحة كويسة.`],
+[`Cost-benefit analysis.`,`تحليل التكلفة والعائد: بيحوّل كل حاجة لفلوس.`,`صرفنا كام وكسبنا كام.`],
+[`Appraisal should consider:`,`التقييم لازم ياخد في اعتباره:`,`6 حاجات.`],
+[`Identification and measurement of costs.`,`تحديد وقياس التكاليف.`,`كل التكاليف محسوبة.`],
+[`Identification and measurement of outcomes.`,`تحديد وقياس النتايج.`,`النتايج اتقاست بدقة.`],
+[`Appropriateness of the economic perspective.`,`مناسبة المنظور الاقتصادي.`,`من وجهة نظر المستشفى ولا المجتمع؟`],
+[`Comparison of alternative interventions.`,`مقارنة التدخّلات البديلة.`,`قارن الدوا ببدائل.`],
+[`Uncertainty in the economic estimates.`,`عدم اليقين في التقديرات الاقتصادية.`,`الأرقام ممكن تتغيّر شوية.`],
+[`Relevance to the local healthcare context.`,`الارتباط بالسياق الصحي المحلي.`,`الأسعار والنظام عندنا.`]
+]);
+S('Critical Appraisal Tools','🛠️',[
+[`Critical appraisal tools are structured checklists or frameworks used to systematically assess the methodological quality, validity, and applicability of research evidence. The appropriate tool should be selected according to the type of evidence being evaluated.`,`أدوات الـ critical appraisal هي checklists أو أطر منظمة بنقيّم بيها جودة طريقة البحث وصحته وقابليته للتطبيق. ولازم نختار الأداة المناسبة حسب نوع الدليل.`,`زي الورشة: كل شغلانة ليها عدّة مناسبة.`],
+[`Tools of Critical Appraisal (figure): CASP Checklists · JBI Tools · Cochrane Tools · GRADE System · PRISMA · QUADAS-2 · Other Tools: AMSTAR, ROBINS-I, EQUATOR, PRISMA-P, ACE.`,`الصورة بتعرض مجموعة أدوات لأنواع بحث مختلفة: CASP و JBI و Cochrane و GRADE و PRISMA و QUADAS-2، وكمان أدوات تانية زي AMSTAR و ROBINS-I و EQUATOR و PRISMA-P و ACE.`,`كل أداة ليها نوع بحث بتتخصص فيه.`],
+'#1. Critical Appraisal Skills Programme (CASP)',
+[`The Critical Appraisal Skills Programme (CASP) provides structured checklists for several types of research evidence, including:`,`برنامج CASP بيوفّر checklists منظمة لأنواع كتير من الأدلة البحثية، منها:`,`قوايم أسئلة جاهزة تمشي عليها.`],
+[`Systematic reviews.`,`المراجعات المنهجية.`,`checklist لتقييم مراجعة.`],
+[`Randomized controlled trials.`,`التجارب العشوائية المضبوطة.`,`checklist لتقييم تجربة دوا.`],
+[`Qualitative studies.`,`الدراسات الكيفية.`,`checklist لتقييم بحث مقابلات.`],
+[`Cohort studies.`,`دراسات الأتراب.`,`checklist لدراسة متابعة.`],
+[`Case-control studies.`,`دراسات الحالات والشواهد.`,`checklist لدراسة مقارنة حالات بأصحّاء.`],
+[`Diagnostic studies.`,`الدراسات التشخيصية.`,`checklist لتقييم اختبار.`],
+[`The CASP checklists guide users through questions related to validity, results, and applicability.`,`قوايم CASP بتوجّه المستخدم بأسئلة عن الـ validity والنتايج وقابلية التطبيق.`,`نفس الـ 3 أسئلة اللي اتكلمنا عنهم.`],
+'#2. Centre for Evidence-Based Medicine (CEBM)',
+[`The Centre for Evidence-Based Medicine (CEBM) provides educational resources and critical appraisal materials that support the evaluation and interpretation of clinical evidence.`,`مركز CEBM بيوفّر مصادر تعليمية ومواد critical appraisal تساعد على تقييم الدليل الإكلينيكي وتفسيره.`,`زي مكتبة مواد بتتعلّم منها إزاي تقيّم.`],
+'#3. AMSTAR 2',
+[`The AMSTAR 2 (A Measurement Tool to Assess Systematic Reviews 2) is designed to assess the methodological quality of systematic reviews that include randomized and/or non-randomized studies of healthcare interventions.`,`أداة AMSTAR 2 متصمّمة لتقييم الجودة المنهجية للـ systematic reviews اللي بتشمل دراسات عشوائية و/أو غير عشوائية لتدخّلات الرعاية الصحية.`,`أداة مخصوصة لفحص المراجعات المنهجية.`],
+[`It focuses on important methodological features such as the review protocol, literature search, study selection, risk of bias, and methods used to synthesize findings.`,`بتركّز على نقط منهجية مهمة: بروتوكول المراجعة، والبحث في المراجع، واختيار الدراسات، وخطر الـ bias، وطرق تجميع النتايج.`,`بتسأل: فيه بروتوكول؟ البحث كان شامل؟ الاختيار سليم؟`],
+'#4. Joanna Briggs Institute (JBI) Critical Appraisal Tools',
+[`The JBI Critical Appraisal Tools provide structured instruments for assessing different types of evidence, including:`,`أدوات JBI بتدّي أدوات منظمة لتقييم أنواع مختلفة من الأدلة، منها:`,`أداة لكل نوع.`],
+[`Randomized controlled trials.`,`التجارب العشوائية المضبوطة.`,`دراسة دوا.`],
+[`Cohort studies.`,`دراسات الأتراب.`,`دراسة متابعة.`],
+[`Case-control studies.`,`دراسات الحالات والشواهد.`,`مقارنة حالات بأصحّاء.`],
+[`Cross-sectional studies.`,`الدراسات المقطعية.`,`لقطة في وقت واحد.`],
+[`Qualitative research.`,`البحث الكيفي.`,`مقابلات.`],
+[`Case reports.`,`تقارير الحالات.`,`وصف حالة نادرة لمريض.`],
+[`Prevalence studies.`,`دراسات الانتشار.`,`نسبة الإصابة بمرض في مجتمع.`],
+[`Systematic reviews.`,`المراجعات المنهجية.`,`تجميع دراسات.`],
+'#5. GATE – Graphic Appraisal Tool for Epidemiology',
+[`The GATE is a visual framework for critically appraising epidemiological studies.`,`أداة GATE إطار بصري لتقييم الدراسات الوبائية.`,`رسمة بتساعدك تفهم الدراسة.`],
+[`It helps learners examine the relationships among:`,`بتساعد الدارسين يفحصوا العلاقات بين:`,`5 عناصر.`],
+[`Study population.`,`مجتمع الدراسة.`,`مين اتدرس.`],
+[`Exposure or intervention.`,`التعرّض أو التدخّل.`,`إيه اللي حصلهم.`],
+[`Comparison.`,`المقارنة.`,`قارنوهم بمين.`],
+[`Outcomes.`,`النتايج.`,`إيه اللي طلع.`],
+[`Study results.`,`نتايج الدراسة.`,`الأرقام النهائية.`],
+'#6. Cochrane Risk of Bias Tools',
+[`The Cochrane Risk of Bias tools are used to assess potential sources of bias in randomized trials and other types of studies, depending on the specific tool used.`,`أدوات Cochrane Risk of Bias بتقيّم مصادر الـ bias المحتملة في التجارب العشوائية وأنواع تانية من الدراسات، حسب الأداة.`,`كأنها كشّاف عن التحيّز.`],
+[`They focus on methodological features that may affect the credibility of study findings.`,`بتركّز على جوانب منهجية ممكن تأثّر على مصداقية النتايج.`,`لو التوزيع مش عشوائي أو مفيش blinding، المصداقية بتقل.`]
+]);
+S('Steps of Critical Appraisal','🪜',[
+[`Critical appraisal can be conducted through a structured sequence of steps.`,`ممكن نعمل الـ critical appraisal من خلال خطوات منظمة ورا بعض.`,`زي خطوات العملية التمريضية.`],
+[`7 Steps of Critical Appraisal (figure): 1 Assess Research Question (clear, focused, relevant – PICO) · 2 Evaluate Study Design (appropriate, randomization, control group) · 3 Assess Methodology (sample size, selection criteria, data collection, follow-up) · 4 Identify Bias (selection, information, recall, observer, publication) · 5 Analyze Results (clearly presented, statistical tests) · 6 Interpretation of Results (conclusions match results, no over-interpretation) · 7 Applicability (similar to my patients?).`,`الصورة بتلخّص الـ 7 خطوات: 1 قيّم سؤال البحث. 2 قيّم التصميم. 3 قيّم المنهجية. 4 حدّد الـ bias. 5 حلّل النتايج. 6 فسّر النتايج. 7 اتأكد من قابلية التطبيق.`,`ترتيب منطقي: سؤال، تصميم، طريقة، تحيّز، نتايج، تفسير، تطبيق.`],
+'#Step 1: Assess the Research Question',
+[`Determine whether:`,`حدّد هل:`,`4 نقاط.`],
+[`The research aim is clearly stated.`,`هدف البحث واضح.`,`الباحث قال هو عايز إيه.`],
+[`The question is focused and answerable.`,`السؤال محدد وممكن نجاوب عليه.`,`مش سؤال عام.`],
+[`The question is relevant to clinical practice.`,`السؤال مرتبط بالممارسة الإكلينيكية.`,`بيخدم شغلنا.`],
+[`The population, intervention, comparison, and outcomes are appropriately identified when applicable.`,`الـ population والـ intervention والـ comparison والـ outcomes متحدّدين صح لما يكون ده مناسب.`,`الـ PICO واضح.`],
+'#Step 2: Evaluate the Study Design',
+[`Determine whether the selected design is appropriate for answering the research question.`,`حدّد هل التصميم المختار مناسب للإجابة على سؤال البحث.`,`مينفعش أستخدم مقابلات لو عايز أثبت إن دوا بيشتغل.`],
+[`Consider:`,`راعِ:`,`4 نقاط.`],
+[`Type of study design.`,`نوع تصميم الدراسة.`,`تجربة ولا ملاحظة.`],
+[`Use of randomization when appropriate.`,`استخدام العشوائية لما تناسب.`,`توزيع بالقرعة.`],
+[`Presence of a comparison group when required.`,`وجود مجموعة مقارنة لما يلزم.`,`مجموعة بدون التدخّل.`],
+[`Suitability of the design for the research question.`,`مناسبة التصميم لسؤال البحث.`,`التصميم يخدم السؤال.`],
+'#Step 3: Assess the Methodology',
+[`Evaluate:`,`قيّم:`,`7 نقاط.`],
+[`Sample size and sampling method.`,`حجم العيّنة وطريقة اختيارها.`,`كفاية وتمثّل المجتمع.`],
+[`Inclusion and exclusion criteria.`,`معايير الإدخال والاستبعاد.`,`مين دخل ومين لأ.`],
+[`Data collection procedures.`,`إجراءات جمع البيانات.`,`خطوات واضحة.`],
+[`Measurement instruments.`,`أدوات القياس.`,`استبيان أو جهاز.`],
+[`Reliability and validity of measurements.`,`ثبات القياسات وصحتها.`,`الأداة دقيقة وثابتة.`],
+[`Follow-up and management of missing data.`,`المتابعة والتعامل مع البيانات الناقصة.`,`مين ساب الدراسة وإزاي اتعاملوا مع بياناته.`],
+[`Ethical considerations.`,`الاعتبارات الأخلاقية.`,`موافقة المشاركين وسرّية بياناتهم.`],
+'#Step 4: Identify Potential Bias',
+[`Bias is a systematic error that can influence study findings.`,`الـ bias هو خطأ منتظم ممكن يأثّر على نتايج الدراسة.`,`ميزان بيزوّد كيلو كل مرة، الخطأ ثابت واتجاهه واحد.`],
+[`Common forms include:`,`من أشكاله الشائعة:`,`5 أنواع.`],
+[`Selection bias: systematic differences in participant selection or group allocation.`,`Selection bias: فروق منتظمة في اختيار المشاركين أو توزيعهم على المجموعات.`,`الباحث بيحط الأصحّ في مجموعة الدوا.`],
+[`Information bias: systematic errors in measuring or recording information.`,`Information bias: أخطاء منتظمة في قياس المعلومات أو تسجيلها.`,`جهاز قياس مضبوط غلط.`],
+[`Recall bias: inaccurate recall of previous events or exposures.`,`Recall bias: الناس مش بتفتكر الأحداث أو التعرّضات القديمة بدقة.`,`مريض بيحاول يفتكر كان بياكل إيه من سنين.`],
+[`Observer bias: influence of the researcher's expectations on assessment.`,`Observer bias: توقّعات الباحث بتأثّر على تقييمه.`,`الباحث متأكد إن الدوا كويس فبيشوف تحسّن أكتر من الحقيقة.`],
+[`Publication bias: selective publication of studies or results. The relevance of each type of bias depends on the study design.`,`Publication bias: نشر الدراسات أو النتايج بشكل انتقائي. وأهمية كل نوع من الـ bias بتختلف حسب تصميم الدراسة.`,`الأبحاث اللي نتيجتها إيجابية بتتنشر أكتر.`],
+'#Step 5: Analyze the Results',
+[`Determine whether:`,`حدّد هل:`,`5 نقاط.`],
+[`The results are clearly presented.`,`النتايج معروضة بوضوح.`,`جداول مفهومة.`],
+[`Appropriate statistical methods were used.`,`استُخدمت طرق إحصائية مناسبة.`,`الاختبار يناسب نوع البيانات.`],
+[`The findings are sufficiently precise.`,`النتايج دقيقة كفاية.`,`مدى ضيّق.`],
+[`Important outcomes were reported.`,`النتايج المهمة اتذكرت.`,`مش بيخبّي حاجة.`],
+[`The magnitude of the observed effect is clinically meaningful.`,`حجم التأثير اللي ظهر له معنى إكلينيكي.`,`فرق يحسّه المريض.`],
+'#Step 6: Interpret the Findings',
+[`Assess whether:`,`قيّم هل:`,`4 نقاط.`],
+[`The conclusions are supported by the reported results.`,`الاستنتاجات مدعومة بالنتايج المعروضة.`,`الباحث قال "ممتاز" والأرقام تقول كده.`],
+[`The authors have avoided unjustified interpretations.`,`الباحثين تجنّبوا تفسيرات مش مبرَّرة.`,`ميقولش "الدوا يعالج السرطان" وهو بس خفّض الألم.`],
+[`The findings are consistent with the research question.`,`النتايج متوافقة مع سؤال البحث.`,`النتايج بتجاوب على السؤال.`],
+[`Alternative explanations have been considered.`,`اتحسبت تفسيرات بديلة.`,`ممكن يكون التحسّن بسبب حاجة تانية؟`],
+'#Step 7: Determine Applicability',
+[`Finally, determine whether the evidence can be appropriately applied to clinical practice.`,`في الآخر، حدّد هل الدليل ينفع يتطبّق في الممارسة الإكلينيكية بشكل مناسب.`,`آخر خطوة: ينفع عندنا؟`],
+[`Consider:`,`راعِ:`,`6 نقاط.`],
+[`Similarity between study participants and target patients.`,`التشابه بين مشاركين الدراسة والمرضى المستهدفين.`,`نفس الفئة.`],
+[`Feasibility in the local setting.`,`إمكانية التنفيذ في المكان المحلي.`,`ينفع عندنا.`],
+[`Availability of resources.`,`توفّر الموارد.`,`الأجهزة والعدد.`],
+[`Potential benefits and harms.`,`الفوايد والأضرار المحتملة.`,`الفايدة أكبر من الضرر.`],
+[`Patient preferences and values.`,`تفضيلات المريض وقيمه.`,`المريض موافق.`],
+[`Clinical relevance of the findings.`,`الأهمية الإكلينيكية للنتايج.`,`بتفرق في الشغل.`]
+]);
+S('Phases of Critical Appraisal','🔄',[
+[`Critical appraisal can also be viewed as four interconnected phases:`,`ممكن كمان نشوف الـ critical appraisal كـ 4 مراحل مترابطة:`,`مراحل ورا بعض ومتصلة.`],
+[`Rapid Critical Appraisal → Evaluation → Synthesis → Recommendation`,`Rapid Critical Appraisal ← Evaluation ← Synthesis ← Recommendation (بالترتيب): تقييم سريع، ثم تقييم تفصيلي، ثم تجميع، ثم توصية.`,`فرز سريع، فحص عميق، جمع النتايج، وقرار.`],
+'#Phase 1: Rapid Critical Appraisal',
+[`Rapid critical appraisal is an initial screening process used to determine whether a study is sufficiently relevant and methodologically sound to justify detailed examination.`,`الـ rapid critical appraisal فرز مبدئي بنحدّد بيه هل الدراسة مرتبطة ومنهجها سليم كفاية تستاهل فحص تفصيلي.`,`زي الـ triage في الطوارئ: تفرز بسرعة مين يحتاج اهتمام أكتر.`],
+[`Main purposes`,`الأهداف الأساسية:`,`4 أهداف.`],
+[`Identify studies that are relevant to the clinical question.`,`نحدّد الدراسات المرتبطة بالسؤال الإكلينيكي.`,`نشيل الأبحاث اللي ملهاش علاقة.`],
+[`Detect major methodological limitations.`,`نكتشف العيوب المنهجية الكبيرة.`,`عيّنة صغيرة جداً.`],
+[`Identify obvious sources of bias.`,`نحدّد مصادر الـ bias الواضحة.`,`اختيار غير عادل.`],
+[`Determine whether the study warrants further appraisal.`,`نحدّد هل الدراسة تستاهل تقييم أعمق.`,`نكمّل ولا نرميها.`],
+[`Key questions`,`الأسئلة الأساسية:`,`5 أسئلة.`],
+[`Is the study relevant to the clinical question?`,`هل الدراسة مرتبطة بالسؤال الإكلينيكي؟`,`بتخص مشكلتي.`],
+[`Is the study design appropriate?`,`هل تصميم الدراسة مناسب؟`,`يناسب السؤال.`],
+[`Are there major methodological problems?`,`هل فيه مشاكل منهجية كبيرة؟`,`مشاكل تبوّظ النتيجة.`],
+[`Are important ethical requirements addressed?`,`هل المتطلبات الأخلاقية المهمة اتراعت؟`,`موافقة المشاركين.`],
+[`Are the results potentially useful for clinical practice?`,`هل النتايج ممكن تفيد الممارسة الإكلينيكية؟`,`ممكن نستخدمها في شغلنا.`],
+[`At the end of this phase, the reviewer decides whether the study should proceed to more detailed appraisal.`,`في آخر المرحلة دي، المراجع بيقرر هل الدراسة تكمّل لتقييم تفصيلي أكتر ولا لأ.`,`بعد الفرز، تقرر مين يدخل العمليات.`],
+'#Phase 2: Evaluation',
+[`Evaluation involves a detailed examination of the methodological quality and findings of the selected evidence.`,`الـ evaluation فحص تفصيلي للجودة المنهجية ونتايج الأدلة اللي اتختارت.`,`بتفتح البحث وتقراه بتركيز.`],
+[`The reviewer considers:`,`المراجع بيراعي:`,`5 نقاط.`],
+[`Whether the studies used appropriate methods.`,`هل الدراسات استخدمت طرق مناسبة.`,`كل دراسة اتعملت صح.`],
+[`Whether the evidence is consistent across studies.`,`هل الدليل متسق بين الدراسات.`,`الدراسات بتقول نفس الاتجاه.`],
+[`Whether differences exist between studies.`,`هل فيه اختلافات بين الدراسات.`,`دراسة قالت كويس وواحدة قالت لأ.`],
+[`Whether study populations, interventions, and outcomes are comparable.`,`هل مجتمعات الدراسة والتدخّلات والنتايج قابلة للمقارنة.`,`مقارنة أطفال بكبار مش عادلة.`],
+[`Whether variations in methods may explain differences in findings.`,`هل اختلاف الطرق ممكن يفسّر اختلاف النتايج.`,`دراسة قاست بجهاز والتانية بالنظر.`],
+[`For example, when comparing several studies of the same intervention, the reviewer may examine whether the intervention was delivered in a similar manner and whether comparable outcome measures were used.`,`مثال من المحاضرة: لما نقارن كذا دراسة لنفس التدخّل، المراجع بيفحص هل التدخّل اتنفّذ بنفس الطريقة وهل استُخدمت مقاييس نتايج متشابهة.`,`3 دراسات عن تمارين تنفّس: لازم نتأكد التمرين نفسه واتنفّذ بنفس المدة والطريقة.`],
+'#Phase 3: Synthesis',
+[`Synthesis involves bringing together and interpreting the relevant findings to determine what the overall body of evidence indicates.`,`الـ synthesis معناه نجمّع النتايج المهمة ونفسّرها عشان نعرف مجموع الأدلة بيقول إيه بشكل عام.`,`بتجمع قطع البازل عشان تشوف الصورة الكبيرة.`],
+[`This includes:`,`ده بيشمل:`,`6 نقاط.`],
+[`Comparing findings across studies.`,`مقارنة النتايج بين الدراسات.`,`نحط النتايج جنب بعض.`],
+[`Identifying consistent and inconsistent results.`,`تحديد النتايج المتسقة والمتضاربة.`,`فين اتفقوا وفين اختلفوا.`],
+[`Considering the quality and strength of the evidence.`,`مراعاة جودة وقوة الدليل.`,`الدراسات القوية وزنها أكبر.`],
+[`Determining whether the findings answer the clinical question.`,`تحديد هل النتايج بتجاوب على السؤال الإكلينيكي.`,`جاوبت على سؤالنا ولا لأ.`],
+[`Assessing the clinical significance of the findings.`,`تقييم الأهمية الإكلينيكية للنتايج.`,`فرق يحسّه المريض.`],
+[`Determining whether the conclusions are supported by the evidence.`,`تحديد هل الاستنتاجات مدعومة بالدليل.`,`الاستنتاج مبني على الأدلة.`],
+[`Where appropriate, statistical synthesis or meta-analysis may be used to combine quantitative findings.`,`لما يكون مناسب، ممكن نستخدم تجميع إحصائي أو meta-analysis عشان ندمج النتايج الكمّية.`,`نحسب رقم واحد من نتايج دراسات كتير.`],
+'#Phase 4: Recommendation',
+[`The recommendation phase involves determining how the appraised evidence should inform practice.`,`مرحلة الـ recommendation بنحدّد فيها إزاي الدليل اللي قيّمناه يوجّه الممارسة.`,`نقرر هنغيّر شغلنا ولا لأ.`],
+[`The reviewer considers:`,`المراجع بيراعي:`,`8 نقاط.`],
+[`The quality and consistency of the evidence.`,`جودة الدليل واتساقه.`,`قوي ومتفق عليه.`],
+[`The magnitude and clinical importance of the findings.`,`حجم النتايج وأهميتها الإكلينيكية.`,`تأثير كبير ومهم.`],
+[`Applicability to the target patients.`,`قابلية التطبيق على المرضى المستهدفين.`,`شبه مرضانا.`],
+[`Feasibility within the clinical setting.`,`إمكانية التنفيذ في المكان الإكلينيكي.`,`ينفع نعمله هنا.`],
+[`Potential benefits and harms.`,`الفوايد والأضرار المحتملة.`,`الفايدة أكبر.`],
+[`Available resources.`,`الموارد المتاحة.`,`الأجهزة والعدد.`],
+[`Patient values and preferences.`,`قيم المريض وتفضيلاته.`,`المريض موافق.`],
+[`Existing clinical policies and guidelines.`,`السياسات والإرشادات الإكلينيكية الموجودة.`,`متعارضش مع بروتوكول المستشفى.`],
+[`The final outcome may be to adopt, modify, or refrain from implementing an evidence-informed intervention, depending on the quality, relevance, and applicability of the evidence.`,`النتيجة النهائية ممكن تكون: نتبنّى التدخّل، أو نعدّله، أو نمتنع عن تنفيذه، حسب جودة الدليل وارتباطه وقابليته للتطبيق.`,`ممكن تقرر: نطبّق زي ما هو، أو نطبّق بتعديل، أو منطبّقش.`]
+]);
+
+/* ===== render ===== */
+let n=0;
+const app=document.getElementById('app'),toc=document.getElementById('toc');
+D.forEach((s,si)=>{
+  const sec=document.createElement('section');sec.className='sec';sec.id='s'+si;
+  let h=`<div class="sec-h"><span class="ic">${s.ic}</span><h2>${s.t}</h2></div>`;
+  s.it.forEach(x=>{
+    if(typeof x==='string'){h+=`<div class="sub">${x.slice(1)}</div>`;return;}
+    n++;
+    h+=`<div class="item"><div class="en">${x[0]}</div><div class="ar">${x[1]}</div><div class="ex"><b class="lb">💡 عشان تفهمها:</b> ${x[2]}</div></div>`;
+  });
+  sec.innerHTML=h;app.appendChild(sec);
+  toc.insertAdjacentHTML('beforeend',`<a href="#s${si}">${s.ic} ${s.t.replace(/^[A-C]\. /,'')}</a>`);
+});
+document.getElementById('cnt').textContent=n+' نقطة';
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  document.getElementById('prog-bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+});
+document.getElementById('top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+const tb=document.getElementById('themeBtn');let theme='light';
+try{theme=localStorage.getItem('theme')||'light';}catch(e){}
+function applyTheme(t){theme=t;document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'');tb.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('theme',t);}catch(e){}}
+applyTheme(theme);
+tb.onclick=()=>applyTheme(theme==='dark'?'light':'dark');
+</script>
+</body>
+</html>
