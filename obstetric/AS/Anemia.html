@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ghaith</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e1c;--bg2:#10162b;--card:#141b33;--card2:#1a2342;--line:#27315a;
+  --txt:#e9edff;--mut:#9aa6d1;--red:#ff4d63;--red2:#ff8a96;--teal:#33d6bd;--amber:#ffbe55;--vio:#a58bff;--ok:#38d98a;--bad:#ff5468;
+  --head:'Bricolage Grotesque','Segoe UI',Tahoma,sans-serif;--body:'Inter','Segoe UI',Tahoma,sans-serif;--arf:'Cairo','Segoe UI',Tahoma,sans-serif;
+  --r:16px;
+}
+[data-theme=light]{
+  --bg:#f5f6fb;--bg2:#eceefa;--card:#ffffff;--card2:#f1f3ff;--line:#d6daf0;--txt:#161c38;--mut:#566089;
+  --red:#d42a45;--red2:#b01f38;--teal:#0c8f7c;--amber:#b8730a;--vio:#6a49e0;--ok:#118a52;--bad:#cc2540;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--txt);font-family:var(--body);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 85% -10%,rgba(255,77,99,.13),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(51,214,189,.07),transparent 60%);z-index:-1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--amber));z-index:100;transition:width .4s}
+
+/* hero */
+.hero{padding:44px 0 26px}
+.hero h1{font-family:var(--head);font-weight:800;font-size:clamp(2.2rem,6vw,4rem);line-height:1.02;letter-spacing:-.02em;max-width:14ch}
+.hero .sub{font-family:var(--arf);color:var(--mut);font-size:1.12rem;margin-top:12px;max-width:60ch}
+.hero .src{color:var(--mut);font-size:.88rem;margin-top:6px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{background:var(--card);color:var(--txt);border:1px solid var(--line);padding:9px 16px;border-radius:999px;cursor:pointer;font:600 .9rem var(--body);transition:.15s}
+.btn:hover{border-color:var(--teal);transform:translateY(-1px)}
+.btn.on{background:var(--teal);color:#04201b;border-color:var(--teal)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+
+/* hb ruler */
+.ruler{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px}
+.ruler h2{font-family:var(--head);font-size:1.25rem;margin-bottom:2px}
+.ruler p.hint{color:var(--mut);font-size:.9rem;margin-bottom:16px}
+.rbar{position:relative;display:flex;height:46px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.rbar div{display:flex;align-items:center;justify-content:center;font:700 .72rem var(--body);color:#0a0e1c;white-space:nowrap;overflow:hidden}
+.seg-vs{background:#ff3b52}.seg-s{background:#ff7a59}.seg-gap{background:repeating-linear-gradient(45deg,#8b93b8,#8b93b8 4px,#5d6590 4px,#5d6590 8px);color:#fff!important}
+.seg-m{background:#ffb24f}.seg-mi{background:#ffe27a}.seg-n{background:#9fe8c8}.seg-ok{background:#38d98a}
+.rtick{position:relative;height:30px;margin-top:4px;font-size:.74rem;color:var(--mut)}
+.rtick span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.rtick span::before{content:"";position:absolute;left:50%;top:-5px;height:5px;border-left:1px solid var(--mut)}
+#pin{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--txt);left:50%;transition:left .08s;border-radius:2px;box-shadow:0 0 0 2px var(--bg)}
+#pin::after{content:attr(data-v);position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:var(--txt);color:var(--bg);padding:1px 8px;border-radius:8px;font:700 .8rem var(--body)}
+.rctl{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-top:20px}
+input[type=range]{width:100%;accent-color:var(--red);height:28px}
+select{background:var(--card2);color:var(--txt);border:1px solid var(--line);padding:8px 10px;border-radius:10px;font:500 .9rem var(--body)}
+.verdict{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vbox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.95rem}
+.vbox b{display:block;font-family:var(--head);font-size:1.12rem}
+@media(max-width:640px){.verdict,.rctl{grid-template-columns:1fr}.rbar div{font-size:.58rem}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav a{flex:none;color:var(--mut);text-decoration:none;padding:6px 13px;border-radius:999px;font:600 .85rem var(--body);border:1px solid transparent}
+nav a:hover{color:var(--txt)}
+nav a.act{background:var(--card2);color:var(--txt);border-color:var(--line)}
+
+/* sections */
+section{padding:46px 0 6px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sh h2{font-family:var(--head);font-size:clamp(1.6rem,3.6vw,2.3rem);letter-spacing:-.015em;line-height:1.1}
+.sh small{color:var(--mut);display:block;font-size:.85rem;margin-top:4px}
+.done{font:600 .82rem var(--body);background:transparent;color:var(--mut);border:1px dashed var(--line);padding:6px 14px;border-radius:999px;cursor:pointer}
+.done.on{background:var(--ok);border:1px solid var(--ok);color:#03210f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:16px}
+.card h3{font-family:var(--head);font-size:1.18rem;margin-bottom:8px}
+.card h4{font-family:var(--head);font-size:1rem;margin:12px 0 6px;color:var(--teal)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.grid>.card{margin:0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kv>div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kv span{display:block;font-size:.8rem;color:var(--mut)}
+.kv b{font-family:var(--head);font-size:1.25rem;color:var(--txt)}
+.kv .r b{color:var(--red2)}.kv .t b{color:var(--teal)}.kv .a b{color:var(--amber)}
+ul.l{list-style:none}
+ul.l li{position:relative;padding-left:18px;margin:5px 0}
+ul.l li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--red)}
+ul.pills{list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+ul.pills li{background:var(--card2);border:1px solid var(--line);padding:4px 12px;border-radius:999px;font-size:.88rem}
+b.hl{color:var(--amber);font-weight:600}
+.tag{display:inline-block;font:600 .72rem var(--body);padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:middle}
+.tag.t1{background:rgba(255,77,99,.18);color:var(--red2)}.tag.t2{background:rgba(51,214,189,.18);color:var(--teal)}.tag.t3{background:rgba(165,139,255,.2);color:var(--vio)}.tag.t4{background:rgba(255,190,85,.2);color:var(--amber)}
+.ar{font-family:var(--arf);font-size:1.02rem;line-height:1.85;direction:rtl;text-align:right}
+.note{border-inline-start:4px solid var(--amber);background:color-mix(in srgb,var(--amber) 9%,var(--card));padding:12px 16px;border-radius:12px;margin:14px 0}
+.note.red{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--card))}
+.note .lb{font:700 .8rem var(--body);color:var(--amber);margin-bottom:2px;direction:ltr;text-align:right}
+.note.red .lb{color:var(--red2)}
+
+/* mnemonic */
+.mn{background:linear-gradient(160deg,color-mix(in srgb,var(--vio) 14%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--vio) 45%,var(--line));border-radius:var(--r);padding:16px 18px;margin:16px 0}
+.mn h4{font-family:var(--head);color:var(--vio);font-size:1rem;margin-bottom:10px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tile{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:84px;text-align:center}
+.tile i{display:block;font:800 1.45rem var(--head);font-style:normal;color:var(--teal);line-height:1.1}
+.tile span{font-size:.76rem;color:var(--mut);display:block;margin-top:2px}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin-bottom:16px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head);background:var(--card2);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;color:var(--mut);width:18%}
+.c-i{color:var(--red2)}.c-f{color:var(--amber)}.c-b{color:var(--teal)}
+.twin{padding:16px 18px}
+.twin .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.twin .vs>div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem}
+.twin .vs b{display:block;font-family:var(--head);color:var(--teal);margin-bottom:3px}
+.twin .vs>div:last-child b{color:var(--amber)}
+
+/* cover mode */
+body.cover .cv:not(.rev){filter:blur(7px);cursor:pointer;user-select:none;transition:filter .2s}
+.cv{transition:filter .2s}
+
+/* traps */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--mut);padding:6px 14px;border-radius:999px;cursor:pointer;font:600 .85rem var(--body)}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.trap{background:var(--card);border:1px solid color-mix(in srgb,var(--red) 40%,var(--line));border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:8px}
+.trap:hover{border-color:var(--red)}
+.trap .q{font-weight:600}
+.trap .a{display:none;border-top:1px dashed var(--line);padding-top:8px;font-size:.93rem}
+.trap.open .a{display:block}
+.trap .ar{font-size:.95rem;color:var(--amber);margin-top:6px}
+.trap .hintx{font-size:.78rem;color:var(--mut)}
+.trap.open .hintx{display:none}
+
+/* quiz + flash */
+.qz{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.qtop{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem;margin-bottom:8px}
+.qbar{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--vio));width:0;transition:width .3s}
+.qq{font-family:var(--head);font-size:1.3rem;margin-bottom:14px;line-height:1.3}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:12px 16px;border-radius:12px;margin-bottom:9px;cursor:pointer;font:500 .98rem var(--body);transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.ok{background:color-mix(in srgb,var(--ok) 22%,var(--card2));border-color:var(--ok)}
+.opt.no{background:color-mix(in srgb,var(--bad) 22%,var(--card2));border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.exp{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:.93rem}
+.exp.show{display:block}
+.score{font:800 3.2rem var(--head);color:var(--teal)}
+.fc{perspective:1000px;margin-bottom:14px}
+.fci{position:relative;min-height:210px;cursor:pointer;transform-style:preserve-3d;transition:transform .45s}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line)}
+.fcf{background:var(--card)}
+.fcb{background:linear-gradient(160deg,color-mix(in srgb,var(--teal) 18%,var(--card)),var(--card));transform:rotateY(180deg)}
+.fcf p{font:700 1.35rem var(--head)}
+.fcb p{font-size:1.1rem;font-weight:500}
+.fclab{font-size:.78rem;color:var(--mut);margin-bottom:8px}
+.fcrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.fcn{color:var(--mut);text-align:center;margin:10px 0;font-size:.9rem}
+
+footer{padding:50px 0 70px;color:var(--mut);font-size:.88rem;text-align:center}
+@media print{
+  nav,.tools,#prog,.done,.qz,.fc,.fcrow,.fcn,#fl,#qzsec{display:none!important}
+  :root,[data-theme]{--bg:#fff;--bg2:#f3f3f3;--card:#fff;--card2:#f6f6f6;--line:#ccc;--txt:#111;--mut:#444}
+  body::before{display:none}.cv{filter:none!important}.trap .a{display:block!important}
+  section{break-inside:avoid-page}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="hero"><div class="wrap">
+  <h1>Anemia in pregnancy</h1>
+  <p class="sub ar" dir="rtl" style="text-align:left;direction:ltr">أشطر سمسم باذن الله</p>
+  <div class="tools">
+    <button class="btn" id="bCover" aria-pressed="false">Cover mode (test yourself)</button>
+    <button class="btn" id="bTheme">Light / dark</button>
+    <button class="btn" onclick="window.print()">Print / save PDF</button>
+    <a class="btn red" href="#qzsec" style="text-decoration:none">Start quiz</a>
+  </div>
+
+  <div class="ruler" id="ruler">
+    <h2>The Hb ruler — drag it</h2>
+    <p class="hint">Pick the trimester, slide the Hb, and see both the anemia verdict and the severity band (g/dl).</p>
+    <div style="position:relative;padding-top:26px">
+      <div class="rbar" id="rbar">
+        <div class="seg-vs" style="flex:28.57">Very severe &lt;4</div>
+        <div class="seg-s" style="flex:21.43">Severe &lt;7</div>
+        <div class="seg-gap" style="flex:5.71" title="Not assigned in the source"></div>
+        <div class="seg-m" style="flex:8.57">Moderate 7.8–9</div>
+        <div class="seg-mi" style="flex:13.57">Mild 9–10.9</div>
+        <div class="seg-n" style="flex:7.86">≥11</div>
+        <div class="seg-ok" style="flex:14.29">Normal 12–14</div>
+      </div>
+      <div id="pin" data-v="11.0" style="left:78.57%"></div>
+    </div>
+    <div class="rtick" id="rtick"></div>
+    <div class="rctl">
+      <input type="range" id="hb" min="0" max="14" step="0.1" value="11" aria-label="Hemoglobin g/dl">
+      <select id="tri" aria-label="Trimester / definition">
+        <option value="1">1st trimester (≤ 11)</option>
+        <option value="2">2nd trimester (≤ 10.5)</option>
+        <option value="3">3rd trimester (≤ 11)</option>
+        <option value="w">WHO (&lt; 11)</option>
+      </select>
+    </div>
+    <div class="verdict">
+      <div class="vbox" id="v1"></div>
+      <div class="vbox" id="v2"></div>
+    </div>
+  </div>
+</div></header>
+
+<nav><div class="wrap" id="nav">
+  <a href="#s1">1 Definition</a><a href="#s2">2 Classification</a><a href="#s3">3 Iron</a><a href="#s4">4 Folic acid</a><a href="#s5">5 Vit B12</a><a href="#s6">6 Nursing care</a><a href="#s7">Look-alikes</a><a href="#s8">Exam traps</a><a href="#qzsec">Quiz</a><a href="#fl">Flashcards</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- S1 -->
+<section id="s1" data-sec>
+  <div class="sh"><div><h2>Definition &amp; Hb cut-offs</h2><small>Pages 211</small></div><button class="done">Mark done</button></div>
+  <div class="grid g2">
+    <div class="card"><h3>Anemia</h3><p>A medical condition in which there are <b class="hl">not enough healthy red blood cells</b> to carry oxygen to the tissues.</p>
+      <h4>Anemia in pregnancy</h4><p>One of the most prevalent <b class="hl">nutritional deficiency</b> problems in pregnant women. Maternal anemia → significant <b class="hl">perinatal morbidity and mortality</b>.</p></div>
+    <div class="card"><h3>Cut-offs</h3>
+      <div class="kv">
+        <div class="r"><span>1st trimester</span><b class="cv">≤ 11 g/dl</b></div>
+        <div class="r"><span>2nd trimester</span><b class="cv">≤ 10.5 g/dl</b></div>
+        <div class="r"><span>3rd trimester</span><b class="cv">≤ 11 g/dl</b></div>
+        <div class="t"><span>WHO in pregnancy</span><b class="cv">&lt; 11 g/dl</b></div>
+        <div class="a"><span>Normal female</span><b class="cv">12–14 g</b></div>
+        <div class="a"><span>Incidence (LMIC)</span><b class="cv">56%</b></div>
+      </div></div>
+  </div>
+  <div class="note"><div class="lb">ملحوظة</div><p class="ar">الـ 56% دي في الـ <b>low &amp; middle income countries (LMIC)</b> بس، وهي سبب مباشر أو غير مباشر في maternal &amp; perinatal morbidity &amp; mortality في الدول النامية.</p></div>
+  <div class="mnslot" data-s="s1"></div>
+</section>
+
+<!-- S2 -->
+<section id="s2" data-sec>
+  <div class="sh"><div><h2>Classification</h2><small>Pages 211–212 · by cause, then by severity</small></div><button class="done">Mark done</button></div>
+  <div class="grid g4">
+    <div class="card"><span class="tag t2">Physiological</span><p>Blood volume ↑ → <b class="hl">hemodilution</b>. RBC mass ↑ but <b class="hl">plasma ↑ more</b> → ↓ Hb, ↓ Hct, ↓ RBC count.</p></div>
+    <div class="card"><span class="tag t1">Pathological</span>
+      <ul class="l"><li>Iron deficiency <b class="hl">(microcytic)</b></li><li>Folic acid deficiency <b class="hl">(macrocytic)</b></li><li>Vitamin B12 deficiency <b class="hl">(pernicious)</b></li></ul></div>
+    <div class="card"><span class="tag t4">Hemorrhagic</span>
+      <ul class="l"><li><b>Acute:</b> antepartum hemorrhage (APH)</li><li><b>Chronic:</b> bleeding piles or hookworm infestation</li></ul>
+      <p style="font-size:.88rem;color:var(--mut);margin-top:6px">Hookworm larvae live in soil and penetrate the skin → walking barefoot.</p></div>
+    <div class="card"><span class="tag t3">Hemolytic</span>
+      <ul class="l"><li>Sickle-cell anemia</li><li>Thalassemia</li><li>Aplastic anemia — fails to produce <b class="hl">all</b> blood cell types (RBC, WBC, platelets)</li><li>Bone marrow insufficiency — radiation, drugs, severe infection</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Severity (Hb)</h3>
+    <div class="kv">
+      <div class="a"><span>Mild</span><b class="cv">9 – 10.9</b></div>
+      <div class="a"><span>Moderate</span><b class="cv">7.8 – 9</b></div>
+      <div class="r"><span>Severe</span><b class="cv">&lt; 7</b></div>
+      <div class="r"><span>Very severe</span><b class="cv">&lt; 4</b></div>
+    </div>
+    <p style="margin-top:10px">Over <b class="hl">400 types</b> exist. Most common in pregnancy: <b class="hl">Iron · Folic acid · Vitamin B12</b>.</p></div>
+  <div class="mnslot" data-s="s2"></div>
+</section>
+
+<!-- S3 -->
+<section id="s3" data-sec>
+  <div class="sh"><div><h2>Iron deficiency anemia</h2><small>Pages 212–215 · the most common pathological type · 15–25% of pregnancies</small></div><button class="done">Mark done</button></div>
+  <div class="card"><h3>Iron numbers</h3>
+    <div class="kv">
+      <div class="t"><span>Normal diet (non-pregnant)</span><b class="cv">10–20 mg</b></div>
+      <div class="a"><span>Daily loss</span><b class="cv">1–1.5 mg</b></div>
+      <div class="r"><span>Daily intake in pregnancy</span><b class="cv">≥ 60 mg</b></div>
+      <div class="r"><span>Whole pregnancy</span><b class="cv">~1000 mg</b></div>
+      <div class="t"><span>Oral dose (doctor order)</span><b class="cv">120–200 mg</b></div>
+      <div class="a"><span>Normal serum iron</span><b class="cv">60–120 µg%</b></div>
+    </div>
+    <p style="margin-top:10px;font-size:.92rem;color:var(--mut)">Daily loss is through sweat, urine and menstrual blood. The ≥60 mg is "especially after 20 weeks". Most of the increased requirement is in the <b class="hl">second half</b> of pregnancy.</p></div>
+  <div class="mnslot" data-s="s3a"></div>
+
+  <div class="grid g3">
+    <div class="card"><span class="tag t1">↓ Intake</span><ul class="l"><li>Limited resources of iron</li><li>Diets with low iron content</li><li>Vegetarian diet</li></ul></div>
+    <div class="card"><span class="tag t2">↓ Absorption</span><ul class="l"><li>Deficiency of vitamin <b class="hl">C</b> and vitamin <b class="hl">A</b> (help absorption)</li><li>Tea and coffee with meals inhibit it</li></ul></div>
+    <div class="card"><span class="tag t4">↑ Requirement</span><ul class="l"><li>Frequent pregnancies</li><li>Hookworm infestation</li><li>Untreated hemorrhoids</li></ul></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Signs &amp; symptoms</h3>
+      <h4>Mild to moderate</h4>
+      <ul class="pills"><li>Pallor</li><li>Fatigue</li><li>Anorexia</li><li>Weakness</li><li>Dyspnea</li><li>Headache</li><li>Palpitation</li><li>Dizziness</li><li>Blurred vision</li><li>Exercise intolerance</li></ul>
+      <h4>Severe → symptoms of congestive cardiac failure</h4>
+      <ul class="pills"><li>Generalized edema</li><li>Tachycardia</li><li>Crepitations at lung bases</li></ul></div>
+    <div class="card"><h3>Investigations</h3>
+      <ul class="l"><li>Hb%</li><li>MCV (Mean Corpuscular Volume)</li><li>Iron level → <b class="hl">decreased serum iron</b> (N: 60–120 µg%)</li><li>Tests for fetal maturity and wellbeing</li></ul></div>
+  </div>
+  <div class="mnslot" data-s="s3b"></div>
+
+  <div class="grid g2">
+    <div class="card"><h3>Maternal complications</h3>
+      <ul class="pills"><li>Preterm labor</li><li>Abortion</li><li>Antepartum hemorrhage</li><li>Placental separation and bleeding</li><li>Cardiac failure in severe anemia</li><li>Postpartum hemorrhage</li><li>Postpartum depression</li></ul></div>
+    <div class="card"><h3>Fetal complications</h3>
+      <ul class="pills"><li>Intrauterine hypoxia</li><li>Impaired uteroplacental oxygen</li><li>IUGR</li><li>IUFD</li><li>Prematurity</li><li>↑ perinatal mortality &amp; morbidity</li><li>Fetal anomalies — in <b>folic acid</b> deficiency</li></ul></div>
+  </div>
+  <div class="mnslot" data-s="s3c"></div>
+
+  <div class="card"><h3>Treatment</h3>
+    <div class="grid g3">
+      <div><span class="tag t2">1 · Oral iron</span><ul class="l"><li>Daily dose <b class="hl">120–200 mg</b> (as doctor orders)</li><li>Mild anemia</li><li>Severe anemia diagnosed <b class="hl">early</b> in pregnancy</li><li>Best taken <b class="hl">2 hours after a meal</b></li></ul></div>
+      <div><span class="tag t1">2 · Parenteral iron</span><ul class="l"><li>IV drip or daily IM</li><li>High sensitivity → <b class="hl">anaphylactic shock</b> → better given in hospital</li><li>IM <b class="hl">deep</b> into the muscle → prevents painful gluteal abscess</li></ul></div>
+      <div><span class="tag t4">3 · Blood transfusion</span><ul class="l"><li>Using <b class="hl">packed RBCs</b></li></ul></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div><h4>Indications for parenteral iron</h4><ul class="l"><li>Side effects of oral therapy: severe GIT upset — nausea, constipation, diarrhea, epigastric distress, vomiting</li><li>Malabsorption syndrome</li><li>Severe anemia late in pregnancy</li></ul></div>
+      <div><h4>Contraindications of IV iron</h4><ul class="l"><li>Liver or renal disease</li><li>First trimester of pregnancy</li><li>History of anaphylactic reaction to parenteral iron</li></ul></div>
+    </div>
+  </div>
+  <div class="mnslot" data-s="s3d"></div>
+</section>
+
+<!-- S4 -->
+<section id="s4" data-sec>
+  <div class="sh"><div><h2>Folic acid deficiency anemia</h2><small>Page 215 · macrocytic</small></div><button class="done">Mark done</button></div>
+  <div class="grid g2">
+    <div class="card"><h3>Etiology</h3><ul class="pills"><li>↓ intake</li><li>↓ absorption</li><li>↑ requirement with pregnancy</li></ul>
+      <h4>Signs &amp; symptoms</h4><ul class="pills"><li>Pallor</li><li>Fatigue</li><li>Anorexia</li><li>Weakness</li><li>Malaise</li><li>Dyspnea</li><li>Tachypnea</li><li>Tachycardia</li><li>Blurred vision</li></ul></div>
+    <div class="card"><h3>Investigations</h3>
+      <div class="kv"><div class="r"><span>Hb%</span><b class="cv">↓</b></div><div class="t"><span>MCV</span><b class="cv">↑</b></div><div class="r"><span>Serum folic acid</span><b class="cv">↓</b></div></div>
+      <p style="margin-top:8px">+ Tests for fetal maturity and wellbeing</p>
+      <h4>Treatment</h4><ul class="l"><li><b>Prophylaxis:</b> diet rich in folate + folic acid tab</li><li><b>Curative:</b> folic acid tab</li></ul></div>
+  </div>
+  <div class="mnslot" data-s="s4"></div>
+</section>
+
+<!-- S5 -->
+<section id="s5" data-sec>
+  <div class="sh"><div><h2>Vitamin B12 deficiency anemia</h2><small>Page 216 · pernicious anemia</small></div><button class="done">Mark done</button></div>
+  <div class="grid g2">
+    <div class="card"><h3>Etiology</h3><p><b class="hl">Absence of intrinsic factor</b> of the stomach (pernicious anemia).</p>
+      <h4>Signs &amp; symptoms</h4><ul class="pills"><li>Pallor</li><li>Fatigue</li><li>Anorexia</li><li>Weakness</li><li>Malaise</li><li>Dyspnea</li><li>Tachypnea</li><li>Tachycardia</li><li>Blurred vision</li><li><b class="hl">Numbness or tingling in hands and feet</b></li></ul></div>
+    <div class="card"><h3>Investigations</h3>
+      <div class="kv"><div class="r"><span>Hb%</span><b class="cv">↓</b></div><div class="t"><span>MCV</span><b class="cv">↑</b></div><div class="r"><span>Serum vit B12</span><b class="cv">↓</b></div></div>
+      <p style="margin-top:8px">+ Tests for fetal maturity and wellbeing</p>
+      <h4>Treatment</h4><ul class="l"><li>IM injection of vitamin B12 <b>or</b> oral vitamin B12</li><li><b>No</b> neurologic deficit: 3 times/week for 2 weeks</li><li><b>With</b> neurologic deficit: every other day for up to 3 weeks</li></ul></div>
+  </div>
+  <div class="mnslot" data-s="s5"></div>
+</section>
+
+<!-- S6 -->
+<section id="s6" data-sec>
+  <div class="sh"><div><h2>Nursing management</h2><small>Pages 216–218</small></div><button class="done">Mark done</button></div>
+  <div class="grid g2">
+    <div class="card"><h3>Preventive measures</h3>
+      <ul class="l"><li>Screen <b class="hl">all</b> pregnant women for signs &amp; symptoms; high-risk women should be considered <b class="hl">prior to</b> any attempt to become pregnant</li><li>Routine screening for iron deficiency in <b class="hl">adolescents with heavy menstrual bleeding</b></li></ul>
+      <h4>Teach her to report</h4><ul class="pills"><li>Shortness of breath</li><li>Dyspnea</li><li>Decreased ability to perform activity</li><li>Extreme fatigue</li><li>Edema</li></ul></div>
+    <div class="card"><h3>Diet advice</h3>
+      <h4>Iron-rich foods</h4><ul class="pills"><li>Liver</li><li>Red meat</li><li>Whole-grain breads &amp; cereals</li><li>Eggs</li><li>Apples</li><li>Leafy greens (broccoli, spinach)</li></ul>
+      <h4>Folic-acid-rich foods</h4><ul class="pills"><li>Wheat germ</li><li>Beans</li><li>Peanut butter</li><li>Mushrooms</li><li>Broccoli</li><li>Beef liver</li></ul>
+      <ul class="l" style="margin-top:8px"><li>Iron absorption: <b class="hl">↓ tea &amp; coffee</b>, <b class="hl">↑ ascorbic acid</b> (citrus, fresh raw vegetables)</li><li>Folic acid is <b class="hl">destroyed by prolonged boiling</b> / cooking in large amounts of water</li><li>Take prenatal vitamins &amp; minerals if prescribed</li></ul></div>
+  </div>
+  <div class="mnslot" data-s="s6a"></div>
+  <div class="grid g2">
+    <div class="card"><h3>Assessment</h3>
+      <h4>History</h4><ul class="pills"><li>Present complaint</li><li>Nutritional history (poor intake)</li><li>Family history</li></ul>
+      <h4>Laboratory</h4><ul class="l"><li>Hb below <b class="hl cv">11 g/dl</b></li><li>Hematocrit less than <b class="hl cv">25%</b></li><li>Red cells reduced in number in folic deficiency</li><li>Sickle-shaped defective RBCs in sickle cell anemia</li></ul></div>
+    <div class="card"><h3>Antenatal care</h3>
+      <ul class="l"><li>Help her understand the condition, cause and treatment</li><li>Increase iron intake, <b class="hl">longer sleep</b>, <b class="hl">decrease workload</b>, maintain activity level</li><li>Avoid infection / persons with infectious processes</li><li>Instruct about iron, folic acid &amp; other supplements — iron <b class="hl">after eating</b> for better absorption</li><li>Iron turns stools <b class="hl">black</b> and often causes <b class="hl">constipation</b>; give with meals if GIT upset</li><li>Refer couples with thalassemia / sickle cell for <b class="hl">genetic screening</b></li></ul></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Care during labor</h3><ul class="l"><li>Monitor Hb concentration</li><li>Monitor maternal condition: vital signs and <b class="hl">FHR</b></li><li>Blood transfusion should be prepared if needed</li></ul></div>
+    <div class="card"><h3>Postnatal care</h3>
+      <ul class="l"><li>Check Hb and Hct after delivery</li><li>Estimate Hb <b class="hl">before discharge</b> if: cesarean section · postpartum bleeding &gt; 500 ml · uncorrected antenatal anemia</li><li><b class="hl">All</b> women need iron supplement after delivery</li><li>Early ambulation</li><li>Avoid pregnancy for <b class="hl">at least 2 years</b></li><li>Watch for subinvolution, puerperal sepsis, thromboembolism &amp; lactation failure</li></ul></div>
+  </div>
+  <div class="mnslot" data-s="s6b"></div>
+</section>
+
+<!-- S7 -->
+<section id="s7" data-sec>
+  <div class="sh"><div><h2>Look-alikes</h2><small>Where students mix things up</small></div><button class="done">Mark done</button></div>
+  <div class="tw"><table>
+    <thead><tr><th></th><th class="c-i">Iron deficiency</th><th class="c-f">Folic acid deficiency</th><th class="c-b">Vitamin B12 deficiency</th></tr></thead>
+    <tbody>
+      <tr><td>Cell size</td><td>Microcytic</td><td>Macrocytic (MCV ↑)</td><td>MCV ↑</td></tr>
+      <tr><td>Etiology</td><td>↓ intake · ↓ absorption · ↑ requirement</td><td>↓ intake · ↓ absorption · ↑ requirement</td><td>Absence of intrinsic factor</td></tr>
+      <tr><td>Key lab</td><td>↓ serum iron (60–120 µg%)</td><td>↓ serum folic acid</td><td>↓ serum vitamin B12</td></tr>
+      <tr><td>Treatment</td><td>Oral iron → parenteral iron → packed RBCs</td><td>Folic acid tab (prophylaxis: + folate-rich diet)</td><td>IM or oral B12 (3×/wk ×2 wk vs every other day ≤3 wk)</td></tr>
+      <tr><td>Signature</td><td>Severe → CHF picture · black stools &amp; constipation on iron</td><td>Fetal anomalies</td><td>Numbness / tingling in hands &amp; feet</td></tr>
+      <tr><td>Prevalence</td><td>Most common pathological type · 15–25%</td><td colspan="2">Among the 3 most common in pregnancy</td></tr>
+    </tbody></table></div>
+  <div class="tw"><table>
+    <thead><tr><th></th><th class="c-b">Oral iron</th><th class="c-i">Parenteral iron</th></tr></thead>
+    <tbody>
+      <tr><td>Route / dose</td><td>120–200 mg daily (doctor order)</td><td>IV drip or daily IM</td></tr>
+      <tr><td>Use in</td><td>Mild anemia · severe anemia diagnosed early</td><td>Oral side effects (GIT upset) · malabsorption · severe anemia late in pregnancy</td></tr>
+      <tr><td>Watch out</td><td>2 h after meal (with meals if GIT upset)</td><td>Anaphylactic shock → hospital · IM deep to avoid gluteal abscess</td></tr>
+      <tr><td>Contraindications</td><td>—</td><td>Liver/renal disease · 1st trimester · past anaphylaxis to parenteral iron</td></tr>
+    </tbody></table></div>
+  <div class="grid g2">
+    <div class="card twin"><h3>Physiological vs pathological</h3><div class="vs"><div><b>Physiological</b>Hemodilution: plasma ↑ more than RBC mass</div><div><b>Pathological</b>Iron · folic · B12 deficiency</div></div></div>
+    <div class="card twin"><h3>Acute vs chronic hemorrhagic</h3><div class="vs"><div><b>Acute</b>Antepartum hemorrhage (APH)</div><div><b>Chronic</b>Bleeding piles · hookworm</div></div></div>
+    <div class="card twin"><h3>Aplastic vs marrow insufficiency</h3><div class="vs"><div><b>Aplastic</b>Body fails to produce all blood cell types</div><div><b>Marrow insufficiency</b>Due to radiation, drugs, severe infection</div></div></div>
+    <div class="card twin"><h3>Mild-moderate vs severe signs</h3><div class="vs"><div><b>Mild–moderate</b>Pallor, fatigue, dyspnea, palpitation…</div><div><b>Severe</b>CHF: edema, tachycardia, crepitations</div></div></div>
+    <div class="card twin"><h3>Iron foods vs folate foods</h3><div class="vs"><div><b>Iron</b>Liver, red meat, whole grains, eggs, apples, leafy greens</div><div><b>Folate</b>Wheat germ, beans, peanut butter, mushrooms, broccoli, beef liver</div></div><p class="ar" style="margin-top:8px;font-size:.95rem">الـ <b>broccoli</b> والـ <b>liver</b> موجودين في الاتنين.</p></div>
+    <div class="card twin"><h3>Hb 11 vs Hct 25% vs 12–14</h3><div class="vs"><div><b>Pregnancy anemia</b>Hb &lt; 11 (WHO) · Hct &lt; 25% in assessment</div><div><b>Normal female</b>Hb 12–14 g</div></div></div>
+  </div>
+</section>
+
+<!-- S8 -->
+<section id="s8">
+  <div class="sh"><div><h2>Exam traps</h2><small>Click a card to reveal the truth</small></div><button class="btn" id="openAll">Reveal all</button></div>
+  <div class="chips" id="tchips"></div>
+  <div class="grid g2" id="traps"></div>
+</section>
+
+<!-- Quiz -->
+<section id="qzsec">
+  <div class="sh"><div><h2>Quiz</h2><small>18 questions · based on pages 211–218 only</small></div></div>
+  <div class="qz" id="qz"></div>
+</section>
+
+<!-- Flashcards -->
+<section id="fl">
+  <div class="sh"><div><h2>Last-10-minutes flashcards</h2><small>Click the card to flip</small></div></div>
+  <div class="fc" id="fc"><div class="fci" id="fci"><div class="fcf"><div class="fclab">Question</div><p id="fq"></p></div><div class="fcb"><div class="fclab">Answer</div><p id="fa"></p></div></div></div>
+  <div class="fcn" id="fcn"></div>
+  <div class="fcrow">
+    <button class="btn" id="fprev">Previous</button>
+    <button class="btn" id="fflip">Flip</button>
+    <button class="btn" id="fnext">Next</button>
+    <button class="btn on" id="fknow">I know it</button>
+    <button class="btn red" id="fagain">Again later</button>
+    <button class="btn" id="fshuf">Shuffle</button>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Built from pp. 211–218 only. ربنا يوفقك — good luck tomorrow.</div></footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const sv=(k,v)=>{try{localStorage.setItem('anm_'+k,JSON.stringify(v))}catch(e){}};
+const ld=(k,d)=>{try{const x=localStorage.getItem('anm_'+k);return x?JSON.parse(x):d}catch(e){return d}};
+
+/* theme + cover */
+const root=document.documentElement;
+root.dataset.theme=ld('theme','dark');
+$('#bTheme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';sv('theme',root.dataset.theme)};
+$('#bCover').onclick=e=>{const on=document.body.classList.toggle('cover');e.target.classList.toggle('on',on);e.target.setAttribute('aria-pressed',on);$$('.cv.rev').forEach(x=>x.classList.remove('rev'))};
+document.addEventListener('click',e=>{const c=e.target.closest('.cv');if(c&&document.body.classList.contains('cover'))c.classList.toggle('rev')});
+
+/* Hb ruler */
+const ticks=[0,4,7,9,10.5,11,12,14];
+$('#rtick').innerHTML=ticks.map(t=>`<span style="left:${t/14*100}%">${t}</span>`).join('');
+function ruler(){
+  const v=+$('#hb').value,t=$('#tri').value;
+  $('#pin').style.left=(v/14*100)+'%';$('#pin').dataset.v=v.toFixed(1);
+  const cut={1:[11,'≤ 11','1st trimester'],2:[10.5,'≤ 10.5','2nd trimester'],3:[11,'≤ 11','3rd trimester']};
+  let an,lab;
+  if(t==='w'){an=v<11;lab='WHO: Hb < 11'}else{an=v<=cut[t][0];lab=cut[t][2]+': Hb '+cut[t][1]}
+  $('#v1').innerHTML=`<b style="color:${an?'var(--red2)':'var(--ok)'}">${an?'Anemia':'Not anemic'}</b>${lab}`;
+  let s,n='';
+  if(v<4)s='Very severe (< 4)';
+  else if(v<7)s='Severe (< 7)';
+  else if(v<7.8){s='Between severe and moderate';n='Source gives Moderate 7.8–9 and Severe < 7 — this gap is not assigned.'}
+  else if(v<9)s='Moderate (7.8–9)';
+  else if(v<11){s='Mild (9–10.9)';if(v===9)n='9 touches both the moderate and mild ranges in the source.'}
+  else if(v<12)s='Above the pregnancy cut-off';
+  else s='Normal female range (12–14)';
+  $('#v2').innerHTML=`<b>${s}</b>${n||'Severity band'}`;
+}
+$('#hb').oninput=ruler;$('#tri').onchange=ruler;ruler();
+
+/* Mnemonics */
+const MN={
+s1:[{t:'The trimester sandwich',tiles:[['11','1st'],['10.5','2nd'],['11','3rd']],ar:'الأرقام 11 – 10.5 – 11 زي الساندوتش: التاني بس هو اللي نازل نص درجة، والأول والتالت 11. وWHO كمان 11 (أقل من 11).'}],
+s2:[
+ {t:'PPHH — the four families',tiles:[['P','Physiological'],['P','Pathological (Iron · Folic · B12)'],['H','Hemorrhagic'],['H','Hemolytic']],ar:'<b>PPHH</b> = "بي بي هاه هاه". اتنين P واتنين H وخلصت التصنيف بحسب الـ causes.'},
+ {t:'STA — inside Hemolytic',tiles:[['S','Sickle-cell'],['T','Thalassemia'],['A','Aplastic (+ marrow insufficiency)']],ar:'<b>STA</b> = "ستة" — تحت Hemolytic في الكتاب: Sickle · Thalassemia · Aplastic، وبعدهم bone marrow insufficiency.'},
+ {t:'Hemorrhagic — acute vs chronic',tiles:[['A','Acute = APH'],['C','Chronic = Piles + Hookworm']],ar:'<b>A</b>cute = <b>A</b>PH. أما <b>C</b>hronic فهي اللي بتنزف على مهل: البواسير والـ hookworm (حافي = الدودة تدخل من الجلد).'},
+ {t:'Severity countdown 9 → 7.8 → 7 → 4',tiles:[['9','Mild 9–10.9'],['7.8','Moderate 7.8–9'],['<7','Severe'],['<4','Very severe']],ar:'كل ما الرقم ينزل الحالة تسوء: <b>9 · 7.8 · 7 · 4</b>. اللي تحت 7 severe، واللي تحت 4 very severe.'}],
+s3a:[
+ {t:'Iron ladder',tiles:[['10–20','diet (non-pregnant)'],['1–1.5','daily loss'],['60','daily in pregnancy'],['1000','whole pregnancy'],['120–200','oral dose']],ar:'طلّع السلم: <b>10–20 → 1–1.5 → 60 → 1000 → 120–200</b>. الـ 60 للأكل اليومي في الحمل، والـ 120–200 جرعة العلاج بالفم — ماتخلطش بينهم!'},
+ {t:'IAR — why is iron low?',tiles:[['I','Intake ↓'],['A','Absorption ↓'],['R','Requirement ↑']],ar:'<b>IAR</b> = "أنا أنيميك": Intake ↓، Absorption ↓، Requirement ↑. نفس الـ 3 دول بيتقالوا في الـ folic acid كمان.'},
+ {t:'C helps, Tea hurts',tiles:[['C','Vit C / A ↑ absorption'],['T','Tea &amp; coffee ↓ absorption']],ar:'فيتامين <b>C</b> بيساعد (والـ <b>A</b> برضه)، والشاي والقهوة مع الأكل بيمنعوا الامتصاص.'}],
+s3b:[
+ {t:'Mild–moderate symptoms — a story',tiles:[['P','Pallor'],['F','Fatigue'],['A','Anorexia'],['W','Weakness'],['D','Dyspnea'],['H','Headache'],['P','Palpitation'],['D','Dizziness'],['B','Blurred vision'],['E','Exercise intolerance']],ar:'<b>P</b>ale <b>F</b>atma <b>A</b>te nothing, <b>W</b>eak, <b>D</b>yspneic, <b>H</b>eadache, <b>P</b>alpitation, <b>D</b>izzy, <b>B</b>lurred, <b>E</b>xhausted. حكاية فاطمة الصفرا اللي مش بتاكل.'},
+ {t:'ETC — severe anemia = CHF',tiles:[['E','Edema (generalized)'],['T','Tachycardia'],['C','Crepitations at lung bases']],ar:'<b>ETC</b>: لو لقيت edema + tachycardia + crepitations في anemia شديدة → ده <b>congestive cardiac failure</b>.'}],
+s3c:[
+ {t:'PAPA-CPP — maternal complications',tiles:[['P','Preterm labor'],['A','Abortion'],['P','Placental separation'],['A','APH'],['C','Cardiac failure'],['P','PPH'],['P','Postpartum depression']],ar:'<b>PAPA-CPP</b> = "بابا سي بي بي". سبع كلمات سبع مضاعفات للأم.'},
+ {t:'Fetal oxygen chain',tiles:[['1','Hypoxia'],['2','Impaired uteroplacental O₂'],['3','IUGR'],['4','IUFD'],['5','Prematurity'],['6','↑ Perinatal mortality'],['★','Anomalies = folic only']],ar:'الجنين بيتخنق: hypoxia → O₂ مش واصل → IUGR → IUFD → prematurity → وفيات. والـ <b>anomalies</b> بتاعت الـ <b>folic acid</b> بس.'}],
+s3d:[
+ {t:'SMS — indications for parenteral iron',tiles:[['S','Side effects of oral (GIT upset)'],['M','Malabsorption'],['S','Severe anemia late in pregnancy']],ar:'ابعتلها <b>SMS</b> = حقن الحديد: Side effects، Malabsorption، Severe late.'},
+ {t:'FLAR — IV iron is a NO if…',tiles:[['F','First trimester'],['L','Liver disease'],['A','Anaphylaxis history'],['R','Renal disease']],ar:'<b>FLAR</b> = "فلار" — أربعة أسباب تمنع الـ IV iron: أول 3 شهور · كبد · حساسية قديمة · كلى.'},
+ {t:'Oral vs parenteral in one line',tiles:[['2h','Oral: after meal'],['Deep','IM: deep, no abscess'],['Hosp','Parenteral: hospital (anaphylaxis)']],ar:'الأقراص بعد الأكل بساعتين. الحقنة العضل <b>deep</b> عشان ماتعملش gluteal abscess، والـ parenteral في المستشفى عشان خطر الـ anaphylactic shock.'}],
+s4:[
+ {t:'Folic = Fat cells + Fragile',tiles:[['↑','MCV (macrocytic)'],['↓','Hb &amp; serum folic'],['✂','Destroyed by prolonged boiling']],ar:'الـ folic acid <b>Fat</b> (macrocytic، MCV بيعلى) وكمان <b>Fragile</b> — الغلي الطويل في مية كتير بيبوّظه. وهو الوحيد المرتبط بـ <b>fetal anomalies</b>.'}],
+s5:[
+ {t:'B12 = Brain &amp; nerves',tiles:[['IF','No intrinsic factor'],['✋','Tingling hands &amp; feet'],['3×2','no neuro: 3/wk × 2 wk'],['QOD×3','neuro: every other day ≤ 3 wk']],ar:'لو في <b>tingling</b> يبقى B12. والعصب لو متأثر يبقى الحقن <b>أكتر ومدة أطول</b>: يوم بعد يوم لحد 3 أسابيع، بدل 3 مرات في الأسبوع لأسبوعين.'}],
+s6a:[
+ {t:'Teach her to report — SDE',tiles:[['S','Shortness of breath / dyspnea'],['D','Decreased activity ability'],['E','Extreme fatigue + Edema']],ar:'<b>SDE</b>: Shortness، Decreased activity، Extreme fatigue + Edema. لو حصلوا تبلّغ.'},
+ {t:'Iron foods ∩ folate foods',tiles:[['🥦','Broccoli'],['🍖','Liver']],ar:'الـ <b>broccoli</b> والـ <b>liver</b> موجودين في قايمة الحديد وقايمة الفوليك. لو جه سؤال "أي حاجة فيهم في الاتنين" — دول.'}],
+s6b:[
+ {t:'CPU — check Hb before discharge',tiles:[['C','Cesarean section'],['P','PPH &gt; 500 ml'],['U','Uncorrected antenatal anemia']],ar:'<b>CPU</b> = الحالات الثلاث اللي لازم Hb قبل الخروج. أما الحديد بعد الولادة فلـ <b>كل</b> السيدات.'},
+ {t:'SPTL — postnatal watch-list',tiles:[['S','Subinvolution'],['P','Puerperal sepsis'],['T','Thromboembolism'],['L','Lactation failure']],ar:'<b>SPTL</b> — أربعة تراقبهم بعد الولادة. وبعدها: early ambulation وتجنب الحمل <b>سنتين على الأقل</b>.'}]
+};
+$$('.mnslot').forEach(el=>{el.innerHTML=(MN[el.dataset.s]||[]).map(m=>`<div class="mn"><h4>Mnemonic · ${m.t}</h4><div class="tiles">${m.tiles.map(([a,b])=>`<div class="tile"><i>${a}</i><span class="cv">${b}</span></div>`).join('')}</div><p class="ar" dir="rtl">${m.ar}</p></div>`).join('')});
+
+/* Traps */
+const TR=[
+['Numbers','Second-trimester anemia cut-off is 11 g/dl.','FALSE — it is ≤ 10.5. Trimesters 1 and 3 use ≤ 11.','التاني بس هو 10.5.'],
+['Numbers','WHO defines anemia in pregnancy as Hb below 12.','FALSE — Hb < 11 g/dl. The 12–14 g is the normal female range.','12–14 للست الطبيعية، أقل من 11 للحامل.'],
+['Concept','Physiological anemia is a true iron deficiency.','FALSE — blood volume ↑ → hemodilution. RBC mass does increase, but plasma increases more → ↓ Hb, ↓ Hct, ↓ RBC count.','الدم اتخفف مش اتسرق.'],
+['Numbers','Hb of 7.4 is "moderate" in the source.','The source gives Moderate 7.8–9 and Severe < 7; 7–7.8 is not assigned. Exam numbers are usually clear — if not, follow your doctor’s sheet.','ما تتلخبطش لو الرقم وقع في الفجوة.'],
+['Numbers','"Daily iron in pregnancy is 120–200 mg."','No — 120–200 mg is the ORAL TREATMENT dose. Daily intake in pregnancy is at least 60 mg (esp. after 20 weeks). Whole pregnancy ≈ 1000 mg. Non-pregnant diet 10–20 mg. Daily loss 1–1.5 mg.','ثلاث أرقام مختلفة: 60 / 120–200 / 1000.'],
+['Numbers','Most of the extra iron need is in the first half of pregnancy.','FALSE — second half.','النص التاني من الحمل.'],
+['Concept','Hookworm is only a cause of increased iron requirement.','It appears as a chronic HEMORRHAGIC cause and in the ↑ requirement causes. Infection: walking barefoot — larvae penetrate the skin.','حافي = دودة.'],
+['Concept','Frequent pregnancies decrease iron absorption.','FALSE — they INCREASE requirement. Decreased absorption = deficiency of vitamin C and A, plus tea/coffee with meals.','الحمل المتكرر = احتياج أكتر مش امتصاص أقل.'],
+['Concept','Severe anemia presents only with pallor.','FALSE — it gives symptoms of congestive cardiac failure: generalized edema, tachycardia, crepitations at lung bases.','ETC = Edema, Tachycardia, Crepitations.'],
+['Lab','Iron deficiency anemia is macrocytic.','FALSE — microcytic. Folic acid deficiency is macrocytic (MCV ↑); the B12 table also shows MCV ↑.','Iron = صغير، Folic = كبير.'],
+['Lab','Normal serum iron is 12–14.','FALSE — N: 60–120 µg%. (12–14 is Hb.)','نفس الأرقام تقريباً بس وحدات مختلفة.'],
+['Lab','Assessment: Hematocrit less than 11%.','FALSE — Hb below 11 g/dl and Hematocrit less than 25%.','11 للـ Hb، 25 للـ Hct.'],
+['Treatment','Oral iron is absorbed better with tea or coffee.','FALSE — tea and coffee inhibit absorption; ascorbic acid (vitamin C) increases it.','الشاي عدو الحديد.'],
+['Treatment','Oral iron: before meals or after meals?','Treatment section: best taken 2 hours AFTER a meal. Antenatal care: take after eating for better absorption, and with meals if it causes GIT upset (vomiting, constipation). Read the wording of the question.','اقرا السؤال: لو "best taken" = بعد الأكل بساعتين.'],
+['Treatment','IV iron can be given in the first trimester.','FALSE — contraindicated, with liver/renal disease and past anaphylaxis to parenteral iron.','FLAR.'],
+['Treatment','IM iron can be given anywhere superficially.','FALSE — deep into the muscle to prevent painful gluteal abscess. Parenteral iron can cause anaphylactic shock → better given in hospital.','Deep!'],
+['Treatment','Severe anemia always needs parenteral iron.','Oral iron is used in severe anemia diagnosed EARLY; parenteral is for severe anemia LATE in pregnancy (or oral side effects / malabsorption).','Early = oral، Late = parenteral.'],
+['Treatment','Blood transfusion = whole blood.','The source says packed RBCs.','Packed RBCs.'],
+['Concept','Fetal anomalies are linked to iron deficiency.','FALSE — fetal anomalies are listed with folic acid deficiency anemia.','Anomalies = folic.'],
+['Treatment','B12 injections: same schedule for everyone.','No neurologic deficit: 3 times/week for 2 weeks. With neurologic deficit: every other day for up to 3 weeks.','العصب عيان = حقن أكتر ومدة أطول.'],
+['Concept','Tingling in hands and feet suggests folic acid deficiency.','FALSE — numbness/tingling is listed under vitamin B12 deficiency (pernicious; no intrinsic factor).','Tingling = B12.'],
+['Nursing','Black stools after iron mean the drug must be stopped.','Teach her: iron turns bowel movements black and often causes constipation. Give with meals if GIT upset.','الأسود متوقع.'],
+['Nursing','Boil folate-rich vegetables well in lots of water.','FALSE — folic acid is destroyed by prolonged boiling and cooking in large amounts of water.','الغلي بيبوّظ الفوليك.'],
+['Nursing','Thalassemia / sickle cell couples: just give more iron.','Refer for genetic screening.','Genetic screening.'],
+['Nursing','Hb before discharge is checked in all postnatal women.','Only: cesarean section, PPH > 500 ml, uncorrected antenatal anemia. But ALL women need iron supplement after delivery.','CPU.'],
+['Nursing','A new pregnancy can be planned within 1 year.','Avoid pregnancy at least 2 years.','سنتين على الأقل.'],
+['Nursing','Screening only starts once she is pregnant.','All pregnant women + high-risk women even prior to trying to conceive + adolescents with heavy menstrual bleeding (iron deficiency).','حتى قبل الحمل.'],
+['Concept','Aplastic anemia = fewer RBCs only.','The body fails to produce ALL blood cell types: RBCs, WBCs and platelets.','الكل مش RBC بس.']
+];
+const tcats=['All',...new Set(TR.map(t=>t[0]))];
+$('#tchips').innerHTML=tcats.map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${c}">${c}</button>`).join('');
+function renderTraps(c='All'){
+  $('#traps').innerHTML=TR.filter(t=>c==='All'||t[0]===c).map(t=>`<div class="trap" tabindex="0" role="button"><span class="tag t1">Trap · ${t[0]}</span><div class="q">${t[1]}</div><div class="hintx">Click to reveal</div><div class="a"><b style="color:var(--teal)">Truth:</b> ${t[2]}<div class="ar" dir="rtl">${t[3]}</div></div></div>`).join('');
+}
+renderTraps();
+$('#tchips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderTraps(b.dataset.c)};
+$('#traps').onclick=e=>{const t=e.target.closest('.trap');if(t)t.classList.toggle('open')};
+$('#traps').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const t=e.target.closest('.trap');if(t){e.preventDefault();t.classList.toggle('open')}}};
+$('#openAll').onclick=()=>{const all=$$('.trap');const op=all.every(t=>t.classList.contains('open'));all.forEach(t=>t.classList.toggle('open',!op));$('#openAll').textContent=op?'Reveal all':'Hide all'};
+
+/* Quiz */
+const Q=(q,c,w,p,e)=>{const o=[...w];o.splice(p,0,c);return{q,o,a:p,e}};
+const QZ=[
+Q('Which Hb level defines anemia in the second trimester?','10.5 g/dl or less',['11 g/dl or less','12 g/dl or less','9 g/dl or less'],2,'Trimesters 1 and 3 use 11; only the 2nd uses 10.5.'),
+Q('Physiological anemia of pregnancy is caused by:','Plasma volume rising more than RBC mass (hemodilution)',['Iron loss through sweat and urine','Failure of bone marrow to make blood cells','Absence of intrinsic factor'],1,'Hb, Hct and RBC count fall because of dilution.'),
+Q('An Hb of 8.5 g/dl in pregnancy is classified as:','Moderate (7.8–9)',['Mild (9–10.9)','Severe (< 7)','Very severe (< 4)'],3,'Mild 9–10.9 · Moderate 7.8–9 · Severe < 7 · Very severe < 4.'),
+Q('Iron requirement for the entire duration of pregnancy is approximately:','1000 mg',['60 mg','200 mg','10–20 mg'],0,'60 mg is the daily intake; 10–20 mg is the normal non-pregnant diet.'),
+Q('Which one is an INCREASED-REQUIREMENT cause rather than an absorption problem?','Frequent pregnancies',['Tea and coffee with meals','Vitamin C deficiency','Vitamin A deficiency'],3,'Absorption: vitamin C/A deficiency and tea/coffee. Requirement: frequent pregnancies, hookworm, untreated hemorrhoids.'),
+Q('Generalized edema, tachycardia and crepitations at lung bases in severe anemia point to:','Congestive cardiac failure',['Aplastic anemia','Hookworm infestation','Pernicious anemia'],1,'Severe anemia gives symptoms of congestive cardiac failure.'),
+Q('Oral iron is best taken:','2 hours after a meal',['With a cup of tea or coffee','Only when Hb is below 4 g/dl','Only by IV drip'],0,'p.214. If it causes GIT upset, give it with meals (p.217).'),
+Q('A contraindication to intravenous iron therapy is:','First trimester of pregnancy',['Malabsorption syndrome','Severe anemia late in pregnancy','GIT upset with oral iron'],2,'Also liver/renal disease and a history of anaphylactic reaction to parenteral iron.'),
+Q('Which lab pattern fits folic acid deficiency anemia?','↓ Hb, ↑ MCV, ↓ serum folic acid',['↓ Hb, ↓ MCV, ↓ serum iron','↑ Hb, ↑ MCV, ↓ serum folic acid','↓ Hb, ↑ MCV, ↓ serum vitamin B12'],1,'Macrocytic: MCV rises. The B12 pattern uses serum B12 instead.'),
+Q('Pernicious (vitamin B12 deficiency) anemia is due to:','Absence of intrinsic factor of the stomach',['Hookworm infestation','A vegetarian diet low in iron','Hemodilution'],3,'Etiology listed on p.216.'),
+Q('Numbness or tingling in the hands and feet is a feature of:','Vitamin B12 deficiency anemia',['Iron deficiency anemia','Folic acid deficiency anemia','Physiological anemia'],2,'Only the B12 list includes it.'),
+Q('Vitamin B12 injections in a patient WITH neurologic deficit are given:','Every other day for up to three weeks',['Three times per week for two weeks','Once only','Daily for one week'],0,'Without neurologic deficit: 3 times per week for 2 weeks.'),
+Q('Fetal anomalies are specifically listed with:','Folic acid deficiency anemia',['Iron deficiency anemia','Vitamin B12 pernicious anemia','Hemorrhagic anemia'],1,'Fetal complications list: "Fetal anomalies in case of folic acid deficiency anemia".'),
+Q('What should the nurse teach about oral iron?','It turns stools black and often causes constipation',['It turns urine blue','It causes diarrhea in every woman','It must always be taken with tea'],3,'Give with meals if it causes GIT upset; tea inhibits absorption.'),
+Q('Postnatal Hb should be estimated before discharge in all of these EXCEPT:','A woman with no risk factor listed in the source',['Cesarean section','Postpartum bleeding more than 500 ml','Uncorrected antenatal anemia'],0,'The source lists exactly three situations (CPU). All women still need iron after delivery.'),
+Q('Advised minimum interval before the next pregnancy after anemia:','At least 2 years',['6 months','1 year','3 months'],2,'Postnatal care list.'),
+Q('Folic acid in food is destroyed by:','Prolonged boiling in large amounts of water',['Eating with vitamin C','Eating citrus fruits','Taking it after meals'],3,'Cook briefly in small amounts of water.'),
+Q('Couples with thalassemia or sickle cell anemia should be:','Referred for genetic screening',['Advised to take IV iron','Given packed RBCs prophylactically','Screened only during labor'],1,'Antenatal care list.')
+];
+let qi=0,qs=0,wrong=[];
+function showQ(){
+  const el=$('#qz');
+  if(qi>=QZ.length){
+    el.innerHTML=`<div style="text-align:center"><div class="score">${qs}/${QZ.length}</div><p>${qs>=16?'Excellent — you are ready.':qs>=12?'Good — review the traps you missed.':'Go back through the sections and traps, then retry.'}</p>${wrong.length?`<div style="text-align:left;margin-top:14px"><h4 style="color:var(--red2);margin-bottom:6px">Review</h4>${wrong.map(w=>`<div class="exp show" style="margin:8px 0"><b>${w.q}</b><br>Answer: ${w.o[w.a]}<br>${w.e}</div>`).join('')}</div>`:''}<button class="btn red" style="margin-top:16px" id="qre">Try again</button></div>`;
+    $('#qre').onclick=()=>{qi=0;qs=0;wrong=[];showQ()};return;
+  }
+  const q=QZ[qi];
+  el.innerHTML=`<div class="qtop"><span>Question ${qi+1} of ${QZ.length}</span><span>Score ${qs}</span></div><div class="qbar"><i style="width:${qi/QZ.length*100}%"></i></div><div class="qq">${q.q}</div>${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}<div class="exp" id="qe"></div><button class="btn on" id="qn" style="display:none;margin-top:12px">${qi===QZ.length-1?'See score':'Next'}</button>`;
+  $$('.opt',el).forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;$$('.opt',el).forEach(x=>x.disabled=true);
+    $$('.opt',el)[q.a].classList.add('ok');
+    if(i===q.a)qs++;else{b.classList.add('no');wrong.push(q)}
+    $('#qe').textContent=q.e;$('#qe').classList.add('show');$('#qn').style.display='inline-block';
+  });
+  $('#qn').onclick=()=>{qi++;showQ()};
+}
+showQ();
+
+/* Flashcards */
+const FC=[
+['Anemia — definition','Not enough healthy red blood cells to carry oxygen to the tissues.'],
+['Hb cut-offs: T1 / T2 / T3','≤ 11 / ≤ 10.5 / ≤ 11 g/dl'],
+['WHO definition in pregnancy','Hb concentration < 11 g/dl'],
+['Normal Hb in a female','12–14 g'],
+['Incidence of anemia in LMIC pregnancies','56%'],
+['Physiological anemia — mechanism','Plasma volume ↑ more than RBC mass (hemodilution) → ↓ Hb, Hct, RBC count'],
+['The 3 most common anemias in pregnancy','Iron deficiency · Folic acid deficiency · Vitamin B12 deficiency'],
+['Severity bands','Mild 9–10.9 · Moderate 7.8–9 · Severe < 7 · Very severe < 4'],
+['Iron deficiency prevalence','Most common pathological type; 15–25% of pregnancies'],
+['Iron: diet (non-pregnant) / daily loss / pregnancy intake / total','10–20 mg / 1–1.5 mg / ≥ 60 mg (esp. after 20 wk) / ~1000 mg'],
+['When is most of the extra iron needed?','Second half of pregnancy'],
+['Causes of decreased iron absorption','Deficiency of vitamin C and A; tea and coffee with meals'],
+['Causes of increased iron requirement','Frequent pregnancies, hookworm infestation, untreated hemorrhoids'],
+['Severe anemia signs','Congestive cardiac failure picture: generalized edema, tachycardia, crepitations at lung bases'],
+['Normal serum iron','60–120 µg%'],
+['Oral iron: dose, use, timing','120–200 mg daily (doctor order); mild anemia or severe diagnosed early; best 2 h after meal'],
+['Parenteral iron: route, risk, tip','IV drip or daily IM; anaphylactic shock risk → hospital; IM deep to prevent gluteal abscess'],
+['Indications for parenteral iron (SMS)','Side effects of oral · Malabsorption · Severe anemia late in pregnancy'],
+['Contraindications of IV iron (FLAR)','First trimester · Liver disease · Anaphylaxis history · Renal disease'],
+['Which blood product for transfusion?','Packed RBCs'],
+['Folic acid deficiency labs','↓ Hb, ↑ MCV, ↓ serum folic acid'],
+['Folic acid treatment','Prophylaxis: folate-rich diet + folic acid tab · Curative: folic acid tab'],
+['Cause of pernicious anemia','Absence of intrinsic factor of the stomach'],
+['Unique symptom of B12 deficiency','Numbness or tingling in hands and feet'],
+['B12 injection schedule','No neuro deficit: 3×/week for 2 weeks · With neuro deficit: every other day up to 3 weeks'],
+['Which anemia carries fetal anomalies?','Folic acid deficiency anemia'],
+['Hct in assessment','Less than 25% (Hb below 11 g/dl)'],
+['Teaching about iron side effects','Black stools, often constipation; give with meals if GIT upset'],
+['Hb before discharge — when?','Cesarean section · PPH > 500 ml · uncorrected antenatal anemia'],
+['Postnatal care essentials','Iron for all · early ambulation · avoid pregnancy ≥ 2 years · watch subinvolution, puerperal sepsis, thromboembolism, lactation failure']
+];
+let deck=FC.map((_,i)=>i),fi=0,known=new Set();
+function showF(){
+  if(!deck.length){$('#fq').textContent='Deck finished!';$('#fa').textContent='Hit Shuffle to restart with all cards.';$('#fcn').textContent='';return}
+  fi=((fi%deck.length)+deck.length)%deck.length;
+  const c=FC[deck[fi]];$('#fc').classList.remove('flip');
+  setTimeout(()=>{$('#fq').textContent=c[0];$('#fa').textContent=c[1]},120);
+  $('#fcn').textContent=`Card ${fi+1} of ${deck.length} · known ${known.size}/${FC.length}`;
+}
+$('#fci').onclick=()=>$('#fc').classList.toggle('flip');
+$('#fflip').onclick=()=>$('#fc').classList.toggle('flip');
+$('#fnext').onclick=()=>{fi++;showF()};
+$('#fprev').onclick=()=>{fi--;showF()};
+$('#fknow').onclick=()=>{if(!deck.length)return;known.add(deck[fi]);deck.splice(fi,1);showF()};
+$('#fagain').onclick=()=>{if(!deck.length)return;const c=deck.splice(fi,1)[0];deck.push(c);showF()};
+$('#fshuf').onclick=()=>{deck=FC.map((_,i)=>i).sort(()=>Math.random()-.5);known=new Set();fi=0;showF()};
+showF();
+
+/* done toggles + progress + nav highlight */
+const secs=$$('section[data-sec]');let doneS=ld('done',[]);
+function prog(){$('#prog').style.width=(doneS.length/secs.length*100)+'%'}
+secs.forEach(s=>{const b=$('.done',s);const on=doneS.includes(s.id);b.classList.toggle('on',on);b.textContent=on?'Done ✓':'Mark done';
+  b.onclick=()=>{const i=doneS.indexOf(s.id);if(i>-1)doneS.splice(i,1);else doneS.push(s.id);sv('done',doneS);const o=doneS.includes(s.id);b.classList.toggle('on',o);b.textContent=o?'Done ✓':'Mark done';prog()}});
+prog();
+const links=$$('#nav a');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('act',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-30% 0px -60% 0px'});
+$$('main section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
