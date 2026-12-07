@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHAITH TEAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#0d9488;--accent-light:#14b8a6;--accent-dark:#0f766e;--accent-glow:rgba(13,148,136,.15);
+  --bg:#f8fafc;--bg2:#eef2f7;--card:#fff;--text:#1a2332;--text2:#4a5568;--text3:#718096;
+  --bc:rgba(0,0,0,.08);--ex-bg:rgba(13,148,136,.07);--ar-bg:#f1f5f9;--r:16px;
+}
+[data-theme="dark"]{
+  --bg:#0d1117;--bg2:#161b22;--card:#1c2333;--text:#e6edf3;--text2:#b1bac4;--text3:#7d8590;
+  --bc:rgba(255,255,255,.09);--ex-bg:rgba(20,184,166,.1);--ar-bg:#161b22;
+}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{font-family:'Outfit','Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:999;background:linear-gradient(90deg,var(--accent),var(--accent-light))}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(248,250,252,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--bc)}
+[data-theme="dark"] nav{background:rgba(13,17,23,.95)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:15px}
+.logo{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900}
+.nav-right{display:flex;gap:8px}
+.tbtn{height:38px;min-width:38px;padding:0 12px;border-radius:19px;border:1px solid var(--bc);background:var(--card);color:var(--text);cursor:pointer;font:700 12px 'Cairo',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s}
+.tbtn:hover,.tbtn:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+
+.hero{margin-top:64px;padding:38px 20px 32px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--accent-dark),var(--accent),var(--accent-light))}
+.hero .ico{width:64px;height:64px;border-radius:18px;margin:0 auto 12px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:28px}
+.hero h1{font-size:clamp(20px,4vw,30px);font-weight:900;margin-bottom:4px}
+.hero p{font-size:13px;opacity:.85}
+
+.toc{position:sticky;top:64px;z-index:50;background:var(--bg);border-bottom:1px solid var(--bc);padding:10px 16px;display:flex;gap:8px;overflow-x:auto;justify-content:safe center}
+.toc a{white-space:nowrap;text-decoration:none;font:700 12px 'Cairo','Outfit',sans-serif;color:var(--text2);background:var(--card);border:1px solid var(--bc);padding:7px 14px;border-radius:20px;transition:.2s}
+.toc a:hover,.toc a.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 80px}
+
+.topic{margin:34px 0 14px;padding:16px 18px;border-radius:var(--r);color:#fff;background:linear-gradient(135deg,var(--accent-dark),var(--accent));display:flex;flex-direction:column;gap:3px;direction:ltr;text-align:left}
+.topic b{font-size:19px;font-weight:900}
+.topic span{font:600 13px 'Cairo',sans-serif;opacity:.9;direction:rtl;text-align:right}
+.sub{margin:26px 0 10px;padding:0 4px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--accent);padding-bottom:6px}
+.sub b{font-size:15px;font-weight:900;color:var(--accent);direction:ltr}
+.sub span{font:700 13px 'Cairo',sans-serif;color:var(--text3);direction:rtl}
+
+.item{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);margin-bottom:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.item.indent{margin-left:22px;border-left:3px solid var(--accent-light)}
+.en{padding:15px 18px;font-size:15.5px;font-weight:600;line-height:1.65;direction:ltr;text-align:left}
+.ar{padding:12px 18px;background:var(--ar-bg);border-top:1px solid var(--bc);font:600 14.5px/1.9 'Cairo',sans-serif;color:var(--text2);direction:rtl;text-align:right}
+.ex{padding:12px 18px 14px;background:var(--ex-bg);border-top:1px dashed var(--accent-glow);font:600 14px/1.9 'Cairo',sans-serif;direction:rtl;text-align:right;color:var(--text)}
+.ex .tag{display:inline-block;color:var(--accent);font-weight:700;margin-left:6px}
+body.hide-ex .ex{display:none}
+
+footer{background:var(--bg2);border-top:1px solid var(--bc);padding:22px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fb{font-size:14px;font-weight:700}.fb span{color:var(--accent)}
+.tg{display:flex;align-items:center;gap:5px;text-decoration:none;color:#229ED9;font-size:12px;font-weight:600}
+@media(max-width:520px){nav{padding:0 12px}.brand span{display:none}.item.indent{margin-left:12px}.en{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav>
+  <div class="brand"><div class="logo">GT</div><span>GHAITH TEAM</span></div>
+  <div class="nav-right">
+    <button class="tbtn" id="exBtn" aria-label="toggle examples"><i class="fa-solid fa-lightbulb"></i> عشان تفهمها</button>
+    <button class="tbtn" id="themeBtn" aria-label="toggle theme">🌙</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="ico">🩸</div>
+  <h1>Hemophilia A &amp; ITP</h1>
+  <p>Unit Thirteen: Hematological Disorders</p>
+</div>
+
+<div class="toc" id="toc"></div>
+<div class="wrap" id="app"></div>
+
+<footer>
+  <div class="fb">GHAITH <span>TEAM</span></div>
+  <a href="https://t.me/nursing2bu" target="_blank" class="tg"><i class="fa-brands fa-telegram"></i> @nursing2bu</a>
+</footer>
+
+<script>
+/* T = topic header, H = sub heading, I = item (en, ar, example, indent) */
+const T=(en,ar,id)=>({k:'t',en,ar,id});
+const H=(en,ar)=>({k:'h',en,ar});
+const I=(en,ar,ex,sub)=>({k:'i',en,ar,ex,sub});
+
+/* ---- Thalassemia + Sickle cell (source block) ---- */
+const DATA2=[
+["1- Beta thalassemia","Definition",[
+["Thalassemia is an inherited blood disorder meaning that at least one of your parents must be a carrier of the disorder.","مرض دم بيتوارث، يعني لازم واحد من الأب أو الأم على الأقل يكون حامل للمرض.","أم حاملة للمرض وأب سليم، ممكن الطفل يورثه منها."],
+["It's caused by either a genetic mutation or a deletion of certain key gene fragments.","سببه إما طفرة (تغيير) في الجين أو فقدان أجزاء مهمة من الجين.","زي كتاب تعليمات ناقص صفحة، فالجسم مش عارف يصنع الهيموجلوبين صح."],
+["Characterized by less hemoglobin and fewer red blood cells in your body than normal.","بيتميز إن الهيموجلوبين وعدد كرات الدم الحمرا أقل من الطبيعي.","طفل تحليله بيطلع الهيموجلوبين واطي وكرات الدم الحمرا قليلة."],
+["Several types of thalassemia exist, including alpha-thalassemia, beta-thalassemia, Cooley's anemia, and Mediterranean anemia.","فيه أنواع كتير للثلاسيميا منها: ألفا، بيتا، أنيميا كولي، وأنيميا البحر المتوسط.","زي ما فيه أنواع كتير من العربيات، كلها عربية بس مختلفة في النوع."]]],
+["","N.B.",[
+["Hemoglobin is the substance in RBCs that allows them to carry oxygen.","الهيموجلوبين هو المادة اللي جوه كرات الدم الحمرا وبيخليها تشيل الأكسجين.","الهيموجلوبين زي عربية النقل اللي بتشيل الأكسجين للجسم."],
+["Low hemoglobin and fewer RBCs of thalassemia may cause anemia, leading to fatigue.","قلة الهيموجلوبين وقلة كرات الدم الحمرا في الثلاسيميا بتسبب أنيميا وده بيؤدي للتعب.","الطفل بيتعب بسرعة ويقعد من اللعب لأن الأكسجين مش واصل كفاية."],
+["Mild thalassemia may not need treatment. But, more severe form of thalassemia, may need regular blood transfusions.","الثلاسيميا الخفيفة ممكن متحتاجش علاج، لكن الشكل الأشد ممكن يحتاج نقل دم بانتظام.","طفل حالته خفيفة بيتابع بس، وطفل حالته شديدة بياخد دم كل كام أسبوع."],
+["You can also take steps on your own to cope with fatigue, such as choosing a healthy diet and exercising regularly.","تقدر كمان تساعد نفسك تتعامل مع التعب باختيار أكل صحي وممارسة رياضة بانتظام.","أكل متوازن ومشي خفيف كل يوم بيقلل الإحساس بالإرهاق."]]],
+["","Race · Age · Sex",[
+["Race: Beta thalassemia genes are reported throughout the world, although more frequently in Mediterranean, African, and Southeast Asian populations.","جينات بيتا ثلاسيميا موجودة في العالم كله، بس أكتر في شعوب البحر المتوسط وأفريقيا وجنوب شرق آسيا.","مصر على البحر المتوسط، فالمرض منتشر عندنا أكتر."],
+["Age: Onset generally occurs from 6-24 months of age.","بداية المرض غالباً بتكون من عمر 6 شهور لحد 24 شهر.","طفل عنده سنة تقريباً بيبدأ يظهر عليه الشحوب والتعب."],
+["Sex: Chromosome 11. It is not a sex-linked genetic trait.","الجين موجود على الكروموسوم 11، ومش مرتبط بالجنس يعني بيصيب الولد والبنت.","ممكن يتولد ولد أو بنت بالمرض بنفس الاحتمال."]]],
+["","Pathophysiology & causes",[
+["Mutations in globin genes cause thalassemia.","الطفرات في جينات الجلوبين هي اللي بتسبب الثلاسيميا.","الجلوبين هو جزء من الهيموجلوبين، لما جينه يتعطل الهيموجلوبين يتأثر."],
+["Alpha thalassemia affects the alpha-globin gene(s). Beta thalassemia affects one or both of the beta-globin genes.","ألفا ثلاسيميا بتصيب جين أو جينات ألفا جلوبين، وبيتا ثلاسيميا بتصيب جين بيتا جلوبين واحد أو الاتنين.","الاسم بيدلك: ألفا يعني جين ألفا، وبيتا يعني جين بيتا."],
+["These mutations result in the impaired synthesis of the beta globin protein portion, a component of Hb, therefore causing anemia.","الطفرات دي بتخلي تصنيع جزء بيتا جلوبين (جزء من الهيموجلوبين) ضعيف، وبالتالي بيحصل أنيميا.","المصنع بيطلع قطع غيار معيوبة، فالمنتج النهائي (الهيموجلوبين) مش كفاية."],
+["For instance, if a person receives a beta thalassemia trait from his father and another from his mother, he will have beta thalassemia major.","مثلاً لو شخص أخد جين بيتا ثلاسيميا من أبوه وجين تاني من أمه، هيبقى عنده بيتا ثلاسيميا ميجور.","أب حامل وأم حاملة، والطفل أخد الجين المعيب من الاتنين."],
+["If a person received an alpha thalassemia trait from her mother and the normal alpha parts from her father, she would have alpha thalassemia trait (also called alpha thalassemia minor).","لو بنت أخدت جين ألفا ثلاسيميا من أمها وجينات ألفا السليمة من أبوها، هيبقى عندها ألفا ثلاسيميا تريت (اسمها كمان ألفا ثلاسيميا ماينور).","جين معيوب من طرف واحد بس، فهي حاملة ومعظم الوقت من غير أعراض."],
+["Having a thalassemia trait means that you may not have any symptoms, but you might pass that trait on to your children and increase their risk for having thalassemia.","كونك حامل للصفة معناه ممكن متحسش بأي أعراض، لكن ممكن تنقلها لأولادك وتزود خطر إصابتهم بالثلاسيميا.","شخص حامل وعايش طبيعي، بس لو اتجوز حاملة ممكن ولاده يتأثروا."],
+["Figure (1): inheritance of thalassemia — carrier father × carrier mother: 1 in 4 unaffected, 2 in 4 unaffected carrier, 1 in 4 affected.","الشكل بيوضح الوراثة: لو الأب والأم حاملين، فيه احتمال 1 من 4 الطفل سليم، و2 من 4 حامل، و1 من 4 مصاب.","أربع أطفال: واحد سليم، اتنين حاملين، وواحد مصاب."]]],
+["","Symptoms of thalassemia",[
+["The symptoms of thalassemia can vary.","أعراض الثلاسيميا بتختلف من طفل للتاني.","طفل أعراضه خفيفة وطفل تاني شديدة."],
+["Some of the most common ones include: Fatigue, Weakness, Slow growth.","من أكتر الأعراض شيوعاً: التعب، الضعف، بطء النمو.","طفل بيبقى أقصر وأنحف من أقرانه ومبيلعبش كتير."],
+["Pale or yellowish skin, Facial bone deformities.","شحوب أو اصفرار في الجلد، وتشوهات في عظام الوش.","لون الجلد باهت أو مايل للأصفر وشكل عظام الوش بيتغير."],
+["Dark urine, Abdominal swelling.","بول غامق، وانتفاخ في البطن.","الأم تلاحظ إن بطن الطفل منفوخة ولون البول غامق."]]],
+["","Complications",[
+["Possible complications of moderate to severe thalassemia include: Iron overload.","من مضاعفات الثلاسيميا المتوسطة للشديدة: زيادة الحديد في الجسم.","الدم كتير بيتنقل، فالحديد بيتراكم."],
+["A child with thalassemia can get too much iron in their bodies, either from the disease or from frequent blood transfusions.","الطفل ممكن يبقى عنده حديد زيادة جداً في جسمه، إما من المرض نفسه أو من نقل الدم المتكرر.","طفل بياخد دم كل شهر، الحديد بيتجمع ومفيش وسيلة طبيعية يطلع بيها."],
+["Too much iron can result in damage to your heart, liver, and endocrine system, which includes hormone-producing glands that regulate processes throughout your body.","الحديد الزيادة ممكن يضر القلب والكبد والجهاز الصماوي (الغدد اللي بتفرز الهرمونات وبتنظم عمليات الجسم).","الحديد بيترسب في القلب والكبد والغدد زي الصدا في ماسورة."],
+["Infection: People with thalassemia have an increased risk of infection. Especially if the child removes the spleen.","الأطفال المصابين بالثلاسيميا عندهم خطر أعلى للعدوى، خصوصاً لو الطفل شال الطحال.","الطحال بيحارب العدوى، فبعد شيله الطفل بيتعب من أي نزلة بسهولة."],
+["In cases of severe thalassemia, the following complications can occur: Bone deformities.","في الحالات الشديدة ممكن تحصل المضاعفات دي: تشوهات في العظام.","شكل الوش والجمجمة بيتغير."],
+["Thalassemia can make bone marrow expand, which causes bones to widen. This can result in abnormal bone structure, especially in face and skull.","الثلاسيميا بتخلي نخاع العظم يتوسع، فالعظام بتتعرض، وده بيعمل شكل عظام غير طبيعي خصوصاً في الوش والجمجمة.","النخاع بيشتغل زيادة فيتمدد جوه العظمة ويوسعها."],
+["Bone marrow expansion also makes bones thin and brittle, increasing the chance of broken bones.","توسع النخاع كمان بيخلي العظام رفيعة وهشة، فاحتمال الكسور بيزيد.","طفل يقع وقعة بسيطة وعظمه يتكسر."],
+["Enlarged spleen: The spleen helps body fight infection and filter unwanted material, such as old or damaged blood cells.","تضخم الطحال: الطحال بيساعد الجسم يحارب العدوى وبيفلتر المواد غير المرغوبة زي كرات الدم القديمة أو التالفة.","الطحال زي فلتر بيصفي الدم من الكرات التالفة."],
+["Thalassemia is often accompanied by the destruction of a large number of red blood cells. This causes spleen to enlarge and work harder than normal.","الثلاسيميا غالباً بيصاحبها تدمير عدد كبير من كرات الدم الحمرا، وده بيخلي الطحال يكبر ويشتغل أكتر من الطبيعي.","الفلتر بيتشغل فوق طاقته فبيكبر."],
+["An enlarged spleen can make anemia worse, and it can reduce the life of transfused red blood cells.","تضخم الطحال ممكن يزود الأنيميا، وممكن يقلل عمر كرات الدم المنقولة.","الدم اللي اتنقل للطفل الطحال الكبير يدمره بسرعة."],
+["If spleen grows too big, doctor might suggest surgery to remove it.","لو الطحال كبر أوي، الدكتور ممكن يقترح عملية لاستئصاله.","طحال كبير جداً ومضاعف الأنيميا، فالدكتور يقرر يشيله."],
+["Slowed growth rates: Anemia can both slow a child's growth and delay puberty.","بطء معدل النمو: الأنيميا ممكن تبطّأ نمو الطفل وتأخر البلوغ.","طفل عنده 14 سنة وشكله أصغر من سنه."],
+["Heart problems: Congestive heart failure and abnormal heart rhythms can be associated with severe thalassemia.","مشاكل القلب: فشل القلب الاحتقاني واضطراب ضربات القلب ممكن يحصلوا مع الثلاسيميا الشديدة.","القلب بيتعب من الأنيميا ومن ترسب الحديد، فبيضرب بشكل غير منتظم."]]],
+["1- Beta thalassemia (continued)","Clinical · History",[
+["Thalassemia minor usually presents as an asymptomatic mild microcytic anemia and is detected through routine blood tests.","الثلاسيميا الصغرى غالباً بتظهر كأنيميا خفيفة بكرات دم صغيرة من غير أعراض، وبتتكشف بالصدفة في تحليل دم روتيني.","طفل بيعمل تحليل عادي والدكتور يلاقي أنيميا بسيطة من غير ما يكون تعبان."],
+["Thalassemia major is a severe anemia that presents during the first few months after birth.","الثلاسيميا الكبرى أنيميا شديدة بتظهر في أول شهور بعد الولادة.","رضيع شاحب جداً وبيتعب مع الرضاعة في أول شهور عمره."]]],
+["","Clinical · Physical (Beta thalassemia major)",[
+["The physical findings are related to severe anemia, ineffective erythropoiesis and iron overload resulting from transfusion and increased iron absorption.","العلامات الجسدية سببها أنيميا شديدة، وتكوين كرات دم غير فعال، وزيادة الحديد من نقل الدم وزيادة امتصاص الحديد.","التعب والشحوب من الأنيميا، وتأثر الأعضاء من الحديد الزيادة."],
+["Skin may show pallor from anemia and jaundice from hyperbilirubinemia.","الجلد ممكن يبان شاحب بسبب الأنيميا ومصفر بسبب زيادة البيليروبين.","طفل لونه شاحب مع اصفرار في الوش وبياض العين."],
+["The skull and other bones may be deformed secondary to erythroid hyperplasia with intramedullary expansion and cortical bone thinning.","الجمجمة وعظام تانية ممكن تتشوه بسبب فرط تكوين كرات الدم الحمرا وتوسع النخاع جوه العظم وترقق الطبقة الخارجية للعظم.","النخاع بيتمدد جوه العظمة فتتشوه وتبقى رفيعة."],
+["Heart examination may reveal findings of cardiac failure and arrhythmia, related to either severe anemia or iron overload.","فحص القلب ممكن يظهر علامات فشل قلب واضطراب في الضربات، بسبب الأنيميا الشديدة أو زيادة الحديد.","الدكتور يسمع ضربات القلب سريعة أو مش منتظمة."],
+["Abdominal examination may reveal changes in the liver, gall bladder, and spleen. Hepatomegaly is related to significant extramedullary hematopoiesis. Extremities may demonstrate skin ulceration.","فحص البطن ممكن يظهر تغيرات في الكبد والمرارة والطحال. تضخم الكبد بسبب تكوين دم كتير خارج النخاع. والأطراف ممكن يبان فيها قرح جلدية.","الدكتور يحس بالكبد والطحال كبار تحت الضلوع، وممكن يلاقي جرح في رجل الطفل."],
+["Iron overload also may cause endocrine dysfunction, especially affecting the pancreas, testes, and thyroid.","زيادة الحديد كمان ممكن تعمل خلل في الغدد الصماء، خصوصاً البنكرياس والخصيتين والغدة الدرقية.","الحديد بيترسب في الغدد فهرموناتها تتلخبط."]]],
+["","Medical Care",[
+["Patients with thalassemia minor usually do not require any specific treatment.","مرضى الثلاسيميا الصغرى غالباً مبيحتاجوش علاج معين.","طفل حامل للصفة عايش طبيعي ومحتاج متابعة بس."],
+["Treatment for patients with thalassemia major includes chronic transfusion therapy, iron chelation, splenectomy, and allogeneic hematopoietic transplantation.","علاج الثلاسيميا الكبرى بيشمل نقل دم مزمن، وإزالة الحديد (chelation)، واستئصال الطحال، وزراعة خلايا دم جذعية من متبرع.","الطفل بياخد دم بانتظام وبعده دوا يطلّع الحديد الزيادة."],
+["Thalassemia minor: Patients in the heterozygous state usually do not require treatment.","الثلاسيميا الصغرى: المرضى اللي عندهم جين واحد معيب غالباً مبيحتاجوش علاج.","الجين المعيب من طرف واحد بس، فالتأثير بسيط."],
+["Inform patients that their condition is hereditary and that physicians sometimes mistake the disorder for iron deficiency.","اعرّف المرضى إن حالتهم وراثية، وإن الأطباء أحياناً بيغلطوا ويفتكروها نقص حديد.","لو اتدّى حديد غلط لحالة ثلاسيميا هيضرها، فلازم يعرف تشخيصه."],
+["Some pregnant patients with the beta thalassemia trait may develop concurrent iron deficiency and severe anemia; they may require transfusion support if not responsive to iron repletion modalities.","بعض الحوامل اللي عندهم صفة بيتا ثلاسيميا ممكن يحصلهم نقص حديد وأنيميا شديدة في نفس الوقت، وممكن يحتاجوا نقل دم لو معملش معاهم تعويض الحديد.","حامل شاحبة جداً ومخدتش استجابة من الحديد، فبتتنقل دم."],
+["Thalassemia major: The goal of long-term hyper transfusion support is to maintain the patient's Hb at 9-10 g/dL, thus improving the patient's sense of well-being while simultaneously suppressing enhanced erythropoiesis.","الثلاسيميا الكبرى: هدف نقل الدم المكثف على المدى الطويل إن الهيموجلوبين يفضل بين 9 و10 جم/دل، فالمريض يحس بتحسن وفي نفس الوقت يتكبح تكوين كرات الدم الزايد.","نحافظ على الهيموجلوبين تقريباً 9-10 كأنه خط أمان."],
+["This strategy not only treats the anemia, but also suppresses endogenous erythropoiesis so that extramedullary hematopoiesis and skeletal changes are suppressed.","الخطة دي مش بس بتعالج الأنيميا، لكن كمان بتكبح تكوين الدم الداخلي، فبيتكبح تكوين الدم خارج النخاع والتغيرات في العظام.","لما الجسم ياخد دم جاهز، النخاع يهدى ومتحصلش تشوهات."],
+["Patients receiving transfusion therapy also require iron chelation with deferoxamine.","المرضى اللي بياخدوا نقل دم كمان بيحتاجوا إزالة الحديد بدواء ديفيروكسامين.","مع كل دم بيتنقل، الطفل بياخد الدوا اللي بيطرد الحديد الزيادة."],
+["Blood banking considerations for these patients include completely typing their erythrocytes prior to the first transfusion. This procedure helps future crossmatching processes.","اعتبارات بنك الدم: تحديد فصيلة كرات الدم الحمرا بالكامل قبل أول نقل دم، وده بيساعد في اختبارات التوافق بعد كده.","نعمل الفحص الكامل قبل أول كيس دم عشان نتفادى مشاكل التوافق."],
+["Allogeneic hematopoietic transplantation may be curative in some patients with thalassemia major.","زراعة الخلايا الجذعية من متبرع ممكن تشفي بعض مرضى الثلاسيميا الكبرى.","طفل أخد نخاع من أخوه المتوافق وبقى معندوش المرض."]]],
+["","Surgical Care",[
+["Patients with thalassemia minor rarely require splenectomy, although the development of bilirubin stones frequently leads to cholecystectomy.","مرضى الثلاسيميا الصغرى نادراً بيحتاجوا استئصال الطحال، لكن حصوات البيليروبين كتير بتؤدي لاستئصال المرارة.","مريض عنده مغص مرارة من حصوات فيتشال المرارة."]]],
+["","Nursing Management",[
+["Nursing care of a child with thalassemia should also be supportive.","رعاية التمريض لطفل الثلاسيميا لازم تكون داعمة كمان.","نقف جنب الطفل وأهله جسدياً ونفسياً."]]],
+["","Nursing Assessment",[
+["Thalassemia major: Assess for severe anemia, splenomegaly or hepatomegaly with abdominal enlargement, frequent infections, bleeding tendencies e.g., epistaxis, and anorexia.","الثلاسيميا الكبرى: قيّم الأنيميا الشديدة، وتضخم الطحال أو الكبد مع كبر البطن، والعدوى المتكررة، وميل للنزيف زي رعاف الأنف، وفقدان الشهية.","طفل بطنه كبيرة وبيتعب من نزلات متكررة ومبيحبش ياكل."],
+["Thalassemia minor: Assess for mild anemia usually with no signs or symptoms.","الثلاسيميا الصغرى: قيّم أنيميا خفيفة غالباً من غير علامات أو أعراض.","طفل شكله سليم وتحليله بس فيه أنيميا بسيطة."]]],
+["","Nursing diagnosis",[
+["Altered tissue perfusion · Risk for infection · Risk for injury · Altered nutrition: Less than body requirement · Body image disturbance · Activity intolerance · Altered family processes · Altered growth and development · Knowledge deficit · Pain · Altered health maintenance.","التشخيصات التمريضية: تغير في تروية الأنسجة، خطر العدوى، خطر الإصابة، تغذية أقل من احتياج الجسم، اضطراب صورة الجسد، عدم تحمل النشاط، تغير في العمليات الأسرية، تغير في النمو والتطور، نقص المعرفة، ألم، تغير في الحفاظ على الصحة.","كل تشخيص بيمثل مشكلة بنركز عليها في خطة الرعاية، زي الطفل اللي بيتعب من أقل مجهود (عدم تحمل النشاط)."]]],
+["","Planning and implementation",[
+["1- Administer blood transfusions as prescribed and observe for complications of transfusions; the most common problem is iron overload.","اديّ نقل الدم زي ما اتكتب وراقب مضاعفاته، وأشهر مشكلة هي زيادة الحديد.","بعد كل كيس دم نراقب الطفل ونتابع الحديد."],
+["2- Monitor for iron toxicity related to blood transfusion; signs and symptoms include abdominal pain, bloody diarrhea, emesis, decreased level of consciousness, shock, metabolic acidosis.","راقب تسمم الحديد المرتبط بنقل الدم، وعلاماته: ألم بطن، إسهال دموي، قيء، نقص مستوى الوعي، صدمة، حموضة أيضية.","طفل بيرجّع وإسهاله فيه دم ووعيه قل، يبقى ده طارئ."],
+["3- Implement iron chelation therapy with deferoxamine (20 to 40mg/kg/d), as prescribed to eliminate excess iron and its side effects from deposition in tissues. Deferoxamine is administered during transfusion.","نفّذ علاج إزالة الحديد بديفيروكسامين (20 إلى 40 ملجم/كجم/يوم) زي ما اتكتب، عشان يطلّع الحديد الزيادة وآثاره من ترسبه في الأنسجة. والديفيروكسامين بيتدّى أثناء نقل الدم.","طفل وزنه 20 كجم يبقى المدى 400 إلى 800 ملجم يومياً."],
+["4- Monitor vital signs, watching for hypotension. Be prepared for allergic reaction; check visual acuity (ocular toxic) and hearing (ototoxic); monitor I & O (drug excreted by kidneys); urine may turn red.","راقب العلامات الحيوية وخد بالك من انخفاض الضغط، وكن مستعد لرد فعل تحسسي، وافحص حدة الإبصار (سام للعين) والسمع (سام للأذن)، وراقب الداخل والخارج (الدوا بيخرج بالكلى)، والبول ممكن يبقى أحمر.","لو الأم قالت إن لون البول أحمر نطمنها إن ده من الدوا."],
+["5- Provide information regarding splenectomy (if warranted) and follow-up care. Explain that prophylactic antibiotics and vaccines are given to prevent complications from splenectomy, and that the child should avoid people with active infection.","اشرح عن استئصال الطحال (لو لازم) والمتابعة بعده، ووضّح إن المضادات الحيوية الوقائية والتطعيمات بتتدّى لمنع مضاعفاته، وإن الطفل لازم يبعد عن الناس اللي عندهم عدوى نشطة.","بعد استئصال الطحال الطفل ياخد مضاد حيوي وقائي ويبعد عن اللي عنده برد."],
+["6- Administer folic acid as prescribed.","اديّ حمض الفوليك زي ما اتكتب.","الفوليك بيساعد الجسم يكوّن كرات دم حمرا."]]],
+["1- Beta thalassemia (continued)","Planning and implementation",[
+["7- Promote infection prevention through good hygiene, avoidance of persons with infections, adequate rest, and good nutrition.","شجّع على منع العدوى بالنظافة الجيدة، وتجنب المصابين بعدوى، والراحة الكافية، والتغذية الجيدة.","الطفل يغسل إيده كتير ويبعد عن اللي عنده برد."],
+["8- Help prevent fracture by encouraging the child to avoid activities that may increase the risk for fractures.","ساعد في منع الكسور بتشجيع الطفل يتجنب الأنشطة اللي بتزود خطر الكسر.","يبعد عن الجري العنيف واللعب الخشن عشان عظامه هشة."],
+["9- Promote adequate rest by coordinating care.","شجّع الراحة الكافية بتنسيق مواعيد الرعاية.","نجمّع الإجراءات مع بعض عشان الطفل يلحق ينام."],
+["10- Encourage optimal nutrition by taking a dietary history, determining the child's food preferences, and providing a pleasant atmosphere for meals.","شجّع التغذية المثالية بأخذ تاريخ غذائي، ومعرفة الأكل المفضل للطفل، وتوفير جو لطيف وقت الأكل.","نسأل الطفل بيحب ياكل إيه ونقعده على السفرة مرتاح."],
+["11- Decrease dietary iron as much as possible.","قلل الحديد في الأكل قد الإمكان.","نقلل اللحوم الحمراء والأكل المدعم بالحديد."],
+["12- Monitor for signs of hepatitis and iron overload.","راقب علامات التهاب الكبد وزيادة الحديد.","الاصفرار وتعب الكبد مع نقل الدم المتكرر."],
+["13- Help the child cope with the illness by allowing him or her to verbalize concerns, by preparing for procedures, and by assisting him or her to develop coping skills.","ساعد الطفل يتأقلم مع المرض بإنه يعبّر عن مخاوفه، وتجهّزه للإجراءات، وتساعده يكوّن مهارات تأقلم.","نشرح للطفل قبل ما نركب الكانيولا بدل ما نفاجئه."],
+["14- Support the family by encouraging members to verbalize their feelings, by exploring feelings of guilt regarding the hereditary aspect of the disorder, and by encouraging the child to lead as normal a life as possible.","ادعم الأسرة بتشجيعهم يعبّروا عن مشاعرهم، واستكشاف الإحساس بالذنب بسبب الوراثة، وتشجيع الطفل يعيش حياة طبيعية قد الإمكان.","أم بتقول: أنا السبب لأني حاملة، فنسمعها ونطمنها."],
+["15- As appropriate, refer to family support groups, such as Cooley's anemia Foundation.","وجّه الأسرة لمجموعات الدعم زي مؤسسة أنيميا كولي لو مناسب.","الأسرة تقابل أسر تانية في نفس الظروف."],
+["16- Educate the child and family: Note the nature of the disease and its management.","علّم الطفل والأسرة: طبيعة المرض وإدارته.","نشرح إن المرض وراثي وبيتتابع مدى الحياة."],
+["Identify signs and symptoms of infection, iron overload, and other potential complications to watch for and report.","عرّفهم علامات العدوى وزيادة الحديد وأي مضاعفات تانية يلاحظوها ويبلّغوا عنها.","لو الطفل سخن أو بطنه وجعته، يكلموا الدكتور."],
+["Provide instructions for home chelation therapy.","وفّر تعليمات علاج إزالة الحديد في البيت.","نعلّم الأم تستخدم مضخة الديفيروكسامين."],
+["Review activity restrictions, including avoidance of activities that increase the risk of fractures.","راجع قيود النشاط، وتشمل تجنب الأنشطة اللي بتزود خطر الكسور.","مفيش لعب عنيف زي كرة القدم الخشنة."],
+["Outline dietary restriction.","وضّح القيود الغذائية.","نقلل الأكل الغني بالحديد."]]],
+["","Evaluation",[
+["The child engages in as normal a life as possible, is free from pain and infection, and copes well with body image changes.","الطفل بيعيش حياة طبيعية قد الإمكان، وخالي من الألم والعدوى، وبيتأقلم كويس مع تغيرات شكل جسمه.","طفل بيروح مدرسته ومبيتكسفش من شكله."],
+["Parents verbalize an understanding of their child illness and treatment measures.","الأهل بيعبّروا عن فهمهم لمرض طفلهم وإجراءات علاجه.","الأم تقدر تشرح ليه الطفل بياخد دم ودوا الحديد."]]],
+["2- Sickle cell anemia","Definition",[
+["Is a serious disease in which the body makes sickle-shaped RBCs. “Sickle-shaped” means that the red blood cells are shaped like a \"C\".","مرض خطير الجسم فيه بيعمل كرات دم حمرا على شكل منجل، يعني شكلها زي حرف C.","زي الهلال بدل القرص."],
+["Normal RBCs are disc-shaped & look like doughnuts without holes in the center. They move easily through blood vessels.","كرات الدم الحمرا الطبيعية على شكل قرص وشبه الدونات من غير ثقب في النص، وبتتحرك بسهولة في الأوعية.","زي عملات معدنية بتنزلق في الأنبوبة."],
+["RBCs contain protein hemoglobin. This iron-rich protein gives blood its red color and carries oxygen from the lungs to the rest of the body.","كرات الدم الحمرا فيها بروتين الهيموجلوبين، وهو غني بالحديد وبيدي الدم لونه الأحمر وبينقل الأكسجين من الرئتين لباقي الجسم.","الهيموجلوبين هو الشاحن اللي بيوصّل الأكسجين."],
+["It contains abnormal hemoglobin that causes the cells to have a sickle shape.","الخلية فيها هيموجلوبين غير طبيعي بيخليها تاخد شكل المنجل.","الهيموجلوبين المعيب بيشد الخلية فتتعوج."],
+["They don't move easily through blood vessels. They're stiff and sticky and tend to form clumps and get stuck in blood vessels.","مبتتحركش بسهولة في الأوعية، فهي متيبسة ولزجة وبتتكتل وبتعلق في الأوعية.","زي أعواد جافة بتتشابك وتسد المواسير."],
+["Clumps of them block blood flow in blood vessels that lead to limbs and organs.","التكتلات دي بتسد جريان الدم في الأوعية اللي رايحة للأطراف والأعضاء.","الدم ميوصلش لإيد أو رجل الطفل."],
+["Blocked blood vessels can cause pain, serious infections, and organ damage.","انسداد الأوعية ممكن يسبب ألم، وعدوى خطيرة، وتلف في الأعضاء.","طفل بيصرخ من وجع في رجله."]]],
+["","Etiology and incidence",[
+["Sickle cell disease is an autosomal recessive disorder. Therefore, there is a 25% chance of each child having sickle cell disease when both parents carry the trait.","مرض الخلايا المنجلية اضطراب وراثي جسدي متنحي، فاحتمال إصابة كل طفل 25% لو الأب والأم حاملين الصفة.","أب وأم حاملين، كل حمل فيه 1 من 4 احتمال إصابة."]]],
+["2- Sickle cell anemia (continued)","Signs and symptoms",[
+["This may lead to acute and chronic complications.","ده ممكن يؤدي لمضاعفات حادة ومزمنة.","نوبة ألم مفاجئة (حادة) ومشاكل أعضاء على المدى الطويل (مزمنة)."],
+["Vaso-occlusive crisis (Painful crisis): obstructed capillaries & restricted blood flow to an organ, resulting in ischemia, pain, and often organ damage. Frequency, severity & duration of these crises vary.","أزمة انسداد الأوعية (الأزمة المؤلمة): انسداد الشعيرات وتقييد الدم لعضو، ينتج عنه نقص تروية وألم وغالباً تلف العضو. وتكرارها وشدتها ومدتها بتختلف.","نوبة ممكن تيجي كل كام شهر وتقعد يومين."],
+["It leads to severe pain according to the affected site.","بتسبب ألم شديد حسب مكان العضو المصاب.","مكان الانسداد هو مكان الوجع."],
+["Metacarpals and metatarsal → Hand and foot syndrome, bone pains.","عظام اليد والقدم → متلازمة اليد والقدم وآلام العظام.","ورم ووجع في ضهر إيد وقدم الرضيع."],
+["Renal → renal pain and hematuria.","الكلى → ألم كلوي ودم في البول.","الطفل يشتكي من ظهره والبول فيه دم."],
+["Cerebral → Hemiplegia.","المخ → شلل نصفي.","طفل فجأة مش قادر يحرك جانب من جسمه."],
+["Cardiac → cardiac ischemia.","القلب → نقص تروية القلب.","ألم في الصدر."],
+["Intestinal → Acute abdominal pain.","الأمعاء → ألم بطن حاد.","طفل ماسك بطنه من الوجع."],
+["Ulcers around ankles usually present late in adolescence.","قرح حوالين الكاحل بتظهر غالباً متأخر في المراهقة.","مراهق عنده جرح مش بيلم حوالين الكعب."],
+["Splenomegaly: It is not marked but shrinks by adolescence as a result of multiple infarctions.","تضخم الطحال: مش واضح قوي وبيصغر عند المراهقة نتيجة احتشاءات متكررة.","الطحال بيتلف مع النوبات المتكررة فيصغر."],
+["Hemolytic crisis: Acute drops in hemoglobin level.","أزمة انحلال الدم: هبوط حاد في مستوى الهيموجلوبين.","الطفل يبقى شاحب فجأة وتعبان."],
+["Race: It is more common in black race.","العرق: أكتر شيوعاً في العرق الأسود.","المرض منتشر أكتر في أفريقيا."],
+["Common symptoms include: Attacks of abdominal pain, Bone pain, Breathlessness, Delayed growth and puberty, Anemia, Jaundice, Fever, Fatigue, Rapid heart rate, Ulcers on the lower legs (in adolescents and adults).","من الأعراض الشائعة: نوبات ألم بطن، ألم عظام، ضيق نفس، تأخر النمو والبلوغ، أنيميا، يرقان، حمى، إرهاق، سرعة ضربات القلب، قرح في أسفل الساقين (للمراهقين والبالغين).","طفل أنيميا وأصفر وبيتعب ونموه متأخر."],
+["Other symptoms include: Chest pain, Frequent urination, Painful and prolonged erection, Poor eyesight/blindness, Puffy eyes, Stroke, Skin ulcers, Excessive thirst.","أعراض تانية: ألم صدر، تبول متكرر، انتصاب مؤلم وطويل، ضعف نظر أو عمى، انتفاخ العين، سكتة دماغية، قرح جلدية، عطش زيادة.","مراهق عنده انتصاب مؤلم لساعات يروح الطوارئ."]]],
+["","Diagnosis and Tests",[
+["Tests include: Complete blood count, Hemoglobin electrophoresis, Sickle cell test.","الفحوصات: صورة دم كاملة، فصل الهيموجلوبين كهربياً، اختبار الخلايا المنجلية.","الفصل الكهربي بيفرز نوع الهيموجلوبين الغير طبيعي."],
+["Other tests may include: Bilirubin, Blood oxygen, CT scan or MRI, Peripheral smear, Serum creatinine, Serum Hb, Serum potassium, Fetal blood sampling.","فحوصات تانية: البيليروبين، أكسجين الدم، أشعة مقطعية أو رنين، مسحة دم طرفية، كرياتينين الدم، هيموجلوبين الدم، بوتاسيوم الدم، عينة دم الجنين.","الرنين لو شاكين في سكتة دماغية."]]],
+["","Treatment",[
+["Analgesics for pain episodes (including chest pain and difficulty breathing).","مسكنات لنوبات الألم (بما فيها ألم الصدر وصعوبة التنفس).","مسكن للطفل أثناء النوبة."],
+["Antibiotics & vaccines given to prevent bacterial infections, which are common in children with sickle cell disease.","مضادات حيوية وتطعيمات لمنع العدوى البكتيرية الشائعة عند الأطفال المصابين.","تطعيمات منتظمة بتحميه."],
+["Regular blood transfusions to prevent strokes.","نقل دم منتظم لمنع السكتات الدماغية.","طفل عنده خطر سكتة بياخد دم كل فترة."],
+["Supplements of folic acid (essential for producing red blood cells).","مكملات حمض الفوليك (ضروري لتكوين كرات الدم الحمرا).","قرص فوليك يومياً."],
+["Monitoring pulmonary function. Pulmonary function is monitored and pulmonary hypertension is treated early if found.","متابعة وظائف الرئة، وعلاج ارتفاع ضغط الرئة بدري لو اتلاقى.","نقيس التنفس بشكل دوري."],
+["Treatment for complications may include: Dialysis or kidney transplant for kidney disease.","علاج المضاعفات ممكن يشمل: غسيل أو زراعة كلى لمرض الكلى.","فشل كلوي من انسدادات متكررة."],
+["Drug rehabilitation & counseling for psychological complications.","تأهيل من الأدوية وإرشاد نفسي للمضاعفات النفسية.","مراهق اتعود على المسكنات يتأهل."],
+["Gallbladder removal (if you have gallstone disease).","استئصال المرارة لو فيه حصوات.","حصوات من تكسر الدم."],
+["Hip replacement for avascular necrosis of the hip.","استبدال مفصل الورك لنخر الورك الناتج عن نقص الدم.","مراهق مش قادر يمشي من وجع الورك."],
+["Irrigation or surgery for persistent, painful erections.","غسيل أو جراحة للانتصاب المؤلم المستمر.","لو استمر ساعات."],
+["Surgery for eye problems.","جراحة لمشاكل العين.","لو نزيف أو انفصال في الشبكية."],
+["Wound care, zinc oxide, or surgery for leg ulcers.","عناية بالجروح، أكسيد الزنك، أو جراحة لقرح الساق.","نضمد القرحة ونحط عليها أكسيد الزنك."],
+["Bone marrow transplants.","زراعة نخاع العظم.","علاج ممكن يشفي المرض."]]],
+["","Nursing Management · Nursing Assessment",[
+["Assessment data for a sickle cell anemia patient should include: Factors causing previous crisis. The patient is asked to identify factors that precipitated previous crisis and measures the patient uses to prevent and manage the crisis.","بيانات التقييم تشمل: العوامل اللي سببت الأزمات السابقة، ويُطلب من المريض يحدد العوامل اللي سببتها والإجراءات اللي بيستخدمها لمنعها وإدارتها.","الأم تقول: كل مرة بيجي برد أو بيجف جسمه بتبدأ النوبة."],
+["Pain levels. Pain levels should always be monitored using a pain intensity scale.","مستويات الألم: لازم دايماً نتابعها بمقياس شدة الألم.","نخلي الطفل يشاور على وش من وشوش الألم."],
+["Characteristics of pain. The quality, frequency, and factors that aggravate or alleviate the pain are included in the assessment.","خصائص الألم: نوعه وتكراره والعوامل اللي بتزوده أو بتخففه ضمن التقييم.","هل الوجع بيخف بالحرارة؟ بيزيد بالحركة؟"],
+["Infection. Because patients with sickle cell anemia are susceptible to infections, they are assessed for the presence of any infectious process.","العدوى: عشان المصابين معرضين للعدوى، بنقيّمهم لأي عملية عدوى.","نشوف الحرارة والتهاب الحلق."]]],
+["","Nursing diagnosis",[
+["Altered peripheral tissue perfusion · Activity intolerance · Risk for fluid volume deficit · Risk for infection · Body image disturbance · Pain · Altered family processes · Knowledge deficit · Altered health maintenance · Social isolation.","التشخيصات التمريضية: تغير تروية الأنسجة الطرفية، عدم تحمل النشاط، خطر نقص حجم السوائل، خطر العدوى، اضطراب صورة الجسد، ألم، تغير العمليات الأسرية، نقص المعرفة، تغير الحفاظ على الصحة، العزلة الاجتماعية.","طفل بيتجنب أصحابه لأنه تعبان (عزلة اجتماعية)."]]]
+];
+const AR_TOP={'1- Beta thalassemia':['ثلاسيميا بيتا','thal'],'2- Sickle cell anemia':['الأنيميا المنجلية','scd']};
+const AR_H={'Definition':'التعريف','N.B.':'ملحوظة','Race · Age · Sex':'العرق والسن والجنس','Pathophysiology & causes':'الفسيولوجيا المرضية والأسباب','Symptoms of thalassemia':'أعراض الثلاسيميا','Complications':'المضاعفات','Clinical · History':'الفحص الإكلينيكي: التاريخ المرضي','Clinical · Physical (Beta thalassemia major)':'الفحص الإكلينيكي: الفحص الجسدي (بيتا ثلاسيميا ميجور)','Medical Care':'الرعاية الطبية','Surgical Care':'الرعاية الجراحية','Nursing Management':'التمريض','Nursing Assessment':'التقييم التمريضي','Nursing diagnosis':'التشخيصات التمريضية','Planning and implementation':'التخطيط والتنفيذ','Evaluation':'التقييم','Etiology and incidence':'الأسباب والانتشار','Signs and symptoms':'العلامات والأعراض','Diagnosis and Tests':'التشخيص والتحاليل','Treatment':'العلاج','Nursing Management · Nursing Assessment':'التمريض: التقييم التمريضي'};
+const PRE=[];let curTop='',curH='';
+DATA2.forEach(([m,s,items])=>{
+  const mm=m.replace(/\s*\(continued\)/i,'');
+  if(mm&&mm!==curTop){curTop=mm;curH='';const [ar,id]=AR_TOP[mm]||[mm,'t'+PRE.length];PRE.push(T(mm,ar,id));}
+  if(s!==curH){curH=s;PRE.push(H(s,AR_H[s]||''));}
+  items.forEach(([e,a,x])=>PRE.push(I(e,a,x)));
+});
+
+const DATA=[...PRE,
+H('Planning and implementation','التخطيط والتنفيذ'),
+I(`Address the significance of genetic counseling.`,
+`وضّح للأهل أهمية الاستشارة الوراثية، يعني يروحوا لدكتور وراثة يعرّفهم احتمال إن الطفل الجاي يطلع مصاب.`,
+`زوجين الاتنين حاملين trait المرض، بيروحوا للاستشارة قبل الحمل يعرفوا نسبة إن الطفل يطلع مصاب.`),
+I(`Point out the importance of self-esteem and positive body image.`,
+`ركّز على إن الطفل يثق في نفسه ويحب شكله، لأن المرض المزمن ممكن يحسسه إنه أقل من زمايله.`,
+`طفل أقصر وأنحف من زمايله وبيتكسف، الممرضة تشجعه وتقوله إنه شاطر في الرسم أو في المذاكرة.`),
+H('Evaluation:','التقييم (نتأكد إن الأهداف اتحققت)'),
+I(`The child remains free of pain, systemic complications crisis, and infection.`,
+`الطفل يفضل من غير ألم ولا مضاعفات في الجسم (زي الأزمات) ولا عدوى.`,
+`الطفل بقاله شهور ما دخلش المستشفى بسبب أزمة ألم ومفيش عنده حرارة ولا التهاب.`),
+I(`Parents and child verbalize an understanding of the disease process and major management principles.`,
+`الأهل والطفل يقدروا يشرحوا بكلامهم إيه هو المرض وإزاي بيتعالج.`,
+`الأم تقولك: "المرض ده بيخلّي كرات الدم تتشكل زي المنجل، فلازم أديه سوائل كتير وأمنع البرد."`),
+I(`Parents feel comfortable verbalizing any guilt feelings they may have regarding transmission of a potentially fatal, chronic illness.`,
+`الأهل يبقوا مرتاحين يتكلموا عن إحساسهم بالذنب لأنهم نقلوا للطفل مرض مزمن ممكن يكون خطير.`,
+`الأم تقول للممرضة: "أنا حاسة إني السبب"، وهي مش خايفة ولا متكسفة تقولها.`),
+I(`Parents understand the difference between sickle cell trait and actual sickle cell disease.`,
+`الأهل يفرّقوا بين الحامل للمرض (trait) واللي عنده المرض فعلاً (disease).`,
+`الأب حامل trait وصحته كويسة، لكن ابنه عنده disease ويعاني من الأزمات.`),
+I(`Child exhibits normal growth and development patterns.`,
+`الطفل ينمو ويتطور طبيعي زي سنّه.`,
+`طفل عنده 5 سنين طوله ووزنه ومهاراته (زي الكلام واللعب) مناسبة لعمره.`),
+
+T('4- Hemophilia A','الهيموفيليا A','hem'),
+I(`Hemophilia is one of several disorders of the blood clotting process that greatly prolong coagulation (clotting) time.`,
+`الهيموفيليا واحد من أمراض تجلط الدم، وبتخلي الدم ياخد وقت طويل جداً عشان يتجلط.`,
+`واحد اتجرح في صباعه، الشخص العادي النزيف بيقف في دقايق، ومريض الهيموفيليا ممكن ينزف ساعات.`),
+I(`The two most common forms of hemophilia are hemophilia A and hemophilia B.`,
+`أشهر نوعين هما Hemophilia A و Hemophilia B.`,
+`زي ما عندنا فصيلتين شائعتين من حاجة، هنا A و B هم الأشهر.`),
+I(`Hemophilia A (classic hemophilia) is caused by the deficiency of Factor I.`,
+`النوع A هو الهيموفيليا الكلاسيك، وسببه نقص عامل تجلط. (ملحوظة: المحاضرة كاتبة Factor I وده غلط مطبعي، الصح Factor VIII زي التعريف اللي تحت).`,
+`احفظها كده: Hemophilia A = Factor VIII، و Hemophilia B = Factor IX.`),
+I(`Hemophilia B (also called Christmas disease, for the name of the family the disorder was first observed in), is caused by the deficiency of factor IX.`,
+`النوع B اسمه كمان Christmas disease، لأنه اتلاحظ أول مرة في عيلة اسمها Christmas، وسببه نقص Factor IX.`,
+`الاسم هنا اسم العيلة مش له علاقة بعيد الكريسماس.`),
+H('Definition:','التعريف'),
+I(`Classic hemophilia is a hereditary bleeding disorder caused by a lack of blood clotting factor VIII.`,
+`الهيموفيليا الكلاسيك مرض وراثي بيسبب نزيف، وسببه نقص عامل التجلط رقم 8.`,
+`الدم فيه "فريق" بيقفل الجرح، والفريق ده ناقص لاعب اسمه Factor VIII فمش بيقدر يقفل.`),
+H('Causes:','الأسباب'),
+I(`It results from a deficiency (lack) of clotting factor VIII.`,
+`بتحصل نتيجة نقص أو غياب عامل التجلط 8.`,
+`زي وصفة ناقصة مكوّن أساسي، النتيجة مش بتتظبط.`),
+I(`It caused by an inherited X- linked recessive trait.`,
+`بتتورث بصفة متنحية مرتبطة بكروموسوم X.`,
+`الجين المعطوب موجود على كروموسوم X، ومحتاج يبقى مفيش نسخة سليمة عشان المرض يظهر.`),
+I(`Females have copies of X chromosome, so if the factor VIII gene on one chromosome doesn't work, the gene on the other chromosome can do the job of making enough factor VIII.`,
+`البنت عندها نسختين من X، فلو جين Factor VIII على واحدة باظ، التانية تعوّض وتعمل كمية كفاية من العامل.`,
+`زي عربيتين: لو واحدة عطلت، التانية توصّلك.`),
+I(`Males have only X chromosome, so if the factor VIII gene on that chromosome is broken, they will have hemophilia A.`,
+`الولد عنده X واحد بس، فلو الجين اللي عليه باظ مفيش نسخة تعوّض، فيطلع مصاب بالهيموفيليا A.`,
+`زي واحد معاه عربية واحدة بس، لو عطلت يبقى واقف.`),
+I(`Thus, most people with hemophilia A are male (It occurs in about 1 in 10,000 males).`,
+`عشان كده أغلب المصابين رجال (حوالي 1 من كل 10,000 ولد).`,
+`في تجمع 10,000 ولد، تقريباً واحد بس هيكون عنده المرض.`),
+H('Figure (3) Inheritance Pattern for Hemophilia','شكل (3): نمط وراثة الهيموفيليا'),
+I(`Figure (3) Inheritance Pattern for Hemophilia`,
+`الشكل بيوضح إزاي المرض بيتنقل من الأبوين للأولاد.`,
+`أم حاملة للجين وأب سليم: الولد ممكن يطلع مصاب، والبنت ممكن تطلع حاملة، وكل ما تجيب طفل فيه احتمال.`),
+
+H('Symptoms:','الأعراض'),
+I(`Frequent bruising.`,`كدمات كتير ومتكررة.`,`الطفل يخبط خبطة بسيطة فيطلع له كدمة زرقا كبيرة.`),
+I(`Frequent nose bleeds or bleeding gums.`,`رعاف متكرر أو نزيف في اللثة.`,`الطفل مناخيره بتنزف كل شوية، أو لثته بتنزف وقت تنضيف الأسنان.`),
+I(`Pain and swelling in joints or muscles.`,`ألم وتورم في المفاصل أو العضلات.`,`ركبة الطفل تورمت وبتوجعه من غير ما يتعرض لإصابة واضحة.`),
+I(`Prolonged bleeding or oozing of blood from injuries, surgical incisions (cuts), or a pulled tooth site.`,
+`نزيف طويل أو رشح دم مستمر من الجروح أو العمليات أو مكان سن اتخلع.`,
+`بعد خلع سن بسيط، الدم لسه بيرشح بعد ساعات طويلة.`),
+I(`Stools (bowel movements) that is dark or black.`,`البراز يبقى غامق أو أسود.`,`الأم تلاحظ إن براز الطفل أسود، ودي علامة نزيف في الجهاز الهضمي.`),
+I(`Urine that is pinkish or reddish in color.`,`البول يبقى لونه وردي أو أحمر.`,`الطفل يتبول وتلاقي اللون مايل للأحمر، ده نزيف في المسالك البولية.`),
+I(`Hemophilia A symptoms can be mild, moderate, severe.`,`الأعراض ممكن تكون خفيفة أو متوسطة أو شديدة.`,`طفل بيتعرض لنزيف نادر، وطفل تاني بينزف تلقائي كل أسبوع.`),
+I(`The severity of hemophilia symptoms is determined by the amount of clotting factor in the blood.`,
+`شدة الأعراض بتتحدد بكمية عامل التجلط الموجودة في الدم.`,
+`كل ما كمية Factor VIII أقل، النزيف يبقى أشد.`),
+H('Severity of Hemophilia A:','شدة الهيموفيليا A'),
+I(`The severity of symptoms can vary.`,`شدة الأعراض بتختلف من مريض للتاني.`,`أخوين الاتنين مصابين، واحد حالته خفيفة والتاني شديدة.`),
+I(`Bleeding is the main symptom of the disease and sometimes, occurs if the infant is circumcised.`,
+`النزيف هو العرض الأساسي، وساعات بيظهر لما الرضيع يتطهر.`,
+`بعد الطهارة، الدم مش بيقف ومحتاج تدخل طبي.`),
+I(`Additional bleeding problems are seen when the infant starts crawling and walking.`,
+`مشاكل النزيف بتزيد لما الرضيع يبدأ يحبي ويمشي.`,
+`الطفل لما يبدأ يحبي ويقع كتير، تظهر كدمات ونزيف أكتر.`),
+I(`Mild cases may go unnoticed until later on life when they occur in response to surgery or trauma.`,
+`الحالات الخفيفة ممكن متتكشفش غير بعدين في الحياة، لما يحصل جراحة أو إصابة.`,
+`شاب عنده حالة خفيفة ما عرفش إنه مريض إلا لما عمل عملية لوز ونزف أكتر من الطبيعي.`),
+I(`Internal bleeding may happen anywhere, and bleeding into joints is common.`,
+`النزيف الداخلي ممكن يحصل في أي مكان، والنزيف جوه المفاصل شائع.`,
+`ركبة تتورم وتسخن بسبب دم متجمع جواها.`),
+
+H('Treatment:','العلاج'),
+I(`There is no cure from hemophilia.`,`مفيش علاج نهائي للهيموفيليا.`,`زي السكر، بنتحكم فيه بس مبنشفيش منه.`),
+I(`The child's treatment may include one or more of the following:`,
+`علاج الطفل ممكن يشمل واحد أو أكتر من الحاجات اللي جاية.`,`زي خطة علاج فيها خطوات مختلفة، كل طفل بياخد اللي يناسبه.`),
+H('First aid:','الإسعاف الأولي'),
+I(`The first treatment for any bleeding episode is called RICE.`,
+`أول علاج لأي نزيف اسمه RICE.`,`احفظ الكلمة: R I C E، الحروف دي هي الخطوات.`),
+I(`Parents and anyone else who cares for the child must know how to do all of these if the child starts bleeding.`,
+`الأهل وأي شخص بيهتم بالطفل لازم يعرفوا يعملوا كل الخطوات دي لو بدأ ينزف.`,
+`المدرسة والجدة والبيبي سيتر كلهم لازم يتعلموا RICE.`),
+I(`If these measures do not stop the bleeding, other treatments will be needed.`,
+`لو الخطوات دي ما وقفتش النزيف، هنحتاج علاجات تانية.`,
+`لو RICE مش نافع، الطفل يروح المستشفى ياخد عامل التجلط.`),
+I(`Prompt use of RICE may reduce the amount of bleeding and decrease the pain that goes with it.`,
+`استخدام RICE بسرعة بيقلل النزيف وبيخفف الألم.`,
+`كل ما تبدأ بدري، النزيف بيقل والألم بيهدى.`),
+I(`R = Rest: Have the child sit or lie quietly until the bleeding episode ends.`,
+`R يعني راحة: خلّي الطفل يقعد أو يتمدد بهدوء لحد ما النزيف يخلص.`,
+`الطفل بينزف من ركبته، منخليهوش يجري، نقعّده على الكنبة.`,true),
+I(`I = Ice: Apply an icepack to the bleeding area.`,
+`I يعني تلج: حط كيس تلج على مكان النزيف.`,`كيس تلج على الركبة اللي بتنزف.`,true),
+I(`Do not apply ice directly to the skin. A package of frozen peas or other small vegetables in a thin towel can be used instead of an ice pack.`,
+`متحطش التلج على الجلد مباشرة. ممكن تستخدم كيس بسلة أو خضار صغير متجمد ملفوف في فوطة رفيعة بدل كيس التلج.`,
+`لو مفيش كيس تلج في البيت، كيس البسلة المتجمد في فوطة رفيعة يفي بالغرض.`,true),
+I(`C = Compression: Apply pressure to the bleeding site.`,
+`C يعني ضغط: اضغط على مكان النزيف.`,`تضغط بإيدك على الجرح بقطنة أو شاش.`,true),
+I(`A bleeding joint can be wrapped with an elastic compression bandage such as an ice bandage.`,
+`المفصل اللي بينزف ممكن يتلف برباط ضاغط مرن زي ice bandage.`,`الركبة اللي بتنزف تتلف برباط مرن عشان يضغط عليها.`,true),
+I(`E = Elevate: Position the child so the bleeding area of his body is raised.`,
+`E يعني ارفع: اعمل وضع للطفل بحيث الجزء اللي بينزف يبقى مرتفع.`,`لو إيده بتنزف، ترفعها فوق.`,true),
+I(`Raise the area above the level of his heart if possible.`,
+`لو ينفع، ارفع المكان فوق مستوى القلب.`,`ترفع إيده فوق مستوى صدره.`,true),
+I(`IV access: the child may need a central venous line (CVL) device. This is needed if an intravenous (IV) catheter (plastic tube) or needle cannot be easily placed in a hand vein, arm, or foot.`,
+`الوصول الوريدي: الطفل ممكن يحتاج خط وريدي مركزي (CVL) لو صعب نحط كانيولا أو إبرة في وريد في اليد أو الدراع أو الرجل.`,
+`طفل أوردته صغيرة ومش بتتشاف، فنركّب له CVL بدل ما نفضل نوخزه كل مرة.`),
+I(`This may also be done if he needs frequent IV infusions of blood products such as clotting factor.`,
+`ده بيتعمل كمان لو الطفل محتاج يتحقن بمشتقات الدم زي عامل التجلط كتير.`,`طفل بياخد Factor كذا مرة في الأسبوع فالخط الدائم أريح.`),
+I(`These IV access devices are surgically placed into a large vein, usually in the upper chest.`,
+`الأجهزة دي بتتركّب بعملية جراحية في وريد كبير، غالباً في أعلى الصدر.`,`الخط بيدخل في وريد كبير جنب الترقوة وبيوصل للقلب.`),
+I(`The child may have a CVL, which is partially under his skin. He may have an implanted port, which is completely under his skin.`,
+`الطفل ممكن يكون عنده CVL جزء منه تحت الجلد، أو implanted port كله تحت الجلد.`,
+`الـ CVL فيه جزء ظاهر بره الجلد، والـ port مختفي تحت الجلد ومش باين.`),
+H('Medicines:','الأدوية'),
+I(`Antifibrinolytic proteins: These are also known as local blood clotting agents. They help protect clots and hold them in place. They may be used to stop bleeding in the mouth, nose, or abdomen.`,
+`Antifibrinolytic: بتتسمى كمان عوامل تجلط موضعية. بتحمي الجلطة وتثبتها في مكانها، وممكن تتستخدم لوقف نزيف الفم أو الأنف أو البطن.`,
+`زي لاصق بيثبّت الجلطة عشان ما تتفككش وتنزف تاني.`),
+I(`Desmopressin: It works by increasing the amount of clotting factor VIII in child's blood.`,
+`Desmopressin: بيزوّد كمية Factor VIII في دم الطفل.`,`زي مخزن بيطلّع كمية احتياطي من Factor VIII.`),
+H('Rehabilitation:','التأهيل'),
+I(`Physical activities & sports will help build strong muscles to protect the child's joints.`,
+`الأنشطة البدنية والرياضة بتبني عضلات قوية تحمي المفاصل.`,`السباحة مثلاً بتقوّي عضلات الطفل من غير ما تخبط مفاصله.`),
+I(`Immunization with hepatitis B vaccine is necessary because of the increased risk of exposure to hepatitis due to frequent blood infusions.`,
+`لازم يتطعّم بتطعيم الكبد الوبائي B، لأن خطر التعرض للفيروس بيزيد مع نقل مشتقات الدم كتير.`,
+`كل مرة بياخد دم أو Factor فيه احتمال صغير للعدوى، فالتطعيم بيحميه.`),
+I(`Preventive therapy: the child may be started on prophylaxis therapy as early as to years of age, or after one or more joint bleeds.`,
+`العلاج الوقائي: الطفل ممكن يبدأ علاج وقائي من سن صغيرة (المحاضرة كاتبة "to years" يعني سنتين أو تلاتة غالباً)، أو بعد نزيف واحد أو أكتر في المفاصل.`,
+`حقن Factor بشكل منتظم قبل ما يحصل نزيف، زي طعم يمنع المشكلة قبل ما تحصل.`),
+H('Surgery:','الجراحة'),
+I(`Surgery may be done to repair any damage caused by bleeding into joints.`,
+`ممكن يتعمل جراحة لإصلاح أي تلف سببه النزيف جوه المفاصل.`,`مفصل الركبة اتلف من كتر النزيف، فبيحتاج عملية ترميم.`),
+
+H('Nursing Management:','التمريض'),
+I(`Nursing management include:`,`إدارة التمريض بتشمل:`,`الأجزاء اللي جاية هي دور الممرضة خطوة بخطوة.`),
+H('Nursing Assessment','التقييم التمريضي'),
+I(`Assessment in a child with hemophilia include the following:`,
+`التقييم عند الطفل المصاب بالهيموفيليا بيشمل الآتي:`,`زي استمارة فحص فيها بنود لازم تتسأل عنها.`),
+I(`History. Assess the history of hemorrhage disproportionate to trauma, history of spontaneous hemorrhage, bleeding disorders in the family, and concomitant illness (especially those associated with acquired hemophilia, such as chronic inflammatory disorders, autoimmune diseases, hematologic malignancies, and allergic drug reactions).`,
+`التاريخ المرضي: اسأل عن نزيف أكبر من حجم الإصابة، نزيف تلقائي، أمراض نزيف في العيلة، وأمراض مصاحبة (خصوصاً اللي بتحصل مع الهيموفيليا المكتسبة زي الالتهابات المزمنة وأمراض المناعة الذاتية وأورام الدم وحساسية الأدوية).`,
+`الأم تقولك: "ابني ضرب خبطة صغيرة وجاله ورم كبير"، وده نزيف أكبر من الإصابة.`),
+I(`Physical examination. Assess for joint swelling and ability to move affected limb;`,
+`الفحص الجسدي: شوف ورم المفاصل وقدرة الطفل يحرك الطرف المصاب.`,`شوف الركبة متورمة؟ وهل الطفل بيعرف يثنيها؟`),
+I(`Assess for limited ROM, contractures, and bony changes in the joints when bleeding has stopped.`,
+`وبعد ما النزيف يقف، قيّم محدودية حركة المفصل، التقلصات، والتغيرات العظمية.`,`بعد شهور من نزيف الركبة، الطفل مش قادر يفرد رجله كويس.`),
+H('Nursing diagnosis:','التشخيصات التمريضية'),
+I(`Risk for injury.`,`خطر الإصابة.`,`الطفل ممكن يقع ويتعور بسهولة.`),
+I(`Pain.`,`ألم.`,`ألم مفاصل الطفل بسبب النزيف جواها.`),
+I(`Activity family processes.`,`نشاط/عمليات الأسرة (كده مكتوبة في المحاضرة).`,`الأسرة ممكن تتأثر عمليات حياتها اليومية بسبب مرض الطفل.`),
+I(`Altered family processes.`,`تغيّر في عمليات الأسرة.`,`الأم تسيب الشغل عشان تفضل جنب الطفل.`),
+I(`Knowledge deficit.`,`نقص معرفة.`,`الأهل مش عارفين إزاي يديوا Factor أو يوقفوا نزيف.`),
+I(`Self-esteem disturbance.`,`اضطراب تقدير الذات.`,`الطفل بيتكسف يلعب كورة لأنه خايف ينزف.`),
+
+H('Planning and implementation:','التخطيط والتنفيذ'),
+I(`1- Assess for acute/or chronic bleeding: skin, joints, and muscles are assessment priorities. Check vision, hearing, and neurologic development. Also check for hematuria and bleeding from the mouth, lips, gums, and rectum.`,
+`1- قيّم النزيف الحاد أو المزمن: الجلد والمفاصل والعضلات أولوية. افحص النظر والسمع والنمو العصبي، وشوف كمان دم في البول ونزيف من الفم والشفايف واللثة والمستقيم.`,
+`تفحص جلد الطفل وركبه الأول، وتسأل: البول لونه عادي؟ ولثته بتنزف؟`),
+I(`2- Prevention is a primary goal. Assess home safety (consider child's development level to ask specific safety questions).`,
+`2- الوقاية هي الهدف الأساسي. قيّم أمان البيت وأسئلتك تكون على حسب مرحلة نمو الطفل.`,
+`تسأل: في أركان حادة في البيت؟ الأرضية بتزلّق؟`),
+I(`3- Major bleeding requires hospitalizations with nursing management. Monitor for bleeding and its consequence; prevent further injuries (pad the bed rails, provide knee pads, move carefully) and provide joint care (exercise).`,
+`3- النزيف الكبير بيحتاج دخول مستشفى. راقب النزيف ونتايجه، وامنع إصابات تانية (بطّن حواف السرير، وفّر واقي ركب، وتحرك بحذر)، واهتم بالمفاصل بالتمارين.`,
+`تحط وسايد على حواف السرير، وتحرك الطفل بلطف.`),
+I(`4- Control bleeding by applying pressure and cold to the injury site and elevating and immobilizing the injured area.`,
+`4- تحكم في النزيف بالضغط والبرودة على مكان الإصابة، وارفع الجزء المصاب وثبّته.`,`نفس فكرة RICE: ضغط وتلج ورفع وتثبيت.`),
+I(`5- Observe for swelling and tenderness in the joints and prevent contractures.`,
+`5- لاحظ ورم وألم المفاصل وامنع التقلصات.`,`تحرّك مفصل الطفل بلطف عشان ما يتيبسش.`),
+I(`6- Monitor for signs of hypovolemia.`,`6- راقب علامات نقص حجم الدم.`,`نبض سريع وضغط واطي وجلد بارد بعد نزيف كبير.`),
+I(`7- Administer medications as prescribed, which may include:`,
+`7- اعطي الأدوية زي ما الدكتور كاتب، وممكن تشمل:`,`مش بنديها من دماغنا، بنديها بأمر الدكتور.`),
+I(`Plasma products.`,`منتجات البلازما.`,`مشتقات من الدم فيها عوامل تجلط.`,true),
+I(`Fresh frozen plasma.`,`بلازما طازجة مجمدة.`,`بلازما متجمدة وبتتدفى قبل الاستخدام.`,true),
+I(`Factor VIII cryoprecipitate.`,`Factor VIII على شكل cryoprecipitate.`,`مشتق من البلازما غني بـ Factor VIII.`,true),
+I(`Factor VIII concentrates.`,`Factor VIII مركّز.`,`حقنة فيها Factor VIII مركّز.`,true),
+I(`Factor IX.`,`Factor IX.`,`بيتديه لمرضى النوع B.`,true),
+I(`Corticosteroids to reduce inflammation in affected joints.`,`كورتيزون لتقليل التهاب المفاصل المصابة.`,`مفصل ملتهب ومتورم بعد النزيف، الكورتيزون يهدّي الالتهاب.`,true),
+I(`Acetaminophen with or without codeine for pain management.`,`باراسيتامول مع كوديين أو من غيره لتسكين الألم.`,`الطفل بيتألم من مفصله فنديله باراسيتامول.`,true),
+I(`8- Avoid analgesics that promote bleeding such as aspirin and aspirincontaining compounds.`,
+`8- امنع المسكنات اللي بتزوّد النزيف زي الأسبرين وأي دوا فيه أسبرين.`,`الطفل عنده صداع، متديهوش أسبرين، خلي باراسيتامول.`),
+I(`9- Monitor for side effects of therapy such as hepatitis or immunodeficiency.`,
+`9- راقب الآثار الجانبية للعلاج زي التهاب الكبد أو ضعف المناعة.`,`طفل بياخد مشتقات دم كتير، نراقب اصفرار العين وضعف مقاومته للعدوى.`),
+I(`10-Help prevent crippling effects of joint degeneration by implementing a physical therapy program, including passive range-of-motion exercises or orthopedic measures such as casts, traction, and joint aspiration.`,
+`10- ساعد في منع تدهور المفاصل بعلاج طبيعي، فيه تمارين حركة سلبية، أو إجراءات عظام زي الجبس والشد وسحب السائل من المفصل.`,
+`الممرضة أو الأخصائي بيحرك رجل الطفل بالراحة من غير ما هو يتعب.`),
+I(`11-Present information about joint replacement surgery in the event of total disability.`,
+`11- اشرح معلومات عن جراحة تغيير المفصل لو حصل عجز كامل.`,`مفصل ركبة باظ تماماً، فنشرح إن في عملية بتركّب بدله مفصل صناعي.`),
+I(`12- Foster child's self-esteem by encouraging him or her to express concerns and feelings and by promoting a positive self-image.`,
+`12- قوّي ثقة الطفل بنفسه وشجعه يعبّر عن مخاوفه ومشاعره وكوّن صورة إيجابية عن نفسه.`,`نسأله: حاسس بإيه؟ ونقوله إنه قوي وشاطر.`),
+I(`13-Encourage family members to verbalize, especially about any guilt that they may have due to the genetic nature of the disorder and assist their coping efforts by providing information of the disease and its management.`,
+`13- شجّع الأسرة تتكلم، خصوصاً عن الإحساس بالذنب بسبب طبيعة المرض الوراثية، وساعدهم يتأقلموا بمعلومات عن المرض وعلاجه.`,
+`الأم تقول إنها حاسة بالذنب، ونطمنها ونشرحلها إن مش ذنبها.`),
+I(`14-Refer the child and family to support groups such as the National hemophilia foundation.`,
+`14- وجّه الطفل والأسرة لمجموعات دعم زي National hemophilia foundation.`,`مجموعة بتجمع أهالي أطفال عندهم نفس المرض يتبادلوا الخبرة.`),
+I(`15- Initiate child and family teaching:`,`15- ابدأ تعليم الطفل والأسرة:`,`التعليم جزء أساسي لأن البيت هو مكان أغلب النزيف.`),
+I(`Explain how to care for and administer factor, as well as how to store and reconstitute it.`,
+`اشرح إزاي يتعاملوا مع Factor ويديوه، وإزاي يخزنوه ويحضّروه.`,`الأم تتعلم تحضّر الـ Factor وتحطه في التلاجة.`,true),
+I(`Inform the child and family those superficial injuries are treated with ice and pressure.`,
+`عرّفهم إن الإصابات السطحية بتتعالج بالتلج والضغط.`,`خدش بسيط، نحط تلج ونضغط.`,true),
+I(`Identify signs of hemarthrosis and teach present how to immobilize the joint, pack it in ice, and administer factor.`,
+`حدد علامات النزيف جوه المفصل (hemarthrosis) وعلّمهم يثبتوا المفصل ويحطوا عليه تلج ويدّوا Factor.`,`ركبة تورمت وسخنت، نثبتها ونحط تلج ونديه Factor.`,true),
+I(`Assists the child and parent to recognize signs of major bleeding (central nervous system manifestations: headache, blurred vision, vomiting, lethargy, confusion, seizure).`,
+`ساعد الطفل والأهل يعرفوا علامات النزيف الكبير (أعراض الجهاز العصبي: صداع، تشوش رؤية، قيء، خمول، ارتباك، تشنج).`,
+`طفل خبط راسه وبعدها اشتكى صداع وتقيّأ، ده خطر ويحتاج مستشفى فوراً.`,true),
+I(`Discuss injury prevention, including the need for judicious limit setting that allows the child as normal a life as possible.`,
+`ناقش الوقاية من الإصابات، مع وضع حدود معقولة تسمح للطفل بحياة طبيعية قد الإمكان.`,`نمنعه من رياضة عنيفة زي الكاراتيه، لكن نسيبه يسبح ويلعب.`,true),
+I(`Recommend using a soft toothbrush and point out the need for regular dental check-up.`,
+`انصح بفرشة أسنان ناعمة وبالكشف الدوري عند طبيب الأسنان.`,`فرشة ناعمة بدل الخشنة عشان اللثة ما تنزفش.`,true),
+I(`Explain the possible side-effects of therapy.`,`اشرح الآثار الجانبية المحتملة للعلاج.`,`نقولهم إن الـ Factor ممكن يسبب حساسية، لازم يبلّغوا لو ظهر طفح.`,true),
+I(`Demonstrate passive range-of-motion exercises.`,`وضّح عملياً تمارين الحركة السلبية.`,`تمسك رجل الطفل وتثنيها وتفردها بالراحة وتخلي الأم تعيد.`,true),
+I(`Emphasize a voidance of aspirin and aspirin- containing compounds.`,`أكّد على تجنب الأسبرين وأي دوا فيه أسبرين.`,`تقولهم: لو الطفل تعبان، اسألوا الدكتور الأول قبل أي مسكن.`,true),
+I(`Provide diet information because weight increase can impose further stress on joints.`,
+`اديهم معلومات عن الأكل، لأن زيادة الوزن بتحمّل المفاصل ضغط زيادة.`,`طفل وزنه زايد، ركبه بتتحمل ضغط أكتر وتنزف أسهل.`,true),
+H('Evaluation:','التقييم'),
+I(`The child is free from pain and does not exhibit joint deformities.`,`الطفل من غير ألم ومفيش عنده تشوهات في المفاصل.`,`الطفل بيمشي طبيعي ومفاصله شكلها عادي.`),
+I(`The child demonstrates an age-appropriate level of independence.`,`الطفل مستقل بالمستوى المناسب لسنه.`,`طفل 8 سنين بيلبس لوحده ويعمل حاجات بسيطة.`),
+I(`Parents verbalize knowledge of disease process and treatment.`,`الأهل يشرحوا بكلامهم المرض والعلاج.`,`الأب يشرح: "ده مرض نقص عامل 8 وبنديه Factor."`),
+I(`Parent felt free to verbalize any guilt feelings that they may have regarding the genetic aspects of the diseases.`,
+`الأهل يحسوا بحرية يتكلموا عن أي إحساس بالذنب بخصوص الجانب الوراثي.`,`الأم تقول إنها حاسة بالذنب وتتكلم من غير خوف.`),
+
+T('5- Idiopathic thrombocytopenic (Purpura)','نقص الصفائح مجهول السبب (ITP)','itp'),
+H('Definition:','التعريف'),
+I(`Thrombotic thrombocytopenic purpura (TTP) is a life-threatening multi-systems disorder and is the condition of having a low platelet count of unknown cause`,
+`TTP مرض خطير بيصيب أجهزة كتير، وفيه نقص في الصفائح الدموية من غير سبب معروف. (ملحوظة: المحاضرة كاتبة TTP هنا في تعريف ITP، احفظها زي ما هي).`,
+`الصفائح هي اللي بتقفل الجروح، لما تقل بتحصل كدمات ونزيف من غير سبب واضح.`),
+I(`Or it is a bleeding condition in which blood doesn't clot as it should.`,
+`أو هو حالة نزيف فيها الدم مش بيتجلط زي ما المفروض.`,`جرح بسيط بيفضل ينزف لأن الصفائح مش كفاية.`),
+H('Figure (4) purpura','شكل (4): البوربورا'),
+I(`Figure (4) purpura`,`الصورة بتوضح البقع الحمرا والبنفسجي اللي بتظهر على الجلد.`,`شكل بقع حمرا صغيرة منتشرة على الدراع أو الرجل.`),
+H('Pathophysiology:','الفسيولوجيا المرضية'),
+I(`ITP is primarily a disease of increased peripheral platelet destruction, with most patients having antibodies to specific platelet membrane glycoproteins.`,
+`الـ ITP أساساً مرض فيه زيادة في تدمير الصفائح، وأغلب المرضى عندهم أجسام مضادة ضد بروتينات معينة على سطح الصفائح.`,
+`المناعة بتهاجم الصفائح بالغلط، فالصفائح تتدمر أسرع ما بتتكون.`),
+I(`It may be acute or chronic`,`ممكن يكون حاد أو مزمن.`,`طفل ممكن يخف بعد أسابيع، وتاني يفضل سنين.`),
+I(`Race: No significant racial difference exists.`,`العرق: مفيش فرق ملحوظ بين الأعراق.`,`بيصيب كل الأعراق بنفس الاحتمال تقريباً.`),
+I(`Sex: more common in women than in men, with a female-to-male ratio of 3:2.`,
+`الجنس: أشهر عند الستات من الرجال، بنسبة 3 ستات لكل 2 رجال.`,`لو عندك 5 مرضى، تقريباً 3 منهم ستات و2 رجال.`),
+I(`Age: most common in adults, although it can occur in neonates to persons as old as 90 years.`,
+`السن: أشهر عند الكبار، لكن ممكن يحصل من المواليد لحد كبار سن لحد 90 سنة.`,`ممكن يصيب رضيع أو راجل عنده 90 سنة.`),
+I(`The peak occurs in the fourth decade of life, with a median age at diagnosis of 35 years.`,
+`القمة بتكون في العقد الرابع من العمر، ومتوسط السن وقت التشخيص 35 سنة.`,`أكتر تشخيصات بتكون بين 30 و 40 سنة، وأوسطها 35.`),
+H('Causes:','الأسباب'),
+I(`Sometimes the cause of immune thrombocytopenic purpura is not known.`,`أحياناً سبب المرض بيكون مش معروف.`,`الطفل مفيش عنده أي سبب واضح، وفجأة صفائحه تقل.`),
+I(`Medications (including over-the-counter medications) can cause an allergy that cross-reacts with platelets.`,
+`الأدوية (حتى اللي من غير روشتة) ممكن تسبب حساسية بتتفاعل مع الصفائح.`,`مسكن اتاخد من غير روشتة والصفائح بعدها قلّت.`),
+I(`Infections, typically viral infections, including the viruses that cause chicken pox, hepatitis C, and AIDS, can prompt antibodies that cross-react with platelets.`,
+`العدوى (غالباً فيروسية) زي الجدري المائي والكبد الوبائي C والإيدز، ممكن تكوّن أجسام مضادة بتتفاعل مع الصفائح.`,`طفل خف من الجدري المائي وبعد أسبوعين ظهرت عنده كدمات.`),
+I(`Immune disorders, such as rheumatoid arthritis and lupus`,`أمراض المناعة زي الروماتويد والذئبة.`,`مريضة ذئبة، مناعتها بتهاجم صفائحها كمان.`),
+I(`Low-grade lymphomas and leukemias may produce abnormal antibodies against platelet proteins.`,
+`الأورام الليمفاوية والليوكيميا منخفضة الدرجة ممكن تكوّن أجسام مضادة غير طبيعية ضد بروتينات الصفائح.`,`مريض أورام دم، جسمه بيكوّن أجسام مضادة بتضر صفائحه.`),
+H('Symptoms:','الأعراض'),
+I(`Purpura - the purple color of the skin after blood has "leaked" under it. A bruise is blood under the skin. Children with ITP may have large bruises from no known trauma.`,
+`Purpura: لون بنفسجي في الجلد بعد ما الدم يتسرّب تحته. الكدمة هي دم تحت الجلد، والأطفال المصابين ممكن يطلع عندهم كدمات كبيرة من غير إصابة معروفة.`,`تصحى الصبح تلاقي كدمة كبيرة على رجل طفلك ومحدش خبطه.`),
+I(`Bruises can appear at the joints of elbows and knees just from movement.`,
+`الكدمات ممكن تظهر على مفاصل الكوع والركبة من مجرد الحركة.`,`الطفل بيلعب ويتحرك عادي، وتلاقي كدمة على كوعه.`),
+I(`Petechia - tiny red dots under the skin that are a result of very small bleeds.`,
+`Petechia: نقط حمرا صغيرة تحت الجلد من نزيف صغير جداً.`,`نقط صغيرة زي رأس الدبوس حمرا على الرجل.`),
+I(`Nosebleeds`,`رعاف.`,`مناخير الطفل بتنزف من غير سبب.`),
+I(`Bleeding in the mouth and/or in and around the gums`,`نزيف في الفم أو حوالين اللثة.`,`دم على الفرشة وقت تنضيف الأسنان.`),
+I(`Blood in the vomit, urine, or stool`,`دم في القيء أو البول أو البراز.`,`بول لونه أحمر أو براز أسود.`),
+I(`Bleeding in the head - this is the most dangerous symptom of ITP. Any head trauma that occurs when there are not enough platelets to stop the bleeding can be life threatening.`,
+`النزيف في الراس هو أخطر عرض في ITP. أي خبطة في الراس لما الصفائح مش كفاية ممكن تهدد الحياة.`,`طفل وقع على راسه وعنده صفائح قليلة، لازم يروح الطوارئ فوراً.`),
+H('Diagnosis:','التشخيص'),
+I(`In addition to a complete medical history and physical exam, you may have these tests:`,
+`بالإضافة للتاريخ المرضي الكامل والفحص، ممكن تتعمل التحاليل دي:`,`الدكتور بيسأل ويفحص، وبعدين يطلب تحاليل.`),
+I(`Complete blood count (CBC). A measurement of size, number, and maturity of different blood cells in a specific volume of blood (to measure platelets.`,
+`صورة دم كاملة CBC: قياس حجم وعدد ونضج خلايا الدم في كمية معينة من الدم (عشان نعرف عدد الصفائح).`,`تحليل CBC بيقولك الصفائح عندك كام.`),
+I(`Additional blood and urine tests. These tests are done to measure bleeding time and detect possible infections, including a special blood test called an antiplatelet antibody test.`,
+`تحاليل دم وبول إضافية لقياس زمن النزيف واكتشاف عدوى محتملة، فيها تحليل خاص اسمه antiplatelet antibody test.`,`تحليل بيدور على الأجسام المضادة اللي بتهاجم الصفائح.`),
+I(`Careful review of medications`,`مراجعة دقيقة للأدوية.`,`نسأل الأم: الطفل أخد أدوية جديدة قبل ما الأعراض تبدأ؟`),
+H('History:','التاريخ المرضي'),
+I(`Patients with TTP present with nonspecific complaints.`,`مرضى TTP بيجوا بشكاوى مش محددة.`,`المريض يقول "تعبان" من غير تفاصيل واضحة.`),
+I(`Prodrome resembling a viral, flu-like illness.`,`أعراض مبدئية شبه الفيروسات والإنفلونزا.`,`دور برد خفيف قبل ما تبدأ الأعراض الأساسية.`),
+I(`Fever (60%)`,`حمى (في 60% من المرضى).`,`6 من كل 10 مرضى بيكون عندهم حرارة.`),
+I(`Fatigue/generalized malaise`,`إرهاق ووعكة عامة.`,`الطفل مرهق ومش عاوز يلعب.`),
+I(`Arthralgias`,`آلام مفاصل.`,`الطفل يشتكي من وجع في مفاصله.`),
+I(`Hematologic changes`,`تغيرات في الدم.`,`تغيرات في صورة الدم، وهي اللي جاية.`),
+I(`Thrombocytopenia, with petechial hemorrhages in the lower extremities and a lack of bleeding`,
+`نقص صفائح، مع نزيف نقطي في الأطراف السفلية، ومن غير نزيف كبير.`,`نقط حمرا على الرجلين، لكن مفيش نزيف شديد.`,true),
+I(`Anemia - Hemoglobin levels less than 10 g/dL`,`أنيميا: الهيموجلوبين أقل من 10 جم/ديسيلتر.`,`تحليل الهيموجلوبين طلع 8، يعني فيه أنيميا.`,true),
+I(`Neurologic changes; Altered mental status.`,`تغيرات عصبية: تغيّر في الحالة العقلية.`,`المريض مشوش وبيتلخبط في الكلام.`),
+I(`Cardiac changes: Heart failure, Arrhythmias, Abdominal pain`,`تغيرات قلبية: فشل قلب، اضطراب نظم، ألم بطن.`,`مريض نبضه مش منتظم وبطنه بتوجعه.`),
+H('Physical examination:','الفحص الجسدي'),
+I(`Physical examination findings may be normal.`,`نتايج الفحص ممكن تكون طبيعية.`,`الدكتور يفحص المريض ومفيش حاجة غريبة باينة.`),
+I(`Typical signs include the following:`,`العلامات المعتادة تشمل:`,`دي العلامات اللي بندور عليها.`),
+I(`Fever`,`حمى.`,`درجة حرارة الطفل عالية.`,true),
+I(`Purpura: Nonpalpable small purpuric spots or petechiae occur with thrombocytopenia (ie, platelet count <50 x 109/L).`,
+`Purpura: بقع بنفسجية صغيرة مش بتتحس باللمس أو petechiae مع نقص الصفائح (يعني عدد الصفائح أقل من 50 × 10⁹/لتر).`,`بقع حمرا على الجلد لو لمستها مش ناتئة.`,true),
+I(`Jaundice (ie, hemolysis)`,`اصفرار (يعني تكسير كرات الدم).`,`عيون الطفل لونها أصفر.`,true),
+I(`Severe hypertension (ie, renal failure)`,`ضغط عالي شديد (يعني فشل كلوي).`,`مريض ضغطه عالي جداً بسبب مشكلة في الكلى.`,true),
+I(`Neurologic deficits (eg, altered mental status, seizure)`,`قصور عصبي (زي تغير الحالة العقلية والتشنج).`,`مريض بيتشنج فجأة.`,true),
+I(`Splenomegaly`,`تضخم الطحال.`,`الدكتور يحس طحال الطفل كبير.`,true),
+I(`Pinpoint red spots on the skin`,`نقط حمرا صغيرة جداً على الجلد.`,`نقط زي رأس الدبوس على الجلد.`,true),
+I(`Bruising or purplish areas on the skin or mucous membranes (such as mouth) due to bleeding under the skin.`,
+`كدمات أو مناطق بنفسجية على الجلد أو الأغشية المخاطية (زي الفم) بسبب نزيف تحت الجلد.`,`كدمة بنفسجية جوه الخد.`,true),
+I(`Nosebleeds or bleeding from the gums (for example, when dental work is done).`,
+`رعاف أو نزيف من اللثة (مثلاً أثناء شغل الأسنان).`,`بعد كشف الأسنان اللثة بتنزف كتير.`,true),
+H('Treatment:','العلاج'),
+I(`Is based on how much and how often children's bleeds and platelet count.`,
+`العلاج بيعتمد على كمية النزيف وتكراره وعدد الصفائح.`,`طفل صفائحه 80 ومفيش نزيف، غير طفل صفائحه 10 وبينزف.`),
+I(`Steroids, immunoglobulins, or splenectomy`,`كورتيزون أو immunoglobulins أو استئصال الطحال.`,`الكورتيزون يهدّي المناعة، والـ immunoglobulins تحمي الصفائح، واستئصال الطحال لو الحالة صعبة.`),
+I(`Platelet Transfusions`,`نقل صفائح.`,`مريض بينزف بشدة، نديله صفائح من متبرع.`),
+I(`Treating Infections`,`علاج العدوى.`,`لو الحاجة اللي سببت المرض عدوى، نعالجها.`),
+
+H('Nursing Management:','التمريض'),
+I(`Nursing care for a child with idiopathic thrombocytopenia purpura include:`,
+`رعاية التمريض للطفل المصاب بـ ITP بتشمل:`,`دي مهام الممرضة مع الطفل.`),
+H('Nursing Assessment','التقييم التمريضي'),
+I(`Assessment in a child with ITP include the following:`,`التقييم عند الطفل المصاب بـ ITP بيشمل الآتي:`,`بنجمع بيانات عن الطفل قبل ما نخطط.`),
+I(`History. Medications can be a common etiology for inducing thrombocytopenia, and child should have their medications carefully reviewed; one study used three distinct methods to document drugs that may be associated with drug-induced immune thrombocytopenia (DITP).`,
+`التاريخ المرضي: الأدوية سبب شائع لنقص الصفائح، فلازم نراجعها بعناية. وفي دراسة استخدمت 3 طرق مختلفة لتوثيق الأدوية المرتبطة بنقص الصفائح المناعي المسبب بالدواء (DITP).`,
+`نسأل الأهل عن كل دوا الطفل أخده، حتى لو دوا بسيط من الصيدلية.`),
+I(`Physical exam. Address risk factors for increased bleeding, such as GI disease, CNS disease, urologic disease, or active lifestyle, as these may determine the aggressiveness of management.`,
+`الفحص الجسدي: حدد عوامل خطر زيادة النزيف زي أمراض الجهاز الهضمي أو العصبي أو البولي أو نمط حياة نشط، لأنها بتحدد مدى شدة العلاج.`,
+`طفل نشيط بيلعب كورة يومياً، خطر النزيف عنده أعلى فالعلاج هيكون أشد.`),
+H('Nursing Diagnoses','التشخيصات التمريضية'),
+I(`Based on the assessment data, the major nursing diagnoses for idiopathic thrombocytopenic purpura are:`,
+`بناءً على بيانات التقييم، التشخيصات التمريضية الأساسية لـ ITP هي:`,`من اللي لقيناه في التقييم بنحدد المشاكل.`),
+I(`Risk for bleeding related to decreased platelet count.`,`خطر النزيف بسبب نقص الصفائح.`,`الصفائح قليلة فالنزيف سهل يحصل.`),
+I(`Risk for injury related to abnormal blood profile.`,`خطر الإصابة بسبب صورة دم غير طبيعية.`,`خبطة بسيطة ممكن تعمل كدمة كبيرة.`),
+I(`Risk for ineffective protection related to altered kinesthetic perception.`,`خطر ضعف الحماية بسبب تغيّر الإحساس بالحركة والوضع.`,`الطفل مش حاسس بحدود جسمه فبيخبط في الحاجات.`),
+I(`Risk for infection related to suppression of the immune system by steroids.`,`خطر العدوى بسبب كبت المناعة من الكورتيزون.`,`طفل بياخد كورتيزون، مناعته أضعف فيلتقط العدوى بسهولة.`),
+H('Planning and implementation:','التخطيط والتنفيذ'),
+I(`The major nursing care planning goals for idiopathic thrombocytopenic purpura are:`,
+`الأهداف الأساسية لتخطيط الرعاية التمريضية في ITP هي:`,`دي الأهداف اللي بنوصلها.`),
+I(`Take measures to prevent bleeding and recognize signs of bleeding that need to be reported immediately to a health care professional.`,
+`اتخذ إجراءات لمنع النزيف واتعرف على علامات النزيف اللي لازم تتبلغ فوراً للفريق الطبي.`,`نمنع الإصابة، ولو الطفل نزف نبلغ الدكتور فوراً.`),
+I(`Keep stable hematocrit and hemoglobin levels and desired ranges for coagulation profiles by keep normal blood pressure.`,
+`حافظ على ثبات الهيماتوكريت والهيموجلوبين ونتايج التجلط في المدى المطلوب، بالحفاظ على ضغط دم طبيعي.`,`نتابع التحاليل ونحافظ إن الضغط ميعلاش.`),
+I(`Keep the child remains free of injuries.`,`خلّي الطفل خالي من الإصابات.`,`نشيل أي حاجة ممكن تعوره من الأوضة.`),
+I(`Increases daily activity, if feasible.`,`زوّد النشاط اليومي لو ممكن.`,`لما حالته تتحسن، نسمحله يلعب لعب هادي.`),
+I(`Keep free of infection, as evidenced by normal vital signs and absence of signs and symptoms of infection.`,
+`امنع العدوى، والدليل علامات حيوية طبيعية وغياب علامات العدوى.`,`الحرارة والنبض عاديين ومفيش احمرار أو صديد.`),
+I(`Early recognition of infection to allow for prompt treatment.`,`اكتشاف العدوى بدري عشان تتعالج بسرعة.`,`حرارة الطفل ارتفعت، نبلّغ فوراً وتبدأ العلاج بدري.`),
+H('Nursing Interventions','التدخلات التمريضية'),
+I(`Nursing interventions for a child with ITP are:`,`التدخلات التمريضية للطفل المصاب بـ ITP هي:`,`الإجراءات اللي بنعملها فعلياً.`),
+I(`Prevent bleeding. Review laboratory results for coagulation status as appropriate: platelet count, prothrombin time, vitamin K, activated coagulation time (ACT); and educate about precautionary measures to prevent tissue trauma or disruption of the normal clotting mechanisms.`,
+`امنع النزيف: راجع نتايج التحاليل لحالة التجلط (عدد الصفائح وPT وفيتامين K وACT)، وعلّم الأهل احتياطات تمنع إصابة الأنسجة أو تعطيل التجلط الطبيعي.`,
+`نراجع الصفائح كل يوم، ونعلّم الأم تتجنب أي حاجة بتجرح الطفل.`),
+I(`Prevent injury. Thoroughly conform patient to surroundings; put call light within reach and teach how to call for assistance; respond to call light immediately; avoid use of restraints; obtain a physician's order if restraints are needed; and eliminate or drop all possible hazards in the room such as razors, medications, and matches.`,
+`امنع الإصابة: عرّف المريض بالمكان كويس، حط جرس النداء في متناول إيده وعلمه يستخدمه، استجب فوراً، تجنب التقييد (ولو لازم خد أمر من الدكتور)، وشيل كل المخاطر من الأوضة زي الموس والأدوية والكبريت.`,
+`نخلّي الجرس جنب الطفل ونشيل أي موس أو أدوية من الأوضة.`),
+I(`Prevent infection. Wash hands and teach child to wash hands, encourage fluid intake of 2,000 to 3,000 mL of water per day, unless contraindicated; recommend the use of soft-bristled toothbrushes and stool softeners to protect mucous membranes; and if infection occurs, teach the patient to take antibiotics as prescribed; instruct patient to take the full course of antibiotics even if symptoms improve or disappear.`,
+`امنع العدوى: اغسل إيدك وعلّم الطفل يغسل إيده، شجّع على شرب 2000 لـ 3000 مل مياه في اليوم (إلا لو ممنوع)، انصح بفرشة أسنان ناعمة وملينات براز لحماية الأغشية المخاطية، ولو حصلت عدوى علّمه ياخد المضاد الحيوي زي ما مكتوب ويكمل الكورس كله حتى لو الأعراض راحت.`,
+`الأم تفضل تديه المضاد الحيوي لحد آخر يوم حتى لو حرارته نزلت من تاني يوم.`),
+H('Evaluation','التقييم'),
+I(`Goals are met as evidenced by:`,`الأهداف اتحققت وده ظاهر من:`,`نتأكد إن اللي خططنا له حصل فعلاً.`),
+I(`Prevent bleeding and recognized signs of bleeding that need to be reported immediately to a health care professional.`,
+`منع النزيف والتعرف على علاماته اللي لازم تتبلغ فوراً.`,`الأم عرفت إن الدم في البول لازم يتبلغ عنه فوراً.`,true),
+I(`Keep normal blood pressure, stable hematocrit and hemoglobin levels and desired ranges for coagulation profiles.`,
+`ضغط دم طبيعي، هيماتوكريت وهيموجلوبين ثابتين، ونتايج تجلط في المدى المطلوب.`,`التحاليل رجعت للمعدل الطبيعي.`,true),
+I(`Keep remained free of injuries.`,`الطفل فضل خالي من الإصابات.`,`مفيش وقعات ولا كدمات جديدة.`,true),
+I(`Increased daily activity, if feasible.`,`زيادة النشاط اليومي لو ممكن.`,`الطفل رجع يلعب لعب هادي.`,true),
+I(`Keep free of infection, as evidenced by normal vital signs and absence of signs and symptoms of infection.`,
+`الطفل خالي من العدوى، والدليل علامات حيوية طبيعية وغياب أعراض العدوى.`,`حرارته طبيعية ومفيش احمرار.`,true),
+I(`Early recognition of infection allowed for prompt treatment.`,`اكتشاف العدوى بدري سمح بعلاج سريع.`,`لاحظنا ارتفاع الحرارة فعالجناها من أول يوم.`,true)
+];
+
+/* ---------- RENDER ---------- */
+const app=document.getElementById('app'), toc=document.getElementById('toc');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let html='', tocHtml='';
+DATA.forEach(d=>{
+  if(d.k==='t'){
+    html+=`<div class="topic" id="${d.id}"><b>${esc(d.en)}</b><span>${esc(d.ar)}</span></div>`;
+    tocHtml+=`<a href="#${d.id}">${esc(d.ar)}</a>`;
+  }else if(d.k==='h'){
+    html+=`<div class="sub"><b>${esc(d.en)}</b><span>${esc(d.ar)}</span></div>`;
+  }else{
+    html+=`<div class="item${d.sub?' indent':''}">
+      <div class="en">${esc(d.en)}</div>
+      <div class="ar">${esc(d.ar)}</div>
+      <div class="ex"><span class="tag">عشان تفهمها :</span>${esc(d.ex)}</div>
+    </div>`;
+  }
+});
+app.innerHTML=html; toc.innerHTML=tocHtml;
+
+/* progress + toc highlight */
+const links=[...toc.querySelectorAll('a')], tops=[...document.querySelectorAll('.topic')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  document.getElementById('prog').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';
+  let cur=0; tops.forEach((t,i)=>{ if(t.getBoundingClientRect().top<180) cur=i; });
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+},{passive:true});
+
+/* theme */
+const tb=document.getElementById('themeBtn');
+let theme='light';
+try{theme=localStorage.getItem('theme')||'light'}catch(e){}
+function applyTheme(t){theme=t;document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'');tb.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('theme',t)}catch(e){}}
+applyTheme(theme);
+tb.onclick=()=>applyTheme(theme==='dark'?'light':'dark');
+
+/* toggle examples */
+document.getElementById('exBtn').onclick=()=>document.body.classList.toggle('hide-ex');
+</script>
+</body>
+</html>
