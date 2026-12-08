@@ -1,0 +1,1910 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b5c">
+<title>Ghaith Kardex</title>
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#14211e;--mut:#5d6f6a;--line:#dbe5e2;--pri:#0f6b5c;--soft:#e4f1ed;--ok:#18794e;--warn:#9a6700;--bad:#c0362c;color-scheme:light}
+[data-theme=dark]{--bg:#0e1514;--card:#17211f;--ink:#e7efed;--mut:#98aba6;--line:#293835;--pri:#35a38e;--soft:#1c302c;--ok:#4cc38a;--warn:#e0b341;--bad:#ff7b72;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Tahoma,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;text-align:start}
+button:disabled{cursor:default}.case:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.hidden{display:none!important}
+.app{max-width:620px;margin:auto;padding:12px 14px}
+.view>*+*,#sitBody>*+*,#sitList>*+*,#solvedList>*+*,#demoList>*+*,.case-list>*+*{margin-top:10px}
+.top,.brand,.pc-top,.act-card,.case,.sit-row,.grade-top,.demo-head,.kl{display:flex;align-items:center;gap:10px}
+.top,.pc-top,.grade-top{justify-content:space-between}
+h1{font-size:18px;line-height:1.4}h2{font-size:16px}h3{font-size:15px}
+.brand-txt p,.hub-sub,.act-txt span,.case-meta,.book-meta,.foot,.hint,.pc-note,.muted,.flash-hint{color:var(--mut);font-size:13px}
+.center,.foot,.quote,.result,.eval-result,div.empty:not(.grade){text-align:center}
+.logo,.icon-btn,.back-btn,.score-chip,.act-ic,.case-page,.book-num,.hub-ic,.opt-key{display:grid;place-items:center;flex:none;min-width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--pri);font-weight:700;padding:0 6px}
+.logo{background:var(--pri);color:#fff}
+.hub-card,.quick,.progress-card,.act-card,.case,.sit-row,.quiz-card,.tool-card,.model-row,.grade,.demo-item,.sit-scenario,.flash,.eval-result,.eval-hero,div.empty:not(.grade){background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;width:100%}
+.home-grid,.quick-row,.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hub-card{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.hub-card.wide{grid-column:1/-1}
+.quick{display:flex;gap:8px;justify-content:center}
+.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:8px 0}
+.bar-fill{height:100%;background:var(--pri);transition:width .3s}
+.quote{color:var(--pri);font-weight:700;padding-top:8px}
+.act-txt,.case-main,.book-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.case-tag{color:var(--pri);margin-inline-end:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--soft);border-radius:20px;padding:3px 12px}
+.q-text{font-weight:700;margin-bottom:12px}
+.opts .opt{display:flex;gap:10px;align-items:center;width:100%;border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:8px}
+.opts .opt.correct{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opts .opt.wrong{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.feedback{background:var(--soft);border-radius:12px;padding:10px;margin-top:12px}
+.wide-btn,.btn-solid,.btn-ghost{display:block;width:100%;text-align:center;padding:11px;border-radius:12px;background:var(--pri);color:#fff;border:1px solid var(--pri);font-weight:700;margin-top:10px}
+.wide-btn.ghost,.btn-ghost{background:transparent;color:var(--pri)}
+.big{font-size:30px;font-weight:700;color:var(--pri)}
+.flash{min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;font-size:20px;cursor:pointer}
+.tool-card label{display:block;margin-top:8px;font-size:13px}
+.tool-card input,.tool-card select{display:block;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+.tool-out{margin-top:10px;background:var(--soft);border-radius:10px;padding:10px;font-weight:700}
+.sit-scenario summary{font-weight:700;cursor:pointer}.sc-text{text-align:left}
+.model-l,.grade-l{font-weight:700;color:var(--pri)}
+.grade{border-inline-start-width:4px}.grade.ok{border-inline-start-color:var(--ok)}.grade.part{border-inline-start-color:var(--warn)}.grade.bad{border-inline-start-color:var(--bad)}
+.grade-state.ok{color:var(--ok)}.grade-state.part{color:var(--warn)}.grade-state.bad{color:var(--bad)}.grade-miss{color:var(--warn)}
+.demo-item{padding:0}.demo-head{width:100%;padding:12px}.demo-ar{flex:1;color:var(--mut)}.demo-item.open .demo-chev{transform:rotate(-90deg)}
+.demo-body{padding:0 12px 12px}.demo-opts .opt{display:flex;gap:8px;margin-top:6px}.demo-points{padding-inline-start:20px}.demo-ex{background:var(--soft);border-radius:10px;padding:10px;margin-top:8px}
+.tabs{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mut);border-radius:12px}.tab.active{color:var(--pri);background:var(--soft);font-weight:700}
+.kpage-tabs,.kbar{display:flex;gap:8px;margin-top:10px;align-items:center}
+.kpt,.kbar button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px}.kpt{flex:1}.kpt.on{background:var(--pri);color:#fff}.kpt i{display:block;font-size:11px}
+.kscroll{direction:ltr;overflow:auto;max-height:70vh;margin-top:8px;border:1px solid var(--line);border-radius:12px}
+.kpage{width:760px;transform-origin:top left;background:#fff;color:#111;padding:12px;font-size:12px;line-height:1.4}
+.khead2{display:flex;gap:10px;margin-bottom:6px}.kl{gap:4px;margin:3px 0}.khead2 .kl{flex:1}.kll{font-weight:700;white-space:nowrap}
+.ki{flex:1;width:100%;min-width:0;border:0;border-bottom:1px dotted #777;background:transparent;color:#111}
+.kstack{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #222;margin:8px 0}.kstack>.kbox{padding:6px;border-inline-end:1px solid #222;min-width:0}
+.kstack>.kbox:nth-child(2):last-child{grid-column:span 2}
+.kbt,.kins-t{font-weight:700;background:#e4f1ed;padding:2px 4px;margin:6px 0 3px}.kbox i,.kpage th i{font-size:10px;color:#555}.ksub{font-weight:700;margin-top:4px}
+.cb{display:flex;justify-content:space-between;gap:6px;width:100%;color:#111;padding:2px 0}.cbd{width:13px;height:13px;flex:none;border:1px solid #222;border-radius:3px}.cb.on .cbd{background:#0f6b5c}
+.k2col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpage table{width:100%;border-collapse:collapse}.kpage th,.kpage td{border:1px solid #222;padding:2px;text-align:center}.tt,.tc{width:26px}.rot{font-size:10px}.tscroll{overflow-x:auto}.medhint{color:#555}.kfoot{display:flex;gap:6px;align-items:center;margin-top:8px}.kfoot .ki{width:70px}
+:root{--navy:#1e3a8a;--gold:#f59e0b;--grad:linear-gradient(135deg,#1e3a8a,#0e7490 50%,#10b981);--grad-bar:linear-gradient(90deg,#1e3a8a,#0e7490,#10b981,#f59e0b);--bg:#f8fafc;--card:#fff;--ink:#1a2332;--mut:#718096;--line:rgba(0,0,0,.07);--pri:#0e7490;--soft:#eef2f7;--ok:#16a34a;--warn:#d97706;--bad:#dc2626}
+[data-theme=dark]{--bg:#0d1117;--card:#1c2333;--ink:#e6edf3;--mut:#7d8590;--line:rgba(255,255,255,.08);--pri:#14b8a6;--soft:#161b22}
+body{font-family:'Outfit','Segoe UI',Tahoma,sans-serif}
+.app{max-width:560px;padding:76px 14px 12px}
+.gnav{position:fixed;top:0;inset-inline:0;z-index:20;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:var(--card);border-bottom:1px solid var(--line);direction:ltr}
+.gnav a{color:var(--mut);text-decoration:none;font-size:13px;font-weight:700;padding:6px 12px;border:1px solid var(--line);border-radius:8px}
+.gbrand{display:flex;align-items:center;gap:9px;font-weight:900}
+.gbrand b{width:34px;height:34px;border-radius:8px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:12px;box-shadow:0 0 0 2px rgba(245,158,11,.5)}
+.gnav .icon-btn{border-radius:50%;background:var(--card);border:1px solid var(--line)}
+.view>.top{background:var(--grad);color:#fff;padding:22px 16px;border-radius:20px;border-bottom:4px solid var(--gold)}
+.top h1{font-weight:900}.top .brand-txt p{color:rgba(255,255,255,.85)}
+.top .logo,.top .back-btn,.top .score-chip{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.hub-card,.act-card,.case,.sit-row,.quiz-card,.tool-card,.flash,.progress-card{box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.quiz-card,.flash{border-radius:20px;border-top:4px solid var(--gold)}
+.eval-result{border-top:4px solid var(--gold)}
+.bar-fill{background:var(--grad-bar)}
+.logo,.wide-btn,.btn-solid,.kpt.on{background:var(--grad);border-color:transparent;color:#fff}
+.wide-btn.ghost{background:var(--soft);color:var(--ink);border-color:var(--line)}
+.opts .opt{border-width:1.5px;background:var(--bg);font-weight:600;padding:13px}
+.opts .opt:hover:not(:disabled){border-color:var(--pri)}
+.opts .opt.correct{background:rgba(22,163,74,.08)}.opts .opt.correct .opt-key{background:var(--ok);color:#fff}
+.opts .opt.wrong{background:rgba(220,38,38,.07)}.opts .opt.wrong .opt-key{background:var(--bad);color:#fff}
+.kbt,.kins-t{background:#eef2f7;color:#1e3a8a}.cb.on .cbd{background:#0e7490}
+.gfoot{display:flex;justify-content:space-between;margin-top:24px;padding:18px 6px;border-top:3px solid;border-image:var(--grad-bar) 1;font-weight:700;direction:ltr}
+.gfoot a{color:#229ed9;text-decoration:none;font-size:12px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="gnav"><a href="https://gaith-team.github.io/exam/">← رجوع</a><div class="gbrand"><b>GT</b>GHAITH TEAM</div><button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع">☾</button></nav>
+
+<div class="app">
+
+  <!-- ===== HOME ===== -->
+  <section class="view" id="v-home">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">G</div>
+        <div class="brand-txt">
+          <h1>Gaith Kardex</h1>
+          <p>دفتر حالاتك</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="home-grid">
+      <button class="hub-card" data-go="learn">
+        <span class="hub-ic">؟</span>
+        <strong>الشرح</strong>
+        <span class="hub-sub">غرفة الشرح &middot; البطاقات &middot; الحاسبات &middot; الحالات</span>
+      </button>
+      <button class="hub-card" data-go="eval">
+        <span class="hub-ic">✓</span>
+        <strong>التقييم</strong>
+        <span class="hub-sub">مواقف تحلها بنفسك &middot; 30 سؤال &middot; تصحيح فوري</span>
+      </button>
+      <button class="hub-card wide" data-go="solved">
+        <span class="hub-ic">★</span>
+        <strong>محلول سابقاً</strong>
+        <span class="hub-sub" id="hubSolvedSub">لسه ما حلّيتش حاجة</span>
+      </button>
+    </div>
+
+    <div class="quick-row">
+      <button class="quick" data-go="sheet"><span>✎</span>ورقة فاضية</button>
+      <button class="quick" data-go="quiz"><span>؟</span>اختبار سريع</button>
+    </div>
+
+    <div class="progress-card">
+      <div class="pc-top"><span>تقدّمك في الكراسة</span><b id="pcPct">0%</b></div>
+      <div class="bar"><div class="bar-fill" id="pcBar" style="width:0%"></div></div>
+      <p class="pc-note" id="pcNote">لسه ما بدأتش. افتح التقييم وابدأ بأول موقف.</p>
+    </div>
+
+    <div class="quote">المؤمن للمؤمن كالغيث</div>
+    <div class="foot">شغال أوفلاين &mdash; من غير إنترنت</div>
+  </section>
+
+  <!-- ===== ACTIVITIES ===== -->
+  <section class="view hidden" id="v-learn">
+    <header class="top">
+      <div class="brand"><div class="logo">؟</div><div class="brand-txt"><h1>الشرح</h1><p>كل اللي في الكراسة &mdash; مقسّم</p></div></div>
+    </header>
+
+    <button class="act-card" data-go="cards">
+      <div class="act-ic">✎</div>
+      <div class="act-txt"><strong>بطاقات المصطلحات</strong><span>26 بطاقة &mdash; اقلب البطاقة واعرف معناها</span></div>
+      <div class="chev">‹</div>
+    </button>
+
+    <button class="act-card" data-go="demo">
+      <div class="act-ic">؟</div>
+      <div class="act-txt"><strong>غرفة الشرح</strong><span>كل خانة في الكاردكس: بتكتب فيها إيه</span></div>
+      <div class="chev">‹</div>
+    </button>
+
+    <button class="act-card" data-go="tools">
+      <div class="act-ic">#</div>
+      <div class="act-txt"><strong>حاسبات التمريض</strong><span>معدل التنقيط &middot; مقياس الوعي &middot; رصيد السوائل</span></div>
+      <div class="chev">‹</div>
+    </button>
+
+    <div class="section-head"><h2>الحالات في كراستك</h2></div>
+    <div id="caseList" class="case-list"></div>
+    <div class="foot">كل حاجة بتتسجل على تليفونك لوحده</div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section class="view hidden" id="v-quiz">
+    <header class="top">
+      <button class="back-btn" data-go="learn">›</button>
+      <div class="brand-txt center"><h1>اختبار الحالات</h1><p id="quizProgress">سؤال 1 من 30</p></div>
+      <div class="score-chip" id="quizScore">0</div>
+    </header>
+    <div class="bar"><div class="bar-fill" id="quizBar"></div></div>
+    <div class="quiz-card">
+      <p class="q-text" id="qText"></p>
+      <div id="qOpts" class="opts"></div>
+      <div id="qFeedback" class="feedback hidden"></div>
+    </div>
+    <button class="wide-btn hidden" id="qNext">السؤال اللي بعده</button>
+  </section>
+
+  <!-- ===== FLASHCARDS ===== -->
+  <section class="view hidden" id="v-cards">
+    <header class="top">
+      <button class="back-btn" data-go="learn">›</button>
+      <div class="brand-txt center"><h1>بطاقات المصطلحات</h1><p id="cardProgress">1 / 26</p></div>
+      <div class="score-chip" id="cardKnown">0</div>
+    </header>
+    <div class="flash-wrap">
+      <div class="flash" id="flashCard">
+        <div class="flash-front" id="flashFront"></div>
+        <div class="flash-back hidden" id="flashBack"></div>
+        <div class="flash-hint" id="flashHint">اضغط البطاقة تقلبها</div>
+      </div>
+    </div>
+    <div class="row-2">
+      <button class="btn-ghost" id="cardNo">راجعها تاني</button>
+      <button class="btn-solid" id="cardYes">عارفها</button>
+    </div>
+    <button class="wide-btn ghost" id="cardShuffle">اخلط البطاقات من الأول</button>
+  </section>
+
+  <!-- ===== TOOLS ===== -->
+  <section class="view hidden" id="v-tools">
+    <header class="top">
+      <button class="back-btn" data-go="learn">›</button>
+      <div class="brand-txt center"><h1>حاسبات التمريض</h1><p>من اللي في الكاردكس</p></div>
+      <div class="score-chip">#</div>
+    </header>
+
+    <div class="tool-card">
+      <h3>معدل التنقيط (Drip rate)</h3>
+      <label>حجم المحلول (مل)<input type="number" id="dVol" value="500" inputmode="numeric"></label>
+      <label>معامل التنقيط
+        <select id="dFactor">
+          <option value="20">20 (Macro)</option>
+          <option value="15">15 (Macro)</option>
+          <option value="60">60 (Micro)</option>
+        </select>
+      </label>
+      <label>الزمن (ساعات)<input type="number" id="dTime" value="8" inputmode="numeric"></label>
+      <div class="tool-out" id="dOut">—</div>
+    </div>
+
+    <div class="tool-card">
+      <h3>مقياس الوعي (GCS)</h3>
+      <label>فتح العين
+        <select id="gE"><option value="4">4 - تلقائي</option><option value="3">3 - للصوت</option><option value="2">2 - للألم</option><option value="1">1 - لا يستجيب</option></select>
+      </label>
+      <label>الكلام
+        <select id="gV"><option value="5">5 - واعي</option><option value="4">4 - مشوش</option><option value="3">3 - كلمات غير مناسبة</option><option value="2">2 - أصوات</option><option value="1">1 - لا شيء</option></select>
+      </label>
+      <label>الحركة
+        <select id="gM"><option value="6">6 - يطيع الأوامر</option><option value="5">5 - يبعد الألم</option><option value="4">4 - ينكمش</option><option value="3">3 - انثناء غير طبيعي</option><option value="2">2 - بسط غير طبيعي</option><option value="1">1 - لا شيء</option></select>
+      </label>
+      <div class="tool-out" id="gOut">—</div>
+    </div>
+
+    <div class="tool-card">
+      <h3>رصيد السوائل (Fluid balance)</h3>
+      <label>الداخل (مل)<input type="number" id="fIn" value="0" inputmode="numeric"></label>
+      <label>الخارج (مل)<input type="number" id="fOut" value="0" inputmode="numeric"></label>
+      <div class="tool-out" id="fOutBox">—</div>
+    </div>
+    <div class="foot">الحاسبات للمراجعة بس &mdash; اتبع أمر الطبيب دايمًا</div>
+  </section>
+
+  <!-- ===== EVALUATION ROOM: unsolved situations ===== -->
+  <section class="view hidden" id="v-eval">
+    <header class="top">
+      <button class="back-btn" data-go="learn">›</button>
+      <div class="brand-txt center"><h1>غرفة التقييم</h1><p>مواقف محتاجة حل</p></div>
+      <div class="score-chip" id="evDone">0/10</div>
+    </header>
+    <button class="act-card" data-go="quiz">
+      <div class="act-ic">؟</div>
+      <div class="act-txt"><strong>اختبار الحالات</strong><span>30 سؤال &mdash; التصحيح فورًا</span></div>
+      <div class="chev">‹</div>
+    </button>
+    <div id="sitList"></div>
+  </section>
+
+  <!-- ===== PREVIOUSLY SOLVED ===== -->
+  <section class="view hidden" id="v-solved">
+    <header class="top">
+      <button class="back-btn" data-go="home">›</button>
+      <div class="brand-txt center"><h1>محلول سابقاً</h1><p>اللي حلّيته ونتيجته</p></div>
+      <div class="score-chip" id="solvedCount">0</div>
+    </header>
+    <div id="solvedList"></div>
+  </section>
+
+  <!-- ===== FILLED EXAMPLE FROM HIS NOTEBOOK ===== -->
+  <section class="view hidden" id="v-example">
+    <header class="top">
+      <button class="back-btn" id="exBack">›</button>
+      <div class="brand-txt center"><h1 id="exWho">ورقة محلولة</h1><p>زي ما هي في كراستك</p></div>
+      <div class="score-chip">✎</div>
+    </header>
+    <p class="hint">الورقة دي هي اللي في كراستك محلولة بالمريض ده. بص عليها قبل ما تحل انت، وبعدين اقفلها وحل بورقة فاضية.</p>
+    <div id="exMount"></div>
+  </section>
+
+  <!-- ===== ONE SITUATION ===== -->
+  <section class="view hidden" id="v-sit">
+    <header class="top">
+      <button class="back-btn" data-go="eval">›</button>
+      <div class="brand-txt center"><h1 id="sitWho">حالة</h1><p id="sitDept">—</p></div>
+      <div class="score-chip" id="sitPage">1</div>
+    </header>
+    <div id="sitBody"></div>
+  </section>
+
+  <!-- ===== DEMONSTRATION ROOM ===== -->
+  <section class="view hidden" id="v-demo">
+    <header class="top">
+      <button class="back-btn" data-go="learn">›</button>
+      <div class="brand-txt center"><h1>غرفة الشرح</h1><p>كل خانة وبتتكتب فيها إيه</p></div>
+      <div class="score-chip">؟</div>
+    </header>
+    <div class="eval-hero"><h3>خانات الكاردكس</h3><p>اضغط على أي خانة تشرحلك بتتكتب فيها إيه، ومعاها مثال من كراستك.</p></div>
+    <div id="demoList"></div>
+  </section>
+
+  <!-- ===== THE SHEET (paper kardex) ===== -->
+  <section class="view hidden" id="v-sheet">
+    <header class="top">
+      <div class="brand"><div class="logo">✎</div><div class="brand-txt"><h1>الورقة</h1><p>كاردكس زي الورق بالظبط</p></div></div>
+    </header>
+    <div id="sheetMount"></div>
+    <div class="foot">زوّم بإصبعين أو دوس مرتين عشان تكبّر &mdash; وكل حاجة بتتكتب بتتحفظ لوحدها</div>
+  </section>
+
+<footer class="gfoot"><span>GHAITH TEAM</span><a href="https://t.me/nursing2bu" target="_blank">@nursing2bu</a></footer>
+</div>
+
+<!-- ===== TAB BAR ===== -->
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-go="home"><span class="ti">⌂</span>الرئيسية</button>
+  <button class="tab" data-go="learn"><span class="ti">؟</span>الشرح</button>
+  <button class="tab" data-go="eval"><span class="ti">✓</span>التقييم</button>
+  <button class="tab" data-go="solved"><span class="ti">★</span>محلول</button>
+  <button class="tab" data-go="sheet"><span class="ti">✎</span>الورقة</button>
+</nav>
+
+<script>
+/* بيانات التطبيق: الحالات، الاختبار، البطاقات */
+window.CASES = [
+  {page:9,  who:"Saleh Amin - 39 سنة",   dx:"جرح ملتهب بعد عملية شد البطن",        dept:"جراحة رجال", tag:"جراحة"},
+  {page:12, who:"Mostafa Afify - 73 سنة", dx:"ارتفاع ضغط + التهاب كلوي حاد",        dept:"جراحة رجال", tag:"جراحة"},
+  {page:15, who:"Samia Zayied - 15 سنة",  dx:"نزلة معوية (Gastroenteritis)",        dept:"أطفال",     tag:"أطفال"},
+  {page:18, who:"Hassan Amin - 55 سنة",   dx:"حرارة وكحة بلغم + سكر وضغط",          dept:"باطنة",     tag:"باطنة"},
+  {page:21, who:"حالة قرحة معدة",          dx:"قرحة معدة (Peptic ulcer)",            dept:"باطنة",     tag:"باطنة"},
+  {page:49, who:"Samia Zayied - 29 سنة",  dx:"بعد استئصال الزائدة",                 dept:"جراحة",     tag:"جراحة"},
+  {page:53, who:"Hassan Amin - 55 سنة",   dx:"نفس حالة ص 18 (نسخة تانية)",          dept:"باطنة",     tag:"باطنة"},
+  {page:56, who:"Mostafa Mohamed - 7 شهور", dx:"ترجيع مستمر",                       dept:"أطفال",     tag:"أطفال"},
+  {page:61, who:"Nada Helmy - 54 سنة",    dx:"انسداد رئوي مزمن (COPD)",             dept:"باطنة",     tag:"باطنة"},
+  {page:66, who:"طفل - 4 سنين",           dx:"نزلة معوية (Gastroenteritis)",        dept:"أطفال",     tag:"أطفال"},
+  {page:71, who:"Khaled Mohamed - 70 سنة", dx:"فشل كلوي نهائي + سكر",               dept:"باطنة",     tag:"باطنة"},
+  {page:72, who:"Hoda Hassan - 44 سنة",   dx:"تليف كبدي غير معاوض (Cirrhosis)",     dept:"باطنة",     tag:"باطنة"}
+];
+
+window.QUIZ = [
+  {q:"حالة صالح أمين (ص 9): التشخيص كان إيه؟", o:["جرح ملتهب بعد عملية شد البطن","التهاب رئوي","فشل كلوي","قرحة معدة"], a:0, w:"مكتوب: infected wound post abdominal plasty.", p:9},
+  {q:"صالح أمين (ص 9): لون الكانيولا كان إيه؟", o:["أحمر","أزرق","أخضر","أصفر"], a:1, w:"peripheral cannula (blue color) في الذراع اليمين.", p:9},
+  {q:"صالح أمين (ص 9): العلامات الحيوية عند الدخول؟", o:["T:37 - P:72","T:38 - P:102","T:36.8 - P:80","T:38.7 - P:105"], a:1, w:"T:38 و P:102 عند الدخول.", p:9},
+  {q:"صالح أمين (ص 9): نتيجة INR؟", o:["1","2","3","4"], a:1, w:"INR:2 و PT:16 ثانية و PTT:30 ثانية.", p:9},
+  {q:"مصطفى عفيفي 73 سنة (ص 12): التشخيص؟", o:["سكر غير منتظم","ضغط مرتفع + التهاب كلوي حاد","التهاب كبدي","نزلة معوية"], a:1, w:"hypertension & acute nephritis.", p:12},
+  {q:"مصطفى عفيفي (ص 12): قيمة الكرياتينين؟", o:["0.9","1.4","2.3","5"], a:2, w:"creatinine:2.3 و Na:140 و K:5.", p:12},
+  {q:"مصطفى عفيفي (ص 12): العلامات الحيوية كل كام ساعة؟", o:["كل 4 ساعات","كل 6 ساعات","كل 8 ساعات","كل 12 ساعة"], a:2, w:"الدكتور أمر بمتابعة العلامات كل 8 ساعات.", p:12},
+  {q:"سامية 15 سنة (ص 15): التشخيص؟", o:["نزلة معوية","التهاب زائدة","التهاب شعبي","أنيميا"], a:0, w:"gastroenteritis، والدخول كان 16-3-2026.", p:15},
+  {q:"سامية 15 سنة (ص 15): نتيجة CRP؟", o:["12 mg/L","35 mg/L","60 mg/L","120 mg/L"], a:3, w:"CRP:120 mg/L مع PTT:45 ثانية.", p:15},
+  {q:"حسن أمين 55 سنة (ص 18): دخل المستشفى بأيه؟", o:["حرارة وكحة بلغم وهو مريض سكر وضغط","مغص كلوي","إسهال وترجيع","ضيق نفس مفاجئ"], a:0, w:"fever و productive cough مع DM و HTN.", p:18},
+  {q:"حسن أمين (ص 18): قراءة السكر BGL كانت؟", o:["110","180","260","400"], a:2, w:"BGL:260، وكان بيقيسه كل 6 ساعات.", p:18},
+  {q:"حسن أمين (ص 18): نسبة HbA1c؟", o:["6%","7%","9%","12%"], a:2, w:"HbA1c:9% مع Hb:11 و WBC:17000.", p:18},
+  {q:"حسن أمين (ص 18): عدد كرات الدم البيضاء؟", o:["7000","11000","17000","25000"], a:2, w:"WbCs:17000، وده بيقول إن فيه التهاب.", p:18},
+  {q:"سامية 29 سنة (ص 49): التشخيص؟", o:["بعد استئصال الزائدة","حصوة في الكلى","التهاب رحم","قرحة معدة"], a:0, w:"post appendectomy مع درن Penrose في أسفل يمين البطن.", p:49},
+  {q:"سامية 29 سنة (ص 49): معدل نقل الدم كان كام نقطة/دقيقة؟", o:["10","15","20","60"], a:1, w:"باقة دم واحدة بمعدل 15 drop/min.", p:49},
+  {q:"سامية 29 سنة (ص 49): مقاس قسطرة البول؟", o:["12","16","18","20"], a:3, w:"urinary catheter size 20.", p:49},
+  {q:"طفل 7 شهور (ص 56): جاي بأيه؟", o:["ترجيع مستمر","كحة","حرارة عالية","تشنجات"], a:0, w:"persistent vomiting مع رضاعة طبيعية ولبن صناعي.", p:56},
+  {q:"طفل 7 شهور (ص 56): الكانيولا كانت فين ولونها إيه؟", o:["أصفر في وريد الرقبة الأيمن","أزرق في اليد اليسرى","أخضر في الذراع اليمين","وردي في الذراع اليسرى"], a:0, w:"yellow cannula at right jugular vein.", p:56},
+  {q:"نادية 54 سنة (ص 61): التشخيص؟", o:["انسداد رئوي مزمن (COPD)","ربو","التهاب رئوي","فشل قلب"], a:0, w:"Chronic Obstructive Pulmonary Disease.", p:61},
+  {q:"نادية (ص 61): الفحوصات المطلوبة كانت؟", o:["أشعة صدر و ABG وتحليل بول","أشعة مقطعية على المخ","منظار معدة","تحليل براز"], a:0, w:"chest X ray و ABG و urine analysis، وكلها جت طبيعية.", p:61},
+  {q:"خالد 70 سنة (ص 71): التشخيص؟", o:["فشل كلوي نهائي + سكر","تليف كبدي","COPD","التهاب مفاصل"], a:0, w:"End stage renal disease & Diabetes Mellitus.", p:71},
+  {q:"هدى 44 سنة (ص 72): التشخيص؟", o:["تليف كبدي غير معاوض","التهاب كبدي فيروسي","فشل كلوي","قرحة معدة"], a:0, w:"Decompensated liver cirrhosis.", p:72},
+  {q:"هدى (ص 72): لون الكانيولا؟", o:["أخضر","أزرق","وردي","أصفر"], a:0, w:"green cannula في الذراع اليسرى.", p:72},
+  {q:"هدى (ص 72): SGOT و SGPT؟", o:["117 و 89","40 و 35","200 و 180","89 و 117"], a:0, w:"SGOT:117 و SGPT:89 مع بيليروبين 1.8 وهيموجلوبين 9.", p:72},
+  {q:"معادلة معدل التنقيط (Drip rate)؟", o:["(حجم المحلول × معامل التنقيط) ÷ الزمن بالدقايق","(الزمن × معامل التنقيط) ÷ الحجم","الحجم ÷ معامل التنقيط","الحجم × الزمن"], a:0, w:"مكتوبة في ص 3: Rate = amount × drop factor / time (min).", p:3},
+  {q:"معدل النبض الطبيعي للبالغ؟", o:["40 - 60","60 - 100","80 - 120","100 - 140"], a:1, w:"60-100 نبضة/دقيقة. التنفس 12-20، الحرارة 36.5-37.5، الضغط 120/80.", p:3},
+  {q:"أقصى درجة في مقياس Glasgow Coma Scale؟", o:["10","12","15","20"], a:2, w:"E4 + V5 + M6 = 15، وأقل من 8 يعني غيبوبة شديدة.", p:25},
+  {q:"NPO معناها إيه؟", o:["ممنوع الأكل والشرب بالفم","مرة واحدة يوميًا","قبل النوم","بعد الأكل"], a:0, w:"Nothing Per Os: لا أكل ولا شرب بالفم.", p:5},
+  {q:"كانيولا 18G لونها إيه؟", o:["وردي","أخضر","أزرق","أصفر"], a:1, w:"14 برتقالي، 16 رمادي، 18 أخضر، 20 وردي، 22 أزرق، 24 أصفر.", p:9},
+  {q:"الرصيد السوائل (Fluid balance) بيتحسب إزاي؟", o:["الداخل ناقص الخارج","الخارج ناقص الداخل","الداخل زائد الخارج بس","الضغط ناقص النبض"], a:0, w:"الرصيد = السوائل الداخلة - الخارجة، ولو الداخل أكتر يبقى موجب.", p:6}
+];
+
+window.CARDS = [
+  {f:"GCS", b:"Glasgow Coma Scale — مقياس درجة الوعي: عين 4 + كلام 5 + حركة 6 = 15"},
+  {f:"NPO", b:"Nothing Per Os — ممنوع الأكل والشرب بالفم"},
+  {f:"PRN", b:"Pro Re Nata — الدوا لما تلزم الحاجة (عند اللزوم)"},
+  {f:"TPN", b:"Total Parenteral Nutrition — تغذية وريدية كاملة"},
+  {f:"CVP", b:"Central Venous Pressure — الضغط الوريدي المركزي"},
+  {f:"INR", b:"International Normalized Ratio — الطبيعي 0.8-1.2، ومريض الوارفارين 2-3"},
+  {f:"PT / PTT", b:"زمن البروثرومبين / زمن الثرومبوبلاستين الجزئي — متابعة السيولة قبل الجراحة"},
+  {f:"CRP", b:"C-Reactive Protein — دليل على وجود التهاب، بيزيد مع العدوى"},
+  {f:"HbA1c", b:"الهيموجلوبين السكري — متوسط السكر في آخر 2-3 شهور"},
+  {f:"BGL", b:"Blood Glucose Level — سكر الدم، بيتقاس قبل الأكل أو حسب الأمر"},
+  {f:"I&O", b:"Intake & Output — السوائل الداخلة والخارجة والرصيد بينهم"},
+  {f:"COPD", b:"Chronic Obstructive Pulmonary Disease — انسداد رئوي مزمن"},
+  {f:"ABG", b:"Arterial Blood Gas — غازات الدم الشرياني"},
+  {f:"ESRD", b:"End Stage Renal Disease — فشل كلوي في مرحلته الأخيرة"},
+  {f:"DM / HTN", b:"Diabetes Mellitus (سكر) / Hypertension (ضغط مرتفع)"},
+  {f:"SGOT / SGPT", b:"إنزيمات الكبد: AST و ALT، بترتفع في أمراض الكبد"},
+  {f:"Penrose drain", b:"درن مطاطي مفتوح لتصريف الإفرازات من الجرح، بيتابع لونه وكميته"},
+  {f:"Back care", b:"عناية بظهر المريض لمنع قرح الفراش (Pressure sores)"},
+  {f:"Vital signs", b:"الحرارة 36.5-37.5 / النبض 60-100 / التنفس 12-20 / الضغط 120/80"},
+  {f:"ألوان الكانيولا", b:"14 برتقالي، 16 رمادي، 18 أخضر، 20 وردي، 22 أزرق، 24 أصفر"},
+  {f:"معامل التنقيط", b:"Macro drip = 20 نقطة/مل، Micro drip = 60 نقطة/مل"},
+  {f:"معدل التنقيط", b:"(حجم المحلول × معامل التنقيط) ÷ الزمن بالدقايق = نقطة/دقيقة"},
+  {f:"Fluid balance", b:"الداخل ناقص الخارج، والموجب يعني احتباس سوائل"},
+  {f:"Septic wound", b:"جرح ملتهب/ملوث، بيتنضف بمحلول ملحي (Normal saline) حسب الأمر"},
+  {f:"Antibiotic timing", b:"المضاد الحيوي بيتعطى في ميعاده بالظبط، والتأخير بيقلل فعاليته"},
+  {f:"Blood transfusion", b:"لازم مراقبة العلامات الحيوية ومعدل النقط، وأي تفاعل يتوقف فورًا ويتبلغ الطبيب"}
+];
+
+window.SIT_FIELDS = [
+  { k: "dx", label: "التشخيص (Diagnosis)" },
+  { k: "vitals", label: "العلامات الحيوية (Vital signs)" },
+  { k: "labs", label: "التحاليل (Investigations)" },
+  { k: "care", label: "التدخلات التمريضية (Nursing care)" },
+  { k: "follow", label: "المتابعة والتقييم (Follow up)" }
+];
+
+window.SITS = [
+  { id: "s21", page: 21, who: "Shaymaa Ahmed Naser - 45 سنة", dept: "باطنة",
+    scenario: "A 45-year-old woman admitted to the medical department on 21/4/2025, room 1, bed 3, hospital number 47890, with a diagnosis of peptic ulcer. She needs assistance with her daily activities. The doctor asked for blood investigations and an upper GIT endoscopy, and prescribed medication.",
+    model: { dx: "قرحة معدة (peptic ulcer).",
+      vitals: "عند الدخول T:37.2 - BP:110/65. وبعد كده كل 8 ساعات: T:37 - BP:110/70 - R:22 - P:72.",
+      labs: "Hgb - ESR - PT - PTT يوم 21/4، والنتايج وصلت في نفس اليوم وكلها في المدى الطبيعي. منظار علوي للجهاز الهضمي (upper GIT endoscopy) يوم 24/4.",
+      care: "كانيولا طرفية وردية في فرع اليد الشمال. العلامات الحيوية كل 8 ساعات. الأدوية اتعطت في ميعادها الساعة 10 صباحًا. متابعة رصيد السوائل والمساعدة في الأنشطة اليومية.",
+      follow: "الداخل: 150 عصير + 200 مياه + 1000 محلول = 1350 مل. الخارج: 150 بول + 50 = 200 مل. الرصيد موجب 1150 مل، يتسجل كل وردية." } },
+
+  { id: "s9", page: 9, who: "Saleh Amin - 39 سنة", dept: "جراحة رجال",
+    scenario: "A 39-year-old man admitted to the male surgery department after abdominal plasty. His wound is open and septic, with Penrose drains on both sides discharging, and he needs assistance with his daily living activities. On admission the nurse took his vital signs, inserted a peripheral cannula, and the doctor ordered investigations and prescribed medication.",
+    model: { dx: "جرح ملتهب بعد عملية شد البطن (infected wound post abdominal plasty).",
+      vitals: "عند الدخول T:38 - P:102. بعد كده T:37 - P:72 - BP:110/60 - R:23.",
+      labs: "INR:2 - PT:16 ثانية - PTT:30 ثانية.",
+      care: "كانيولا طرفية 22G في الذراع اليمين. غسل الجرح بمحلول ملحي مرتين في اليوم. عناية بالدرن (drain care) وعناية بالكانيولا والقسطرة والنظافة الشخصية. دايت عادي سوفت. تمارين نشطة (active exercises).",
+      follow: "العلامات الحيوية كل 12 ساعة: BP:110/60 - T:37 - P:72 - R:20. الإخراج: 100 مل من الدرن + 150 مل بول. ملاحظة لون وكمية الإفرازات والإبلاغ فورًا لو حصل أي تغير." } },
+
+  { id: "s12", page: 12, who: "Mostafa Afify - 73 سنة", dept: "جراحة رجال",
+    scenario: "A 73-year-old man with a long history of hypertension, admitted with acute nephritis. The doctor asked for close monitoring of his vital signs and for renal function and electrolyte investigations.",
+    model: { dx: "التهاب كلوي حاد مع ارتفاع ضغط (acute nephritis & HTN).",
+      vitals: "عند الدخول BP:150/90. وبعد كده كل 8 ساعات: BP:130/80 - T:37 - P:60 - R:16.",
+      labs: "كرياتينين 2.3 - صوديوم 140 - بوتاسيوم 5.",
+      care: "كانيولا طرفية 20G في الذراع الشمال. دايت DASH للكلى. عناية جزئية بالمساعدة (partial care with assistance). متابعة العلامات كل 8 ساعات وإعطاء الأدوية في ميعادها.",
+      follow: "الحالة satisfactory. متابعة رصيد السوائل ووظائف الكلى والإبلاغ عن أي تغير في البول." } },
+
+  { id: "s15", page: 15, who: "Samia Zayied - 15 سنة", dept: "أطفال",
+    scenario: "A 15-year-old girl admitted on 16/3/2026 with gastroenteritis, vomiting and diarrhoea. The doctor ordered blood investigations.",
+    model: { dx: "نزلة معوية (G.E - gastroenteritis).",
+      vitals: "عند الدخول BP:120/70 - T:37.3 - P:75 - R:19. وبعد كده كل 8 ساعات: BP:110/60 - T:37 - P:72 - R:18.",
+      labs: "CRP:120 mg/L - PTT:45 ثانية.",
+      care: "كانيولا طرفية 20G في الذراع الشمال وعناية بالكانيولا. دايت سوفت (soft diet). رعاية ذاتية (self-care). تعويض السوائل ومتابعة عدد مرات الإسهال والترجيع. أدوية: Cefazolin 1 جم فيال كل 24 ساعة، Flagyl 125 مجم 5 سم كل 12 ساعة، Ringer 500 مل وريدي كل 12 ساعة، Zantac 50 مجم أمبول وريدي مخفف ببطء كل 8 ساعات، وشراب Septrin و Amrizole كل 12 ساعة.",
+      follow: "الحالة satisfactory. متابعة العلامات كل 8 ساعات. رصيد السوائل: الداخل 200+500=700 مل، الخارج 200+30=230 مل، الرصيد +470 مل." } },
+
+  { id: "s18", page: 18, who: "Hassan Amin - 55 سنة", dept: "باطنة",
+    scenario: "A 55-year-old man with diabetes and hypertension, admitted with fever and a productive cough. The doctor asked for blood glucose monitoring and further investigations.",
+    model: { dx: "عدوى تنفسية (حرارة وكحة بلغم) مع سكر وضغط (fever, productive cough, DM, HTN).",
+      vitals: "عند الدخول T:38.7 - P:105 - R:24 - BP:150/95. وبعد كده T:37 - P:72 - BP:110/60 - R:20. قراءة السكر BGL:260، وقياس السكر (gluco-check) كل 6 ساعات، والعلامات كل 8 ساعات.",
+      labs: "HbA1c:9% - Hb:11 - WBC:17000 - CRP:35 mg/L.",
+      care: "كانيولا طرفية 22G في الذراع اليمين. متابعة السكر كل 6 ساعات وجدول الأنسولين: 200-250 خمس وحدات، 250-300 عشر وحدات، 300-350 خمسة عشر، 350-400 عشرين، 400-450 خمسة وعشرين وحدة. دايت سكري وقليل الملح. عناية بالكانيولا والقسطرة والنظافة الشخصية، والحالة guarded.",
+      follow: "متابعة العلامات الحيوية والسكر كل 8 ساعات، وتسجيل كل حاجة في الكاردكس." } },
+
+  { id: "s49", page: 49, who: "Samia Zayied - 29 سنة", dept: "جراحة",
+    scenario: "A 29-year-old woman after appendectomy, with a Penrose drain in the right lower abdomen, on intravenous fluids and needing close observation.",
+    model: { dx: "بعد استئصال الزائدة (post appendectomy).",
+      vitals: "عند الدخول T:37.3 - P:75 - BP:120/70 - R:27، وبعد كده T:37 - P:72 - BP:110/60 - R:18 كل 8 ساعات.",
+      labs: "P.T 12 sec - P.T.T 22 sec - CRP:25 - Hb:8. ألتراساوند بطن.",
+      care: "معدل التنقيط 15 نقطة/دقيقة، قسطرة رقم 20، ومتابعة الدرن والإفرازات. كانيولا طرفية وردية في الذراع الشمال.",
+      follow: "متابعة العلامات الحيوية والإخراج وتسجيله في الكاردكس." } },
+
+  { id: "s56", page: 56, who: "Mostafa Mohamed Sayed - 7 شهور", dept: "أطفال",
+    scenario: "A 7-month-old boy admitted to the pediatric department on 21/11/2026 with persistent vomiting. He is breast fed with artificial feeding added. The doctor ordered oxygen, a nebulizer, an IV line and blood investigations, and prescribed medication.",
+    model: { dx: "ترجيع مستمر (Persistent vomiting).",
+      vitals: "TPR: T:37.2 - P:80 - R:25. معدل القياس كل 6 ساعات (q6h).",
+      labs: "P.T 16 sec - P.T.T 48 sec - INR 2 - CRP 120 mg/L.",
+      care: "أكسجين 1 L/min بالـ Nasal cannula. نيبوليزر: Atrovent 250 mcg + N.S 5cc + Salb 3cc كل 8 ساعات. كانيولا E.J.C (External Jugular Cannula) في الوريد الوداجي الأيمن R.T. E.J.V. مقاس 24G بتاريخ 21/11/2026. رضاعة طبيعية ولبن صناعي وسوفت دايت. عناية بالفم وبالكانيولا وبالحفاضة (Diaper care). حواجز السرير Constant. تمارين نشطة (Active exercises). أدوية: Cefotax 750mg IV q8h ببطء، N.S. 0.9% sol 200cc IV q6h، Zantac 50mg IV q8h، Pampyran 10mg IV q12h. تحذير: الوزن مش مكتوب في الورقة، فجرعات الأطفال (mg/kg) لازم تتأكد مع الدكتور قبل ما تعتمدها.",
+      follow: "رصيد السوائل: (300+50+200) - (400+10) = +140 cc. الحالة Guarded. رعاية كاملة (Complete care). ملاحظة: المريض بيعمل ترجيع مستمر. تحذير: الوزن مش مكتوب في الورقة، فجرعات الأطفال (mg/kg) لازم تتأكد مع الدكتور قبل ما تعتمدها." },
+    filled: {
+      dx: "Persistent vomiting", date: "21/11/2026", age: "7 months", sex: "Male", adm: "21/11/2026",
+      care_complete: true, ex_active: true, sp_mouth: true, sp_cannula: true, sp_other: true, sp_other_txt: "Diaper care",
+      cond_guarded: true, diet: "Breast feeding & Artificial feeding / Soft diet",
+      tpr: "37.2 C - P 80 b/min - R 25 c/min", side_constant: true,
+      hosp: "47892", room: "2", name: "Mostafa Mohamed Sayed", bed: "5",
+      o2: true, o2_lpm: "1 L/min", o2_method: "Nasal cannula",
+      neb: true, neb_content1: "Atrovent 250 mcg", neb_content2: "N.S 5cc + Salb 3cc", neb_freq1: "every 8 hrs",
+      f_t: "37", f_p: "80", f_r: "25",
+      iv_type: "E.J.C", iv_site: "R.T. E.J.V.", iv_size: "24G", iv_date: "21/11/2026",
+      io: "(300+50+200) - (400+10) = +140 cc",
+      ds_type1: "P.T", ds_order1: "21/11", ds_arrive1: "21/11", ds_result1: "16 sec",
+      ds_type2: "P.T.T", ds_order2: "21/11", ds_arrive2: "21/11", ds_result2: "48 sec",
+      ds_type3: "INR", ds_order3: "21/11", ds_arrive3: "21/11", ds_result3: "2",
+      ds_type4: "CRP", ds_order4: "21/11", ds_arrive4: "21/11", ds_result4: "120 mg/L",
+      ds_notes1: "المريض بيعمل ترجيع مستمر",
+      p2_name: "Mostafa Mohamed Sayed", p2_place: "Pediatric dept", p2_allergy: "غير موضح", p2_dx: "Persistent vomiting",
+      m1_odate: "21/11/2026", m1_drug: "Cefotax 750mg IV q8h", m1_fridge: "✓", m1_comment: "slowly",
+      m2_odate: "21/11/2026", m2_drug: "N.S. 0.9% sol 200cc IV q6h", m2_comment: "slowly",
+      m3_odate: "21/11/2026", m3_drug: "Zantac 50mg IV q8h", m3_comment: "slowly",
+      m4_odate: "21/11/2026", m4_drug: "Pampyran 10mg IV q12h", m4_comment: "slowly",
+      st_init: "—", nur_init: "—"
+    } },
+
+  { id: "s61", page: 61, who: "Nada Helmy - 54 سنة", dept: "باطنة",
+    scenario: "A 54-year-old woman with chronic obstructive pulmonary disease. The doctor ordered a chest X-ray, arterial blood gases and urine analysis.",
+    model: { dx: "انسداد رئوي مزمن (COPD).",
+      vitals: "BP:130/70. الحالة guarded.",
+      labs: "أشعة صدر (Chest X-ray) - غازات الدم الشرياني (ABG) - تحليل بول (Urine analysis).",
+      care: "كانيولا طرفية وعناية بالكانيولا. دايت سوفت. تمارين نشطة بمساعدة (active with assistance). عناية جزئية بمساعدة. وضعية مريحة للتنفس ومتابعة الأكسجين.",
+      follow: "العلامات كل 4 ساعات: T:37 - P:77 - BP:110/70 - R:20. متابعة غازات الدم والإبلاغ عن أي ضيق تنفس." } },
+
+  { id: "s66", page: 66, who: "طفل 4 سنين", dept: "أطفال",
+    scenario: "A 4-year-old child admitted with gastroenteritis, diarrhoea and vomiting, needing fluid replacement.",
+    model: { dx: "نزلة معوية (gastroenteritis).",
+      vitals: "عند الدخول T:38.5 - BP:90/60، وبعد كده T:37 - P:72 - BP:90/60 - R:20 كل 8 ساعات.",
+      labs: "CBC - INR - PT - PTT يوم 30/3/2026، والنتايج لسه ما وصلتش.",
+      care: "تعويض السوائل، متابعة عدد مرات الإسهال والترجيع، وتوعية الأهل بالتغذية والسوائل. كانيولا صفرا (24G) في الذراع اليمين." } },
+
+  { id: "s71", page: 71, who: "Khaled Mohamed - 70 سنة", dept: "باطنة",
+    scenario: "A 70-year-old man with end-stage renal disease and diabetes, admitted for follow-up and intravenous fluids.",
+    model: { dx: "فشل كلوي في المرحلة النهائية (ESRD) مع سكر (DM).",
+      vitals: "عند الدخول T:37.5 - BP:160/90، وبعد كده T:36.5 - P:74 - BP:170/90 - R:19 كل 8 ساعات.",
+      labs: "كرياتينين (s. creatinine) اتطلب ولسه ما وصلش.",
+      care: "متابعة رصيد السوائل والوزن، متابعة السكر والضغط، وتقييم مكان الكانيولا. كانيولا زرقا (22G) في اليد الشمال.",
+      follow: "متابعة نتايج التحاليل والإبلاغ عن أي تغير." } },
+
+  { id: "s72", page: 72, who: "Hoda Hassan - 44 سنة", dept: "باطنة",
+    scenario: "A 44-year-old woman with decompensated liver cirrhosis, with a green cannula in place. The doctor ordered liver function tests and a complete blood count.",
+    model: { dx: "تليف كبدي غير معاوض (decompensated liver cirrhosis).",
+      vitals: "عند الدخول BP:110/60. وبعد كده T:36.8 - P:80 - BP:110/60 - R:20 كل 6 ساعات.",
+      labs: "SGOT:117 - SGPT:89 - بيليروبين 1.8 - هيموجلوبين 9.",
+      care: "كانيولا خضراء، متابعة العلامات الحيوية والوعي، ومتابعة رصيد السوائل." } }
+];
+
+window.DEMO = [
+  { sec: "صفحة 1 — البيانات والتقييم" },
+  { k: "dx", en: "Diagnosis", ar: "التشخيص",
+    what: "التشخيص بالكامل، مش كلمة واحدة. اكتب التشخيص اللي الدكتور قاله، ومعاه السبب الأصلي اللي المريض دخل بسببه.",
+    opts: [{ t: "تشخيص واحد", d: "زي Persistent vomiting أو Peptic ulcer." },
+           { t: "تشخيص وسبب", d: "لو السبب معروف اكتبه جنب التشخيص، لأن الخطة بتتغير على حسب السبب." }],
+    rules: ["لو التشخيص لسه مش واضح، اكتب اللي مكتوب في الملف زي ما هو وما تخترعش.",
+            "لو في أكتر من تشخيص (زي السكر والضغط)، اكتب الأساسي الأول وبعده المصاحب."],
+    ex: "Persistent vomiting" },
+  { k: "date", en: "Date", ar: "التاريخ",
+    what: "تاريخ اليوم اللي انت بتكتب فيه الورقة، مش تاريخ دخول المريض.",
+    opts: [], rules: ["اكتبه يوم بيوم، لأن الورقة بتتكتب كل يوم من جديد."], ex: "21/11/2026" },
+  { k: "age", en: "Age", ar: "السن",
+    what: "السن بالكامل: سنين للكبار، وشهور للأطفال، وأيام لو حديثي الولادة.",
+    opts: [], rules: ["السن بيفرق في الجرعات ومعدل القياس، فاكتبه دقيق."], ex: "7 months" },
+  { k: "sex", en: "Sex", ar: "الجنس",
+    what: "ذكر ولا أنثى، وده اللي بيحدد حاجات زي العناية الشخصية وحساب السوائل.",
+    opts: [{ t: "Male", d: "ذكر." }, { t: "Female", d: "أنثى، وبتفرق في Perineal care." }], rules: [], ex: "Male" },
+  { k: "adm", en: "Date of admission", ar: "تاريخ الدخول",
+    what: "تاريخ اليوم اللي المريض دخل فيه المستشفى فعلًا، وده اللي بتحسب منه مدة الإقامة.",
+    opts: [], rules: ["لو المريض جاي من قسم تاني، اكتب تاريخ التحويل كمان."], ex: "21/11/2026" },
+  { k: "care_self", en: "Care status", ar: "حالة الرعاية",
+    what: "قد إيه المريض بيعتمد على نفسه. بتعلم على واحدة بس من التلاتة.",
+    opts: [{ t: "Self-care", d: "المريض بيعمل كل حاجة بنفسه، إحنا بنطمن بس." },
+           { t: "Partial care with assistance", d: "بيعمل بعض الحاجات، ومحتاج مساعدة في الباقي." },
+           { t: "Complete care", d: "مش قادر يعمل حاجة، الرعاية كلها علينا." }],
+    rules: ["اختر على حسب حالة المريض في اليوم ده، مش على حسب التشخيص."], ex: "Complete care" },
+  { k: "ex_active", en: "Exercises", ar: "التمارين",
+    what: "حركة المريض: بيتحرك لوحده، ولا بمساعدة، ولا إحنا بنحركه.",
+    opts: [{ t: "Active exercises", d: "بيتحرك لوحده." },
+           { t: "Active with assistance", d: "بيتحرك لكن محتاج حد معاه." },
+           { t: "Passive exercises", d: "إحنا اللي بنحرك له أطرافه، زي الحالات اللي في غيبوبة أو الشلل." }],
+    rules: ["لو المريض في السرير كتير، التمارين مهمة عشان مايحصلش تيبس أو قرح فراش."], ex: "Active exercises" },
+  { k: "sp_mouth", en: "Special care", ar: "عناية خاصة",
+    what: "بنسجل فيها العناية اللي المريض محتاجها بالظبط، وبنعلم على اللي محتاجه بس.",
+    opts: [{ t: "Back care", d: "عناية بالظهر لتجنب قرح الفراش." },
+           { t: "Mouth care", d: "غسول فم للحالات اللي مش بتاكل بالفم أو فاقدة الوعي." },
+           { t: "Foot care", d: "عناية بالقدمين، مهمة جدًا في مرضى السكر." },
+           { t: "Perineal care", d: "نظافة المنطقة الحساسة، للسيدات والحالات اللي معاها قسطرة." },
+           { t: "Cannula care", d: "عناية بالكانيولا: مكانها نضيف، ومفيش احمرار أو تورم." },
+           { t: "Catheter care", d: "عناية بالقسطرة والكيس والبول." },
+           { t: "Other (Specify)", d: "أي عناية تانية، وبتكتبها في السطر اللي تحتها، زي Diaper care للطفل." }],
+    rules: ["متعلّمش على كل حاجة. علّم على اللي المريض فعلًا محتاجه، والباقي سيب عليه فاضي."], ex: "Mouth care + Cannula care + Other: Diaper care" },
+  { k: "cond_sat", en: "Condition", ar: "حالة المريض",
+    what: "تقييم سريع لحالة المريض، وده اللي بيقول للدكتور وللممرضة اللي بعدك: الحالة مستقرة ولا محتاجة مراقبة.",
+    opts: [{ t: "Satisfactory", d: "العلامات الحيوية مستقرة والوضع مطمّن." },
+           { t: "Guarded", d: "متوسطة، محتاجة مراقبة قريبة، ممكن تتغير." },
+           { t: "Critical", d: "سيئة، خطر على الحياة ومحتاجة تدخل سريع." }],
+    rules: ["لو العلامات وحشة (حرارة عالية، ضغط واطي، تنفس سريع) اكتب Guarded أو Critical على حسب الشدة."],
+    ex: "Guarded" },
+  { k: "diet", en: "Diet", ar: "الدايت",
+    what: "نوع الأكل المسموح للمريض، وده بيتحدد على حسب المرض.",
+    opts: [{ t: "DASH diet", d: "لمرضى الضغط." },
+           { t: "Hepatic diet", d: "لمرضى الكبد." },
+           { t: "Diabetic diet", d: "لمرضى السكر." },
+           { t: "Renal diet", d: "لمرضى الكلى." },
+           { t: "No salts / No fats", d: "لمرضى الضغط: قليل الملح وقليل الدسم." },
+           { t: "Soft diet", d: "بعد العمليات، وفي التهابات البطن والصدر، ومع صعوبة البلع." },
+           { t: "Normal diet", d: "لو مفيش حاجة تمنع." },
+           { t: "Breast feeding / Artificial feeding", d: "للأطفال: رضاعة طبيعية أو صناعي، وممكن Soft diet معاهم." }],
+    rules: ["اكتب الدايت اللي المريض ماشي عليه فعلًا في المستشفى، مش اللي المفروض يمشي عليه.",
+            "لو المريض مش بياكل بالفم خالص، اكتب NPO وده بيغيّر خطة التغذية."],
+    ex: "Breast feeding & Artificial feeding / Soft diet" },
+  { k: "tb_blood", en: "Blood transfusion", ar: "نقل الدم",
+    what: "لو المريض محتاج دم، بتحدد المكوّن اللي هيتنقل، وبعده Order date و Amount و Frequency و Rate.",
+    opts: [{ t: "Blood", d: "دم كامل، للحالات اللي فاقدة دم كتير." },
+           { t: "RBCs", d: "كريات حمراء، لأنيميا الشديدة." },
+           { t: "Platelets", d: "صفائح، للحالات اللي معاها نزيف أو نقص صفائح." },
+           { t: "Plasma", d: "بلازما، لاضطرابات التجلط." }],
+    rules: ["مش شرط تستخدم الأربعة. بتعلّم على اللي المريض محتاجه بس.",
+            "اكتب Amount و Rate لأن سرعة نقل الدم هي اللي بتحمي المريض من رد الفعل."],
+    ex: "—" },
+  { k: "tube", en: "Tube", ar: "الأنبوبة",
+    what: "لو المريض مركّب أنبوبة، اكتب نوعها في السطر ده.",
+    opts: [{ t: "EET", d: "أنبوبة حنجرية للتنفس." },
+           { t: "NG tube", d: "أنبوبة معدة للتغذية أو الشفط." },
+           { t: "Chest tube", d: "أنبوبة صدر لتصريف الهوا أو السائل." }],
+    rules: ["لو مفيش أنبوبة، سيبها فاضية. متكتبش أي حاجة من عندك."], ex: "—" },
+  { k: "bp", en: "Admission measurements", ar: "قياسات الدخول",
+    what: "Height و Weight و BP و TPR (حرارة ونبض وتنفس) أول ما المريض يدخل.",
+    opts: [], rules: ["القياسات دي هي خط الأساس اللي بتقارن بيه كل القراءات اللي بعدها."], ex: "TPR: 37.2 C - P 80 b/min - R 25 c/min" },
+  { k: "side_constant", en: "Side rails", ar: "حواجز السرير",
+    what: "حماية المريض من الوقوع من السرير.",
+    opts: [{ t: "Constant", d: "مقفولة دايمًا، لو المريض بيعمل حركات وممكن يوقع." },
+           { t: "PRN", d: "وقت الحاجة، لو المريض هادي وبيلتزم." },
+           { t: "Nights", d: "بالليل بس، لو الخطر أعلى وقت النوم." }],
+    rules: ["حتى الحالة الهادية ممكن تقع، فلو المريض بيميل أو بيقعد لوحده اختار Constant."], ex: "Constant" },
+  { k: "hosp", en: "Hospital No. / Room No. / Bed No. / Patient name", ar: "بيانات الملف",
+    what: "رقم الملف بالكامل، رقم الغرفة، رقم السرير، والاسم بالكامل.",
+    opts: [], rules: ["الاسم بالكامل مش الاسم الأول، ورقم الملف بالكامل مش جزء منه، عشان مايحصلش خلط بين المرضى."],
+    ex: "Mostafa Mohamed Sayed - ملف 47892 - غرفة 2 - سرير 5" },
+  { k: "o2", en: "Respiratory therapy — Oxygen", ar: "العلاج التنفسي — الأكسجين",
+    what: "لو المريض محتاج أكسجين، بتعلّم عليه وتكتب Liters/minute و Method.",
+    opts: [{ t: "Nasal cannula", d: "الطريقة المعتادة، للاحتياج البسيط." },
+           { t: "Mask", d: "لو المريض مش قادر يتنفس كفاية بالكانيولا." }],
+    rules: ["اكتب عدد اللترات في الدقيقة (مثال 1 L/min) لأن الدكتور بيعدّل عليه.",
+            "لو المريض مش محتاج أكسجين، سيب الخانة فاضية."],
+    ex: "Oxygen: 1 L/min - Method: Nasal cannula" },
+  { k: "neb", en: "Respiratory therapy — Nebulizer", ar: "العلاج التنفسي — النيبوليزر",
+    what: "لو المريض بياخد بخار، بتكتب Content (المحتوى) و Methods/Frequency (كل قد إيه).",
+    opts: [], rules: ["اكتب اسم الدوا والجرعة زي ما هما مكتوبين في ملف المريض.",
+            "اكتب التكرار (كل ٨ ساعات مثلًا) عشان اللي بعدك يعرف ميعاد الجرعة الجاية."],
+    ex: "Atrovent 250 mcg + N.S 5cc + Salb 3cc - every 8 hrs" },
+  { k: "prosthesis", en: "Respiratory therapy — Prosthesis", ar: "العلاج التنفسي — التركيبة",
+    what: "لو المريض محتاج تركيبة (اللي بيتحرك بيها) بتكتب نوعها.",
+    opts: [], rules: ["اكتب لو محتاج تركيبة وامتى بتتغير، ومين اللي بيركبها."], ex: "—" },
+  { k: "f_bp", en: "Frequency", ar: "معدل القياس",
+    what: "كل قد إيه بتقيس العلامات: BP و T و P و R و GCS و Weight و Gluco-check.",
+    opts: [], rules: ["التكرار بيتحدد على حسب حالة المريض: كل ساعة للحالة الحرجة، وكل ٨ أو ١٢ ساعة للحالة المستقرة.",
+            "اكتب القراءة نفسها في نفس السطر، عشان تبان السلسلة كلها في مكان واحد."],
+    ex: "q 6 hrs: T 37 - P 80 - R 25" },
+  { k: "ins_bgl1", en: "Insulin Chart", ar: "جدول الأنسولين",
+    what: "جدول بيربط قراءة السكر بجرعة الأنسولين.",
+    opts: [{ t: "BGL", d: "قراءة السكر." }, { t: "Insulin dose", d: "الجرعة المقابلة ليها." }],
+    rules: ["بيتكتب من بروتوكول القسم، ومتغيرش الجرعة من نفسك.",
+            "لو المريض مش على أنسولين، سيب الجدول فاضي."],
+    ex: "200-250 → 5 units" },
+  { k: "other1", en: "Other (specify)", ar: "أي حاجة تانية",
+    what: "أي ملاحظة أو إجراء مش ليه خانة في الورقة.",
+    opts: [], rules: ["اكتبها مختصرة وواضحة، لأن الخانة دي بتتقري بسرعة."], ex: "—" },
+  { k: "iv_type", en: "IV devices", ar: "أجهزة الوريد",
+    what: "نوع الكانيولا ومكانها ومقاسها وتاريخ تركيبها.",
+    opts: [{ t: "E.J.C", d: "كانيولا في الوريد الوداجي الخارجي (External Jugular Cannula)." }, { t: "I.P", d: "خط وريدي داخلي." }, { t: "C.V.C", d: "خط وريدي مركزي." }],
+    rules: ["المقاس بيتحدد على حسب وريد المريض ونوع العلاج: 24G للأطفال والوريد الضيق، وأرقام أقل للكبار.",
+            "اكتب المكان بالظبط (مثال: الوريد الوداجي الأيمن) وتاريخ التركيب عشان تعرف امتى تتغير."],
+    ex: "Type: E.J.C - Site: R.T. E.J.V. (Right External Jugular Vein) - Size: 24G - Date: 21/11/2026" },
+
+  { sec: "صفحة 2 — السوائل والتحاليل والأدوية" },
+  { k: "io", en: "Fluid Balance — I & O", ar: "رصيد السوائل",
+    what: "الداخل ناقص الخارج. بتجمع كل اللي دخل (محاليل + شرب) وكل اللي خرج (بول + ترجيع + درن) وتحسب الفرق.",
+    opts: [], rules: ["لو الداخل أكتر من الخارج، الرصيد موجب (المريض بيحتفظ بسوائل).",
+            "لو الخارج أكتر، الرصيد سالب (فقد سوائل ومحتاج تعويض).",
+            "اجمع كل وردية لوحدها وبعدين اجمعهم في الآخر."],
+    ex: "(300 + 50 + 200) − (400 + 10) = +140 cc" },
+  { k: "cath_ind", en: "Catheter", ar: "القسطرة",
+    what: "نوع القسطرة وتاريخ تركيبها ومقاسها.",
+    opts: [{ t: "Indwelling catheter", d: "قسطرة ثابتة، ليها بالون بيتثبت في المثانة." },
+           { t: "Intermittent catheter", d: "قسطرة بتدخل وتتطلع، مش ثابتة." }],
+    rules: ["لو المريض مش مركّب قسطرة، سيب الخانات فاضية.", "اكتب المقاس وتاريخ التركيب عشان التغيير يكون في ميعاده."],
+    ex: "—" },
+  { k: "drain_type", en: "Drain", ar: "الدرن",
+    what: "لو المريض عنده درن، اكتب نوعه أو رقمه ومكانه.",
+    opts: [], rules: ["سجّل كمية الإفرازات ولونها كل وردية، وده اللي بيقول للدكتور إذا كان الدرن لسه محتاج ولا يتشال."],
+    ex: "—" },
+  { k: "wound_open", en: "Dressing — Type of wound", ar: "الشاش — نوع الجرح",
+    what: "شكل الجرح: مفتوح ولا مقفول، وملتهب ولا نضيف.",
+    opts: [{ t: "Open", d: "الجرح مفتوح ولسه بيتغيّر شاشه." },
+           { t: "Closed", d: "الجرح مقفول." },
+           { t: "Septic", d: "فيه صديد أو التهاب." },
+           { t: "Clean", d: "نضيف ومفيش التهاب." }],
+    rules: ["الجرح الـ Septic بيتغيّر شاشه بمعزل وبأدوات معقمة، عشان ما ينقلش العدوى."],
+    ex: "—" },
+  { k: "sol_freq1", en: "Dressing — Type of solution / Frequency", ar: "الشاش — المحلول والتكرار",
+    what: "اسم المحلول اللي بتغسل بيه الجرح، وكل قد إيه بتغيّر الشاش.",
+    opts: [], rules: ["اكتب اسم المحلول زي ما هو، والتكرار (مرتين في اليوم مثلًا)."], ex: "Normal saline - twice daily" },
+  { k: "ds_type1", en: "Diagnostic studies", ar: "التحاليل والأشعة",
+    what: "جدول لكل تحليل أو أشعة: النوع، تاريخ الطلب، تاريخ الوصول، والنتيجة.",
+    opts: [], rules: ["اكتب النتيجة بالوحدة (sec، mg/L، g/dL) عشان الرقم يبقى مفهوم.",
+            "لو التحليل اتطلب ولسه ما وصلش، سيب خانة النتيجة فاضية واكتب في Special notes إنه مستني."],
+    ex: "P.T 16 sec - P.T.T 48 sec - INR 2 - CRP 120 mg/L" },
+  { k: "ds_notes1", en: "Special notes", ar: "ملاحظات خاصة",
+    what: "أي حاجة مهمة مش لاقية خانة، أو تحليل مستني، أو ملاحظة على الحالة.",
+    opts: [], rules: ["اكتب الملاحظة اللي تفرق في خطة العلاج، مش كل حاجة حصلت في الوردية."],
+    ex: "المريض بيعمل ترجيع مستمر" },
+  { k: "p2_name", en: "Patient name / Place / Allergies / Diagnosis", ar: "بيانات الحالة (صفحة 2)",
+    what: "نفس بيانات المريض بس مكتوبة في صفحة 2، ومعاها القسم والحساسية والتشخيص.",
+    opts: [], rules: ["خانة الحساسية مهمة جدًا: لو الحساسية مش مكتوبة في الورقة اكتب «غير موضح» ومتفترضش إن مفيش حساسية، ومتسيبهاش فاضية."],
+    ex: "Mostafa Mohamed Sayed - Pediatric dept - غير موضح في الورقة - Persistent vomiting" },
+  { k: "m1_odate", en: "Medication chart", ar: "جدول الأدوية",
+    what: "لكل دوا: تاريخ الطلب، تاريخ الإيقاف، الاسم والجرعة والطريق والتكرار، التبريد، أوقات الإعطاء، والتعليق.",
+    opts: [], rules: ["علّم على الوقت اللي الدوا اتاخد فيه فعلًا، مش الوقت اللي كان مفروض.",
+            "اكتب في التعليق لو الدوا لازم يتاخد ببطء (slowly) أو على معدة فاضية.",
+            "الأدوية اللي بتتحفظ في التلاجة بتتعلّم في خانة Refrigeration."],
+    ex: "Cefotax 750 mg IV q 8 hrs - slowly" },
+  { k: "sign", en: "St's Initials / Signature", ar: "التوقيع",
+    what: "توقيع الطالب والممرضة على اللي اتكتب في الورقة.",
+    opts: [], rules: ["أي خانة بتتكتب لازم يكون معاها توقيع، لأن الورقة دي مستند."], ex: "—" }
+];
+
+
+window.SHEET = [
+  { k: "dx", label: "Diagnosis", ph: "التشخيص" },
+  { k: "hx1", label: "①", ph: "past medical history" },
+  { k: "hx2", label: "②", ph: "" },
+  { k: "hx3", label: "③", ph: "" },
+  { k: "hx4", label: "④", ph: "" },
+  { k: "hx5", label: "⑤", ph: "investigations" },
+  { k: "age", label: "Age", ph: "السن" },
+  { k: "sex", label: "Sex", ph: "ذكر / أنثى" },
+  { k: "date", label: "Date", ph: "التاريخ" },
+  { k: "admission", label: "Date of admission", ph: "تاريخ الدخول" },
+  { k: "name", label: "Patient name", ph: "اسم المريض" },
+  { k: "hospital", label: "Hospital No.", ph: "رقم الملف" },
+  { k: "room", label: "Room No.", ph: "رقم الغرفة" },
+  { k: "bed", label: "Bed No.", ph: "رقم السرير" },
+  { k: "place", label: "Place", ph: "medical dept (unit) - room" },
+  { k: "allergy", label: "Allergies", ph: "الحساسية" }
+];
+
+/* ---- concept groups: any form matches the same idea (Arabic or English) ---- */
+window.SYN = [
+  ["peptic ulcer","ulcer","قرحة","قرحة معدة","قرحه","ببتك","قرحة بالمعدة"],
+  ["gastroenteritis","gastro","نزلة معوية","نزلة","اسهال","إسهال","نزلة معويه","التهاب معوي"],
+  ["appendectomy","appendicitis","استئصال الزائدة","الزائدة","زائدة","استئصال الزائده"],
+  ["post appendectomy","بعد استئصال الزائدة","بعد العمليه","بعد العملية"],
+  ["copd","chronic obstructive","انسداد رئوي","انسداد رئوي مزمن","كوبد"],
+  ["esrd","end stage renal","renal failure","فشل كلوي","فشل كلوي نهائي","غسيل كلوي","كلوي"],
+  ["cirrhosis","تليف كبدي","تليف كبد","تشمع كبدي","تليف"],
+  ["hypertension","htn","high blood pressure","ارتفاع ضغط","ضغط عالي","ضغط مرتفع","ضغط الدم","ضغط"],
+  ["diabetes","dm","diabetic","سكر","داء السكري","سكري","السكر","blood glucose","bgl","gluco-check","سكر الدم","قياس السكر","تحليل السكر","فحص السكر"],
+  ["fever","حرارة","سخونية","سخونه","حمى","حراره","temperature","t","درجة الحرارة"],
+  ["productive cough","cough","كحة","كحه","بلغم","سعال"],
+  ["pneumonia","التهاب رئوي","التهاب رئه"],
+  ["dehydration","جفاف"],
+  ["vomiting","ترجيع","قيء","استفراغ","ترجيع مستمر","vomit"],
+  ["nephritis","التهاب كلوي","التهاب كلى"],
+  ["anaemia","anemia","انيميا","فقر دم","أنيميا"],
+  ["pulse","p","نبض","النبض"],
+  ["respiration","respiratory rate","r","تنفس","معدل التنفس"],
+  ["blood pressure","bp","ضغط","الضغط"],
+  ["oxygen saturation","spo2","تشبع","اكسجين","أكسجين","oxygen"],
+  ["vital signs","علامات حيوية","العلامات الحيوية","علامات"],
+  ["cannula","peripheral cannula","كانيولا","كانيولا طرفية","ابرة وريد","إبرة وريد","قنية وريدية"],
+  ["catheter","urinary catheter","قسطرة","قسطرة بولية"],
+  ["dressing","تغيير الشاش","غيار","تغيير الغيار","شاش"],
+  ["intravenous fluids","iv fluids","fluids","محلول","محاليل","سوائل وريدية","محلول وريد"],
+  ["normal saline","محلول ملحي","ملحي"],
+  ["position","وضعية","وضع المريض","وضعيه"],
+  ["monitor","متابعة","مراقبة","ملاحظة","follow up","اعادة تقييم","إعادة تقييم","follow-up","متابعه","المتابعة","متابعة وتقييم"],
+  ["record","تسجيل","سجل","تسجل"],
+  ["report","ابلاغ","إبلاغ","تبلغ","يبلغ"],
+  ["cbc","complete blood count","صورة دم","صورة دم كاملة"],
+  ["creatinine","كرياتينين","الكرياتينين"],
+  ["sodium","na","صوديوم","صوميوم"],
+  ["potassium","k","بوتاسيوم"],
+  ["hba1c","سكر تراكمي","الهيموجلوبين السكري"],
+  ["wbc","white blood cells","كريات بيضاء","كريات بيض"],
+  ["hb","hemoglobin","haemoglobin","هيموجلوبين","hgb"],
+  ["esr","سرعة الترسيب"],
+  ["pt","prothrombin","زمن البروثرومبين"],
+  ["ptt","partial thromboplastin","زمن الثرومبوبلاستين"],
+  ["inr","ان ار","نسبة السيولة"],
+  ["crp","سي ار بي","بروتين سي التفاعلي"],
+  ["abg","arterial blood gases","غازات الدم","غازات الدم الشرياني"],
+  ["chest x-ray","x-ray","أشعة صدر","اشعه صدر","أشعة","x ray","اشعة"],
+  ["urine analysis","تحليل بول","تحليل البول"],
+  ["endoscopy","منظار","منظار علوي","upper git endoscopy","منظار علوي للجهاز الهضمي"],
+  ["insulin","أنسولين","انسولين"],
+  ["diabetic diet","low salt diet","دايت سكري","حمية","قليل الملح","حمية سكري","diet","دايت","نظام غذائي"],
+  ["guarded","guard","محتاجة مراقبة","مراقبة قريبة"],
+  ["partial care","عناية جزئية","مساعدة في الأنشطة","مساعدة","رعاية بمساعدة"],
+  ["self care","رعاية ذاتية","يعتمد على نفسه","self-care","عناية ذاتية"],
+  ["wound","جرح","الجرح"],
+  ["septic","ملتهب","صديدي","ملتهبه"],
+  ["drain","درن","التصريف","إفرازات","افرازات"],
+  ["urine","بول","التبول"],
+  ["balance","رصيد","الرصيد","توازن","fluid balance","رصيد السوائل","توازن السوائل"],
+  ["intake","الداخل","المأخوذ"],
+  ["output","الخارج","المخرج","الإخراج","الاخراج"],
+  ["weight","وزن","الوزن"],
+  ["pediatric","أطفال","اطفال","child","children","طفل","قسم الأطفال","قسم الاطفال"],
+  ["surgery","جراحة","جراحه"],
+  ["medical","باطنة","باطنه"],
+  ["stop","ايقاف","إيقاف"],
+  ["drip rate","gtt","gtt/min","معدل التنقيط","تنقيط","نقطة في الدقيقة","نقطه في الدقيقه","نقطة/دقيقة"],
+  ["iv line","intravenous","وريد","في الوريد","محلول وريدي"],
+  ["insulin chart","جدول الأنسولين","جدول الانسولين","سلم الأنسولين"],
+  ["care plan","خطة الرعاية","خطة التمريض"],
+  ["airway","مجرى الهواء","مجرى التنفس"],
+  ["suction","شفط","الشفط"],
+  ["nebulizer","نيبوليزر","بخار"],
+  ["perineal care","عناية بالنظافة الشخصية","نظافة شخصية","عناية بالمنطقة"],
+  ["cannula care","عناية بالكانيولا","عناية بالكانيولا الطرفية"],
+  ["catheter care","عناية بالقسطرة"],
+  ["back care","عناية بالظهر","تدليك الظهر"],
+  ["mouth care","عناية بالفم","غسول الفم"],
+  ["foot care","عناية بالقدم","عناية بالقدمين"],
+  ["soft diet","دايت سوفت","سوفت دايت","دايت لين","أكل لين","سوفت","دايت عادي سوفت"],
+  ["breast feeding","breastfeeding","رضاعة طبيعية","رضاعه طبيعيه","رضاعة"],
+  ["side rails","حواجز السرير","درابزين"],
+  ["active exercises","تمارين نشطة","تمارين فعالة","تمارين"],
+  ["complete care","رعاية كاملة","عناية كاملة"],
+  ["satisfactory","مستقرة","مطمئنة","الحالة مستقرة"],
+  ["critical","حرجة","خطيرة"],
+  ["external jugular","الوريد الوداجي","وداجي","external jugular vein","e.j.v"],
+  ["diaper care","عناية بالحفاضة","الحفاضة","حفاضة"],
+  ["nasal cannula","كانيولا أنفية","أنفي"]
+];
+
+/* --- v2.6: synonyms the paper needs for Arabic <-> English parity --- */
+window.SYN = (window.SYN || []).concat([
+  ["sgot", "ast", "إنزيمات الكبد", "وظائف الكبد", "liver function tests"],
+  ["sgpt", "alt"],
+  ["bilirubin", "بيليروبين", "الصفراء"],
+  ["ultrasound", "سونار", "الموجات فوق الصوتية", "أشعة تلفزيونية", "ألتراساوند", "التراساوند", "التراسوند", "تراساوند"],
+  ["renal diet", "dash diet", "دايت كلى", "حمية الكلى", "دايت الدش", "دايت داش", "دايت دش", "دايت للكلى"],
+  ["artificial feeding", "لبن صناعي", "رضاعة صناعية"],
+  ["active with assistance", "تمارين بمساعدة", "تمارين نشطة بمساعدة"],
+  ["consciousness", "وعي", "درجة الوعي"],
+  ["persistent", "مستمر", "مستمرة"]
+]);
+
+/* --- v2.6: per-case expected values for the five graded fields.
+   Every value here comes from that case's own notebook page (the model text
+   transcribed from it). A field left as "" means the page records no value
+   for it, so it is not graded. --- */
+(function () {
+  var EXP = {
+    s21: { dx: "peptic ulcer",
+      vitals: "37.2 110/65 37 110/70 22 72",
+      labs: "hgb esr pt ptt endoscopy",
+      care: "cannula vital signs balance partial care",
+      follow: "1350 200 1150 balance" },
+    s9: { dx: "septic wound",
+      vitals: "38 102",
+      labs: "inr pt ptt 2 16 30",
+      care: "cannula 22 normal saline drain soft diet active exercises cannula care catheter care",
+      follow: "37 72 110/60 23 100 150 drain urine" },
+    s12: { dx: "nephritis hypertension",
+      vitals: "150/90 130/80 37 60 16",
+      labs: "creatinine 2.3 sodium 140 potassium 5",
+      care: "cannula 20 renal diet partial care vital signs",
+      follow: "satisfactory balance" },
+    s15: { dx: "gastroenteritis",
+      vitals: "120/70 37.3 75 19 110/60 37 72 18",
+      labs: "crp ptt 120 45",
+      care: "cannula 20 cannula care soft diet self care intravenous fluids",
+      follow: "satisfactory 700 230 470 balance" },
+    s18: { dx: "fever productive cough diabetes hypertension",
+      vitals: "38.7 105 24 150/95 37 72 110/60 20 260",
+      labs: "hba1c hb wbc crp 9 11 17000 35",
+      care: "cannula 22 insulin chart diabetic diet guarded",
+      follow: "vital signs blood glucose record" },
+    s49: { dx: "post appendectomy",
+      vitals: "37.3 75 120/70 27 37 72 110/60 18",
+      labs: "pt ptt crp hb 12 22 25 8 ultrasound",
+      care: "drip rate 15 catheter 20 drain cannula",
+      follow: "vital signs output record" },
+    s61: { dx: "copd",
+      vitals: "130/70",
+      labs: "chest x-ray abg urine analysis",
+      care: "cannula cannula care soft diet active with assistance partial care position oxygen",
+      follow: "37 77 110/70 20 abg" },
+    s66: { dx: "gastroenteritis",
+      vitals: "38.5 90/60 37 72 20",
+      labs: "cbc inr pt ptt",
+      care: "cannula 24 intravenous fluids vomiting",
+      follow: "37 72 90/60 20" },
+    s71: { dx: "esrd diabetes",
+      vitals: "37.5 160/90 36.5 74 170/90 19",
+      labs: "creatinine",
+      care: "balance weight blood glucose blood pressure cannula 22",
+      follow: "report" },
+    s72: { dx: "cirrhosis",
+      vitals: "110/60 36.8 80 20",
+      labs: "sgot sgpt bilirubin hb 117 89 1.8 9",
+      care: "cannula vital signs consciousness balance",
+      follow: "balance 2000 200 1800" }
+  };
+  (window.SITS || []).forEach(function (x) { if (EXP[x.id]) x.exp = EXP[x.id]; });
+})();
+
+/* --- v2.7: Arabic forms students actually write, plus ال/no-ال variants --- */
+window.SYN = (window.SYN || []).concat([
+  ["ultrasound", "\u0633\u0648\u0646\u0627\u0631", "\u0627\u0644\u0645\u0648\u062c\u0627\u062a \u0641\u0648\u0642 \u0627\u0644\u0635\u0648\u062a\u064a\u0629", "\u0623\u0644\u062a\u0631\u0627\u0633\u0627\u0648\u0646\u062f", "\u0627\u0644\u062a\u0631\u0627\u0633\u0627\u0648\u0646\u062f", "\u0627\u0644\u062a\u0631\u0627\u0633\u0648\u0646\u062f", "\u062a\u0631\u0627\u0633\u0627\u0648\u0646\u062f", "\u0623\u0634\u0639\u0629 \u062a\u0644\u0641\u0632\u064a\u0648\u0646\u064a\u0629"],
+  ["renal diet", "dash diet", "\u062f\u0627\u064a\u062a \u0643\u0644\u0649", "\u062d\u0645\u064a\u0629 \u0627\u0644\u0643\u0644\u0649", "\u062f\u0627\u064a\u062a \u0627\u0644\u062f\u0634", "\u062f\u0627\u064a\u062a \u062f\u0627\u0634", "\u062f\u0627\u064a\u062a \u062f\u0634", "\u062f\u0627\u064a\u062a \u0644\u0644\u0643\u0644\u0649", "\u062d\u0645\u064a\u0629 \u0627\u0644\u062f\u0634"],
+  ["soft diet", "\u062f\u0627\u064a\u062a \u0633\u0648\u0641\u062a", "\u0633\u0648\u0641\u062a \u062f\u0627\u064a\u062a", "\u062f\u0627\u064a\u062a \u0644\u064a\u0646", "\u0623\u0643\u0644 \u0644\u064a\u0646", "\u0633\u0648\u0641\u062a", "\u062f\u0627\u064a\u062a \u0639\u0627\u062f\u064a \u0633\u0648\u0641\u062a", "\u0623\u0643\u0644 \u0633\u0648\u0641\u062a"],
+  ["chest x-ray", "x-ray", "\u0623\u0634\u0639\u0629 \u0635\u062f\u0631", "\u0627\u0634\u0639\u0647 \u0635\u062f\u0631", "\u0623\u0634\u0639\u0629 \u0627\u0644\u0635\u062f\u0631", "\u0623\u0634\u0639\u0629", "x ray", "\u0627\u0634\u0639\u0629", "\u0625\u0643\u0633 \u0631\u0627\u064a"],
+  ["hypertension", "htn", "high blood pressure", "\u0627\u0631\u062a\u0641\u0627\u0639 \u0636\u063a\u0637", "\u0627\u0631\u062a\u0641\u0627\u0639 \u0627\u0644\u0636\u063a\u0637", "\u0636\u063a\u0637 \u0639\u0627\u0644\u064a", "\u0636\u063a\u0637 \u0645\u0631\u062a\u0641\u0639", "\u0636\u063a\u0637 \u0627\u0644\u062f\u0645"],
+  ["diabetes", "dm", "diabetic", "\u0633\u0643\u0631", "\u062f\u0627\u0621 \u0627\u0644\u0633\u0643\u0631\u064a", "\u0633\u0643\u0631\u064a", "\u0627\u0644\u0633\u0643\u0631", "\u0645\u0631\u0636 \u0627\u0644\u0633\u0643\u0631", "blood glucose", "bgl", "gluco-check", "\u0633\u0643\u0631 \u0627\u0644\u062f\u0645", "\u0642\u064a\u0627\u0633 \u0627\u0644\u0633\u0643\u0631", "\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0633\u0643\u0631", "\u0641\u062d\u0635 \u0627\u0644\u0633\u0643\u0631"],
+  ["productive cough", "cough", "\u0643\u062d\u0629", "\u0643\u062d\u0647", "\u0628\u0644\u063a\u0645", "\u0633\u0639\u0627\u0644", "\u0643\u062d\u0629 \u0628\u0627\u0644\u0628\u0644\u063a\u0645", "\u0643\u062d\u0647 \u0648\u0628\u0644\u063a\u0645"],
+  ["normal saline", "\u0645\u062d\u0644\u0648\u0644 \u0645\u0644\u062d\u064a", "\u0645\u062d\u0644\u0648\u0644 \u0645\u0644\u062d", "\u0645\u0644\u062d\u064a", "\u0646\u0648\u0631\u0645\u0627\u0644 \u0633\u0627\u0644\u064a\u0646"],
+  ["cannula", "peripheral cannula", "\u0643\u0627\u0646\u064a\u0648\u0644\u0627", "\u0643\u0627\u0646\u064a\u0648\u0644\u0627 \u0637\u0631\u0641\u064a\u0629", "\u0643\u0646\u064a\u0648\u0644\u0627", "\u0627\u0628\u0631\u0629 \u0648\u0631\u064a\u062f", "\u0625\u0628\u0631\u0629 \u0648\u0631\u064a\u062f", "\u0642\u0646\u064a\u0629 \u0648\u0631\u064a\u062f\u064a\u0629"]
+]);
+(function () {
+  var out = [];
+  (window.SYN || []).forEach(function (g) {
+    var add = [];
+    g.forEach(function (t) {
+      if (!/[\u0600-\u06FF]/.test(t)) return;
+      if (t.indexOf(" ") >= 0) return;
+      if (t.slice(0, 2) !== "\u0627\u0644") add.push("\u0627\u0644" + t);
+      else if (t.length > 3) add.push(t.slice(2));
+    });
+    out.push(g.concat(add));
+  });
+  window.SYN = out;
+})();
+
+</script>
+<script>
+/* ===== kardex page reproduced from the printed form in his notebook ===== */
+(function () {
+  "use strict";
+
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function inp(k, ph) {
+    return '<input class="ki" data-k="' + k + '" placeholder="' + esc(ph || "") + '">';
+  }
+  function cb(k, label, g) {
+    return '<button type="button" class="cb" data-k="' + k + '"' + (g ? ' data-g="' + g + '"' : '') + '>' +
+      '<span class="cbl">' + label + '</span><span class="cbd"></span></button>';
+  }
+  function line(k, label, ph) {
+    return '<div class="kl"><span class="kll">' + label + '</span>' + inp(k, ph) + '</div>';
+  }
+
+  /* ---------------- PAGE 1 ---------------- */
+  function page1(v) {
+    var h = '<div class="kp">';
+
+    h += '<div class="khead2"><div class="kl big"><span class="kll">Diagnosis:</span>' + inp("dx", "التشخيص") + '</div>' +
+      '<div class="kl big"><span class="kll">Date:</span>' + inp("date", "التاريخ") + '</div></div>';
+    h += '<div class="khead2"><div class="kl big"><span class="kll">Age:</span>' + inp("age", "السن") + '</div>' +
+      '<div class="kl mid"><span class="kll">Sex:</span>' + inp("sex", "♂ / ♀") + '</div>' +
+      '<div class="kl big"><span class="kll">Date of admission:</span>' + inp("adm", "تاريخ الدخول") + '</div></div>';
+
+    /* --- table A --- */
+    h += '<div class="kstack">';
+    h += '<div class="kbox">' +
+      '<div class="kbt">Care status <i>حالة الرعاية</i></div>' +
+      cb("care_self", "Self-care", "care") + cb("care_partial", "Partial care with assistance", "care") + cb("care_complete", "Complete care", "care") +
+      '<div class="kbt">Exercises <i>التمارين</i></div>' +
+      cb("ex_active", "Active exercises", "ex") + cb("ex_active_assist", "Active with assistance", "ex") + cb("ex_passive", "Passive exercises", "ex") +
+      '<div class="kbt">Special care <i>عناية خاصة</i></div>' +
+      cb("sp_back", "Back care") + cb("sp_mouth", "Mouth care") + cb("sp_foot", "Foot care") +
+      cb("sp_perineal", "Perineal care") + cb("sp_cannula", "Cannula care") + cb("sp_catheter", "Catheter care") +
+      cb("sp_other", "Other (Specify)") + '<div class="kl small">' + inp("sp_other_txt", "اكتب إيه") + '</div>' +
+      '</div>';
+
+    h += '<div class="kbox">' +
+      '<div class="kbt">Condition <i>الحالة العامة</i></div>' +
+      cb("cond_sat", "Satisfactory", "cond") + cb("cond_guarded", "Guarded", "cond") + cb("cond_critical", "Critical", "cond") +
+      '<div class="kl"><span class="kll">Diet:</span>' + inp("diet", "الدايت") + '</div>' +
+      '<div class="kbt">Blood transfusion <i>نقل الدم</i></div>' +
+      '<div class="ksub">Types of transfusion: <i>أنواع النقل</i></div>' +
+      '<div class="k2col">' + cb("tb_blood", "Blood") + cb("tb_rbcs", "RBCs") + cb("tb_platelets", "Platelets") + cb("tb_plasma", "Plasma") + '</div>' +
+      line("tb_order", "Order date:", "تاريخ الطلب") + line("tb_amount", "Amount:", "الكمية") +
+      line("tb_freq", "Frequency:", "التكرار") + line("tb_rate", "Rate:", "المعدل") +
+      '</div>';
+
+    h += '<div class="kbox">' +
+      '<div class="kl"><span class="kll">Tube:</span>' + inp("tube", "الأنبوبة") + '</div>' +
+      '<div class="kbt">Admission measurements <i>قياسات الدخول</i></div>' +
+      line("height", "Height:", "الطول") + line("weight", "Weight:", "الوزن") +
+      line("bp", "BP:", "الضغط") + line("tpr", "TPR:", "حرارة/نبض/تنفس") +
+      '<div class="kbt">Side rails <i>حواجز السرير</i></div>' +
+      cb("side_constant", "Constant", "side") + cb("side_prn", "PRN", "side") + cb("side_nights", "Nights", "side") +
+      '</div>';
+    h += '</div>';
+
+    h += '<div class="khead2"><div class="kl big"><span class="kll">Hospital No. :</span>' + inp("hosp", "رقم الملف") + '</div>' +
+      '<div class="kl big"><span class="kll">Room No. :</span>' + inp("room", "رقم الغرفة") + '</div></div>';
+    h += '<div class="khead2"><div class="kl big"><span class="kll">Patient name:</span>' + inp("name", "اسم المريض") + '</div>' +
+      '<div class="kl big"><span class="kll">Bed No. :</span>' + inp("bed", "رقم السرير") + '</div></div>';
+
+    /* --- table B --- */
+    h += '<div class="kstack">';
+    h += '<div class="kbox">' +
+      '<div class="kbt">Respiratory therapy <i>علاج تنفسي</i></div>' +
+      cb("o2", "Oxygen") +
+      line("o2_lpm", "Liters\\ minute:", "لتر/دقيقة") +
+      line("o2_method", "Method:", "الطريقة") +
+      cb("neb", "Nebulizer") +
+      '<div class="ksub">Content: <i>المحتوى</i></div>' + '<div class="kl small">' + inp("neb_content1", "") + '</div><div class="kl small">' + inp("neb_content2", "") + '</div><div class="kl small">' + inp("neb_content3", "") + '</div><div class="kl small">' + inp("neb_content4", "") + '</div>' +
+      '<div class="ksub">Methods\\ Frequency: <i>الطريقة والتكرار</i></div>' + '<div class="kl small">' + inp("neb_freq1", "") + '</div><div class="kl small">' + inp("neb_freq2", "") + '</div>' +
+      line("prosthesis", "Prosthesis:", "تركيبة") +
+      '</div>';
+
+    h += '<div class="kbox">' +
+      '<div class="kbt">Frequency <i>معدل القياس</i></div>' +
+      line("f_bp", "BP:", "الضغط") + line("f_t", "T:", "الحرارة") + line("f_p", "P:", "النبض") +
+      line("f_r", "R:", "التنفس") + line("f_gcs", "GCS:", "درجة الوعي") +
+      line("f_weight", "Weight:", "الوزن") + line("f_gluco", "Gluco-check:", "قياس السكر") +
+      '<div class="kins-t">Insulin Chart <i>جدول الأنسولين</i></div>' +
+      '<table class="kins"><tr><th>BGL</th><th>Insulin dose</th></tr>' +
+      [1, 2, 3, 4, 5].map(function (i) {
+        return '<tr><td>' + inp("ins_bgl" + i, "") + '</td><td>' + inp("ins_dose" + i, "") + '</td></tr>';
+      }).join("") + '</table>' +
+      '<div class="ksub">Other (specify): <i>أي حاجة تانية</i></div>' +
+      '<div class="kl small">' + inp("other1", "") + '</div><div class="kl small">' + inp("other2", "") + '</div><div class="kl small">' + inp("other3", "") + '</div>' +
+      '</div>';
+
+    h += '<div class="kbox">' +
+      '<div class="kbt">IV devices <i>أجهزة الوريد</i></div>' +
+      line("iv_type", "Type:", "النوع") + line("iv_site", "Site:", "المكان") +
+      line("iv_size", "Size:", "المقاس") + line("iv_date", "Date:", "التاريخ") +
+      '</div>';
+    h += '</div>';
+
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------------- PAGE 2 ---------------- */
+  function page2(v) {
+    var h = '<div class="kp">';
+
+    h += '<div class="kstack">';
+    h += '<div class="kbox">' +
+      '<div class="kbt">Fluid Balance: <i>رصيد السوائل</i></div>' +
+      line("io", "I & O:", "الداخل والخارج") +
+      '<div class="kbt">Catheter <i>القسطرة</i></div>' +
+      cb("cath_ind", "Indwelling catheter:", "cath") + cb("cath_int", "Intermittent catheter:", "cath") +
+      line("cath_date", "Date inserted:", "تاريخ الإدخال") + line("cath_size", "Size:", "المقاس") +
+      '<div class="kbt">Drain <i>الدرن</i></div>' +
+      line("drain_type", "Type\\ No. :", "النوع/الرقم") + line("drain_loc", "Location:", "المكان") +
+      '<div class="kbt">Dressing <i>الشاش</i></div>' +
+      '<div class="ksub">Type of wound: <i>نوع الجرح</i></div>' +
+      '<div class="k2col">' + cb("wound_open", "Open", "wound") + cb("wound_closed", "Closed", "wound") + '</div>' +
+      '<div class="k2col">' + cb("wound_septic", "Septic", "wound2") + cb("wound_clean", "Clean", "wound2") + '</div>' +
+      '<div class="ksub">Type of solution\\ Frequency: <i>نوع المحلول والتكرار</i></div>' +
+      '<div class="kl small">' + inp("sol_freq1", "") + '</div><div class="kl small">' + inp("sol_freq2", "") + '</div>' +
+      '</div>';
+
+    h += '<div class="kbox">' +
+      '<div class="kbt ctr">Diagnostic studies <i>التحاليل والأشعة</i></div>' +
+      '<div class="tscroll"><table class="kds"><tr><th>Type<br><i>النوع</i></th><th>Order Date<br><i>الطلب</i></th><th>Arrived Date<br><i>الوصول</i></th><th>Result<br><i>النتيجة</i></th></tr>' +
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (i) {
+        return '<tr><td>' + inp("ds_type" + i, "") + '</td><td>' + inp("ds_order" + i, "") + '</td><td>' + inp("ds_arrive" + i, "") + '</td><td>' + inp("ds_result" + i, "") + '</td></tr>';
+      }).join("") + '</table></div>' +
+      '<div class="ksub">Special notes: <i>ملاحظات خاصة</i></div>' +
+      '<div class="kl small">' + inp("ds_notes1", "") + '</div><div class="kl small">' + inp("ds_notes2", "") + '</div>' +
+      '</div>';
+    h += '</div>';
+
+    h += '<div class="khead2"><div class="kl big"><span class="kll">Patient name:</span>' + inp("p2_name", "اسم المريض") + '</div>' +
+      '<div class="kl big"><span class="kll">Place:</span>' + inp("p2_place", "المكان") + '</div></div>';
+    h += '<div class="khead2"><div class="kl big"><span class="kll">Allergies:</span>' + inp("p2_allergy", "الحساسية") + '</div>' +
+      '<div class="kl big"><span class="kll">Diagnosis:</span>' + inp("p2_dx", "التشخيص") + '</div></div>';
+
+    /* --- medication chart --- */
+    h += '<div class="medhint">اسحب الجدول لليسار تشوف باقي الساعات وعمود الملاحظات</div>' +
+      '<div class="tscroll"><table class="kmed"><tr>' +
+      '<th rowspan="2" class="rot">Order Date</th><th rowspan="2" class="rot">Stop Date</th>' +
+      '<th rowspan="2">Drug, Dose, Route, and Frequency</th><th rowspan="2" class="rot">Refrigeration</th>' +
+      '<th colspan="12">Time Given</th><th rowspan="2">Comment</th></tr>' +
+      '<tr><th colspan="4">A.M</th><th colspan="6">P.M</th><th colspan="2">A.M</th></tr>' +
+      '<tr class="medh">' + '<th colspan="4"></th>' +
+      ['6', '8', '10', '12', '2', '4', '6', '8', '10', '12', '2', '4'].map(function (t) { return '<th class="tt">' + t + '</th>'; }).join("") +
+      '<th colspan="4"></th></tr>';
+    for (var r = 1; r <= 6; r++) {
+      h += '<tr class="medrow"><td>' + inp("m" + r + "_odate", "") + '</td><td>' + inp("m" + r + "_sdate", "") + '</td>' +
+        '<td>' + inp("m" + r + "_drug", "الدواء والجرعة") + '</td><td>' + inp("m" + r + "_fridge", "") + '</td>';
+      for (var t = 1; t <= 12; t++) h += '<td class="tc">' + inp("m" + r + "_t" + t, "") + '</td>';
+      h += '<td>' + inp("m" + r + "_comment", "") + '</td></tr>';
+    }
+    h += '</table></div>';
+
+    h += '<div class="kfoot">St\'s Initials: ' + inp("st_init", "") + ' Signature: ' + inp("st_sign", "") +
+      ' Nurses\' Initials: ' + inp("nur_init", "") + ' Signature: ' + inp("nur_sign", "") + '</div>';
+
+    h += '</div>';
+    return h;
+  }
+
+  window.KARDEX_PAGES = [
+    { id: 1, name: "صفحة 1", sub: "التقييم والقياسات", html: page1 },
+    { id: 2, name: "صفحة 2", sub: "السوائل والتحاليل والأدوية", html: page2 }
+  ];
+
+  function bind(root, store, key, pageNo) {
+    Array.prototype.forEach.call(root.querySelectorAll("input[data-k]"), function (el) {
+      el.value = (store && store[el.getAttribute("data-k")]) || "";
+      el.addEventListener("input", function () { save(key, el.getAttribute("data-k"), el.value); });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll(".cb[data-k]"), function (b) {
+      var k = b.getAttribute("data-k"), g = b.getAttribute("data-g");
+      if (store && store[k]) b.classList.add("on");
+      b.addEventListener("click", function () {
+        var on = !b.classList.contains("on");
+        if (g) {
+          Array.prototype.forEach.call(root.querySelectorAll('.cb[data-g="' + g + '"]'), function (o) {
+            o.classList.remove("on");
+            save(key, o.getAttribute("data-k"), false);
+          });
+        }
+        b.classList.toggle("on", on);
+        save(key, k, on);
+      });
+    });
+  }
+
+  function save(key, k, val) {
+    try {
+      var raw = localStorage.getItem("cardex." + key);
+      var v = raw ? JSON.parse(raw) : {};
+      v[k] = val;
+      localStorage.setItem("cardex." + key, JSON.stringify(v));
+    } catch (e) {}
+  }
+
+  window.renderKardex = function (root, store, key, pageNo) {
+    var p = window.KARDEX_PAGES[(pageNo || 1) - 1];
+    root.innerHTML = p.html(store || {});
+    bind(root, store || {}, key, pageNo || 1);
+  };
+
+  window.bindZoom = function (wrap, pageEl) {
+    var MIN = 0.35, MAX = 3;
+    var bar = (wrap.parentNode && wrap.parentNode.querySelector(".kbar")) || document;
+    function fitZ() {
+      var cw = (wrap.clientWidth || 380) - 14;
+      var pw = pageEl.offsetWidth || 760;
+      return Math.min(1, Math.max(MIN, cw / pw));
+    }
+    var z = 1;
+    function apply() {
+      pageEl.style.transform = "scale(" + z + ")";
+      var lbl = bar.querySelector(".zlbl");
+      if (lbl) lbl.textContent = Math.round(z * 100) + "%";
+    }
+    function set(nz) { z = Math.min(MAX, Math.max(MIN, nz)); apply(); }
+    Array.prototype.forEach.call(bar.querySelectorAll("[data-z]"), function (b) {
+      b.addEventListener("click", function () {
+        var a = b.getAttribute("data-z");
+        if (a === "in") set(z + 0.2);
+        else if (a === "out") set(z - 0.2);
+        else set(1);
+      });
+    });
+    var start = 0, base = 1, lastTap = 0;
+    wrap.addEventListener("touchstart", function (e) {
+      if (e.touches.length === 2) { start = dist(e.touches); base = z; }
+      else if (e.touches.length === 1) {
+        var now = Date.now();
+        if (now - lastTap < 320) set(z > 1.2 ? 1 : 1.8);
+        lastTap = now;
+      }
+    }, { passive: true });
+    wrap.addEventListener("touchmove", function (e) {
+      if (e.touches.length === 2 && start) { set(base * (dist(e.touches) / start)); e.preventDefault(); }
+    }, { passive: false });
+    wrap.addEventListener("touchend", function () { start = 0; });
+    function dist(t) {
+      var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+    apply();
+    window.addEventListener("resize", function () { set(fitZ()); });
+  };
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- storage ---------- */
+  function get(k, d) { try { var v = localStorage.getItem("cardex." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem("cardex." + k, JSON.stringify(v)); } catch (e) {} }
+
+  /* ---------- theme ---------- */
+  var theme = get("theme", "light");
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", theme);
+    var b = $("#themeBtn"); if (b) b.textContent = theme === "dark" ? "☀" : "☾";
+  }
+  applyTheme();
+
+  /* ---------- navigation ---------- */
+  var VIEWS = ["home", "sheet", "learn", "quiz", "cards", "tools", "eval", "sit", "demo", "solved", "example"];
+  var TABS = { home: "home", sheet: "sheet", learn: "learn", quiz: "learn", cards: "learn", tools: "learn", demo: "learn", eval: "eval", sit: "eval", solved: "solved", example: "eval" };
+  function go(name) {
+    VIEWS.forEach(function (v) {
+      var el = $("#v-" + v);
+      if (el) el.classList.toggle("hidden", v !== name);
+    });
+    $$(".tab").forEach(function (t) {
+      t.classList.toggle("active", t.getAttribute("data-go") === TABS[name]);
+    });
+    var showTabs = (name === "home" || name === "learn" || name === "eval" || name === "solved" || name === "sheet");
+    $("#tabs").classList.toggle("hidden", !showTabs);
+    document.body.style.paddingBottom = showTabs ? "80px" : "12px";
+    window.scrollTo(0, 0);
+  }
+  $$("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { go(b.getAttribute("data-go")); });
+  });
+
+  /* ---------- home ---------- */
+  var caseList = $("#caseList");
+  CASES.forEach(function (c) {
+    var b = document.createElement("button");
+    b.className = "case";
+    b.innerHTML = '<span class="case-page">' + c.page + '</span>' +
+      '<span class="case-main"><span class="case-dx">' + c.dx + '</span>' +
+      '<span class="case-meta"><span class="case-tag">' + c.dept + '</span>' + c.who + '</span></span>';
+    var sit = SITS.filter(function (x) { return String(x.page) === String(c.page); })[0];
+    if (sit) b.addEventListener("click", function () { openSit(sit.id); });
+    else b.disabled = true;
+    caseList.appendChild(b);
+  });
+
+  function solvedRows() {
+    return SITS.filter(function (x) { return get("solved." + x.id, false) || get("scores." + x.id, []).length; })
+      .map(function (x) {
+        var hist = get("scores." + x.id, []);
+        return { x: x, hist: hist, best: hist.length ? Math.max.apply(null, hist) : 0, last: hist.length ? hist[hist.length - 1] : 0 };
+      });
+  }
+  function refreshStats() {
+    var rows = solvedRows();
+    var sub = $("#hubSolvedSub");
+    if (sub) {
+      sub.innerHTML = rows.length
+        ? rows.length + " حالة محلولة &middot; أعلى نتيجة " + Math.max.apply(null, rows.map(function (r) { return r.best; })) + "%"
+        : "لسه ما حلّيتش حاجة";
+    }
+    var c = $("#solvedCount"); if (c) c.textContent = rows.length;
+    var pct = SITS.length ? Math.round(rows.length / SITS.length * 100) : 0;
+    var pp = $("#pcPct"), pb = $("#pcBar"), pn = $("#pcNote");
+    if (pp) pp.textContent = pct + "%";
+    if (pb) pb.style.width = pct + "%";
+    if (pn) {
+      var bestAll = rows.length ? Math.max.apply(null, rows.map(function (r) { return r.best; })) : 0;
+      pn.textContent = rows.length
+        ? "حلّيت " + rows.length + " من " + SITS.length + " حالة، وأعلى نتيجة " + bestAll + "%. كمّل الباقي."
+        : "لسه ما بدأتش. افتح التقييم وابدأ بأول موقف.";
+    }
+  }
+  function solvedHome() {
+    go("solved");
+    var rows = solvedRows();
+    refreshStats();
+    var html = '<p class="hint">اضغط على أي حالة تشوف ورقتك أو تحلها تاني.</p>';
+    if (rows.length) {
+      var bestAll = Math.max.apply(null, rows.map(function (r) { return r.best; }));
+      var avg = Math.round(rows.reduce(function (s2, r) { return s2 + r.best; }, 0) / rows.length);
+      html += '<div class="chips"><span class="chip"><b>' + rows.length + '</b> حالة</span>' +
+        '<span class="chip"><b>' + bestAll + '%</b> أعلى نتيجة</span>' +
+        '<span class="chip"><b>' + avg + '%</b> متوسط</span></div>';
+    }
+    if (!rows.length) {
+      html += '<div class="empty"><div class="empty-ic">★</div><h3>لسه ما حلّيتش ولا حالة</h3>' +
+        '<p>افتح التقييم، اختار أي موقف، املا الورقة واضغط «خلصتها» — وهتلاقي الحالة هنا بنتيجتها.</p>' +
+        '<button class="wide-btn" id="solvedStart">ابدأ من التقييم</button></div>';
+    } else {
+      rows.sort(function (a, b) { return b.best - a.best; });
+      rows.forEach(function (r) {
+        html += '<button class="sit-row" data-id="' + r.x.id + '">' +
+          '<span class="book-num">' + r.x.page + '</span>' +
+          '<span class="book-main"><span class="sit-who">' + r.x.who + '</span>' +
+          '<span class="book-meta">' + r.x.dept + ' &middot; ' + (r.hist.length > 1 ? "أعلى " + r.best + "% &middot; آخر محاولة " + r.last + "% &middot; " + r.hist.length + " محاولة" : "نتيجة " + r.best + "% &middot; محاولة واحدة") + '</span></span>' +
+          '<span class="score-chip">' + r.best + '%</span></button>';
+      });
+    }
+    $("#solvedList").innerHTML = html;
+    $$("#solvedList .sit-row").forEach(function (b) {
+      b.addEventListener("click", function () { openSit(b.getAttribute("data-id")); });
+    });
+    if ($("#solvedStart")) $("#solvedStart").addEventListener("click", evalHome);
+  }
+  refreshStats();
+
+  /* ---------- quiz ---------- */
+  var quizOrder = [], qi = 0, qscore = 0, answered = false;
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function startQuiz() {
+    quizOrder = shuffle(QUIZ.map(function (_, i) { return i; }));
+    qi = 0; qscore = 0; answered = false;
+    $("#qNext").classList.add("hidden");
+    var card = $(".quiz-card");
+    card.classList.remove("hidden");
+    card.innerHTML = '<p class="q-text" id="qText"></p><div id="qOpts" class="opts"></div><div id="qFeedback" class="feedback hidden"></div>';
+    renderQ();
+  }
+  function renderQ() {
+    answered = false;
+    var q = QUIZ[quizOrder[qi]];
+    $("#quizProgress").textContent = "سؤال " + (qi + 1) + " من " + quizOrder.length;
+    $("#quizScore").textContent = qscore;
+    $("#quizBar").style.width = ((qi) / quizOrder.length * 100) + "%";
+    $("#qText").textContent = q.q;
+    var opts = $("#qOpts"); opts.innerHTML = "";
+    q.o.forEach(function (text, idx) {
+      var b = document.createElement("button");
+      b.className = "opt";
+      b.innerHTML = '<span class="opt-key">' + "أبجد"[idx] + '</span><span class="opt-txt"></span>';
+      b.querySelector(".opt-txt").textContent = text;
+      b.addEventListener("click", function () { pick(idx, b); });
+      opts.appendChild(b);
+    });
+    var fb = $("#qFeedback"); fb.classList.add("hidden"); fb.innerHTML = "";
+    $("#qNext").classList.add("hidden");
+  }
+  function pick(idx, btn) {
+    if (answered) return;
+    answered = true;
+    var q = QUIZ[quizOrder[qi]];
+    var opts = $$("#qOpts .opt");
+    opts.forEach(function (o, i) {
+      o.disabled = true;
+      if (i === q.a) o.classList.add("correct");
+    });
+    if (idx === q.a) { qscore++; } else { btn.classList.add("wrong"); }
+    $("#quizScore").textContent = qscore;
+    var fb = $("#qFeedback");
+    fb.innerHTML = (idx === q.a ? "<b>صح ✔</b> " : "<b>غلط ✕</b> ") + q.w + '<br><span class="pg">راجع صفحة ' + q.p + '</span>';
+    fb.classList.remove("hidden");
+    var nx = $("#qNext");
+    nx.textContent = (qi === quizOrder.length - 1) ? "شوف النتيجة" : "السؤال اللي بعده";
+    nx.classList.remove("hidden");
+  }
+  $("#qNext").addEventListener("click", function () {
+    if (qi === quizOrder.length - 1) { endQuiz(); return; }
+    qi++; renderQ();
+  });
+  function endQuiz() {
+    var pct = Math.round(qscore / quizOrder.length * 100);
+    var best = get("best", 0);
+    if (pct > best) { best = pct; set("best", best); }
+    refreshStats();
+    $("#quizBar").style.width = "100%";
+    var card = $(".quiz-card");
+    card.innerHTML = '<div class="result"><div class="big">' + pct + '%</div>' +
+      '<p>جبت ' + qscore + ' من ' + quizOrder.length + ' صح</p>' +
+      '<p>أعلى نتيجة ليك: ' + best + '%</p></div>' +
+      '<button class="wide-btn" id="qAgain">اختبار جديد</button>' +
+      '<button class="wide-btn ghost" id="qBack">رجوع للأنشطة</button>';
+    $("#qNext").classList.add("hidden");
+    $("#quizProgress").textContent = "خلصت الاختبار";
+    $("#qAgain").addEventListener("click", startQuiz);
+    $("#qBack").addEventListener("click", function () { go("learn"); });
+  }
+
+  /* ---------- flashcards ---------- */
+  var deck = [], ci = 0, flipped = false;
+  function startCards() {
+    var known = get("known", []);
+    deck = CARDS.map(function (_, i) { return i; });
+    deck = shuffle(deck).filter(function (i) { return known.indexOf(i) === -1; });
+    if (!deck.length) { deck = shuffle(CARDS.map(function (_, i) { return i; })); set("known", []); }
+    ci = 0; renderCard();
+  }
+  function renderCard() {
+    if (ci >= deck.length) {
+      $("#flashFront").textContent = "خلصت كل البطاقات 👏";
+      $("#flashBack").textContent = "اضغط «اخلط البطاقات» تبدأ من جديد";
+      $("#flashBack").classList.remove("hidden");
+      $("#flashHint").classList.add("hidden");
+      $("#cardProgress").textContent = deck.length + " / " + deck.length;
+      return;
+    }
+    var c = CARDS[deck[ci]];
+    flipped = false;
+    $("#flashFront").textContent = c.f;
+    $("#flashFront").classList.remove("hidden");
+    $("#flashBack").textContent = c.b;
+    $("#flashBack").classList.add("hidden");
+    $("#flashHint").classList.remove("hidden");
+    $("#cardProgress").textContent = (ci + 1) + " / " + deck.length;
+    $("#cardKnown").textContent = get("known", []).length;
+  }
+  $("#flashCard").addEventListener("click", function () {
+    if (ci >= deck.length) return;
+    flipped = !flipped;
+    $("#flashFront").classList.toggle("hidden", flipped);
+    $("#flashBack").classList.toggle("hidden", !flipped);
+    $("#flashHint").classList.add("hidden");
+  });
+  $("#cardYes").addEventListener("click", function () {
+    if (ci >= deck.length) return;
+    var known = get("known", []);
+    if (known.indexOf(deck[ci]) === -1) known.push(deck[ci]);
+    set("known", known);
+    ci++; renderCard(); refreshStats();
+  });
+  $("#cardNo").addEventListener("click", function () {
+    if (ci >= deck.length) return;
+    var c = deck.splice(ci, 1)[0];
+    deck.push(c);
+    renderCard();
+  });
+  $("#cardShuffle").addEventListener("click", startCards);
+
+  /* ---------- tools ---------- */
+  function drip() {
+    var vol = parseFloat($("#dVol").value) || 0;
+    var f = parseFloat($("#dFactor").value) || 20;
+    var hrs = parseFloat($("#dTime").value) || 0;
+    if (vol <= 0 || hrs <= 0) { $("#dOut").textContent = "اكتب الحجم والزمن"; return; }
+    var gtt = (vol * f) / (hrs * 60);
+    $("#dOut").textContent = Math.round(gtt) + " نقطة/دقيقة  (" + gtt.toFixed(1) + ")";
+  }
+  function gcs() {
+    var e = parseInt($("#gE").value, 10), v = parseInt($("#gV").value, 10), m = parseInt($("#gM").value, 10);
+    var t = e + v + m;
+    var s = t >= 13 ? "وعي كويس" : (t >= 9 ? "إصابة متوسطة" : "إصابة شديدة — 8 أو أقل غيبوبة");
+    $("#gOut").textContent = "E" + e + " + V" + v + " + M" + m + " = " + t + " / 15 — " + s;
+  }
+  function fbal() {
+    var a = parseFloat($("#fIn").value) || 0, b = parseFloat($("#fOut").value) || 0;
+    var d = a - b;
+    var txt = d === 0 ? "الرصيد صفر (متوازن)" : (d > 0 ? "الرصيد +" + d + " مل (احتباس)" : "الرصيد " + d + " مل (نقص سوائل)");
+    $("#fOutBox").textContent = "داخل " + a + " - خارج " + b + " = " + txt;
+  }
+  ["dVol", "dFactor", "dTime"].forEach(function (id) { $("#" + id).addEventListener("input", drip); });
+  ["gE", "gV", "gM"].forEach(function (id) { $("#" + id).addEventListener("change", gcs); });
+  ["fIn", "fOut"].forEach(function (id) { $("#" + id).addEventListener("input", fbal); });
+  drip(); gcs(); fbal();
+
+
+  /* ---------- evaluation room: unsolved situations ---------- */
+  var curSit = null;
+  function sitAnswers(id) { return get("sit." + id, {}); }
+  function evalHome() {
+    go("eval");
+    refreshStats();
+    var done = SITS.filter(function (x) { return get("solved." + x.id, false); }).length;
+    $("#evDone").textContent = done + "/" + SITS.length;
+    var html = '<p class="hint">كل موقف مكتوب من غير حل. اقرا الحالة، املا الخانات زي الكاردكس، وإجاباتك بتتحفظ لوحدها. لما تخلص اضغط «خلصتها» وتشوف نتيجتك وخانة خانة.</p>';
+    SITS.forEach(function (x) {
+      var a = sitAnswers(x.id);
+      var filled = Object.keys(a).filter(function (k) { return (a[k] || "").trim().length; }).length;
+      var solved = get("solved." + x.id, false);
+      var hist = get("scores." + x.id, []);
+      var best = hist.length ? Math.max.apply(null, hist) : null;
+      html += '<button class="sit-row" data-id="' + x.id + '">' +
+        '<span class="book-num">' + x.page + '</span>' +
+        '<span class="book-main"><span class="sit-who">' + x.who + '</span>' +
+        '<span class="book-meta">' + x.dept + ' &middot; ' +
+        (best !== null ? "أعلى نتيجة " + best + "% (" + hist.length + " محاولة)" :
+          (solved ? "خلصتها ✔" : (filled ? filled + " خانات متملية" : "لسه فاضية"))) + '</span></span></button>';
+    });
+    $("#sitList").innerHTML = html;
+    $$("#sitList .sit-row").forEach(function (b) {
+      b.addEventListener("click", function () { openSit(b.getAttribute("data-id")); });
+    });
+  }
+  var SIT_ORDER = ["vitals", "labs", "dx", "care", "follow"];
+  var sitState = { x: null, step: 0 };
+  function fieldByKey(k) {
+    return SIT_FIELDS.filter(function (f) { return f.k === k; })[0];
+  }
+  function openSit(id) {
+    var x = SITS.filter(function (y) { return y.id === id; })[0];
+    if (!x) return;
+    sitState.x = x;
+    sitState.step = 0;
+    go("sit");
+    $("#sitWho").textContent = x.who;
+    $("#sitDept").textContent = x.dept;
+    $("#sitPage").textContent = x.page;
+    var key = "sheet." + x.id;
+    var html = '<details class="sit-scenario" open><summary>الموقف &mdash; اقراه قبل ما تبدأ</summary>' +
+      '<p dir="ltr" class="sc-text">' + x.scenario + '</p></details>' +
+      kardexBlock("sit") +
+      (x.filled ? '<button class="wide-btn ghost" id="sitFilled">شوف ورقة كراستك محلولة</button>' : '') +
+      '<button class="wide-btn ghost" id="sitModel">شوف النموذج من الكراسة</button>' +
+      '<div id="sitModelBox" class="hidden"></div>' +
+      '<button class="wide-btn" id="sitDone">خلصتها ✔</button>';
+    $("#sitBody").innerHTML = html;
+    mountKardex("sit", key);
+    $("#sitModel").addEventListener("click", function () {
+      var box = $("#sitModelBox");
+      if (!box.classList.contains("hidden")) {
+        box.classList.add("hidden");
+        this.textContent = "شوف النموذج من الكراسة";
+        return;
+      }
+      var m = x.model, html2 = '<div class="section-head"><h2>النموذج من كراستك</h2></div>';
+      SIT_ORDER.forEach(function (k) {
+        if (!m[k]) return;
+        html2 += '<div class="model-row"><span class="model-l">' + fieldByKey(k).label + '</span><p>' + m[k] + '</p></div>';
+      });
+      html2 += '<div class="foot">ده اللي مكتوب في صفحة ' + x.page + ' من الكاردكس.</div>';
+      box.innerHTML = html2;
+      box.classList.remove("hidden");
+      this.textContent = "اخفي النموذج";
+    });
+    if ($("#sitFilled")) $("#sitFilled").addEventListener("click", function () { exampleView(x); });
+    $("#sitDone").addEventListener("click", function () { showSitScore(x); });
+    var backBtn = document.querySelector("#v-sit .back-btn");
+    if (backBtn) backBtn.onclick = function () { setTimeout(evalHome, 0); };
+    window.scrollTo(0, 0);
+  }
+  function exampleView(x) {
+    go("example");
+    $("#exWho").textContent = x.who;
+    $("#exMount").innerHTML = kardexBlock("ex");
+    mountKardex("ex", "example." + x.id, { readonly: true, data: x.filled || {} });
+    $("#exBack").onclick = function () { openSit(x.id); };
+  }
+
+  /* ---------- grading: fair, bilingual, order-free ---------- */
+  var EN_STOP = {with:1,from:1,after:1,that:1,this:1,the:1,and:1,for:1,was:1,were:1,his:1,her:1,has:1,have:1,per:1,into:1,over:1,than:1,then:1,when:1,each:1,every:1,twice:1,times:1,days:1,day:1,are:1,not:1,but:1,all:1,also:1,who:1,she:1,him:1,them:1,they:1,one:1,two:1,three:1,four:1,patient:1,nurse:1,doctor:1,admission:1,department:1};
+  var AR_STOP = {في:1,من:1,على:1,علي:1,عن:1,الي:1,مع:1,كل:1,بعد:1,قبل:1,هو:1,هي:1,كان:1,كانت:1,اللي:1,التي:1,الذي:1,ثم:1,او:1,لا:1,ما:1,ده:1,دي:1,كمان:1,برضه:1,عشان:1,علشان:1,بس:1,ايضا:1,عند:1,عندما:1,حتي:1,لو:1,ان:1,به:1,بها:1,له:1,لها:1,فيها:1,فيه:1,عليه:1,عليها:1,و:1,تم:1,وتم:1,الشخص:1,المريض:1,المريضه:1,حالة:1,الحاله:1,دقيقه:1,دقيقه:1,ساعه:1,ساعات:1,ساعتين:1,يوم:1,ايام:1};
+
+  function arFix(str) {
+    return String(str || "")
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي");
+  }
+  function normT(str) {
+    var t = arFix(str).toLowerCase();
+    t = t.replace(/\u0626/g, "\u064A").replace(/\u0624/g, "\u0648"); /* hamza seats: رصيد السوايل = رصيد السوائل */
+    t = t.replace(/[\u060C\u061B\u061F\u066B\u066C\u061A\u060D]/g, " ");
+    t = t.replace(/(\d)\.(\d)/g, "$1\u0001$2");
+    t = t.replace(/[^0-9a-z\u0600-\u06FF\.\u0001]+/g, " ");
+    t = t.replace(/\./g, " ").replace(/\u0001/g, ".");
+    t = t.replace(/\s+/g, " ").trim();
+    return t;
+  }
+  function numsOf(str) {
+    var m = normT(str).match(/\d+(?:\.\d+)?/g) || [], out = [];
+    m.forEach(function (x) { var v = parseFloat(x); if (!isNaN(v)) out.push(Math.round(v * 100) / 100); });
+    return out;
+  }
+  function stripAr(w) {
+    if (!/[\u0600-\u06FF]/.test(w)) return w;
+    var sidx = synIndex();
+    if (w.length > 3 && w.charAt(0) === "\u0648" && (w.length > 4 || sidx[w.slice(1)])) w = w.slice(1);
+    if (w.length > 4 && w.slice(0, 2) === "\u0627\u0644") w = w.slice(2);
+    if (w.length > 5 && w.charAt(0) === "\u0628" && w.slice(1, 3) === "\u0627\u0644") w = w.slice(3);
+    if (w.length > 5 && w.charAt(0) === "\u0644" && w.slice(1, 3) === "\u0627\u0644") w = w.slice(3);
+    if (w.length > 4 && w.slice(0, 2) === "\u0644\u0644") w = w.slice(2);
+    return w;
+  }
+  function wordsOf(str) {
+    var out = [];
+    normT(str).split(" ").forEach(function (w) {
+      w = w.replace(/^\.+|\.+$/g, "");
+      if (!w) return;
+      if (/\d/.test(w)) return;
+      w = stripAr(w);
+      if (w.length < 3) return;
+      if (EN_STOP[w] || AR_STOP[w]) return;
+      out.push(w);
+    });
+    return out;
+  }
+  function lev(a, b) {
+    if (a === b) return 0;
+    var m = a.length, n = b.length, i, j, prev = [], cur = [];
+    if (Math.abs(m - n) > 3) return 9;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (j = 1; j <= n; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      }
+      prev = cur.slice();
+    }
+    return prev[n];
+  }
+  var SYN_INDEX = null;
+  function synIndex() {
+    if (SYN_INDEX) return SYN_INDEX;
+    SYN_INDEX = {};
+    (window.SYN || []).forEach(function (group) {
+      var norm = group.map(normT).filter(Boolean);
+      norm.forEach(function (t) { if (!SYN_INDEX[t]) SYN_INDEX[t] = norm; });
+    });
+    return SYN_INDEX;
+  }
+  function isArabic(t) { return /[\u0600-\u06FF]/.test(t); }
+  function labelFor(key) {
+    if (/^\d/.test(key)) return key;
+    var idx = synIndex(), g = idx[key];
+    if (g) {
+      for (var i = 0; i < g.length; i++) if (isArabic(g[i])) return g[i];
+      return g[0];
+    }
+    return key;
+  }
+  function modelKeys(model) {
+    var out = [], seen = {};
+    var text = " " + normT(model) + " ";
+    var terms = [];
+    (window.SYN || []).forEach(function (g) {
+      g.forEach(function (t) { var n = normT(t); if (n && n.indexOf(" ") >= 0) terms.push(n); });
+    });
+    terms.sort(function (a, b) { return b.length - a.length; });
+    terms.forEach(function (t) {
+      var needle = " " + t + " ";
+      if (text.indexOf(needle) < 0) return;
+      text = text.split(needle).join("   ");
+      if (!seen["g" + t]) { seen["g" + t] = 1; out.push({ k: t, num: false, w: 1.2 }); }
+    });
+    var ns = numsOf(model), nsStr = ns.map(String);
+    ns.forEach(function (n) {
+      var st = String(n);
+      var prefix = nsStr.some(function (o) { return o !== st && o.indexOf(st) === 0; });
+      if (prefix || seen["n" + n]) return;
+      seen["n" + n] = 1;
+      out.push({ k: st, num: true, w: 1.4 });
+    });
+    wordsOf(text).forEach(function (w) {
+      if (seen["w" + w]) return;
+      seen["w" + w] = 1;
+      out.push({ k: w, num: false, w: 1 });
+    });
+    return out;
+  }
+  function matchKey(item, ctx) {
+    if (item.num) {
+      var v = parseFloat(item.k);
+      return ctx.nums.some(function (x) { return Math.abs(x - v) < 0.011 || x === v; });
+    }
+    var k = item.k, idx = synIndex(), cands = (idx[k] || [k]).slice();
+    /* acronym key (tpr, iv, cbc...): match when its letters appear as separate tokens,
+       so "TPR" is satisfied by "T:37.2 - P:80 - R:25" */
+    if (/^[a-z]{2,4}$/.test(k)) {
+      var toks = String(ctx.str || "").split(" "), letters = k.split(""), hit = 0;
+      letters.forEach(function (L) { if (toks.indexOf(L) >= 0) hit++; });
+      if (hit === letters.length) return true;
+    }
+    cands.push(k);
+    if (k.indexOf(" ") >= 0) cands.push(k.split(" ").join(""));
+    var allWords = function (c) {
+      var toks = c.split(" ").filter(Boolean);
+      if (toks.length < 2) return false;
+      for (var ti = 0; ti < toks.length; ti++) {
+        var t = toks[ti], hit = false;
+        if (ctx.str.indexOf(t) >= 0) { hit = true; }
+        else { for (var wi = 0; wi < ctx.words.length; wi++) { if (ctx.words[wi] === t) { hit = true; break; } } }
+        if (!hit) return false;
+      }
+      return true;
+    };
+    for (var ci = 0; ci < cands.length; ci++) { if (allWords(cands[ci])) return true; }
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      if (!c) continue;
+      if (c.length >= 4 && ctx.str.indexOf(c) >= 0) return true;
+      if (c.length >= 4 && ctx.str.indexOf(c + "s") >= 0) return true;
+      for (var j = 0; j < ctx.words.length; j++) {
+        var w = ctx.words[j];
+        if (w === c) return true;
+        if (c.length >= 5 && w.length >= 5 && (w.indexOf(c) === 0 || c.indexOf(w) === 0)) return true;
+        var tol = c.length >= 7 ? 2 : (c.length >= 5 ? 1 : 0);
+        if (tol && lev(w, c) <= tol) return true;
+      }
+    }
+    return false;
+  }
+  function gradeField(answer, model) {
+    var a = String(answer || "");
+    if (!String(model || "").trim()) return { pct: 0, miss: [], state: "none", has: false, text: a };
+    var keys = modelKeys(model);
+    var ctx = { str: normT(a), nums: numsOf(a), words: wordsOf(a) };
+    /* grade only on terms a correct answer can be expected to carry:
+       numbers, Latin/English tokens, and Arabic clinical terms we know from SYN.
+       Narrative Arabic words in the model prose are not scored. */
+    var idx0 = synIndex();
+    var UNIT = /^(c|f|t|p|r|min|mins|hr|hrs|hour|hours|sec|secs|mg|mcg|cc|ml|l|g|kg|mmhg|amp|amps|ampoule|ampoules|vial|vials|tab|tabs|syrup|susp|drops|b\/min|c\/min|bpm|rate|daily|slowly|solution)$/i;
+    keys = keys.filter(function (it) {
+      if (it.num) return true;
+      if (UNIT.test(it.k)) return false;          /* units and shorthand are not graded */
+      if (it.k.length <= 1) return false;
+      if (/[a-z]/i.test(it.k)) return true;
+      return !!idx0[it.k];
+    });
+    if (!keys.length) keys = modelKeys(model);
+    var totW = 0, gotW = 0, miss = [];
+    keys.forEach(function (it) {
+      totW += it.w;
+      if (matchKey(it, ctx)) gotW += it.w; else miss.push(it);
+    });
+    var pct = totW ? Math.round(gotW / totW * 100) : 0;
+    if (!ctx.str.trim()) pct = 0;
+    var state = !ctx.str.trim() ? "empty" : (pct >= 70 ? "ok" : (pct >= 35 ? "part" : "bad"));
+    var idx2 = synIndex(), nums = [], known = [], other = [];
+    miss.forEach(function (it) {
+      if (it.num) nums.push(it);
+      else if (idx2[it.k]) known.push(it);
+      else if (it.k.length >= 6) other.push(it);
+    });
+    known.sort(function (x, y) { return y.k.length - x.k.length; });
+    other.sort(function (x, y) { return y.k.length - x.k.length; });
+    var labels = [], used = {};
+    nums.concat(known, other).forEach(function (it) {
+      if (labels.length >= 5) return;
+      var l = labelFor(it.k);
+      if (used[l]) return;
+      used[l] = 1;
+      labels.push(l);
+    });
+    return { pct: pct, miss: labels, state: state, has: true, keys: keys.length, text: a };
+  }
+  var CARE_LABEL = {
+    care_self: "self-care", care_partial: "partial care with assistance", care_complete: "complete care",
+    ex_active: "active exercises", ex_active_assist: "active with assistance", ex_passive: "passive exercises",
+    sp_back: "back care", sp_mouth: "mouth care", sp_foot: "foot care", sp_perineal: "perineal care",
+    sp_cannula: "cannula care", sp_catheter: "catheter care", sp_other: "other care",
+    cond_sat: "satisfactory", cond_guarded: "guarded", cond_critical: "critical",
+    tb_blood: "blood transfusion", tb_rbcs: "RBCs", tb_platelets: "platelets", tb_plasma: "plasma",
+    side_constant: "side rails constant", side_prn: "side rails PRN", side_nights: "side rails nights",
+    o2: "oxygen", neb: "nebulizer"
+  };
+  function sitText(v, field) {
+    var parts = [];
+    function add(k) { if (v[k]) parts.push(v[k]); }
+    if (field === "dx") add("dx");
+    if (field === "vitals") ["bp", "tpr", "height", "weight", "f_bp", "f_t", "f_p", "f_r", "f_gcs", "f_weight", "f_gluco"].forEach(add);
+    if (field === "labs") {
+      ["notes", "other_txt", "ds_notes1", "ds_notes2"].forEach(add);
+      for (var di = 1; di <= 12; di++) { add("ds_type" + di); add("ds_result" + di); }
+    }
+    if (field === "care") {
+      Object.keys(CARE_LABEL).forEach(function (k) { if (v[k]) parts.push(CARE_LABEL[k]); });
+      ["diet", "sp_other_txt", "other_txt", "tube", "iv_type", "iv_site", "iv_size", "iv_date",
+       "o2_lpm", "o2_method", "neb_content1", "neb_content2", "neb_content3", "neb_content4",
+       "neb_freq1", "neb_freq2"].forEach(add);
+      for (var mi = 1; mi <= 6; mi++) add("m" + mi + "_drug");
+    }
+    if (field === "follow") {
+      ["f_bp", "f_t", "f_p", "f_r", "f_gcs", "f_weight", "f_gluco", "ins_bgl1", "ins_dose1",
+       "iv_date", "io", "notes", "ds_notes1", "ds_notes2"].forEach(add);
+      Object.keys(CARE_LABEL).forEach(function (k) { if (v[k]) parts.push(CARE_LABEL[k]); });
+    }
+    return parts.join(" ");
+  }
+  /* what a correct answer is graded against:
+     - if the case has a solved sheet, grade against that sheet's own values (field by field),
+       so a student who fills the paper correctly is compared with the paper, not with prose;
+     - otherwise grade the model sentence but never its teaching warnings ("تحذير:"). */
+  function gradedModel(x, k) {
+    if (x.exp && Object.prototype.hasOwnProperty.call(x.exp, k)) return String(x.exp[k] || "").trim();
+    if (x.filled) {
+      var t = sitText(x.filled, k);
+      if (t && t.trim()) return t;
+    }
+    return String(x.model[k] || "").split("تحذير:")[0].trim();
+  }
+  function showSitScore(x) {
+    var key = "sheet." + x.id, v = get(key, {});
+    var total = 0, n = 0, rows = "";
+    SIT_ORDER.forEach(function (k) {
+      var f = fieldByKey(k), g = gradeField(sitText(v, k), gradedModel(x, k));
+      if (g.has) { total += g.pct; n++; }
+      var label = { ok: "صح ✔", part: "ناقص", bad: "غلط", empty: "مش مكتوبة", none: "مش متسجلة في الكراسة" }[g.state];
+      rows += '<div class="grade ' + g.state + '">' +
+        '<div class="grade-top"><span class="grade-l">' + f.label + '</span>' +
+        '<span class="grade-p">' + g.pct + '%</span></div>' +
+        '<span class="grade-state ' + g.state + '">' + label + '</span>' +
+        '<p class="grade-mine">' + (g.text.trim() ? g.text : "<i>ما كتبتش حاجة في الخانة دي</i>") + '</p>' +
+        (g.miss.length && g.state !== "ok" ? '<p class="grade-miss">فاتك: ' + g.miss.slice(0, 5).join(" · ") + '</p>' : '') +
+        (x.model[k] ? '<p class="cmp-model"><b>الصح:</b> ' + x.model[k] + '</p>' : '') +
+        '</div>';
+    });
+    var overall = n ? Math.round(total / n) : 0;
+    var verdict = overall >= 80 ? "مستواك زي الكراسة 👏" : (overall >= 50 ? "قريب — راجع اللي فاتك" : "محتاج ترجع للكراسة في الحالة دي");
+    var html = '<div class="eval-result"><div class="big">' + overall + '%</div>' +
+      '<p>' + verdict + '</p><p class="muted">بنقبل العربي والإنجليزي والمرادفات، والترتيب مش مهم</p></div>' +
+      '<div class="section-head"><h2>خانة خانة</h2></div>' + rows +
+      '<button class="wide-btn" id="sitRetry">جرّب الحالة تاني بورقة فاضية</button>' +
+      '<button class="wide-btn" id="sitDone2">خلصتها ✔</button>' +
+      '<button class="wide-btn ghost" id="sitBack2">رجّعني للورقة</button>';
+    $("#sitBody").innerHTML = html;
+    window.scrollTo(0, 0);
+    $("#sitDone2").addEventListener("click", function () {
+      var hist = get("scores." + x.id, []);
+      hist.push(overall);
+      set("scores." + x.id, hist);
+      set("solved." + x.id, true);
+      evalHome();
+    });
+    $("#sitRetry").addEventListener("click", function () {
+      var hist = get("scores." + x.id, []);
+      hist.push(overall);
+      set("scores." + x.id, hist);
+      set("sheet." + x.id, {});
+      openSit(x.id);
+    });
+    $("#sitBack2").addEventListener("click", function () { openSit(x.id); });
+  }
+
+  $$('[data-go="eval"]').forEach(function (b) { b.addEventListener("click", evalHome); });
+  $$('[data-go="solved"]').forEach(function (b) { b.addEventListener("click", solvedHome); });
+
+  /* ---------- demonstration room ---------- */
+  function demoRoom() {
+    go("demo");
+    var html = "";
+    DEMO.forEach(function (d) {
+      if (d.sec) { html += '<div class="section-head"><h2>' + d.sec + '</h2></div>'; return; }
+      var opts = (d.opts && d.opts.length)
+        ? '<div class="demo-opts">' + d.opts.map(function (o) {
+            return '<div class="opt"><b dir="ltr">' + o.t + '</b><span>' + o.d + '</span></div>';
+          }).join("") + '</div>'
+        : "";
+      var rules = (d.rules && d.rules.length)
+        ? '<ul class="demo-points">' + d.rules.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ul>'
+        : "";
+      var ex = (d.ex && d.ex !== "—")
+        ? '<div class="demo-ex"><span>مثال من ورقته</span><p dir="auto">' + d.ex + '</p></div>'
+        : "";
+      html += '<div class="demo-item" data-k="' + d.k + '">' +
+        '<button class="demo-head"><span class="demo-en" dir="ltr">' + d.en + '</span>' +
+        '<span class="demo-ar">' + d.ar + '</span><span class="demo-chev">‹</span></button>' +
+        '<div class="demo-body hidden"><p class="demo-what">' + d.what + '</p>' + opts + rules + ex + '</div>' +
+        '</div>';
+    });
+    $("#demoList").innerHTML = html;
+    $$("#demoList .demo-head").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var item = b.parentNode;
+        var body = item.querySelector(".demo-body");
+        var open = !body.classList.contains("hidden");
+        body.classList.toggle("hidden", open);
+        item.classList.toggle("open", !open);
+      });
+    });
+  }
+  $$('[data-go="demo"]').forEach(function (b) { b.addEventListener("click", demoRoom); });
+
+  /* ---------- the paper sheet ---------- */
+  function kardexBlock(prefix) {
+    var pageNo = get(prefix + ".page", 1);
+    var tabs = window.KARDEX_PAGES.map(function (p) {
+      return '<button class="kpt' + (p.id === pageNo ? " on" : "") + '" data-kp="' + p.id + '">' +
+        p.name + ' <i>' + p.sub + '</i></button>';
+    }).join("");
+    return '<div class="kpage-tabs" id="' + prefix + '-tabs">' + tabs + '</div>' +
+      '<div class="kbar"><button data-z="out" aria-label="تصغير">−</button><span class="zlbl">100%</span>' +
+      '<button data-z="in" aria-label="تكبير">+</button><button data-z="reset" class="zw">حجم الصفحة</button></div>' +
+      '<div class="kscroll" id="' + prefix + '-scroll"><div class="kpage" id="' + prefix + '-page"></div></div>';
+  }
+  function mountKardex(prefix, key, opts) {
+    opts = opts || {};
+    var pageNo = get(prefix + ".page", 1);
+    var data = opts.data || get(key, {});
+    renderKardex($("#" + prefix + "-page"), data, key, pageNo);
+    bindZoom($("#" + prefix + "-scroll"), $("#" + prefix + "-page"));
+    if (opts.readonly) {
+      $$("#" + prefix + "-page input").forEach(function (el) { el.readOnly = true; el.tabIndex = -1; });
+      $$("#" + prefix + "-page .cb").forEach(function (b) { b.style.pointerEvents = "none"; });
+    }
+    $$("#" + prefix + "-tabs .kpt").forEach(function (b) {
+      b.classList.toggle("on", parseInt(b.getAttribute("data-kp"), 10) === pageNo);
+      b.addEventListener("click", function () {
+        set(prefix + ".page", parseInt(b.getAttribute("data-kp"), 10));
+        mountKardex(prefix, key, opts);
+      });
+    });
+  }
+  function renderSheet() {
+    $("#sheetMount").innerHTML = kardexBlock("sheet");
+    mountKardex("sheet", "sheet");
+  }
+  $$('[data-go="sheet"]').forEach(function (b) { b.addEventListener("click", renderSheet); });
+  renderSheet();
+
+  /* ---------- start views on demand ---------- */
+  $$('[data-go="quiz"]').forEach(function (b) {
+    b.addEventListener("click", function () { startQuiz(); });
+  });
+  $$('[data-go="cards"]').forEach(function (b) {
+    b.addEventListener("click", function () { startCards(); });
+  });
+  $("#themeBtn").addEventListener("click", function () {
+    theme = theme === "dark" ? "light" : "dark";
+    set("theme", theme); applyTheme();
+  });
+
+  /* ---------- deep link (used for quick jumps) ---------- */
+  var h = (location.hash || "").replace("#", "");
+  if (h === "quiz") { go("quiz"); startQuiz(); }
+  else if (h === "cards") { go("cards"); startCards(); }
+  else if (h === "tools") { go("tools"); }
+  else { go("home"); }
+})();
+
+</script>
+</body>
+</html>
