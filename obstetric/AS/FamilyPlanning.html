@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سمسمه</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Fraunces:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--night:#171a3d;--card:#222657;--ink:#f3f1ff;--mut:#b3b4dc;--moon:#ffd76a;--rose:#ff7d9c;--mint:#6fe3c1}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--ink);font:16px/1.8 Cairo,Tahoma,sans-serif}
+header,main{max-width:860px;margin:auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font:900 clamp(30px,8vw,54px)/1.1 Fraunces,Georgia,serif;direction:ltr}
+.moon{width:64px;height:64px;flex:none;border-radius:50%;box-shadow:-16px 10px 0 var(--moon);margin:0 8px 18px 20px}
+nav{position:sticky;top:0;z-index:2;background:var(--night);display:flex;gap:8px;overflow-x:auto;padding:10px max(18px,calc(50% - 412px));border-bottom:1px solid #3b3f7a}
+button{font:600 15px Cairo,Tahoma,sans-serif;color:var(--ink);background:var(--card);border:1px solid #454a8c;border-radius:10px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--mint)}
+nav button.on{background:var(--moon);color:var(--night)}
+details{background:var(--card);border-radius:14px;margin:10px 0;padding:12px 16px}
+summary{cursor:pointer;font-weight:800}
+.en{direction:ltr;text-align:left}
+ul{padding-inline-start:20px}
+b,mark{color:var(--moon);background:none}
+.tip{color:var(--mint);margin-top:8px}
+.scroll{overflow-x:auto;margin:8px 0 22px}
+table{width:100%;border-collapse:collapse;direction:ltr;text-align:left;background:var(--card);min-width:460px}
+td,th{border:1px solid #454a8c;padding:8px 10px;vertical-align:top}
+th{color:var(--moon)}
+.mn{font:900 28px Fraunces,Georgia,serif;color:var(--moon);direction:ltr;text-align:left}
+.trap summary{color:var(--rose)}
+.q{background:var(--card);border-radius:14px;padding:16px;margin:12px 0;direction:ltr;text-align:left}
+.q button{display:block;width:100%;text-align:left;margin-top:8px;white-space:normal;background:var(--night)}
+.q button.ok{background:var(--mint);color:var(--night)}
+.q button.no{background:var(--rose);color:var(--night)}
+.why{direction:rtl;text-align:right;color:var(--mint)}
+#score{font-weight:800;color:var(--moon);font-size:20px}
+.note{border:1px dashed var(--rose);border-radius:12px;padding:12px 16px;margin-top:24px}
+</style>
+</head>
+<body>
+<header><div><h1>Family Planning</h1><p style="color:var(--mut)">أشطر سمسم</p></div><div class="moon"></div></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+const $=s=>document.querySelector(s);
+const box=(t,items,tip,open)=>`<details ${open?'open':''}><summary class="en">${t}</summary><ul class="en">${items.map(i=>`<li>${i}</li>`).join('')}</ul>${tip?`<p class="tip">💡 ${tip}</p>`:''}</details>`;
+const table=(t,rows)=>`<h3 class="en">${t}</h3><div class="scroll"><table>${rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</table></div>`;
+
+const must=[
+box('Definition',['<b>Prevention of pregnancy at will</b> or regulation of number of children conceived or born','Through interference of <b>ovulation, fertilization, implantation</b>'],'تلات محطات: تبويض ← إخصاب ← انغراس',1),
+box('Factors affecting selection',['Desire (temporary / permanent)','Effectiveness','Cost','Religious factors','Psychological factors']),
+box('Male methods',['<b>Gossypol</b>: nonsteroidal, from cottonseed, inhibits sperm production & motility','<b>Testosterone injection</b>: suppresses LH & FSH → reversible inhibition','<b>Male condom</b>: latex sheath, used with spermicidal','<b>Vasectomy</b> (vas ligation)']),
+box('Natural methods',['<b>Lactation</b>: ↑prolactin → ↓gonadotropin → amenorrhea. <b>6–8 feeds/day, 10 min</b>, + midnight feed','<b>Safe period</b>: safe before day <b>8</b> and after day <b>18</b>','<b>Coitus interruptus</b>: withdrawal just before orgasm']),
+box('Oral contraceptive pills (steroid contraception)',['<b>Combined</b>: estrogen + progesterone, 21 tab (Anovlar, Genera)','<b>Progestin only</b>: continuous (Microlut)','Indications: newly married, old age, lactation, diabetic','Contraindications: DUB, ovarian cysts, ovarian cancer, liver disease, thromboembolic, pregnancy, breast cancer']),
+box('Injectable (Depo-Provera)',['Progesterone only → <b>thick cervical mucus</b>','Every <b>3 months</b>','Indications: age >35, forgets / refuses pills, breastfeeding','Contraindications: breast cancer, pregnancy, DVT, liver disease']),
+box('Sub-dermal implants (Norplant)',['Long-acting progestin, <b>upper left arm</b>, local anesthesia','During menses, no later than day <b>7</b>; effective <b>5 years</b>','Indication: long-term reversible contraception','Contraindications: wants pregnancy within 1–2 years, undiagnosed uterine bleeding']),
+box('IUD (prevents implantation)',['<b>Non-medicated</b>: plastic + barium sulfate (radiopaque), not used now','<b>Medicated</b>: copper (± silver), progesterone-releasing (T device), anti-bleeding','Indications: multipara, cheap & available, old age, lactation','Contraindications: PID, pregnancy, malignancy, severe anemia, abnormal bleeding, severe dysmenorrhea, copper allergy','Side effects: bleeding, pain, pelvic infection, pregnancy, missed lobe (loop), male discomfort']),
+box('Female barrier methods',['<b>Diaphragm</b>: thin rubber dome, firm but flexible rim, upper vagina, at least 6 h after intercourse','<b>Cervical cap</b>: rubber, not flexible, blocks cervix, contains spermicidal','<b>Female condom</b>: thin latex sheath over vaginal length']),
+box('Chemical: spermicidal',['Cream, tablets, gel; kills sperm or affects motility','Use <b>with another method</b>','<b>10–15 min before</b> coitus; no douche for <b>6 h</b> after']),
+box('Female sterilization (age > 40)',['Hysterectomy','Tubal occlusion: ligation or plastic / metal clip (permanent)']),
+box('Nurse role: GATHER counseling',['<b>Greet</b>: welcome, register, chart, purpose, full attention, privacy & confidentiality','<b>Ask</b>: needs, age, marital status, obstetric & medical history, previous methods, STD risk, knowledge, preference, concerns','<b>Tell</b>: methods, how they work, benefits, side effects, disadvantages','<b>Help</b>: choose, repeat info, explain procedures / tests','<b>Explain</b>: how to use, how & when to resupply','<b>Return</b>: still using? problems? why stopped? using correctly?'])
+].join('');
+
+const same=
+table('Gossypol vs Testosterone',[['','Gossypol','Testosterone'],['Nature','Nonsteroidal, cottonseed','Hormone injection'],['Action','↓ sperm production & motility','↓ LH & FSH']])+
+table('Pills vs Injection vs Norplant',[['','Pills','Injection','Norplant'],['Hormone','Combined or progestin only','Progesterone only','Progestin'],['Timing','21 tab / continuous','Every 3 months','5 years']])+
+table('Non-medicated vs Medicated IUD parts',[['Item','Job'],['Barium sulfate','Radiopaque'],['Copper','↑ efficacy'],['Silver','↓ copper fragmentation'],['Progesterone','↓ bleeding']])+
+table('Diaphragm vs Cap vs Female condom',[['','Diaphragm','Cervical cap','Female condom'],['Material','Thin rubber','Rubber','Thin latex'],['Key word','Firm but flexible rim','Not flexible','Whole vaginal length']])+
+table('Who shares what?',[['Point','Pills','Injection','IUD'],['Lactation = indication','✔','✔','✔'],['Old age / >35','✔','✔','✔'],['Liver disease = contraindication','✔','✔','—'],['Pregnancy = contraindication','✔','✔','✔']]);
+
+const mn=[
+['DR PEC','Factors','Desire, Religious, Psychological, Effectiveness, Cost','دكتور بيك هو اللي بيختارلك الوسيلة'],
+['Please Help Me Buy Cheap Shoes','Female methods بالترتيب','Physiological, Hormonal, Mechanical, Barrier, Chemical, Sterilization','نفس ترتيب الكتاب'],
+['NOLD','Pills: indications','Newly married, Old age, Lactation, Diabetic','عروسة، كبيرة، مرضعة، سكر'],
+['BOLD PTO','Pills: contraindications','Breast ca, Ovarian (cyst + cancer), Liver, DUB, Pregnancy, ThromboembOlic','الـO = المبيض بحاجتين'],
+['3 F','Injection: indications','thirty-Five+, Forgets pills, Feeding (breast)','خمسة وتلاتين، ناسية، بترضّع'],
+['B P D L','Injection: contraindications','Breast ca, Pregnancy, DVT, Liver','"بابا دايمًا لأ"'],
+['2P · 3A · MD','IUD: contraindications','PID, Pregnancy · Anemia, Abnormal bleeding, Allergy to copper · Malignancy, Dysmenorrhea','2 بي، 3 إيه، ودكتور'],
+['4B · 2M','IUD: side effects (من الكتاب)','Bleeding, Pain, Pelvic infection, Pregnancy · Missed lobe (loop), Male discomfort','الـP بننطقها B 😄'],
+['GATHER','Nurse role','Greet, Ask, Tell, Help, Explain, Return','رحّب، اسأل، قول، ساعد، اشرح، ارجع']
+].map(m=>`<details><summary>${m[1]}</summary><p class="mn">${m[0]}</p><p class="en">${m[2]}</p><p class="tip">🧠 ${m[3]}</p></details>`).join('');
+
+const traps='<p>اقرا الفخ، فكّر، وبعدين افتح 👇</p>'+[
+['Gossypol is a steroidal compound','غلط ❌ هو <b>nonsteroidal</b>'],
+['Safe period: avoid coitus before day 8 and after day 18','غلط ❌ دي الأيام <b>الآمنة</b>. الخصوبة من 8 لـ18'],
+['IUD prevents ovulation','غلط ❌ بيمنع <b>implantation</b>'],
+['Silver increases contraceptive efficacy','غلط ❌ <b>النحاس</b> يزود الكفاءة، الفضة تقلل تكسير النحاس'],
+['Injectable contains estrogen and progesterone','غلط ❌ <b>progesterone only</b>'],
+['Norplant is inserted in the right arm for 3 years','غلط ❌ <b>left</b> arm و<b>5</b> سنين (الـ3 دي شهور الحقنة)'],
+['Cervical cap is flexible','غلط ❌ <b>not flexible</b>، المرن هو حرف الـdiaphragm'],
+['Progestin only pills are 21 tablets','غلط ❌ الـ21 للـ<b>combined</b>، والتانية مستمرة'],
+['Douche immediately after using spermicide','غلط ❌ استنى <b>6 ساعات</b>'],
+['Female sterilization is indicated above 35','غلط ❌ <b>&gt;40</b> للتعقيم، و&gt;35 للحقنة'],
+['Missed pills woman: best answer?','<b>Injectable</b> ✔']
+].map(t=>`<details class="trap"><summary class="en">⚠ ${t[0]}</summary><p>${t[1]}</p></details>`).join('')+
+'<div class="note">📌 <b>خد بالك (برّه الكتاب):</b> المراجع الحديثة مابتنصحش بالـ<b>combined pills</b> للمرضعة في الشهور الأولى، ولا للمدخنة فوق 35، ولا لمريضة السكر اللي عندها مضاعفات في الأوعية. في الامتحان التزم بكتابك، وفي الشغل ارجع للبروتوكول.</div>';
+
+// [question, correct, wrong, wrong, wrong, why]
+const qs=[
+['Gossypol is extracted from:','Cottonseed','Soybean','Castor oil','Olive','بذرة القطن'],
+['Injectable contraceptive is given every:','3 months','1 month','6 months','5 years','Depo-Provera كل 3 شهور'],
+['Norplant is effective for about:','5 years','1 year','3 years','10 years','5 سنين'],
+['IUD mainly prevents:','Implantation','Ovulation','Spermatogenesis','Lactation','بيمنع الانغراس'],
+['Silver in IUD:','Decreases copper fragmentation','Increases bleeding','Makes it radiopaque','Kills sperm','الـradiopaque هو barium sulfate'],
+['Spermicide is applied before coitus by:','10–15 min','1–2 min','1 hour','6 hours','الـ6 ساعات للدش بعد'],
+['Contraindication of injection:','DVT','Breastfeeding','Age over 35','Forgetting pills','التلاتة التانيين indications'],
+['Side effect of IUD:','Male discomfort','Amenorrhea','DVT','Weight loss','من 2M'],
+['In GATHER, "H" means:','Help','History','Health','Hear','ساعدها تختار'],
+['Lactation method needs feedings per day:','6–8','2–3','3–4','4–5','6 لـ8 رضعات'],
+['Which is NOT an indication of IUD?','Severe anemia','Lactation','Old age','Multipara','الأنيميا الشديدة contraindication'],
+['Progestin only pill example:','Microlut','Anovlar','Genera','Depo-Provera','Anovlar وGenera combined']
+];
+const pos=[2,0,3,1,2,0,3,1,0,2,1,3];
+const quiz='<p id="score"></p><button id="again">ابدأ من الأول</button><div id="qz"></div>';
+function runQuiz(){
+ let right=0,done=0;$('#qz').innerHTML='';
+ const show=()=>$('#score').textContent=`النتيجة: ${right} / ${done} — من ${qs.length} سؤال`;
+ qs.forEach((q,i)=>{
+  const o=q.slice(2,5);o.splice(pos[i],0,q[1]);
+  const d=document.createElement('div');d.className='q';d.innerHTML=`<strong>${i+1}. ${q[0]}</strong>`;
+  o.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{
+   done++;if(t===q[1])right++;else b.className='no';
+   d.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.textContent===q[1])x.className='ok'});
+   d.insertAdjacentHTML('beforeend',`<p class="why">${q[5]}</p>`);show()};d.append(b)});
+  $('#qz').append(d)});
+ show()
+}
+const tabs={'⭐ المهم':must,'⚖ المتشابهات':same,'🧠 Mnemonics':mn,'⚠ الفخاخ':traps,'📝 اختبر نفسك':quiz};
+$('#main').innerHTML=Object.values(tabs).map(h=>`<section hidden>${h}</section>`).join('');
+const secs=document.querySelectorAll('section');
+Object.keys(tabs).forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{
+ secs.forEach((s,j)=>s.hidden=i!==j);document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));scrollTo(0,0)};$('#nav').append(b)});
+$('nav button').click();runQuiz();$('#again').onclick=runQuiz;
+</script>
+</body>
+</html>
