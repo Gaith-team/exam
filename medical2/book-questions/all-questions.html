@@ -125,13 +125,22 @@ footer { background:var(--bg2); border-top:1px solid var(--bc); padding:22px 24p
 .footer-brand { font-size:14px; font-weight:700; } .footer-brand span { color:var(--accent); }
 .footer-tg { display:flex; align-items:center; gap:5px; text-decoration:none; color:#229ED9; font-size:12px; font-weight:600; }
 @media (max-width:480px) { nav{padding:0 14px;} .shell{padding:16px 14px 60px;} .nav-brand span{display:none;} .hero-band{padding:30px 16px 38px;} }
+.topic-head { display:flex; align-items:center; gap:13px; background:var(--card); border:1px solid var(--bc); border-radius:16px; padding:12px 15px; margin-bottom:12px; box-shadow:0 3px 14px rgba(120,20,45,.06); }
+.topic-head-num { flex:0 0 auto; width:38px; height:38px; border-radius:11px; background:var(--grad); color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:900; }
+.topic-head-body { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.topic-head-k { font-size:10.5px; font-weight:800; color:var(--accent); letter-spacing:.3px; }
+.topic-head-t { font-size:13.5px; font-weight:800; color:var(--text); direction:ltr; text-align:left; line-height:1.4; }
+.topic-head-c { flex:0 0 auto; font-size:11px; font-weight:800; color:var(--text2); background:var(--bg2); border:1px solid var(--bc); border-radius:8px; padding:5px 10px; }
+.meta-btn { cursor:pointer; font-family:inherit; }
+.meta-btn.on { background:rgba(255,255,255,.34); }
+.meta-btn:hover { background:rgba(255,255,255,.3); }
 </style>
 </head>
 <body>
 <div id="prog-bar" style="width:0%"></div>
 <nav>
   <a href="https://gaith-team.github.io/exam/" class="nav-back"><i class="fa-solid fa-arrow-right"></i> رجوع</a>
-  <a href="index.html" class="nav-back"><i class="fa-solid fa-book-open"></i> الموضوعات</a>
+  <a href="index.html" class="nav-back"><i class="fa-solid fa-book-open"></i> المواضيع</a>
   <div class="nav-brand"><div class="nav-logo-icon">GT</div><span>GHAITH TEAM</span></div>
   <div class="nav-right"><button class="theme-btn" id="themeBtn">🌙</button></div>
 </nav>
@@ -145,7 +154,7 @@ footer { background:var(--bg2); border-top:1px solid var(--bc); padding:22px 24p
   <div class="hero-band-meta">
     <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">-- سؤال</span></div>
     <div class="meta-pill"><i class="fa-solid fa-clock"></i> 101 Min</div>
-    <div class="meta-pill"><i class="fa-solid fa-shuffle"></i> Shuffled</div>
+    <button class="meta-pill meta-btn" id="orderBtn" onclick="toggleOrder()"><i class="fa-solid fa-shuffle"></i> <span id="orderTxt">مرتّب حسب الموضوع</span></button>
   </div>
 </div>
 <div class="shell">
@@ -167,112 +176,113 @@ footer { background:var(--bg2); border-top:1px solid var(--bc); padding:22px 24p
 </footer>
 <script>
 const QUESTIONS = [
-{"t": "This technique interrupts the pain transmission, increases endorphin levels, and decreases tissue edema.", "o": ["Guided imagery", "Distraction", "Relaxation", "Massage"], "a": 3},
-{"t": "Which one does NOT factor affect a patient's response to pain?", "o": ["Sex", "Environment", "Blood type", "Knowledge deficit"], "a": 2},
-{"t": "Which of the following is a pharmacologic method for pain management?", "o": ["Distraction", "Massage", "Opioids", "Hypnosis"], "a": 2},
-{"t": "Amount of pain required before individuals feel the pain refers to:", "o": ["Pain threshold", "Pain tolerance", "Hyperalgesia", "Phantom Pain"], "a": 0},
-{"t": "………… Pain is dull and poorly localized, originates in muscles, nerves and bones.", "o": ["Deep somatic pain", "Phantom pain", "Referred pain", "Thalamic pain"], "a": 0},
-{"t": "Phantom limb pain occurs in a non-existent body part, such as an amputated limb.         ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "The sympathetic response to pain includes decreased blood pressure.         ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "Acupuncture is an ancient Chinese healing system wherein the therapist applies finger pressure points that correspond to many of the points. ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "Hyperalgesia refers to excessive sensitivity to pain.   ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "It involves reflection and self-evaluation, facilitating learners’ identification.", "o": ["Professional practice evaluation", "Quality of practice", "Scholarly inquiry", "Communication"], "a": 0},
-{"t": "It is a set of behaviors used to help people align their collective direction, to execute strategic plans, and to continually renew an organization.", "o": ["Competencies", "Leadership", "Interprofessional practice", "Learning environments"], "a": 1},
-{"t": "It describes a competent level of nursing care that the nurse should follow it to plan, provide, and sustain evidence-based nursing services.", "o": ["Assessment", "Diagnosis", "Outcomes identification", "Standards of Practice"], "a": 3},
-{"t": "Quality of practice focuses on integrating scholarship, evidence, and research findings into practice.     ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "The registered nurse should evaluates progress toward attainment of goals and outcomes.           ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Benefit of self-care is:", "o": ["Prevent burnout and compassion fatigue", "Decrease productivity and stress", "Help one to focus on work-life only", "Deterioration of health"], "a": 0},
-{"t": "Physical self-care activity is:", "o": ["Attend the special events of your family and friends", "Developing a regular sleep schedule", "Participate in support groups", "Look at pictures of loved ones"], "a": 1},
-{"t": "Caring for your soul is:", "o": ["Psychological Self-Care", "Emotional Self-Care", "Spiritual Self-Care", "Recreational Self-Care"], "a": 2},
-{"t": "Emotion-focused coping strategy is:", "o": ["Addresses the problem causing the distress", "Reduce the negative emotions associated with the problem", "Uses cognitive strategies to derive and manage the meaning of the situation", "Reduces stress by seeking emotional or instrumental support from their community"], "a": 1},
-{"t": "Coping strategy that commonly used by the people who have experienced childhood trauma is:", "o": ["Maladaptive Coping strategies", "Adaptive Coping strategies", "Psychological-focused coping strategy", "Problem-focused coping strategy"], "a": 0},
-{"t": "Copying strategy is the activities and routines practiced to benefit one’s psychological, physical and spiritual well-being.   ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Prioritize close relationships in your life is a psychological self-care activity.   ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "Setting healthy boundaries and learning when to say no to extra commitments is a social self-care activity.      ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Adaptive coping mechanisms empower you to change a stressful situation.              ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Binge eating is maladaptive coping strategies.       ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Which of the following is able to store the urine?", "o": ["Ureters", "Urethra", "Renal pelvis", "Urinary bladder"], "a": 3},
-{"t": "Which of the following is a risk factor for renal stones?", "o": ["Female gender", "Ordinary life style", "Dehydration", "Mobility"], "a": 2},
-{"t": "The passageway through which urine is discharged from the body is referring to:", "o": ["Urethra", "Bladder", "Ureter", "Kidney"], "a": 0},
-{"t": "Repeated desire to urinate is named:", "o": ["Oliguria", "Urgency", "Polyuria", "Frequency"], "a": 1},
-{"t": "Increased rate of urination means:", "o": ["Frequency", "Urgency", "Polyuria", "Oliguria"], "a": 0},
-{"t": "Dysuria is the decreased amount of urination.         ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "Waste products and foreign substances as urea, creatinine, drugs and environmental toxins are retained in the kidneys.          ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "Oliguria is difficult or painful micturition.   ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "Glomerulonephritis is a renal disease characterized by:", "o": ["Inflammation of the glomeruli", "Stricture of the glomeruli", "Destruction of the glomeruli", "Hypertension"], "a": 0},
-{"t": "Which of the following are NOT a sign and symptom of acute glomerulonephritis?", "o": ["Hypotension", "Urinating less than usual", "Cola-colored urine (brown urine)", "Swelling in the face or eyes"], "a": 0},
-{"t": "In acute Glomerulonephritis the most common cause of infection is:", "o": ["Syphilis", "Measles", "Streptococcus", "Toxoplasmosis"], "a": 2},
-{"t": "The chronic glomerulonephritis (CGN) may develop suddenly (with symptoms) and leads to complete kidney failure.             ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "The diagnostic test that allows for precise diagnosis and planning of treatment for glomerulonephritis is a renal biopsy.    ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "The nurse is caring for a client with a urinary tract infection (UTI). Which condition should the nurse determine as NON possible cause?", "o": ["Excessive oral fluid intake", "Catheterization of the UT", "Renal disease", "Previous antimicrobial use"], "a": 0},
-{"t": "A patient, who is having spasms and burning while urinating due to a UTI, is prescribed “Pyridium” (Phenazopyridine). Which option below is a normal side effect of this drug?", "o": ["Hematuria", "Urgency", "Urethra mucous", "Orange colored urine"], "a": 3},
-{"t": "A 24-year-old female client comes to an ambulatory care clinic in moderate distress with a probable diagnosis of acute cystitis. When obtaining the client's history, the nurse should ask the client if she has had:", "o": ["1. Fever and chills.", "2. Frequency and burning on urination.", "3. Flank pain and nausea.", "4. Costovertebral angle (CVA) tenderness."], "a": 1},
-{"t": "Asymptomatic bacteriuria [ASB] occurs in the absence of symptoms and usually does not require treatment commonly involving urethritis, cystitis and pyelonephritis. ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Common procedure used for the measurement of intraocular pressure is…….", "o": ["Ophthalmoscopy", "Tonometry", "Ultrasonography", "Laser Scanning"], "a": 1},
-{"t": "Various techniques use laser light in evaluating eye disorders refer to ……..", "o": ["Ophthalmoscopy", "Tonometry", "Ultrasonography", "Laser Scanning"], "a": 3},
-{"t": "An inability to accommodate for objects at a distance refer to ……", "o": ["Myopia", "Hyperopia", "Presbyopia", "Astigmatism"], "a": 0},
-{"t": "Distortion due to irregularity of the cornea is……….", "o": ["Myopia", "Hyperopia", "Presbyopia", "Astigmatism"], "a": 3},
-{"t": "Made from various plastic and silicone substances that are highly permeable to oxygen and have a high water content.", "o": ["Corrective Glasses", "Contact Lenses", "Laser"], "a": 1},
-{"t": "When taking an ocular history ask the patient about presence of itching sensation.         ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Refractive errors don’t prevent light rays from converging into a single focus on the retina.      ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "Snellen chart is a method used for visual acuity assessment.      ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Contact lenses are usually associated with microbial keratitis.   ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Hyperopia is an inability to accommodate for objects at a distance.     ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "Risk factors of glaucoma include all of the following EXCEPT:", "o": ["Older age", "Diabetes mellitus", "Cardiovascular disease", "Obesity"], "a": 3},
-{"t": "Clinical Manifestations of cataract include all of the following EXCEPT:", "o": ["Painless, blurry vision", "Perception that surroundings are dimmer (as if glasses need cleaning)", "Pallor and cupping of the optic nerve disc", "Astigmatism"], "a": 2},
-{"t": "A test used to diagnose glaucoma is:", "o": ["Snellen visual acuity test", "Tonometry (measures IOP) test", "Slit-lamp biomicroscopic examination", "Otoscopy"], "a": 1},
-{"t": "Cataract is a group of ocular conditions characterized by optic nerve damage.      ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "In preoperative care for the patient’s with cataract, dilating drops are administered every 10 minutes for four doses at least 1 hour before surgery. ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Obstruction of external auditory canal may due to……….. .", "o": ["Cerumen", "Uremia", "Hematoma", "Bleeding"], "a": 0},
-{"t": "What is the function of the external ear?", "o": ["Maintain body balance", "Conduct vibrations to lower and upper limbs", "Transmit sound waves to the middle and inner ear", "Drain middle ear fluids out the body"], "a": 2},
-{"t": "Which one of this surgical procedure drains middle ear fluids and immediately relieves pain?", "o": ["Cochlear implant", "Myringotomy", "Grommet placement", "Nephrectomy"], "a": 1},
-{"t": "Manifestations of otitis media include:", "o": ["Eardrum membrane perforates", "Hyperalgesia", "Necrosis of the ossicles", "A sensation of fullness in the ear"], "a": 3},
-{"t": "Tinnitus is defined as…….. .", "o": ["Infection or inflammation of the middle ear", "Continuous ringing or noise perception in the ear", "Sensation of fullness in the ear", "A biofilm in the middle ear"], "a": 1},
-{"t": "Acute otitis media often follows repeated episodes, has a longer duration, and causes greater middle ear injury.      ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "Postoperative care prioritizes for patients with otitis media, as keeping the head dry by not washing the hair for several days after surgery. ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "If otitis progresses or is untreated, permanent conductive hearing loss may occur.     ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "If the eardrum membrane perforates and infective materials spill into the external ear, external otitis develops.    ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Avoid excessive coughing for 2 to 3 days is one of instructions after ear surgery.   ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Sensorineural hearing loss caused by all the following except:", "o": ["Otitis media with effusion", "Autoimmune disease", "Mechanical trauma", "Neoplasm"], "a": 0},
-{"t": "Tinnitus is a continuous ringing or noise perception in the ear & is a common hearing problem of:", "o": ["The outer ear", "The middle ear", "The middle and outer ear", "The inner ear"], "a": 3},
-{"t": "Sensorineural hearing loss caused by all the following except:", "o": ["Obstruction of external auditory canal", "Impairment of tympanic membrane function", "Middle ear conditions", "Autoimmune disease"], "a": 3},
-{"t": "Conductive hearing loss caused by problems in the external or middle ear that interfere with transmitting sound and its conversion to mechanical vibrations. ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Women usually experience greater hearing loss and have earlier onset compared with men.           ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "…………….. is an open wound that develops on the skin as a result of injury, poor circulation, or pressure, common on the legs, mouth or lips, hips, and bottom.", "o": ["Ischemia", "Eczema", "A skin ulcer", "Alopecia"], "a": 2},
-{"t": "One of the integumentary system components …………..", "o": ["Abdomen", "Skin", "Eye", "Leg"], "a": 1},
-{"t": "………………… Occurs when skin comes into contact with an irritant.", "o": ["Contact Dermatitis", "Seborrheic Dermatitis", "Nummular Dermatitis", "Stasis Dermatitis"], "a": 0},
-{"t": "………………. Palpable elevated lesion; varies in size.", "o": ["Plaque", "Nodule", "Macule", "Pustule"], "a": 1},
-{"t": "……………………. Common acne sites on the body.", "o": ["Soles", "Palm", "Face", "Leg"], "a": 2},
-{"t": "Which of the following pathologic processes is often associated with aseptic meningitis?", "o": ["Ischemic infarction of cerebral tissue", "Viral infection or secondary to lymphoma", "Brain abscesses caused by a variety of pyogenic organisms", "Cerebral ventricular irritation from a traumatic brain injury"], "a": 1},
-{"t": "Glasco Coma Scale includes Three Categories are…….. .", "o": ["Gait, foreign langue, and verbal response", "Eye opening, motor response and verbal response", "Muscle strength, joint and tendon response", "Breathing, swallowing reflex and behavior response"], "a": 1},
-{"t": "Brain stem Herniation is one complication of meningitis.     ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Otitis media and Immune system deficiencies aren’t causes of meningitis.        ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "A nurse is caring for a client who has a benign brain tumor. The client asks the nurse if he can expect this same type of tumor again. Which of the following is an appropriate response by the nurse?", "o": ["It grows rapidly and more likely to return", "It is limited to brain tissue", "It grows slowly and less likely to return", "It probably started in another area of your body and spread to your brain"], "a": 2},
-{"t": "……………. is done to identify type of tumor and whether it is cancerous or not.", "o": ["Magnetic resonance imaging or computed tomography", "A spinal tap", "A biopsy of the tumor", "Radiation therapy"], "a": 2},
-{"t": "For compensating self-care deficit of patient with brain tumor, nurse should:", "o": ["Increase assistance with self-care activities", "Encourage the patient to keep as dependent as possible", "Provide dietary supplements", "Assist the patient in developing anxiety-reducing skills"], "a": 0},
-{"t": "To reduce the risk of increased ICP post intracranial tumor surgery, nurse will assist client into which position?", "o": ["Head of bed flat", "Supine", "Lying on operative side", "Elevate head of bed to 30–45 degrees higher than the rest of his body"], "a": 3},
-{"t": "Primary brain tumors originate in or near the brain tissue and are always cancerous.      ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "Acoustic neuroma is a primary brain tumor of eighth cranial nerve.     ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Lymphoma is a type of metastatic brain tumors.     ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Defective immune system and head injury are possible causes of brain tumor.        ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "After intracranial tumor surgery place the patient in a lateral or a semi-prone position to facilitate respiratory exchange unless contraindicated. ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Which of the following visualizes fractures, bleeding, and soft-tissue damage; differentiates between stress/trauma fractures and bone neoplasms?", "o": ["Magnetic Resonance Imaging (MRI) scans", "X-ray examinations", "Arteriograms", "Electrocardiography"], "a": 0},
-{"t": "Fracture that involves a break across the entire cross-section of the bone and is frequently displaced.", "o": ["Complete fracture", "Incomplete fracture", "Comminuted fracture", "Closed fracture"], "a": 0},
-{"t": "Fracture that involves breaks one side of a bone and bends the other.", "o": ["Comminuted fracture", "Closed fracture", "Open fracture", "Greenstick fractures"], "a": 3},
-{"t": "Type of cast that extend from the axillary fold to the proximal palmer crease.", "o": [], "a": 1},
-{"t": "Fractures occur when the bone is subjected to stress less than it can absorb.      ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "Complete fracture involves a break through only part of the cross section of the bone.         ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "Greenstick fracture is one that produces several bone fragments.       ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "Oblique fractures occur at an angle across the bone more than a transverse fracture.           ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Short arm casts extend from below the elbow to the proximal palmer crease.         ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Skeletal traction involves placing a pin, wire, or screw in the fractured bone.   ( True / False )", "o": ["True", "False"], "a": 0},
-{"t": "Skin traction is more invasive than skeletal traction.   ( True / False )", "o": ["True", "False"], "a": 1},
-{"t": "X-ray examinations determine location and extent of fractures/trauma.       ( True / False )", "o": ["True", "False"], "a": 0}
+{"t": "This technique interrupts the pain transmission, increases endorphin levels, and decreases tissue edema.", "o": ["Guided imagery", "Distraction", "Relaxation", "Massage"], "a": 3, "tp": "1", "tn": "Assessment and Management of Patient with Pain"},
+{"t": "Which one does NOT factor affect a patient's response to pain?", "o": ["Sex", "Environment", "Blood type", "Knowledge deficit"], "a": 2, "tp": "1", "tn": "Assessment and Management of Patient with Pain"},
+{"t": "Which of the following is a pharmacologic method for pain management?", "o": ["Distraction", "Massage", "Opioids", "Hypnosis"], "a": 2, "tp": "1", "tn": "Assessment and Management of Patient with Pain"},
+{"t": "Amount of pain required before individuals feel the pain refers to:", "o": ["Pain threshold", "Pain tolerance", "Hyperalgesia", "Phantom Pain"], "a": 0, "tp": "1", "tn": "Assessment and Management of Patient with Pain"},
+{"t": "………… Pain is dull and poorly localized, originates in muscles, nerves and bones.", "o": ["Deep somatic pain", "Phantom pain", "Referred pain", "Thalamic pain"], "a": 0, "tp": "1", "tn": "Assessment and Management of Patient with Pain"},
+{"t": "Phantom limb pain occurs in a non-existent body part, such as an amputated limb.         ( True / False )", "o": ["True", "False"], "a": 0, "tp": "1", "tn": "Assessment and Management of Patient with Pain"},
+{"t": "The sympathetic response to pain includes decreased blood pressure.         ( True / False )", "o": ["True", "False"], "a": 1, "tp": "1", "tn": "Assessment and Management of Patient with Pain"},
+{"t": "Acupuncture is an ancient Chinese healing system wherein the therapist applies finger pressure points that correspond to many of the points. ( True / False )", "o": ["True", "False"], "a": 1, "tp": "1", "tn": "Assessment and Management of Patient with Pain"},
+{"t": "Hyperalgesia refers to excessive sensitivity to pain.   ( True / False )", "o": ["True", "False"], "a": 0, "tp": "1", "tn": "Assessment and Management of Patient with Pain"},
+{"t": "It involves reflection and self-evaluation, facilitating learners’ identification.", "o": ["Professional practice evaluation", "Quality of practice", "Scholarly inquiry", "Communication"], "a": 0, "tp": "3", "tn": "The Standards of Professional Nursing Practice"},
+{"t": "It is a set of behaviors used to help people align their collective direction, to execute strategic plans, and to continually renew an organization.", "o": ["Competencies", "Leadership", "Interprofessional practice", "Learning environments"], "a": 1, "tp": "3", "tn": "The Standards of Professional Nursing Practice"},
+{"t": "It describes a competent level of nursing care that the nurse should follow it to plan, provide, and sustain evidence-based nursing services.", "o": ["Assessment", "Diagnosis", "Outcomes identification", "Standards of Practice"], "a": 3, "tp": "3", "tn": "The Standards of Professional Nursing Practice"},
+{"t": "Quality of practice focuses on integrating scholarship, evidence, and research findings into practice.     ( True / False )", "o": ["True", "False"], "a": 0, "tp": "3", "tn": "The Standards of Professional Nursing Practice"},
+{"t": "The registered nurse should evaluates progress toward attainment of goals and outcomes.           ( True / False )", "o": ["True", "False"], "a": 0, "tp": "3", "tn": "The Standards of Professional Nursing Practice"},
+{"t": "Benefit of self-care is:", "o": ["Prevent burnout and compassion fatigue", "Decrease productivity and stress", "Help one to focus on work-life only", "Deterioration of health"], "a": 0, "tp": "4", "tn": "Self-Care and Coping Strategies"},
+{"t": "Physical self-care activity is:", "o": ["Attend the special events of your family and friends", "Developing a regular sleep schedule", "Participate in support groups", "Look at pictures of loved ones"], "a": 1, "tp": "4", "tn": "Self-Care and Coping Strategies"},
+{"t": "Caring for your soul is:", "o": ["Psychological Self-Care", "Emotional Self-Care", "Spiritual Self-Care", "Recreational Self-Care"], "a": 2, "tp": "4", "tn": "Self-Care and Coping Strategies"},
+{"t": "Emotion-focused coping strategy is:", "o": ["Addresses the problem causing the distress", "Reduce the negative emotions associated with the problem", "Uses cognitive strategies to derive and manage the meaning of the situation", "Reduces stress by seeking emotional or instrumental support from their community"], "a": 1, "tp": "4", "tn": "Self-Care and Coping Strategies"},
+{"t": "Coping strategy that commonly used by the people who have experienced childhood trauma is:", "o": ["Maladaptive Coping strategies", "Adaptive Coping strategies", "Psychological-focused coping strategy", "Problem-focused coping strategy"], "a": 0, "tp": "4", "tn": "Self-Care and Coping Strategies"},
+{"t": "Copying strategy is the activities and routines practiced to benefit one’s psychological, physical and spiritual well-being.   ( True / False )", "o": ["True", "False"], "a": 0, "tp": "4", "tn": "Self-Care and Coping Strategies"},
+{"t": "Prioritize close relationships in your life is a psychological self-care activity.   ( True / False )", "o": ["True", "False"], "a": 1, "tp": "4", "tn": "Self-Care and Coping Strategies"},
+{"t": "Setting healthy boundaries and learning when to say no to extra commitments is a social self-care activity.      ( True / False )", "o": ["True", "False"], "a": 0, "tp": "4", "tn": "Self-Care and Coping Strategies"},
+{"t": "Adaptive coping mechanisms empower you to change a stressful situation.              ( True / False )", "o": ["True", "False"], "a": 0, "tp": "4", "tn": "Self-Care and Coping Strategies"},
+{"t": "Binge eating is maladaptive coping strategies.       ( True / False )", "o": ["True", "False"], "a": 0, "tp": "4", "tn": "Self-Care and Coping Strategies"},
+{"t": "Which of the following is able to store the urine?", "o": ["Ureters", "Urethra", "Renal pelvis", "Urinary bladder"], "a": 3, "tp": "5", "tn": "Renal Stones"},
+{"t": "Which of the following is a risk factor for renal stones?", "o": ["Female gender", "Ordinary life style", "Dehydration", "Mobility"], "a": 2, "tp": "5", "tn": "Renal Stones"},
+{"t": "The passageway through which urine is discharged from the body is referring to:", "o": ["Urethra", "Bladder", "Ureter", "Kidney"], "a": 0, "tp": "5", "tn": "Renal Stones"},
+{"t": "Repeated desire to urinate is named:", "o": ["Oliguria", "Urgency", "Polyuria", "Frequency"], "a": 1, "tp": "5", "tn": "Renal Stones"},
+{"t": "Increased rate of urination means:", "o": ["Frequency", "Urgency", "Polyuria", "Oliguria"], "a": 0, "tp": "5", "tn": "Renal Stones"},
+{"t": "Dysuria is the decreased amount of urination.         ( True / False )", "o": ["True", "False"], "a": 1, "tp": "5", "tn": "Renal Stones"},
+{"t": "Waste products and foreign substances as urea, creatinine, drugs and environmental toxins are retained in the kidneys.          ( True / False )", "o": ["True", "False"], "a": 1, "tp": "5", "tn": "Renal Stones"},
+{"t": "Oliguria is difficult or painful micturition.   ( True / False )", "o": ["True", "False"], "a": 1, "tp": "5", "tn": "Renal Stones"},
+{"t": "Glomerulonephritis is a renal disease characterized by:", "o": ["Inflammation of the glomeruli", "Stricture of the glomeruli", "Destruction of the glomeruli", "Hypertension"], "a": 0, "tp": "6", "tn": "Glomerulonephritis"},
+{"t": "Which of the following are NOT a sign and symptom of acute glomerulonephritis?", "o": ["Hypotension", "Urinating less than usual", "Cola-colored urine (brown urine)", "Swelling in the face or eyes"], "a": 0, "tp": "6", "tn": "Glomerulonephritis"},
+{"t": "In acute Glomerulonephritis the most common cause of infection is:", "o": ["Syphilis", "Measles", "Streptococcus", "Toxoplasmosis"], "a": 2, "tp": "6", "tn": "Glomerulonephritis"},
+{"t": "The chronic glomerulonephritis (CGN) may develop suddenly (with symptoms) and leads to complete kidney failure.             ( True / False )", "o": ["True", "False"], "a": 1, "tp": "6", "tn": "Glomerulonephritis"},
+{"t": "The diagnostic test that allows for precise diagnosis and planning of treatment for glomerulonephritis is a renal biopsy.    ( True / False )", "o": ["True", "False"], "a": 0, "tp": "6", "tn": "Glomerulonephritis"},
+{"t": "The nurse is caring for a client with a urinary tract infection (UTI). Which condition should the nurse determine as NON possible cause?", "o": ["Excessive oral fluid intake", "Catheterization of the UT", "Renal disease", "Previous antimicrobial use"], "a": 0, "tp": "7", "tn": "Urinary Tract Infection (UTI)"},
+{"t": "A patient, who is having spasms and burning while urinating due to a UTI, is prescribed “Pyridium” (Phenazopyridine). Which option below is a normal side effect of this drug?", "o": ["Hematuria", "Urgency", "Urethra mucous", "Orange colored urine"], "a": 3, "tp": "7", "tn": "Urinary Tract Infection (UTI)"},
+{"t": "A 24-year-old female client comes to an ambulatory care clinic in moderate distress with a probable diagnosis of acute cystitis. When obtaining the client's history, the nurse should ask the client if she has had:", "o": ["1. Fever and chills.", "2. Frequency and burning on urination.", "3. Flank pain and nausea.", "4. Costovertebral angle (CVA) tenderness."], "a": 1, "tp": "7", "tn": "Urinary Tract Infection (UTI)"},
+{"t": "Asymptomatic bacteriuria [ASB] occurs in the absence of symptoms and usually does not require treatment commonly involving urethritis, cystitis and pyelonephritis. ( True / False )", "o": ["True", "False"], "a": 0, "tp": "7", "tn": "Urinary Tract Infection (UTI)"},
+{"t": "Common procedure used for the measurement of intraocular pressure is…….", "o": ["Ophthalmoscopy", "Tonometry", "Ultrasonography", "Laser Scanning"], "a": 1, "tp": "8", "tn": "Assessment and Management of Patients with Eye and Vision Disorders"},
+{"t": "Various techniques use laser light in evaluating eye disorders refer to ……..", "o": ["Ophthalmoscopy", "Tonometry", "Ultrasonography", "Laser Scanning"], "a": 3, "tp": "8", "tn": "Assessment and Management of Patients with Eye and Vision Disorders"},
+{"t": "An inability to accommodate for objects at a distance refer to ……", "o": ["Myopia", "Hyperopia", "Presbyopia", "Astigmatism"], "a": 0, "tp": "8", "tn": "Assessment and Management of Patients with Eye and Vision Disorders"},
+{"t": "Distortion due to irregularity of the cornea is……….", "o": ["Myopia", "Hyperopia", "Presbyopia", "Astigmatism"], "a": 3, "tp": "8", "tn": "Assessment and Management of Patients with Eye and Vision Disorders"},
+{"t": "Made from various plastic and silicone substances that are highly permeable to oxygen and have a high water content.", "o": ["Corrective Glasses", "Contact Lenses", "Laser"], "a": 1, "tp": "8", "tn": "Assessment and Management of Patients with Eye and Vision Disorders"},
+{"t": "When taking an ocular history ask the patient about presence of itching sensation.         ( True / False )", "o": ["True", "False"], "a": 0, "tp": "8", "tn": "Assessment and Management of Patients with Eye and Vision Disorders"},
+{"t": "Refractive errors don’t prevent light rays from converging into a single focus on the retina.      ( True / False )", "o": ["True", "False"], "a": 1, "tp": "8", "tn": "Assessment and Management of Patients with Eye and Vision Disorders"},
+{"t": "Snellen chart is a method used for visual acuity assessment.      ( True / False )", "o": ["True", "False"], "a": 0, "tp": "8", "tn": "Assessment and Management of Patients with Eye and Vision Disorders"},
+{"t": "Contact lenses are usually associated with microbial keratitis.   ( True / False )", "o": ["True", "False"], "a": 0, "tp": "8", "tn": "Assessment and Management of Patients with Eye and Vision Disorders"},
+{"t": "Hyperopia is an inability to accommodate for objects at a distance.     ( True / False )", "o": ["True", "False"], "a": 1, "tp": "8", "tn": "Assessment and Management of Patients with Eye and Vision Disorders"},
+{"t": "Risk factors of glaucoma include all of the following EXCEPT:", "o": ["Older age", "Diabetes mellitus", "Cardiovascular disease", "Obesity"], "a": 3, "tp": "9", "tn": "Glaucoma and Cataract"},
+{"t": "Clinical Manifestations of cataract include all of the following EXCEPT:", "o": ["Painless, blurry vision", "Perception that surroundings are dimmer (as if glasses need cleaning)", "Pallor and cupping of the optic nerve disc", "Astigmatism"], "a": 2, "tp": "9", "tn": "Glaucoma and Cataract"},
+{"t": "A test used to diagnose glaucoma is:", "o": ["Snellen visual acuity test", "Tonometry (measures IOP) test", "Slit-lamp biomicroscopic examination", "Otoscopy"], "a": 1, "tp": "9", "tn": "Glaucoma and Cataract"},
+{"t": "Cataract is a group of ocular conditions characterized by optic nerve damage.      ( True / False )", "o": ["True", "False"], "a": 1, "tp": "9", "tn": "Glaucoma and Cataract"},
+{"t": "In preoperative care for the patient’s with cataract, dilating drops are administered every 10 minutes for four doses at least 1 hour before surgery. ( True / False )", "o": ["True", "False"], "a": 0, "tp": "9", "tn": "Glaucoma and Cataract"},
+{"t": "Obstruction of external auditory canal may due to……….. .", "o": ["Cerumen", "Uremia", "Hematoma", "Bleeding"], "a": 0, "tp": "10", "tn": "Otitis Media and Tinnitus"},
+{"t": "What is the function of the external ear?", "o": ["Maintain body balance", "Conduct vibrations to lower and upper limbs", "Transmit sound waves to the middle and inner ear", "Drain middle ear fluids out the body"], "a": 2, "tp": "10", "tn": "Otitis Media and Tinnitus"},
+{"t": "Which one of this surgical procedure drains middle ear fluids and immediately relieves pain?", "o": ["Cochlear implant", "Myringotomy", "Grommet placement", "Nephrectomy"], "a": 1, "tp": "10", "tn": "Otitis Media and Tinnitus"},
+{"t": "Manifestations of otitis media include:", "o": ["Eardrum membrane perforates", "Hyperalgesia", "Necrosis of the ossicles", "A sensation of fullness in the ear"], "a": 3, "tp": "10", "tn": "Otitis Media and Tinnitus"},
+{"t": "Tinnitus is defined as…….. .", "o": ["Infection or inflammation of the middle ear", "Continuous ringing or noise perception in the ear", "Sensation of fullness in the ear", "A biofilm in the middle ear"], "a": 1, "tp": "10", "tn": "Otitis Media and Tinnitus"},
+{"t": "Acute otitis media often follows repeated episodes, has a longer duration, and causes greater middle ear injury.      ( True / False )", "o": ["True", "False"], "a": 1, "tp": "10", "tn": "Otitis Media and Tinnitus"},
+{"t": "Postoperative care prioritizes for patients with otitis media, as keeping the head dry by not washing the hair for several days after surgery. ( True / False )", "o": ["True", "False"], "a": 0, "tp": "10", "tn": "Otitis Media and Tinnitus"},
+{"t": "If otitis progresses or is untreated, permanent conductive hearing loss may occur.     ( True / False )", "o": ["True", "False"], "a": 0, "tp": "10", "tn": "Otitis Media and Tinnitus"},
+{"t": "If the eardrum membrane perforates and infective materials spill into the external ear, external otitis develops.    ( True / False )", "o": ["True", "False"], "a": 0, "tp": "10", "tn": "Otitis Media and Tinnitus"},
+{"t": "Avoid excessive coughing for 2 to 3 days is one of instructions after ear surgery.   ( True / False )", "o": ["True", "False"], "a": 0, "tp": "10", "tn": "Otitis Media and Tinnitus"},
+{"t": "Sensorineural hearing loss caused by all the following except:", "o": ["Otitis media with effusion", "Autoimmune disease", "Mechanical trauma", "Neoplasm"], "a": 0, "tp": "11", "tn": "Hearing Loss"},
+{"t": "Tinnitus is a continuous ringing or noise perception in the ear & is a common hearing problem of:", "o": ["The outer ear", "The middle ear", "The middle and outer ear", "The inner ear"], "a": 3, "tp": "11", "tn": "Hearing Loss"},
+{"t": "Sensorineural hearing loss caused by all the following except:", "o": ["Obstruction of external auditory canal", "Impairment of tympanic membrane function", "Middle ear conditions", "Autoimmune disease"], "a": 3, "tp": "11", "tn": "Hearing Loss"},
+{"t": "Conductive hearing loss caused by problems in the external or middle ear that interfere with transmitting sound and its conversion to mechanical vibrations. ( True / False )", "o": ["True", "False"], "a": 0, "tp": "11", "tn": "Hearing Loss"},
+{"t": "Women usually experience greater hearing loss and have earlier onset compared with men.           ( True / False )", "o": ["True", "False"], "a": 1, "tp": "11", "tn": "Hearing Loss"},
+{"t": "…………….. is an open wound that develops on the skin as a result of injury, poor circulation, or pressure, common on the legs, mouth or lips, hips, and bottom.", "o": ["Ischemia", "Eczema", "A skin ulcer", "Alopecia"], "a": 2, "tp": "12", "tn": "Skin Ulcers and Dermatitis"},
+{"t": "One of the integumentary system components …………..", "o": ["Abdomen", "Skin", "Eye", "Leg"], "a": 1, "tp": "12", "tn": "Skin Ulcers and Dermatitis"},
+{"t": "………………… Occurs when skin comes into contact with an irritant.", "o": ["Contact Dermatitis", "Seborrheic Dermatitis", "Nummular Dermatitis", "Stasis Dermatitis"], "a": 0, "tp": "12", "tn": "Skin Ulcers and Dermatitis"},
+{"t": "………………. Palpable elevated lesion; varies in size.", "o": ["Plaque", "Nodule", "Macule", "Pustule"], "a": 1, "tp": "12", "tn": "Skin Ulcers and Dermatitis"},
+{"t": "……………………. Common acne sites on the body.", "o": ["Soles", "Palm", "Face", "Leg"], "a": 2, "tp": "12", "tn": "Skin Ulcers and Dermatitis"},
+{"t": "Which of the following pathologic processes is often associated with aseptic meningitis?", "o": ["Ischemic infarction of cerebral tissue", "Viral infection or secondary to lymphoma", "Brain abscesses caused by a variety of pyogenic organisms", "Cerebral ventricular irritation from a traumatic brain injury"], "a": 1, "tp": "13", "tn": "Meningitis"},
+{"t": "Glasco Coma Scale includes Three Categories are…….. .", "o": ["Gait, foreign langue, and verbal response", "Eye opening, motor response and verbal response", "Muscle strength, joint and tendon response", "Breathing, swallowing reflex and behavior response"], "a": 1, "tp": "13", "tn": "Meningitis"},
+{"t": "Brain stem Herniation is one complication of meningitis.     ( True / False )", "o": ["True", "False"], "a": 0, "tp": "13", "tn": "Meningitis"},
+{"t": "Otitis media and Immune system deficiencies aren’t causes of meningitis.        ( True / False )", "o": ["True", "False"], "a": 1, "tp": "13", "tn": "Meningitis"},
+{"t": "A nurse is caring for a client who has a benign brain tumor. The client asks the nurse if he can expect this same type of tumor again. Which of the following is an appropriate response by the nurse?", "o": ["It grows rapidly and more likely to return", "It is limited to brain tissue", "It grows slowly and less likely to return", "It probably started in another area of your body and spread to your brain"], "a": 2, "tp": "14", "tn": "Brain Tumor"},
+{"t": "……………. is done to identify type of tumor and whether it is cancerous or not.", "o": ["Magnetic resonance imaging or computed tomography", "A spinal tap", "A biopsy of the tumor", "Radiation therapy"], "a": 2, "tp": "14", "tn": "Brain Tumor"},
+{"t": "For compensating self-care deficit of patient with brain tumor, nurse should:", "o": ["Increase assistance with self-care activities", "Encourage the patient to keep as dependent as possible", "Provide dietary supplements", "Assist the patient in developing anxiety-reducing skills"], "a": 0, "tp": "14", "tn": "Brain Tumor"},
+{"t": "To reduce the risk of increased ICP post intracranial tumor surgery, nurse will assist client into which position?", "o": ["Head of bed flat", "Supine", "Lying on operative side", "Elevate head of bed to 30–45 degrees higher than the rest of his body"], "a": 3, "tp": "14", "tn": "Brain Tumor"},
+{"t": "Primary brain tumors originate in or near the brain tissue and are always cancerous.      ( True / False )", "o": ["True", "False"], "a": 1, "tp": "14", "tn": "Brain Tumor"},
+{"t": "Acoustic neuroma is a primary brain tumor of eighth cranial nerve.     ( True / False )", "o": ["True", "False"], "a": 0, "tp": "14", "tn": "Brain Tumor"},
+{"t": "Lymphoma is a type of metastatic brain tumors.     ( True / False )", "o": ["True", "False"], "a": 0, "tp": "14", "tn": "Brain Tumor"},
+{"t": "Defective immune system and head injury are possible causes of brain tumor.        ( True / False )", "o": ["True", "False"], "a": 0, "tp": "14", "tn": "Brain Tumor"},
+{"t": "After intracranial tumor surgery place the patient in a lateral or a semi-prone position to facilitate respiratory exchange unless contraindicated. ( True / False )", "o": ["True", "False"], "a": 0, "tp": "14", "tn": "Brain Tumor"},
+{"t": "Which of the following visualizes fractures, bleeding, and soft-tissue damage; differentiates between stress/trauma fractures and bone neoplasms?", "o": ["Magnetic Resonance Imaging (MRI) scans", "X-ray examinations", "Arteriograms", "Electrocardiography"], "a": 0, "tp": "15", "tn": "Fractures, Casts and Traction"},
+{"t": "Fracture that involves a break across the entire cross-section of the bone and is frequently displaced.", "o": ["Complete fracture", "Incomplete fracture", "Comminuted fracture", "Closed fracture"], "a": 0, "tp": "15", "tn": "Fractures, Casts and Traction"},
+{"t": "Fracture that involves breaks one side of a bone and bends the other.", "o": ["Comminuted fracture", "Closed fracture", "Open fracture", "Greenstick fractures"], "a": 3, "tp": "15", "tn": "Fractures, Casts and Traction"},
+{"t": "Type of cast that extend from the axillary fold to the proximal palmer crease.", "o": [], "a": 1, "tp": "15", "tn": "Fractures, Casts and Traction"},
+{"t": "Fractures occur when the bone is subjected to stress less than it can absorb.      ( True / False )", "o": ["True", "False"], "a": 1, "tp": "15", "tn": "Fractures, Casts and Traction"},
+{"t": "Complete fracture involves a break through only part of the cross section of the bone.         ( True / False )", "o": ["True", "False"], "a": 1, "tp": "15", "tn": "Fractures, Casts and Traction"},
+{"t": "Greenstick fracture is one that produces several bone fragments.       ( True / False )", "o": ["True", "False"], "a": 1, "tp": "15", "tn": "Fractures, Casts and Traction"},
+{"t": "Oblique fractures occur at an angle across the bone more than a transverse fracture.           ( True / False )", "o": ["True", "False"], "a": 0, "tp": "15", "tn": "Fractures, Casts and Traction"},
+{"t": "Short arm casts extend from below the elbow to the proximal palmer crease.         ( True / False )", "o": ["True", "False"], "a": 0, "tp": "15", "tn": "Fractures, Casts and Traction"},
+{"t": "Skeletal traction involves placing a pin, wire, or screw in the fractured bone.   ( True / False )", "o": ["True", "False"], "a": 0, "tp": "15", "tn": "Fractures, Casts and Traction"},
+{"t": "Skin traction is more invasive than skeletal traction.   ( True / False )", "o": ["True", "False"], "a": 1, "tp": "15", "tn": "Fractures, Casts and Traction"},
+{"t": "X-ray examinations determine location and extent of fractures/trauma.       ( True / False )", "o": ["True", "False"], "a": 0, "tp": "15", "tn": "Fractures, Casts and Traction"}
 ];
 
 
 /* ============ ENGINE ============ */
 let questions, i, correct, wrong, answers, wrongSet, answered;
+let base = [], ordered = true;
 let totalTime = 101*60, timeLeft, timerInterval;
 const LETTERS = ['A','B','C','D','E','F'];
 function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
@@ -281,14 +291,23 @@ function shuffleOptions(q) {
   const idx = shuffle(q.o.map((_, k) => k));
   return {...q, o: idx.map(k => q.o[k]), a: idx.indexOf(q.a)};
 }
-function init(pool) {
-  questions = shuffle([...pool]).map(shuffleOptions);
+function load() {
+  questions = (ordered ? [...base] : shuffle([...base])).map(shuffleOptions);
   i = 0; correct = 0; wrong = 0;
   answers = new Array(questions.length).fill(null);
   wrongSet = []; answered = 0; timeLeft = totalTime;
   document.getElementById('totalBadge').textContent = questions.length + ' سؤال';
   startTimer(); render();
 }
+function init(pool) { base = [...pool]; ordered = true; setOrderLabel(); load(); }
+function setOrderLabel() {
+  const t = document.getElementById('orderTxt');
+  if (t) t.textContent = ordered ? 'مرتّب حسب الموضوع' : 'مخلوط عشوائياً';
+  const b = document.getElementById('orderBtn');
+  if (b) b.className = 'meta-pill meta-btn' + (ordered ? '' : ' on');
+}
+function toggleOrder() { ordered = !ordered; setOrderLabel(); load(); window.scrollTo({top:0,behavior:'smooth'}); }
+function topicTotal(n) { return base.filter(q => q.tp === n).length; }
 function startTimer() {
   clearInterval(timerInterval);
   timerInterval = setInterval(() => {
@@ -327,7 +346,14 @@ function render() {
   applyPalette();
   updateTop();
   const q = questions[i];
-  document.getElementById('app').innerHTML = `
+  const prev = i > 0 ? questions[i-1] : null;
+  const showHead = ordered && q.tp && (!prev || prev.tp !== q.tp);
+  const head = showHead ? `<div class="topic-head">
+      <div class="topic-head-num">${q.tp}</div>
+      <div class="topic-head-body"><span class="topic-head-k">الموضوع ${q.tp}</span><span class="topic-head-t">${q.tn}</span></div>
+      <div class="topic-head-c">${topicTotal(q.tp)} سؤال</div>
+    </div>` : '';
+  document.getElementById('app').innerHTML = head + `
     <div class="q-card">
       <div class="q-header"><div class="q-num">سؤال ${i + 1} / ${questions.length}</div></div>
       <div class="q-text">${q.t}</div>
@@ -422,7 +448,7 @@ function finish() {
     </div>
     <div class="result-actions">
       ${wrongSet.length ? `<button class="btn btn-retry" onclick="retryWrong()"><i class="fa-solid fa-rotate-right"></i> إعادة الخطأ (${wrongSet.length})</button>` : ''}
-      <button class="btn btn-home" onclick="init(QUESTIONS)"><i class="fa-solid fa-shuffle"></i> امتحان جديد عشوائي</button>
+      <button class="btn btn-home" onclick="ordered=false;setOrderLabel();load()"><i class="fa-solid fa-shuffle"></i> امتحان جديد عشوائي</button>
       <a href="https://gaith-team.github.io/exam/" class="btn btn-home" style="text-decoration:none;"><i class="fa-solid fa-house"></i> رجوع للمادة</a>
     </div>
     <div style="margin-top:28px">
@@ -434,6 +460,7 @@ function finish() {
 }
 function retryWrong() {
   const pool = [...wrongSet];
+  ordered = false; setOrderLabel();
   questions = shuffle(pool).map(shuffleOptions); i = 0; correct = 0; wrong = 0;
   answers = new Array(questions.length).fill(null);
   wrongSet = []; answered = 0; timeLeft = totalTime;
