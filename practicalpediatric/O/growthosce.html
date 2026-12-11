@@ -98,9 +98,9 @@ textarea{width:100%;min-height:80px;border:1px solid #9bb;border-radius:4px;padd
     <div id="page"></div>
     <div id="result"></div>
     <div class="bottom">
-      <button class="btn" id="prevBtn">&#9668; Previous set</button>
-      <div class="setbar"><span class="pill" id="setPill">Set 1 of 1</span><div class="prog"><i id="progFill"></i></div></div>
-      <button class="btn" id="mainBtn">Submit set</button>
+      <button class="btn" id="prevBtn">&#9668; Previous</button>
+      <div class="setbar"><span class="pill" id="setPill">Page 1 of 1</span><div class="prog"><i id="progFill"></i></div></div>
+      <button class="btn" id="mainBtn">Submit</button>
     </div>
   </div>
   <div class="side">
@@ -186,8 +186,8 @@ const pageCount = p => {const [a,b]=qRange(p);let n=0;for(let i=a;i<b;i++)if(isM
 function fmt(s){const m=Math.floor(s/60),x=s%60;return '0:'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
 
 function setLabel(p){
-  const n=pageCount(p); if(!n) return 'Set '+ (p+1) +': no marks';
-  return 'Set '+(p+1)+': '+pageScore(p)+'/'+n;
+  const n=pageCount(p); if(!n) return 'Page '+ (p+1) +': no marks';
+  return 'Page '+(p+1)+': '+pageScore(p)+'/'+n;
 }
 function updateTimer(){
   const t=$('timer');
@@ -218,7 +218,7 @@ function render(){
   let h='';
   if(locked){
     const n=pageCount(page);
-    h+=`<div class="setscore"><span>Set ${page+1} result</span><span style="color:${n&&pageScore(page)===n?'var(--ok)':'var(--blue)'}">${n?pageScore(page)+' / '+n:'no marks in this set'}</span></div>`;
+    h+=`<div class="setscore"><span>Page ${page+1} result</span><span style="color:${n&&pageScore(page)===n?'var(--ok)':'var(--blue)'}">${n?pageScore(page)+' / '+n:'no marks on this page'}</span></div>`;
   }
   for(let i=from;i<to;i++){
     const q=QS[i];
@@ -250,10 +250,10 @@ function render(){
   $('page').innerHTML=h;
   $('prevBtn').disabled = page===0;
   const mb=$('mainBtn');
-  if(!done[page]){ mb.textContent='Submit set'; mb.disabled=false; }
-  else if(page<pages-1){ mb.textContent='Next set \u25BA'; mb.disabled=false; }
+  if(!done[page]){ mb.textContent='Submit'; mb.disabled=false; }
+  else if(page<pages-1){ mb.textContent='Next \u25BA'; mb.disabled=false; }
   else { mb.textContent=allDone()?'Finished':'Last set'; mb.disabled=true; }
-  $('setPill').textContent='Set '+(page+1)+' of '+pages;
+  $('setPill').textContent='Page '+(page+1)+' of '+pages;
   $('progFill').style.width=(done.filter(Boolean).length/pages*100)+'%';
   updateTimer(); renderGrid();
   if(allDone()) showResult();
@@ -291,7 +291,7 @@ function submitPage(p){
 function mainAction(){
   if(!done[page]){
     const [a,b]=qRange(page); let un=0; for(let i=a;i<b;i++) if(!isAns(i)) un++;
-    if(un){ pending='submit'; $('mmsg').textContent=`You have ${un} unanswered question(s) in this set. Submit anyway?`; $('modal').classList.add('show'); }
+    if(un){ pending='submit'; $('mmsg').textContent=`You have ${un} unanswered question(s) on this page. Submit anyway?`; $('modal').classList.add('show'); }
     else submitPage(page);
   } else if(page<pages-1){ goPage(page+1); }
 }
@@ -314,7 +314,7 @@ function showResult(){
   let sets='';
   for(let p=0;p<pages;p++){
     const s=pageScore(p),n=pageCount(p);
-    sets+=`<span class="${n?(s===n?'g':(s===0?'r':'m')):''}" onclick="page=${p};render();window.scrollTo({top:0,behavior:'smooth'})">${n?'Set '+(p+1)+': '+s+'/'+n:'Set '+(p+1)+': -'}</span>`;
+    sets+=`<span class="${n?(s===n?'g':(s===0?'r':'m')):''}" onclick="page=${p};render();window.scrollTo({top:0,behavior:'smooth'})">${n?'Page '+(p+1)+': '+s+'/'+n:'Set '+(p+1)+': -'}</span>`;
   }
   $('result').innerHTML=`<div class="res"><div class="big">${score} / ${marks}</div>
     <div style="color:#666;margin-top:4px">${pct}%</div>
