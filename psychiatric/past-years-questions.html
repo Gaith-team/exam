@@ -134,6 +134,24 @@ footer { background:var(--bg2); border-top:1px solid var(--bc); padding:22px 24p
 .meta-btn { cursor:pointer; font-family:inherit; }
 .meta-btn.on { background:rgba(255,255,255,.34); }
 .meta-btn:hover { background:rgba(255,255,255,.3); }
+
+.picker { background:var(--card); border:1px solid var(--bc); border-radius:20px; padding:18px 16px; box-shadow:0 4px 20px rgba(120,20,45,.08); }
+.picker h2 { font-size:17px; font-weight:900; color:var(--text); margin-bottom:4px; }
+.picker .sub { font-size:12px; color:var(--text2); margin-bottom:14px; }
+.picker .tools { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+.picker .tools button { flex:1 1 auto; min-width:120px; border:1px solid var(--bc); background:var(--bg2); color:var(--text); font-family:inherit; font-size:12px; font-weight:800; padding:9px 12px; border-radius:10px; cursor:pointer; }
+.picker .tools button:hover { border-color:var(--accent); }
+.picker .live { font-size:12.5px; font-weight:800; color:var(--accent); margin-bottom:12px; }
+.picker .list { display:grid; gap:8px; }
+.picker .ch { display:flex; align-items:center; gap:10px; border:1px solid var(--bc); border-radius:12px; padding:10px 12px; cursor:pointer; background:var(--card); }
+.picker .ch.on { border-color:var(--accent); background:rgba(190,18,60,.06); }
+.picker .ch.off { opacity:.45; cursor:not-allowed; }
+.picker .box { flex:0 0 auto; width:22px; height:22px; border-radius:6px; border:2px solid var(--bc); display:flex; align-items:center; justify-content:center; font-size:12px; color:#fff; }
+.picker .ch.on .box { background:var(--accent); border-color:var(--accent); }
+.picker .ch .ttl { flex:1 1 auto; min-width:0; font-size:12.5px; font-weight:800; color:var(--text); direction:ltr; text-align:left; }
+.picker .ch .cnt { flex:0 0 auto; font-size:11px; font-weight:800; color:var(--text2); background:var(--bg2); border:1px solid var(--bc); border-radius:8px; padding:3px 9px; }
+.picker .go { margin-top:14px; width:100%; border:0; border-radius:12px; padding:13px; font-family:inherit; font-size:14px; font-weight:900; color:#fff; background:var(--grad); cursor:pointer; }
+.picker .go:disabled { opacity:.45; cursor:not-allowed; }
 </style>
 </head>
 <body>
@@ -158,16 +176,17 @@ footer { background:var(--bg2); border-top:1px solid var(--bc); padding:22px 24p
   </div>
 </div>
 <div class="shell">
-  <div class="stats-row">
+  <div class="stats-row" id="statsRow">
     <div class="stat-box"><div class="val stat-correct" id="sCorrect">0</div><div class="lbl">✔ صحيح</div></div>
     <div class="stat-box"><div class="val stat-wrong" id="sWrong">0</div><div class="lbl">✖ خطأ</div></div>
     <div class="stat-box"><div class="val stat-remain" id="sRemain">--%</div><div class="lbl">⏳ متبقي</div></div>
   </div>
-  <div class="prog-strip">
+  <div class="prog-strip" id="progStrip">
     <div class="prog-label" id="progLabel">سؤال ١</div>
     <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
     <div class="timer-badge" id="timerBadge"><i class="fa-regular fa-clock"></i> <span id="timerTxt">507:00</span></div>
   </div>
+  <div id="pickBar" style="display:none;margin:0 0 14px"><button class="btn btn-home" onclick="showPicker()" style="width:100%"><i class="fa-solid fa-layer-group"></i> تغيير الفصول</button></div>
   <div id="app"></div>
 </div>
 <footer>
@@ -884,7 +903,56 @@ function applyTheme(t) {
 }
 applyTheme(theme);
 themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
-init(QUESTIONS);
+const ALL = QUESTIONS.slice();
+const ALLCH = [{"n": 1, "t": "Mental health and mental illness"}, {"n": 2, "t": "Principles of psychiatric nursing"}, {"n": 3, "t": "General symptomatology"}, {"n": 4, "t": "Therapeutic nurse-patient relationship"}, {"n": 5, "t": "Communication"}, {"n": 6, "t": "Defense mechanisms"}, {"n": 7, "t": "Personality development"}, {"n": 8, "t": "Schizophrenia"}, {"n": 9, "t": "Depressive disorder"}, {"n": 10, "t": "Bipolar spectrum disorder"}, {"n": 11, "t": "Personality disorder"}, {"n": 12, "t": "Anxiety disorders"}, {"n": 13, "t": "Somatoform disorders"}, {"n": 14, "t": "Cognitive disorders"}, {"n": 15, "t": "Sleep disorders"}, {"n": 16, "t": "ADHD"}, {"n": 17, "t": "Autism spectrum disorder"}, {"n": 18, "t": "Conduct disorder"}, {"n": 19, "t": "Mental retardation / intellectual disability"}, {"n": 20, "t": "Down syndrome"}, {"n": 21, "t": "Enuresis and encopresis"}, {"n": 22, "t": "Milieu therapy"}, {"n": 23, "t": "Stress and stress management"}, {"n": 24, "t": "Community mental health"}];
+let selected = new Set();
+let inQuiz = false;
+function chapterCounts(){ const m={}; ALL.forEach(q=>{ m[q.tp]=(m[q.tp]||0)+1; }); return m; }
+function selectedCount(){ return ALL.filter(q=>selected.has(q.tp)).length; }
+function renderPicker(){
+  inQuiz=false; clearInterval(timerInterval);
+  document.getElementById('statsRow').style.display='none';
+  document.getElementById('progStrip').style.display='none';
+  document.getElementById('pickBar').style.display='none';
+  const tb=document.getElementById('totalBadge'); if(tb) tb.textContent=selectedCount()+' سؤال';
+  const c=chapterCounts(); const list=ALLCH.slice().sort((a,b)=>a.n-b.n);
+  const rows=list.map(x=>{
+    const n=c[x.n]||0; const on=n>0&&selected.has(x.n);
+    return `<div class="ch ${n===0?'off':(on?'on':'')}" onclick="${n===0?'':'toggleCh('+x.n+')'}">
+      <div class="box">${on?'✓':''}</div>
+      <div class="ttl">${x.n}. ${x.t}</div>
+      <div class="cnt">${n===0?'لا أسئلة':n+' سؤال'}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('app').innerHTML=`<div class="picker">
+    <h2>اختر الفصول</h2>
+    <div class="sub">الأسئلة من سنين سابقة، مجموعة تحت كل فصل من فصول الكتاب.</div>
+    <div class="tools"><button onclick="selectAll()">تحديد الكل</button><button onclick="clearAll()">إلغاء الكل</button></div>
+    <div class="live" id="liveCount">المحدد: ${selectedCount()} سؤال</div>
+    <div class="list">${rows}</div>
+    <button class="go" id="goBtn" onclick="startSelected()" ${selectedCount()?'':'disabled'}>ابدأ الأسئلة</button>
+  </div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleCh(n){ if(selected.has(n)) selected.delete(n); else selected.add(n); renderPicker(); }
+function selectAll(){ const c=chapterCounts(); selected=new Set(Object.keys(c).map(Number)); renderPicker(); }
+function clearAll(){ selected=new Set(); renderPicker(); }
+function startSelected(){
+  const pool=ALL.filter(q=>selected.has(q.tp));
+  if(!pool.length) return;
+  inQuiz=true;
+  document.getElementById('statsRow').style.display='';
+  document.getElementById('progStrip').style.display='';
+  document.getElementById('pickBar').style.display='';
+  const pills=document.querySelectorAll('.meta-pill');
+  if(pills[1]) pills[1].innerHTML='<i class="fa-solid fa-clock"></i> '+pool.length+' Min';
+  totalTime=pool.length*60;
+  document.getElementById('timerTxt').textContent=pool.length+':00';
+  ordered=true; setOrderLabel();
+  init(pool);
+}
+function showPicker(){ renderPicker(); }
+selectAll();
 </script>
 </body>
 </html>
