@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHAITH TEAM | Green Nursing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --forest:#0f3d2e; --leaf:#2f9e5b; --ocean:#0b7a9e; --sun:#f2b134; --soil:#8a5a2b;
+  --accent:#2f9e5b; --accent-glow:rgba(47,158,91,.18);
+  --grad:linear-gradient(135deg,#0f3d2e 0%,#1f7a4d 55%,#2f9e5b 100%);
+  --grad-bar:linear-gradient(90deg,#e5243b 0 5.88%,#dda63a 5.88% 11.76%,#4c9f38 11.76% 17.64%,#c5192d 17.64% 23.52%,#ff3a21 23.52% 29.4%,#26bde2 29.4% 35.28%,#fcc30b 35.28% 41.16%,#a21942 41.16% 47.04%,#fd6925 47.04% 52.92%,#dd1367 52.92% 58.8%,#fd9d24 58.8% 64.68%,#bf8b2e 64.68% 70.56%,#3f7e44 70.56% 76.44%,#0a97d9 76.44% 82.32%,#56c02b 82.32% 88.2%,#00689d 88.2% 94.08%,#19486a 94.08% 100%);
+  --bg:#f5f8f1; --bg2:#e8efe3; --card:#fff; --text:#14231b; --text2:#3d4f45; --text3:#74857a;
+  --bc:rgba(15,61,46,.10); --exbg:#fff8e6; --exbd:#f2b134; --extx:#5a4310;
+  --r:16px; --tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"] {
+  --bg:#0b1510; --bg2:#121f18; --card:#17271f; --text:#e4efe8; --text2:#b9cbc0; --text3:#7f9387;
+  --bc:rgba(255,255,255,.09); --accent:#4cc27f; --exbg:#2a2310; --exbd:#c9962a; --extx:#f1dca6;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 130px; }
+body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; transition:background .4s,color .4s; line-height:1.8; }
+
+#prog-bar { position:fixed; top:0; right:0; height:4px; width:0; z-index:999; background:var(--grad-bar); background-size:100vw 100%; background-repeat:no-repeat; }
+
+nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 28px; height:64px; background:rgba(245,248,241,.93); backdrop-filter:blur(16px); border-bottom:1px solid var(--bc); }
+[data-theme="dark"] nav { background:rgba(11,21,16,.95); }
+.nav-back { display:flex; align-items:center; gap:7px; color:var(--text2); text-decoration:none; font-size:13px; font-weight:700; padding:7px 13px; border-radius:8px; border:1px solid var(--bc); background:var(--card); transition:var(--tr); }
+.nav-back:hover { color:var(--accent); border-color:var(--accent); }
+.nav-back:focus-visible, .theme-btn:focus-visible, .toc-chip:focus-visible { outline:3px solid var(--sun); outline-offset:2px; }
+.nav-brand { display:flex; align-items:center; gap:9px; font-size:15px; font-weight:900; }
+.nav-logo-icon { width:34px; height:34px; border-radius:8px; background:var(--grad); display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:900; box-shadow:0 0 0 2px rgba(242,177,52,.6); }
+.theme-btn { width:38px; height:38px; border-radius:50%; border:1px solid var(--bc); background:var(--card); cursor:pointer; font-size:15px; display:flex; align-items:center; justify-content:center; transition:var(--tr); }
+.theme-btn:hover { border-color:var(--accent); }
+
+.hero-band { margin-top:64px; background:var(--grad); padding:40px 24px 34px; text-align:center; position:relative; overflow:hidden; border-bottom:4px solid var(--sun); }
+.hero-band::before { content:''; position:absolute; inset:0; background:radial-gradient(circle 200px at 10% 15%,rgba(242,177,52,.30),transparent 70%),radial-gradient(circle 260px at 92% 90%,rgba(11,122,158,.40),transparent 70%); }
+.hero-band > * { position:relative; }
+.hero-icon { width:68px; height:68px; border-radius:50%; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; font-size:32px; margin:0 auto 14px; border:1.5px solid rgba(255,255,255,.4); }
+.hero-band h1 { font-size:clamp(22px,4.5vw,32px); font-weight:900; color:#fff; margin-bottom:4px; }
+.hero-band p { font-size:14px; color:rgba(255,255,255,.9); }
+.hero-meta { display:flex; justify-content:center; gap:12px; margin-top:18px; flex-wrap:wrap; }
+.meta-pill { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3); border-radius:50px; padding:5px 16px; font-size:12px; font-weight:700; color:#fff; display:flex; align-items:center; gap:6px; }
+.meta-pill i { color:var(--sun); }
+
+.toc { position:sticky; top:64px; z-index:50; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; padding:10px 16px; background:var(--bg); border-bottom:1px solid var(--bc); }
+.toc-chip { text-decoration:none; font-size:12.5px; font-weight:700; color:var(--text2); background:var(--card); border:1px solid var(--bc); padding:5px 14px; border-radius:50px; transition:var(--tr); }
+.toc-chip:hover { color:#fff; background:var(--leaf); border-color:var(--leaf); }
+
+.shell { max-width:780px; margin:0 auto; padding:26px 18px 80px; }
+
+.sec { margin-bottom:38px; }
+.sec-head { display:flex; align-items:center; gap:12px; margin:8px 0 16px; }
+.sec-num { width:42px; height:42px; border-radius:12px; background:var(--grad); color:#fff; font-weight:900; font-size:18px; display:flex; align-items:center; justify-content:center; border-bottom:3px solid var(--sun); flex-shrink:0; }
+.sec-head h2 { font-size:20px; font-weight:900; text-align:left; }
+
+.card { position:relative; background:var(--card); border:1px solid var(--bc); border-radius:18px; padding:8px 18px 6px; margin-bottom:16px; box-shadow:0 3px 16px rgba(15,61,46,.06); }
+.head-card { border-top:4px solid var(--sun); }
+.letter { position:absolute; top:-14px; right:18px; background:var(--leaf); color:#fff; font-weight:900; font-size:14px; min-width:34px; height:28px; padding:0 10px; border-radius:50px; display:flex; align-items:center; justify-content:center; border:2px solid var(--bg); }
+
+.blk { padding:16px 0; border-bottom:1px dashed var(--bc); }
+.blk:last-child { border-bottom:none; }
+.blk.sub { margin-right:18px; padding-right:14px; border-right:3px solid var(--ocean); border-bottom:none; background:linear-gradient(270deg,rgba(11,122,158,.05),transparent); }
+.en { direction:ltr; text-align:left; font-size:15.5px; font-weight:700; line-height:1.7; color:var(--text); border-left:4px solid var(--leaf); padding-left:12px; margin-bottom:8px; }
+.blk.key .en { font-size:17px; font-weight:900; color:var(--forest); border-left-color:var(--sun); }
+[data-theme="dark"] .blk.key .en { color:var(--accent); }
+.ar { font-size:15px; font-weight:600; color:var(--text2); margin-bottom:8px; padding-right:2px; }
+.ex { background:var(--exbg); border-right:4px solid var(--exbd); border-radius:10px; padding:10px 14px; font-size:14px; font-weight:600; color:var(--extx); }
+.ex-l { font-weight:900; margin-left:4px; }
+
+footer { background:var(--bg2); border-top:4px solid; border-image:var(--grad-bar) 1; padding:22px 24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.footer-brand { font-size:14px; font-weight:700; } .footer-brand span { color:var(--accent); }
+.footer-tg { display:flex; align-items:center; gap:5px; text-decoration:none; color:#229ED9; font-size:12px; font-weight:600; }
+
+@media (max-width:520px) {
+  nav { padding:0 14px; } .nav-brand span { display:none; }
+  .shell { padding:20px 12px 60px; } .card { padding:8px 14px 4px; }
+  .en { font-size:14.5px; } .blk.key .en { font-size:16px; } .ar { font-size:14.5px; }
+  .blk.sub { margin-right:8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+@media print { nav,.toc,#prog-bar { display:none; } .hero-band { margin-top:0; } }
+
+.h2-ar{font-size:13px;font-weight:700;color:var(--text3);margin-left:10px}
+.hero-desc{max-width:660px;margin:12px auto 0;font-size:14px;line-height:1.9;color:rgba(255,255,255,.94);position:relative}
+.ul{list-style:none;padding:0;margin:8px 0 2px}
+.ul li{position:relative;padding-right:22px;font-size:15px;font-weight:600;color:var(--text2);margin-bottom:9px;line-height:1.75}
+.ul li::before{content:'\25CF';position:absolute;right:0;top:4px;color:var(--leaf);font-size:11px}
+.num-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 4px}
+.num-cell{background:var(--bg2);border:1px solid var(--bc);border-radius:12px;padding:12px 10px;text-align:center}
+.num-cell .v{font-size:20px;font-weight:900;color:var(--forest);line-height:1.2}
+[data-theme="dark"] .num-cell .v{color:var(--accent)}
+.num-cell .t{font-size:12px;font-weight:600;color:var(--text2);margin-top:6px;line-height:1.6}
+.search-wrap{padding:16px 16px 0;display:flex;justify-content:center}
+.search-in{position:relative;width:100%;max-width:780px}
+.search-in input{width:100%;padding:11px 42px 11px 70px;border-radius:50px;border:1px solid var(--bc);background:var(--card);color:var(--text);font-family:'Cairo',sans-serif;font-size:14px;font-weight:600}
+.search-in input:focus{outline:2px solid var(--leaf);outline-offset:1px}
+.search-in .si{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px}
+.search-count{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--text3);font-weight:700}
+.hidden{display:none!important}
+.cta{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--grad);color:#fff;text-decoration:none;font-weight:900;font-size:15px;padding:17px;border-radius:14px;margin:6px 0 0;box-shadow:0 6px 18px rgba(15,61,46,.18);transition:var(--tr)}
+.cta:hover{transform:translateY(-2px)}
+.cta-note{text-align:center;font-size:12px;font-weight:600;color:var(--text3);margin:10px 0 0}
+.nav-right{display:flex;align-items:center;gap:8px}
+</style>
+</head>
+<body>
+<div id="prog-bar"></div>
+<nav>
+  <a href="https://gaith-team.github.io/exam/" class="nav-back"><i class="fa-solid fa-arrow-right"></i> رجوع</a>
+  <div class="nav-brand"><div class="nav-logo-icon">GT</div><span>GHAITH TEAM</span></div>
+  <div class="nav-right">
+    <a href="questions.html" class="nav-back"><i class="fa-solid fa-circle-play"></i> الأسئلة</a>
+    <button class="theme-btn" id="themeBtn" aria-label="تغيير الثيم">&#127769;</button>
+  </div>
+</nav>
+
+<div class="hero-band">
+  <div class="hero-icon">&#127793;</div>
+  <h1>Green Nursing</h1>
+  <p>التنمية المستدامة</p>
+  <div class="hero-meta">
+    <div class="meta-pill"><i class="fa-solid fa-language"></i> ببساطة مع غيث</div>
+  </div>
+</div>
+
+<div class="search-wrap"><div class="search-in">
+  <i class="fa-solid fa-magnifying-glass si"></i>
+  <input id="q" type="search" placeholder="ابحث في المحتوى...">
+  <span class="search-count" id="qc"></span>
+</div></div>
+
+<div class="toc"><a href="#intro" class="toc-chip" dir="ltr">Introduction</a><a href="#s1" class="toc-chip" dir="ltr">Relationship between environmental sustainability and nursing</a><a href="#s2" class="toc-chip" dir="ltr">Green nursing and the SDGs</a><a href="#s3" class="toc-chip" dir="ltr">Green management in healthcare</a><a href="#s4" class="toc-chip" dir="ltr">Principles and strategies of green management</a><a href="#s5" class="toc-chip" dir="ltr">Role of nursing managers</a><a href="#s6" class="toc-chip" dir="ltr">Sustainable clinical practices in nursing</a><a href="#s7" class="toc-chip" dir="ltr">Challenges and solutions in green nursing</a></div>
+
+<main class="shell">
+<section class="sec" id="intro">
+<div class="sec-head"><div class="sec-num">★</div><h2 dir="ltr">Introduction<span class="h2-ar">المقدمة</span></h2></div>
+<div class="card">
+<div class="blk key">
+  <p class="en" dir="ltr">Green nursing is a professional approach that integrates environmental sustainability into nursing practice. It prioritizes reducing the ecological footprint of healthcare while promoting patient and community health.</p>
+  <p class="ar">التمريض الأخضر منهج مهني بيدمج الاستدامة البيئية جوه ممارسة التمريض. أولويته إنه يقلل البصمة البيئية للرعاية الصحية، وفي نفس الوقت يحافظ على صحة المريض والمجتمع.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> تمريض شاطر بيهتم بالمريض وبيهتم كمان باللي الرعاية الصحية بتسيبه وراها من نفايات واستهلاك.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Green nursing recognizes the interconnectedness of human health and the environment and emphasizes responsible stewardship of natural resources within clinical and community settings.</p>
+  <p class="ar">التمريض الأخضر بيعترف إن صحة الإنسان والبيئة مربوطين ببعض، وبيركز على الاستخدام المسؤول للموارد الطبيعية في المستشفى وفي المجتمع.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> هوا ملوث ومياه ملوثة معناها مرض أكتر، فحماية البيئة جزء من حماية الصحة.</div>
+</div>
+<div class="blk key">
+  <p class="en" dir="ltr">Green nursing is important because healthcare activities significantly impact the environment through resource consumption, waste generation, and pollution. By adopting green nursing practices, the nursing profession can help mitigate these impacts and contribute to sustainable healthcare delivery.</p>
+  <p class="ar">أهميته إن أنشطة الرعاية الصحية بتأثر في البيئة بشكل كبير: استهلاك موارد، وإنتاج نفايات، وتلوث. فلما التمريض يتبنى ممارسات خضراء، بيقلل الأثر ده ويساهم في رعاية صحية مستدامة.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> مستشفى بيستهلك كهربا ومياه وبيبعت نفايات كل يوم، فالتمريض هو أكتر فئة قادرة تحرك الرقم ده فوق أو تحت.</div>
+</div>
+<div class="blk"><ul class="ul"><li>تعريف التمريض الأخضر وأهميته</li><li>علاقة الاستدامة البيئية بالتمريض ودور الممرض</li><li>أهداف التنمية المستدامة المرتبطة بالتمريض الأخضر</li><li>الإدارة الخضراء في مؤسسات الرعاية الصحية ومجالاتها</li><li>مبادئ الإدارة الخضراء واستراتيجياتها في أماكن العمل</li><li>دور مديري التمريض في الاستدامة</li><li>الممارسات السريرية المستدامة في التمريض</li><li>التحديات وحلولها في التمريض الأخضر</li></ul></div>
+</div>
+</section>
+<section class="sec" id="s1">
+<div class="sec-head"><div class="sec-num">1</div><h2 dir="ltr">Relationship between environmental sustainability and nursing<span class="h2-ar">علاقة الاستدامة البيئية بالتمريض</span></h2></div>
+<div class="card">
+<div class="blk key">
+  <p class="en" dir="ltr">Nursing practice strongly influences environmental sustainability, as nurses are key actors in healthcare delivery. This relationship includes minimizing waste through proper segregation, reduction in single-use items, and recycling efforts.</p>
+  <p class="ar">ممارسة التمريض بتأثر بقوة في الاستدامة البيئية، لأن الممرضين فاعلين أساسيين في تقديم الرعاية. والعلاقة دي بتبان في تقليل النفايات عن طريق الفرز الصح وتقليل الأدوات اللي بتستخدم مرة واحدة وإعادة التدوير.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> ممرض بيفرز القفازات والشاش في المكان الصح بدل ما يرميهم مع الزبالة العادية بيقلل النفايات الخطرة من أول خطوة.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Advocating for energy and water conservation within healthcare settings.</p>
+  <p class="ar">المناداة بترشيد الطاقة والمياه داخل أماكن الرعاية الصحية.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> قفل الأجهزة اللي مش مستخدمة والإبلاغ عن صنابير بتسرّب حاجات صغيرة بتتحسب.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Educating patients and communities on sustainable behaviors and environmental health risks.</p>
+  <p class="ar">تثقيف المرضى والمجتمع في السلوكيات المستدامة ومخاطر الصحة البيئية.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> تعليم مريض بالجهاز التنفسي إن التدخين وتلوث الهوا بيزودوا مرضه ده تثقيف صحي وبيئي في نفس الوقت.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Collaborating with interdisciplinary teams for greener healthcare solutions.</p>
+  <p class="ar">التعاون مع الفريق متعدد التخصصات للوصول لحلول رعاية صحية أكتر خضرة.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> الممرض مع مهندس الصيانة ومسؤول المشتريات وفريق مكافحة العدوى بيخططوا مع بعض لتقليل النفايات.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Implementing eco-friendly clinical workflows that respect environmental laws and guidelines.</p>
+  <p class="ar">تنفيذ خطوات عمل سريرية صديقة للبيئة بتحترم قوانين وإرشادات البيئة.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> بروتوكول مكتوب لفرز النفايات بيحترم قواعد إدارة النفايات الطبية، مش اجتهاد شخصي.</div>
+</div>
+<div class="blk key">
+  <p class="en" dir="ltr">Promote leadership development for nurses to champion sustainability in clinical and environmental health.</p>
+  <p class="ar">تطوير قدرات القيادة عند الممرضين عشان يبقوا هم اللي يتبنوا قضية الاستدامة في العمل السريري والصحة البيئية.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> ممرض بيتكلم في اجتماع القسم عن خطة تقليل النفايات ويقنع الفريق، ده تبنّي فعلي مش مجرد تنفيذ أوامر.</div>
+</div>
+</div>
+</section>
+<section class="sec" id="s2">
+<div class="sec-head"><div class="sec-num">2</div><h2 dir="ltr">Green nursing and the SDGs<span class="h2-ar">التمريض الأخضر وأهداف التنمية المستدامة</span></h2></div>
+<div class="card">
+<div class="blk">
+  <p class="en" dir="ltr">Green nursing aligns closely with several Sustainable Development Goals, reflecting a commitment to both health and sustainability.</p>
+  <p class="ar">التمريض الأخضر بيتوافق مع كذا هدف من أهداف التنمية المستدامة، وده بيعكس التزام بالصحة والاستدامة مع بعض.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> الممرض مش بس بيعالج، هو شغال على هدفين في نفس الوقت: صحة الناس واستمرار الموارد.</div>
+</div>
+<div class="blk key">
+  <p class="en" dir="ltr">SDG 3 (Good Health and Well-being): promoting health through sustainable care that reduces environmental harm.</p>
+  <p class="ar">الهدف 3: الصحة الجيدة والرفاهية، يعني تعزيز الصحة برعاية مستدامة بتقلل الضرر البيئي.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> رعاية بتمنع العدوى وتقلل النفايات في نفس الوقت بتحقق الهدف ده.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">SDG 6 (Clean Water and Sanitation): emphasizing infection prevention and safe water use in clinical environments.</p>
+  <p class="ar">الهدف 6: المياه النظيفة والصرف الصحي، بالتركيز على منع العدوى والاستخدام الآمن للمياه في بيئة العلاج.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> غسل الإيدين الصح بيحمي المريض وبيقلل هدر المياه لو اتعمل بالطريقة الصحيحة.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">SDG 7 (Affordable and Clean Energy): advocating for renewable energy and energy efficiency in health facilities.</p>
+  <p class="ar">الهدف 7: طاقة نظيفة وبأسعار معقولة، بالمناداة بالطاقة المتجددة وكفاءة الطاقة في المنشآت الصحية.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> لمبات LED وألواح شمسية في مستشفى معناها هدف 7 بيتحقق جوه منشأة صحية.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">SDG 12 (Responsible Consumption and Production): using resources efficiently and selecting eco-friendly products.</p>
+  <p class="ar">الهدف 12: الاستهلاك والإنتاج المسؤول، باستخدام الموارد بكفاءة واختيار منتجات صديقة للبيئة.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> شراء مستلزمات أقل ضرراً وقابلة لإعادة التدوير بدل الأرخص اللي بيتبهدل بسرعة.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">SDG 13 (Climate Action): preparing healthcare systems and professionals to respond to climate change health challenges.</p>
+  <p class="ar">الهدف 13: العمل المناخي، بتجهيز أنظمة الرعاية الصحية والعاملين فيها للرد على تحديات تغير المناخ الصحية.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> موجات الحر بتزود حالات الإجهاد الحراري، فالمستشفى لازم تكون مستعدة.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Nursing practice contributes to these goals through patient education and advocacy, prevention-focused nursing, and integration of technology.</p>
+  <p class="ar">التمريض بيساهم في الأهداف دي عن طريق تثقيف المريض والمناداة بحقوقه، والتمريض اللي بيركز على الوقاية، ودمج التكنولوجيا.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> تطعيمات وفحص مبكر وتثقيف أسري بتقلل دخول المستشفيات، وده مساهمة مباشرة في الهدف 3.</div>
+</div>
+</div>
+</section>
+<section class="sec" id="s3">
+<div class="sec-head"><div class="sec-num">3</div><h2 dir="ltr">Green management in healthcare<span class="h2-ar">الإدارة الخضراء في مؤسسات الرعاية الصحية</span></h2></div>
+<div class="card">
+<div class="blk key">
+  <p class="en" dir="ltr">Green management in healthcare refers to the strategic integration of sustainable environmental practices into healthcare operations. It is important because hospitals consume large amounts of energy, water and materials and generate large volumes of waste every day.</p>
+  <p class="ar">الإدارة الخضراء في الرعاية الصحية معناها الدمج الاستراتيجي للممارسات البيئية المستدامة جوه تشغيل المؤسسة. وأهميتها إن المستشفيات بتستهلك كميات كبيرة من الطاقة والمياه والمواد، وبتنتج كميات كبيرة من النفايات كل يوم.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> الإدارة الخضراء مش حملة تنظيف، دي قرارات إدارة: بتشتري إيه، وبترمي إزاي، وبترشّد إزاي.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Key areas of green management: environmental policy, sustainable resource use, waste management, facility design, staff engagement and monitoring.</p>
+  <p class="ar">مجالات الإدارة الخضراء: السياسة البيئية، والاستخدام المستدام للموارد، وإدارة النفايات، وتصميم المنشأة، ومشاركة العاملين، والمتابعة.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> أي مجال من دول بيتحسن لوحده بيحسن الباقي، لأنهم سلسلة واحدة.</div>
+</div>
+<div class="blk key">
+  <p class="en" dir="ltr">Waste segregation means separating different types of waste at the source, where waste is generated, into predefined categories to facilitate safe handling, treatment, recycling or disposal. It must occur immediately at the point of generation by the healthcare professional generating the waste.</p>
+  <p class="ar">فرز النفايات معناه فصل الأنواع المختلفة من النفايات عند المصدر، يعني مكان إنتاج النفاية نفسه، لفئات محددة مسبقاً، عشان يسهل التعامل الآمن والمعالجة وإعادة التدوير أو التخلص. ولازم يحصل فوراً في مكان التوليد وبواسطة العامل اللي أنتج النفاية.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> الفرز مش شغل عامل النظافة، هو شغل الممرض في لحظة التخلص من القفاز أو السرنجة.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Color-coded containers: yellow bags for human anatomical, soiled and infectious waste; red bags for contaminated items such as tubing and catheters; white translucent puncture-proof containers for sharps such as needles, scalpels and broken glass; blue containers for glassware and metallic body implants.</p>
+  <p class="ar">الأكياس والأوعية ملونة: الأصفر للأنسجة البشرية والنفايات الملوثة والمعدية، والأحمر للأدوات الملوثة زي التوبات والقساطر، والأبيض الشفاف المقاوم للثقب للأدوات الحادة زي الإبر والمشارط والزجاج المكسور، والأزرق للزجاجيات والغرسات المعدنية.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> سرنجة في الكيس الأصفر غلط، مكانها العلبة البيضاء المقاومة للثقب.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Process: segregate waste immediately into infectious, hazardous, pathological, sharps, pharmaceutical, chemical and general waste; never mix biomedical waste with general waste; store segregated waste safely in designated areas with limited storage time, ideally less than 48 hours; transport waste separately as per biomedical waste rules.</p>
+  <p class="ar">الخطوات: فرز فوري لمعدي وخطير ومرضي وحاد وصيدلي وكيميائي وعادي، وممنوع خلط النفايات الطبية مع العامة، وتخزين آمن في أماكن مخصصة لمدة محدودة أفضل أقل من 48 ساعة، ونقل منفصل حسب قواعد النفايات الطبية.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> خلط كيس عادي مع كيس معدٍ بيفسد الفرز كله وبيرفع تكلفة المعالجة.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Waste minimization: source reduction by limiting disposable items where safe and feasible and purchasing fewer hazardous materials; promoting reusable sterilizable instruments over single-use disposables; inventory control to avoid overstocking and expired pharmaceutical waste; safe segregation that reduces the volume classified as hazardous and enables recycling; regular waste audits to identify trends and improvement opportunities.</p>
+  <p class="ar">تقليل النفايات: تقليلها من المصدر بالحد من الأدوات اللي بتستخدم مرة واحدة لما يكون آمن، وشراء مواد خطرة أقل؛ والاعتماد على أدوات قابلة للتعقيم بدل اللي بتترمي؛ وضبط المخزون عشان ما يبقاش فيه أدوية منتهية الصلاحية؛ والفرز الصح اللي بيقلل الحجم الخطير ويفتح باب التدوير؛ ومراجعة دورية للنفايات لمعرفة الاتجاهات وفرص التحسين.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> مخزون زيادة معناها أدوية بتنتهي صلاحيتها وبتترمي، وده هدر فلوس ونفايات في نفس الوقت.</div>
+</div>
+<div class="blk key">
+  <p class="en" dir="ltr">Energy conservation in healthcare means using methods and technologies to reduce electricity, heating, cooling and fuel consumption without compromising patient care, safety and comfort. Hospitals are among the highest energy consumers because of 24/7 operations and specialized equipment.</p>
+  <p class="ar">ترشيد الطاقة في الرعاية الصحية معناه استخدام طرق وتكنولوجيا تقلل استهلاك الكهرباء والتدفئة والتبريد والوقود من غير ما تأثر على رعاية المريض أو سلامته أو راحته. والمستشفيات من أعلى المستهلكين للطاقة لأنها شغالة 24 ساعة وفيها أجهزة متخصصة.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> المستشفى ما بتقفلش ليل، فكل جهاز سايبه شغال على الفاضي بيستهلك طول اليوم.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Key components of energy conservation: regular energy audits and real-time monitoring; efficient HVAC systems with variable frequency drives, smart controls and sensors that adapt to occupancy, CO2 levels and weather, plus regular maintenance of boilers, chillers and cooling towers; LED lighting with occupancy sensors and timers in low-traffic areas; building automation systems integrated with IoT; renewable energy such as solar, geothermal and biomass, and combined heat and power; structural improvements such as insulation, sealed windows and doors, natural lighting and ventilation in facility design; and behavioral strategies such as training staff to switch off unused equipment.</p>
+  <p class="ar">مكونات ترشيد الطاقة: مراجعة دورية للاستهلاك ومتابعة لحظية؛ وأنظمة تكييف وتهوية كفؤة بمحركات متغيرة السرعة وحساسات بتتكيف مع عدد الموجودين ومستوى ثاني أكسيد الكربون والجو، مع صيانة دورية للغلايات والتبريد؛ ولمبات LED وحساسات حركة ومؤقتات في الأماكن قليلة الحركة؛ وأنظمة تحكم آلي متصلة بالإنترنت؛ وطاقة متجددة زي الشمسية والأرضية والحيوية، وأنظمة إنتاج كهرباء وحرارة معاً؛ وتحسينات إنشائية زي العزل وإحكام الشبابيك والتهوية الطبيعية في التصميم؛ وسلوكيات العاملين زي فصل الأجهزة غير المستخدمة.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> تكييف شغال في غرفة فاضية هو أكبر بند هدر في أي مستشفى.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Water conservation: use water-efficient devices such as faucets and toilets in clinical areas, reduce unnecessary water use during cleaning and patient care, and educate nursing staff about water-saving behaviors.</p>
+  <p class="ar">ترشيد المياه: استخدام أجهزة موفرة زي الصنابير والمراحيض في الأماكن السريرية، وتقليل الاستخدام غير الضروري أثناء التنظيف والرعاية، وتثقيف فريق التمريض بسلوكيات توفير المياه.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> صنبور موفر في كل حوض في القسم رقم صغير، لكنه بيتكرر مئات المرات في اليوم.</div>
+</div>
+</div>
+</section>
+<section class="sec" id="s4">
+<div class="sec-head"><div class="sec-num">4</div><h2 dir="ltr">Principles and strategies of green management<span class="h2-ar">مبادئ الإدارة الخضراء واستراتيجياتها</span></h2></div>
+<div class="card">
+<div class="blk key">
+  <p class="en" dir="ltr">Core principles of green management are responsibility, integration, prevention, participation, transparency and continuous improvement.</p>
+  <p class="ar">المبادئ الأساسية للإدارة الخضراء: المسؤولية، والتكامل، والوقاية، والمشاركة، والشفافية، والتحسين المستمر.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> المسؤولية يعني كل واحد مسؤول عن أثره، والمشاركة يعني القرار مش للإدارة لوحدها.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Responsibility and integration: environmental responsibility is part of the facility's duty towards patients, staff and community, and environmental considerations are integrated into daily operations rather than added on the side.</p>
+  <p class="ar">المسؤولية والتكامل: المسؤولية البيئية جزء من واجب المنشأة ناحية المرضى والعاملين والمجتمع، والاعتبارات البيئية بتتدمج في التشغيل اليومي مش بتتحط على الجنب.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> لو الخطة البيئية ملف في درج، يبقى مش متكاملة.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Prevention: preventing waste and pollution at the source is preferred over treating it afterwards.</p>
+  <p class="ar">الوقاية: منع النفايات والتلوث من المصدر أفضل من معالجتهم بعد ما يحصلوا.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> تقليل استخدام الأدوات اللي بتترمي مرة واحدة أفضل من تدويرها بعد الاستخدام.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Participation, transparency and continuous improvement: staff take part in decisions, progress is communicated openly, and practices are reviewed and improved regularly.</p>
+  <p class="ar">المشاركة والشفافية والتحسين المستمر: العاملين بيشاركوا في القرارات، والتقدم بيتنشر بوضوح، والممارسات بتراجع وتتحسن بشكل منتظم.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> مراجعة النفايات كل فترة بتطلع أرقام، والأرقام دي بتتحول لخطة السنة الجديدة.</div>
+</div>
+<div class="blk key">
+  <p class="en" dir="ltr">Green procurement, also called sustainable procurement, is the process of acquiring products and services that minimize negative environmental impacts and promote social responsibility throughout their life cycle, from production to disposal, while ensuring economic viability.</p>
+  <p class="ar">الشراء الأخضر، أو الشراء المستدام، هو عملية شراء منتجات وخدمات بتقلل الأثر البيئي السلبي وبتشجع المسؤولية الاجتماعية على طول دورة حياتها من الإنتاج للتخلص، مع ضمان الجدوى الاقتصادية.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> الممرض مش بيشتري، لكنه بيلعب دور لما يحدد مواصفات المستلزمات اللي محتاجها.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Why green procurement matters: healthcare supply chains contribute up to 65% of the sector's carbon emissions, including emissions embedded in manufacturing, transportation and disposal of goods, and many healthcare products contain harmful chemicals or materials that affect patient health, staff safety and the environment.</p>
+  <p class="ar">ليه الشراء الأخضر مهم: سلاسل التوريد في الرعاية الصحية بتساهم بحوالي 65% من انبعاثات الكربون في القطاع، بما فيها الانبعاثات المخفية في التصنيع والنقل والتخلص من البضائع، وكثير من المنتجات الطبية فيها مواد كيميائية ضارة بتأثر على المريض وسلامة العاملين والبيئة.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> الرقم ده مفاجئ: أغلب الكربون مش من المستشفى نفسه، ده جاي مع البضاعة اللي بتتشرى.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Green procurement criteria: purchasing environmentally preferred products with lower toxicity, prioritizing products that need fewer natural resources, selecting items that generate less waste and are recyclable or biodegradable, ensuring availability, reliability of supply and financial viability, and including green criteria in tender documents, contracts and supplier evaluations.</p>
+  <p class="ar">معايير الشراء الأخضر: شراء منتجات أقل سمية وأفضل بيئياً، وتفضيل منتجات محتاجة موارد طبيعية أقل، واختيار حاجات بتنتج نفايات أقل وقابلة للتدوير أو التحلل، مع ضمان التوافر وثبات الإمداد والجدوى المالية، وإدراج معايير بيئية في كراسات الشروط والعقود وتقييم الموردين.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> لو المعيار البيئي مش مكتوب في كراسة الشروط، المورد مش ملزم بيه.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Implementation steps: establishing a multidisciplinary green procurement team including procurement staff, clinical personnel, infection control, engineers and external experts; planning and data collection; setting green procurement policies and selection criteria; supplier engagement and evaluation with sustainability scoring; education and training of procurement staff and healthcare workers; and monitoring and reporting with metrics such as proportion of green products purchased, waste reduction and supplier compliance.</p>
+  <p class="ar">خطوات التنفيذ: تكوين فريق شراء أخضر متعدد التخصصات فيه المشتريات والطاقم السريري ومكافحة العدوى والمهندسين وخبراء خارجيين؛ والتخطيط وجمع البيانات؛ ووضع سياسات الشراء الأخضر ومعايير الاختيار؛ وتقييم الموردين وتضمين درجة الاستدامة؛ وتدريب العاملين؛ والمتابعة والتقرير بمؤشرات زي نسبة المنتجات الخضراء المشتراة وتقليل النفايات والتزام الموردين.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> الفريق المتعدد هو اللي بيخلي القرار متوازن: عدوى + تكلفة + هندسة + تمريض.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Examples and best practices: purchasing medical devices free from hazardous substances, using energy-efficient office equipment that meets recognized eco-labels, and preferring suppliers committed to carbon neutrality and the circular economy.</p>
+  <p class="ar">أمثلة وممارسات جيدة: شراء أجهزة طبية خالية من المواد الخطرة، واستخدام أجهزة مكتبية موفرة للطاقة وحاصلة على شهادات بيئية معتمدة، وتفضيل موردين ملتزمين بالحياد الكربوني والاقتصاد الدائري.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> شهادة بيئية على الجهاز بتخليك تختاره بسرعة من غير حسابات معقدة.</div>
+</div>
+</div>
+</section>
+<section class="sec" id="s5">
+<div class="sec-head"><div class="sec-num">5</div><h2 dir="ltr">Role of nursing managers<span class="h2-ar">دور مديري التمريض</span></h2></div>
+<div class="card">
+<div class="blk key">
+  <p class="en" dir="ltr">Nursing managers are expected to champion sustainability initiatives and align team goals with green management principles.</p>
+  <p class="ar">مديري التمريض متوقع منهم يتبنوا مبادرات الاستدامة ويوفقوا أهداف الفريق مع مبادئ الإدارة الخضراء.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> لو مدير التمريض مش مقتنع، الخطة الخضراء بتفضل كلام على ورق.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Leadership and advocacy: promote leadership development for nurses to champion sustainability in clinical and environmental health, and promote leadership commitment and accountability at all organizational levels.</p>
+  <p class="ar">القيادة والمناداة: تطوير قدرات القيادة عند الممرضين عشان يتبنوا الاستدامة في العمل السريري والصحة البيئية، وتعزيز التزام القيادة والمساءلة على كل مستويات المؤسسة.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> مدير قسم بيراجع استهلاك القسم شهرياً مع الفريق ده التزام قيادي مش مجرد تعميم.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Policy enforcement and staff education: train nursing staff on sustainability practices and green purchasing principles, provide posters and training to reinforce proper segregation behavior, and run ongoing awareness campaigns and workshops.</p>
+  <p class="ar">تطبيق السياسات وتثقيف العاملين: تدريب فريق التمريض على ممارسات الاستدامة ومبادئ الشراء الأخضر، وتوفير بوسترات وتدريب يعزز سلوك الفرز الصح، وتنظيم حملات توعية وورش بشكل مستمر.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> بوستر فوق سلة النفايات بيفضل أسبوعين وبيتعوّد عليه، فمحتاج تجديد وتدريب دوري.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Resource management and monitoring: conduct energy audits and waste audits, track metrics such as proportion of green products purchased, waste reduction and supplier compliance, and use data analytics and real-time monitoring to optimize resource consumption.</p>
+  <p class="ar">إدارة الموارد والمتابعة: عمل مراجعات للطاقة والنفايات، وتتبع مؤشرات زي نسبة المنتجات الخضراء وتقليل النفايات والتزام الموردين، واستخدام تحليل البيانات والمتابعة اللحظية لتحسين استهلاك الموارد.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> من غير أرقام مفيش إدارة: لازم تعرف بتستهلك كام قبل ما تقرر تقلل إزاي.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Facilitating culture change and collaboration: engage staff through participatory decision-making and green champions programs, incorporate sustainability goals into performance evaluations and organizational missions, celebrate successes and recognize green initiatives, and collaborate with technology providers and interdisciplinary teams.</p>
+  <p class="ar">تسهيل التغيير الثقافي والتعاون: إشراك العاملين عن طريق القرارات التشاركية وبرامج سفراء الاستدامة، وإدخال أهداف الاستدامة في تقييم الأداء وفي رسالة المؤسسة، والاحتفال بالنجاحات وتقدير المبادرات الخضراء، والتعاون مع موردي التكنولوجيا والفرق متعددة التخصصات.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> لما فريق قسم يحقق أقل كمية نفايات ويعلن اسمه، الباقي بيحاول زيه.</div>
+</div>
+</div>
+</section>
+<section class="sec" id="s6">
+<div class="sec-head"><div class="sec-num">6</div><h2 dir="ltr">Sustainable clinical practices in nursing<span class="h2-ar">الممارسات السريرية المستدامة في التمريض</span></h2></div>
+<div class="card">
+<div class="blk key">
+  <p class="en" dir="ltr">Sustainable clinical practices in nursing integrate environmental stewardship into everyday care delivery, promoting resource conservation, waste minimization and innovative technology use, all without compromising patient safety or quality of care.</p>
+  <p class="ar">الممارسات السريرية المستدامة في التمريض بتدمج الحفاظ على البيئة في الرعاية اليومية، وبتشجع ترشيد الموارد وتقليل النفايات واستخدام التكنولوجيا، من غير ما تضحي بسلامة المريض أو جودة الرعاية.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> الاستدامة مش بديل عن السلامة، هي طريقة شغل أذكى بنفس مستوى الأمان.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Energy conservation at the unit level: turn off unused medical equipment and lighting, use energy-efficient devices and fixtures such as LED lighting and low-energy monitors, optimize HVAC usage to avoid excessive heating or cooling in care areas, and incorporate renewable energy sources where possible.</p>
+  <p class="ar">ترشيد الطاقة على مستوى القسم: فصل الأجهزة والإضاءة غير المستخدمة، واستخدام أجهزة وإضاءة موفرة زي LED وشاشات منخفضة الاستهلاك، وضبط التكييف عشان ما يكونش فيه تبريد أو تدفئة زيادة في أماكن الرعاية، وإدخال مصادر طاقة متجددة لما يكون ممكن.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> تكييف على 18 درجة في قسم مرضى باردين ده استهلاك مالوش لازمة.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Materials conservation: minimize use of disposable items and prefer reusable supplies when safe and feasible, optimize inventory to prevent over-ordering and expired supplies wastage, and practice safe handling and reuse protocols for equipment and linen within regulatory standards.</p>
+  <p class="ar">ترشيد المواد: تقليل الأدوات اللي بتستخدم مرة واحدة وتفضيل المستلزمات القابلة لإعادة الاستخدام لما يكون آمن، وضبط المخزون لمنع الطلبات الزيادة وهدر المستلزمات منتهية الصلاحية، واتباع بروتوكولات آمنة للتعامل وإعادة استخدام الأجهزة والملاءات في حدود المعايير.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> ملاية تتبدل كل يوم لمريض مش متلوثة ومريض تاني متلوثة مش نفس الحكاية.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Waste segregation and reduction in nursing units: sort waste at the point of generation using color-coded bins for infectious, sharps, pharmaceutical and general waste; ensure staff are trained and aware of correct segregation to enhance recycling and safe disposal; reduce generation of hazardous and non-hazardous waste by limiting single-use items; promote recycling programs; and conduct regular waste audits.</p>
+  <p class="ar">فرز وتقليل النفايات في الأقسام: فرز عند نقطة التوليد بأكياس ملونة للمعدي والحاد والصيدلي والعادي؛ وتدريب العاملين على الفرز الصح لتحسين التدوير والتخلص الآمن؛ وتقليل النفايات الخطرة وغير الخطرة بالحد من الأدوات أحادية الاستخدام؛ ودعم برامج إعادة التدوير؛ وعمل مراجعات دورية للنفايات.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> سرنجة في كيس عادي بتخلي الكيس كله نفاية خطرة، والتكلفة بتتضاعف.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Eco-friendly medical supplies and equipment: prefer products that are biodegradable, recyclable or made from sustainable materials; prioritize suppliers with environmentally responsible manufacturing processes; select medical devices with lower energy and water consumption during use; and avoid products containing toxic substances harmful to patients, staff or the environment.</p>
+  <p class="ar">مستلزمات وأجهزة صديقة للبيئة: تفضيل منتجات قابلة للتحلل أو التدوير أو مصنوعة من مواد مستدامة؛ وتفضيل موردين عملياتهم التصنيعية مسؤولة بيئياً؛ واختيار أجهزة باستهلاك أقل للطاقة والمياه أثناء الاستخدام؛ وتجنب منتجات فيها مواد سامة تضر المريض أو العاملين أو البيئة.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> جهاز بيشرب كهربا ومياه أكتر طول عمره الافتراضي بيكلف المستشفى أكتر من سعره.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Telehealth and digital health for sustainable care: use remote consultations to reduce patient travel and associated carbon emissions; monitor chronic conditions digitally to minimize hospital visits and resource use; minimize paper use with electronic health records; and empower patients with mobile health applications. Benefits include continuity of care with a lower environmental footprint, and better patient convenience and accessibility.</p>
+  <p class="ar">الرعاية عن بعد والصحة الرقمية: استخدام الاستشارات عن بعد لتقليل تنقل المرضى والانبعاثات المصاحبة؛ ومتابعة الأمراض المزمنة رقمياً لتقليل زيارات المستشفى واستهلاك الموارد؛ وتقليل الورق بالسجلات الإلكترونية؛ وتمكين المرضى بتطبيقات الموبايل. والفوائد: استمرارية الرعاية بأثر بيئي أقل، وراحة ووصول أحسن للمريض.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> متابعة مريض ضغط بالمكالمة أو التطبيق بدل ما يجي المستشفى كل شهر.</div>
+</div>
+</div>
+</section>
+<section class="sec" id="s7">
+<div class="sec-head"><div class="sec-num">7</div><h2 dir="ltr">Challenges and solutions in green nursing<span class="h2-ar">تحديات التمريض الأخضر وحلولها</span></h2></div>
+<div class="card">
+<div class="blk key">
+  <p class="en" dir="ltr">Barriers to green nursing include limited financial and material resources that hinder implementation of green protocols, knowledge gaps among nursing staff about sustainability principles and practices, perceived increased workload and complexity in changing established routines, and lack of clear policies and leadership commitment.</p>
+  <p class="ar">عوائق التمريض الأخضر: موارد مالية ومادية محدودة بتعطّل تنفيذ البروتوكولات الخضراء، وفجوات معرفية عند فريق التمريض عن مبادئ الاستدامة وممارساتها، وإحساس بزيادة العبء والتعقيد عند تغيير الروتين المعتاد، ونقص السياسات الواضحة والتزام القيادة.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> لو مفيش سلات فرز كفاية في القسم، الممرض مش هيفرز غصباً عنه.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Solutions: secure funding and resource allocation dedicated to sustainability initiatives, implement comprehensive education and training programs focused on green nursing, develop clear and practical guidelines and easy-to-follow protocols, and promote leadership commitment and accountability at all organizational levels.</p>
+  <p class="ar">الحلول: تأمين تمويل وتخصيص موارد لمبادرات الاستدامة، وتنفيذ برامج تعليم وتدريب شاملة عن التمريض الأخضر، ووضع إرشادات واضحة وعملية وبروتوكولات سهلة، وتعزيز التزام القيادة والمساءلة على كل المستويات.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> بروتوكول من صفحة واحدة مع سلات كفاية بيعمل أكتر من محاضرة نظرية.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Culture change challenges: resistance to change or skepticism among healthcare staff, established habits and clinical practices that overlook environmental impacts, and inadequate communication about the benefits of green nursing.</p>
+  <p class="ar">تحديات التغيير الثقافي: مقاومة التغيير أو التشكيك عند العاملين، وعادات وممارسات سريرية قائمة بتتجاهل الأثر البيئي، وتواصل ضعيف عن فوائد التمريض الأخضر.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> لما حد يقول ده بيضيع وقتنا، المشكلة مش في الفرز، المشكلة إن محدش شرح الفايدة.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Strategies for cultural change: engage staff through participatory decision-making and green champions programs, foster ongoing environmental awareness campaigns and workshops, incorporate sustainability goals into performance evaluations and organizational missions, and celebrate successes and recognize green initiatives to motivate continued engagement.</p>
+  <p class="ar">استراتيجيات التغيير الثقافي: إشراك العاملين بالقرارات التشاركية وبرامج سفراء الاستدامة، وتنظيم حملات وورش توعية مستمرة، وإدخال أهداف الاستدامة في تقييم الأداء وفي رسالة المؤسسة، والاحتفال بالنجاحات وتقدير المبادرات الخضراء لتحفيز الاستمرار.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> قسم بيقيس استهلاكه ويعلن النتايج على لوحة القسم، الناس بتبدأ تتنافس.</div>
+</div>
+<div class="blk key">
+  <p class="en" dir="ltr">Leveraging technology and innovation: use digital technologies such as telehealth and electronic records to reduce resource use, implement energy-efficient medical devices and facility management systems, use data analytics and real-time monitoring to optimize resource consumption, and adopt sustainable materials and green building innovations.</p>
+  <p class="ar">استغلال التكنولوجيا والابتكار: استخدام التقنيات الرقمية زي الرعاية عن بعد والسجلات الإلكترونية لتقليل استهلاك الموارد، وتطبيق أجهزة طبية موفرة للطاقة وأنظمة إدارة للمنشأة، واستخدام تحليل البيانات والمتابعة اللحظية لتحسين الاستهلاك، وتبني مواد مستدامة وابتكارات مباني خضراء.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> نظام متابعة بيقولك أي جهاز بيستهلك أكتر من المتوقع قبل ما الفاتورة تيجي.</div>
+</div>
+<div class="blk">
+  <p class="en" dir="ltr">Implementation of technology: train staff to maximize technology benefits without compromising patient care, invest in research and development of sustainable healthcare technologies, collaborate with technology providers to customize solutions, and establish innovation hubs within healthcare organizations to pilot and scale sustainable technologies.</p>
+  <p class="ar">تنفيذ التكنولوجيا: تدريب العاملين على أقصى استفادة من التكنولوجيا من غير ما تتأثر رعاية المريض، والاستثمار في البحث والتطوير لتقنيات صحية مستدامة، والتعاون مع موردي التكنولوجيا لتخصيص الحلول، وإنشاء وحدات ابتكار داخل المؤسسة لتجربة التقنيات المستدامة وتوسيعها.</p>
+  <div class="ex"><span class="ex-l">عشان تفهمها:</span> تجربة في قسم واحد قبل التعميم بتحمي من فشل مكلف في المستشفى كله.</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-brand">GHAITH <span>TEAM</span></div>
+  <a href="https://t.me/nursing2bu" target="_blank" rel="noopener" class="footer-tg"><i class="fa-brands fa-telegram"></i> @nursing2bu</a>
+</footer>
+
+<script>
+const themeBtn = document.getElementById('themeBtn');
+let theme = 'light';
+try { theme = localStorage.getItem('theme') || 'light'; } catch(e) {}
+function applyTheme(t) {
+  theme = t;
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : '');
+  themeBtn.textContent = t === 'dark' ? '\u2600\ufe0f' : '\ud83c\udf19';
+  try { localStorage.setItem('theme', t); } catch(e) {}
+}
+applyTheme(theme);
+themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+const bar = document.getElementById('prog-bar');
+function onScroll() {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const inp = document.getElementById('q'), cnt = document.getElementById('qc');
+if (inp) inp.addEventListener('input', () => {
+  const s = inp.value.trim().toLowerCase();
+  let secs = 0;
+  document.querySelectorAll('.sec').forEach(sec => {
+    let secHit = false;
+    sec.querySelectorAll('.card').forEach(card => {
+      let any = false;
+      card.querySelectorAll('.blk').forEach(b => {
+        const hit = !s || b.textContent.toLowerCase().includes(s);
+        b.classList.toggle('hidden', !hit);
+        if (hit) any = true;
+      });
+      card.classList.toggle('hidden', !any);
+      if (any) secHit = true;
+    });
+    sec.classList.toggle('hidden', !!s && !secHit);
+    if (secHit) secs++;
+  });
+  cnt.textContent = s ? secs + ' قسم' : '';
+  document.querySelectorAll('.toc-chip').forEach(c => {
+    const t = document.querySelector(c.getAttribute('href'));
+    if (t) c.classList.toggle('hidden', t.classList.contains('hidden'));
+  });
+});
+</script>
+</body>
+</html>
