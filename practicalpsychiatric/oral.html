@@ -120,8 +120,37 @@ display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .footer-brand{font-family:'Outfit',sans-serif;font-size:14px;font-weight:900;color:var(--text)}
 .footer-brand span{color:var(--accent)}
 .footer-tg{font-size:12px;font-weight:700;color:var(--text2);text-decoration:none}
+.break-pill{margin-inline-start:auto;background:var(--bg2);border:1px solid var(--bc);
+border-radius:50px;padding:5px 12px;font-size:11px;font-weight:800;color:var(--text2);
+cursor:pointer;white-space:nowrap;transition:var(--tr)}
+.break-pill:hover{border-color:var(--accent);color:var(--accent)}
+.break-pill.ready{background:var(--accent-glow);border-color:var(--accent);color:var(--accent);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.reward{display:none;margin:0 0 16px;padding:18px 16px;border-radius:18px;text-align:center;
+background:linear-gradient(135deg,var(--accent-glow),var(--card));border:1px solid var(--accent-glow);
+border-top:3px solid var(--accent-light)}
+.reward.show{display:block;animation:rise .55s ease}
+@keyframes rise{from{transform:translateY(14px)}to{transform:none}}
+.reward .ry{font-size:17px;font-weight:700;color:var(--accent);line-height:2}
+.reward .rd{font-size:13.5px;color:var(--text);margin-top:6px;font-weight:700}
+.reward .rm{font-size:12.5px;color:var(--text3);margin-top:6px}
+.modal{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;
+padding:18px;background:rgba(15,23,42,.55);backdrop-filter:blur(4px)}
+.modal.open{display:flex}
+.modal-card{background:var(--card);border-radius:22px;max-width:420px;width:100%;padding:20px 18px;
+text-align:center;border:1px solid var(--bc);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.gm-head{font-size:17px;font-weight:900;color:var(--accent)}
+.gm-sub{font-size:13px;color:var(--text2);margin:6px 0 14px}
+.gm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.gm-tile{aspect-ratio:1/1;border-radius:12px;border:1px solid var(--bc);background:var(--bg2);
+font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--tr);
+user-select:none}
+.gm-tile.flip{background:var(--accent-glow);border-color:var(--accent)}
+.gm-tile.matched{background:var(--success-bg);border-color:var(--success);cursor:default}
+.gm-msg{font-size:13px;font-weight:800;color:var(--success);min-height:20px}
+.gm-btns{display:flex;gap:8px;margin-top:12px}
 @media(max-width:480px){nav{padding:0 12px}.shell{padding:16px 12px 50px}
-.btn{min-width:100%}.card-head h2{font-size:14px}}
+.btn{min-width:100%}.card-head h2{font-size:14px}.break-pill{font-size:10px;padding:4px 9px}}
 </style>
 </head>
 <body>
@@ -163,6 +192,7 @@ display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
   <div class="prog-strip">
     <div class="prog-label" id="progLabel">0 من 14 خلصوا</div>
     <div class="prog-track"><div class="prog-fill" id="fill"></div></div>
+    <div class="break-pill" id="breakPill">🎮 بريك بعد 30:00</div>
   </div>
 
 <div class="sec"><div class="sec-line"></div>
@@ -197,7 +227,7 @@ display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
     <button class="btn btn-reveal">اظهري الإجابة</button>
     <button class="btn btn-done">قلتُها ✓</button>
   </div>
-</section>
+</section><div class="reward" data-after="2"><div class="ry">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div><div class="rd">اللهم لا سهل إلا ما جعلته سهلًا.</div><div class="rm">اتنين خلصوا. انت مش بتذاكر وخلاص، انت بتتأسس.</div></div>
 <section class="card" data-id="3">
   <div class="card-head"><span class="num">3</span><h2>Anti Parkinsonism Drugs</h2>
     <span class="done-tag">قلتُها ✓</span></div>
@@ -225,7 +255,7 @@ display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
     <button class="btn btn-reveal">اظهري الإجابة</button>
     <button class="btn btn-done">قلتُها ✓</button>
   </div>
-</section>
+</section><div class="reward" data-after="4"><div class="ry">وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ</div><div class="rd">يا رب ثبّت اللي حفظته وبارك في وقتي.</div><div class="rm">أربعة خلصوا. كمّل بنفس النَفَس ومتوقفش.</div></div>
 <section class="card" data-id="5">
   <div class="card-head"><span class="num">5</span><h2>Delusion &amp; Hallucination</h2>
     <span class="done-tag">قلتُها ✓</span></div>
@@ -258,7 +288,7 @@ display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
     <button class="btn btn-reveal">اظهري الإجابة</button>
     <button class="btn btn-done">قلتُها ✓</button>
   </div>
-</section>
+</section><div class="reward" data-after="6"><div class="ry">لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا</div><div class="rd">اللهم أعني ولا تعن عليّ.</div><div class="rm">نص الطريق خلص. اللي فاضل أسهل من اللي فات.</div></div>
 <section class="card" data-id="7">
   <div class="card-head"><span class="num">7</span><h2>Serotonin Syndrome</h2>
     <span class="done-tag">قلتُها ✓</span></div>
@@ -286,7 +316,7 @@ display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
     <button class="btn btn-reveal">اظهري الإجابة</button>
     <button class="btn btn-done">قلتُها ✓</button>
   </div>
-</section>
+</section><div class="reward" data-after="8"><div class="ry">وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ</div><div class="rd">اللهم إني أسألك فهمًا ثابتًا ولسانًا ما يتلخبطش.</div><div class="rm">قسم تاني كامل خلص. بقى فاضل الطوارئ النفسية.</div></div>
 <section class="card" data-id="9">
   <div class="card-head"><span class="num">9</span><h2>Lithium</h2>
     <span class="done-tag">قلتُها ✓</span></div>
@@ -319,7 +349,7 @@ display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
     <button class="btn btn-reveal">اظهري الإجابة</button>
     <button class="btn btn-done">قلتُها ✓</button>
   </div>
-</section>
+</section><div class="reward" data-after="10"><div class="ry">رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا</div><div class="rd">اللهم اجعل تعبي ده في ميزان حسناتي.</div><div class="rm">دخلت أهم قسم في الشفوي. خد نفسك وكمّل.</div></div>
 <section class="card" data-id="11">
   <div class="card-head"><span class="num">11</span><h2>Aggression</h2>
     <span class="done-tag">قلتُها ✓</span></div>
@@ -347,7 +377,7 @@ display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
     <button class="btn btn-reveal">اظهري الإجابة</button>
     <button class="btn btn-done">قلتُها ✓</button>
   </div>
-</section>
+</section><div class="reward" data-after="12"><div class="ry">إِنَّ اللَّهَ مَعَ الَّذِينَ اتَّقَوا وَّالَّذِينَ هُم مُّحْسِنُونَ</div><div class="rd">اللهم بارك في آخر شوية وثبّتهم في دماغي.</div><div class="rm">فاضل اتنين بس. كمّل واقفلها.</div></div>
 <section class="card" data-id="13">
   <div class="card-head"><span class="num">13</span><h2>Stupor</h2>
     <span class="done-tag">قلتُها ✓</span></div>
@@ -375,7 +405,7 @@ display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
     <button class="btn btn-reveal">اظهري الإجابة</button>
     <button class="btn btn-done">قلتُها ✓</button>
   </div>
-</section>
+</section><div class="reward" data-after="14"><div class="ry">وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ</div><div class="rd">اللهم إني أسألك التوفيق والتسديد في الشفوي.</div><div class="rm">خلصت الأربعتاشر كلهم. ادخل وانت واثق، انت عملت اللي عليك.</div></div>
   <div class="close-card">
     <div class="ay">رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي يَفْقَهُوا قَوْلِي</div>
     <div class="dua">اللهم ذكّرني ما نسيت، وعلّمني ما جهلت، ووفقني في شفوي.</div>
@@ -386,6 +416,19 @@ display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
     <div class="footer-brand">GHAITH <span>TEAM</span></div>
     <a href="https://t.me/nursing2bu" target="_blank" class="footer-tg">@nursing2bu</a>
   </footer>
+</div>
+
+<div class="modal" id="gameModal">
+  <div class="modal-card">
+    <div class="gm-head">🎮 وقت البريك</div>
+    <p class="gm-sub">انت بقالك نص ساعة مركز. خد دقيقتين للدماغ: وصّل كل إيموجي لشبهه.</p>
+    <div class="gm-grid" id="gmGrid"></div>
+    <div class="gm-msg" id="gmMsg"></div>
+    <div class="gm-btns">
+      <button class="btn btn-reveal" id="gmAgain">من الأول</button>
+      <button class="btn btn-done" id="gmSkip">سيبه وكمّل</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -425,7 +468,7 @@ cards.forEach(card=>{
       card.querySelector('.btn-reveal').textContent='اخفي الإجابة';}
     else{delete done[id]}
     try{localStorage.setItem('oralDone',JSON.stringify(done))}catch(e){}
-    refresh();
+    refresh();refreshRewards();
   });
 });
 refresh();
@@ -433,6 +476,60 @@ addEventListener('scroll',()=>{
   const h=document.documentElement.scrollHeight-innerHeight;
   document.getElementById('prog-bar').style.width=(h>0?scrollY/h*100:0)+'%';
 },{passive:true});
+
+/* ===== progressive rewards ===== */
+const rewards=[...document.querySelectorAll('.reward')];
+function refreshRewards(){
+  const n=cards.filter(c=>c.classList.contains('done')).length;
+  rewards.forEach(r=>{if(n>=+r.dataset.after)r.classList.add('show')});
+}
+
+/* ===== break timer and mini game ===== */
+const BREAK_SECONDS=30*60;
+let studySec=0,breakOpened=false;
+const pill=document.getElementById('breakPill'),modal=document.getElementById('gameModal');
+function fmt(s){const m=Math.floor(s/60),x=s%60;return m+':'+String(x).padStart(2,'0')}
+function tickPill(){
+  if(breakOpened){pill.classList.add('ready');pill.textContent='🎮 البريك جاهز';return}
+  pill.textContent='🎮 بريك بعد '+fmt(Math.max(0,BREAK_SECONDS-studySec));
+}
+const EMO=['🧠','💊','🩺','📚'];
+let firstTile=null,lockTile=false,matched=0;
+function buildGame(){
+  const g=document.getElementById('gmGrid');g.innerHTML='';matched=0;firstTile=null;lockTile=false;
+  document.getElementById('gmMsg').textContent='';
+  const deck=[...EMO,...EMO].sort(()=>Math.random()-0.5);
+  deck.forEach(sym=>{
+    const t=document.createElement('div');t.className='gm-tile';t.dataset.sym=sym;
+    t.addEventListener('click',()=>{
+      if(lockTile||t.classList.contains('matched')||t.classList.contains('flip'))return;
+      t.textContent=sym;t.classList.add('flip');
+      if(!firstTile){firstTile=t;return}
+      if(firstTile.dataset.sym===sym){
+        firstTile.classList.add('matched');t.classList.add('matched');
+        firstTile.classList.remove('flip');t.classList.remove('flip');firstTile=null;matched++;
+        if(matched===EMO.length)document.getElementById('gmMsg').textContent='عاش! دماغك شغالة تمام. كمّل وانت فايق.';
+      }else{
+        lockTile=true;const a=firstTile;firstTile=null;
+        setTimeout(()=>{a.textContent='';t.textContent='';a.classList.remove('flip');
+          t.classList.remove('flip');lockTile=false},700);
+      }
+    });
+    g.appendChild(t);
+  });
+}
+function openGame(){breakOpened=true;modal.classList.add('open');buildGame();tickPill()}
+pill.addEventListener('click',openGame);
+document.getElementById('gmAgain').addEventListener('click',buildGame);
+document.getElementById('gmSkip').addEventListener('click',()=>{
+  modal.classList.remove('open');breakOpened=false;studySec=0;pill.classList.remove('ready');tickPill();
+});
+setInterval(()=>{
+  if(document.visibilityState==='visible'&&!modal.classList.contains('open')){studySec++;tickPill()}
+  if(studySec>=BREAK_SECONDS&&!breakOpened)openGame();
+},1000);
+tickPill();
+refreshRewards();
 </script>
 </body>
 </html>
