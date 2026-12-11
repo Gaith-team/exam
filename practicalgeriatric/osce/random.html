@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHAITH TEAM - Geriatric OSCE | Random Exam</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#3a5a9b;--blue-d:#2c4679;--box:#cfe6ec;--topbar:#555a5f;--ok:#16a34a;--no:#dc2626;--ink:#1d2125;--muted:#5b6570}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#f5f7f9;color:var(--ink);font-size:14px;-webkit-text-size-adjust:100%}
+.topbar{background:var(--topbar);height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#fff;position:sticky;top:0;z-index:50;border-top:4px solid #2b2d30}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.5px;font-size:17px;min-width:0}
+.logo{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#0f766e,#14b8a6);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0}
+.topbar nav{display:flex;gap:18px;margin-left:18px;font-size:13px;opacity:.95}
+.topbar a{color:#fff;text-decoration:none}
+.tg{color:#fff;text-decoration:none;font-size:12px;opacity:.9;white-space:nowrap}
+
+.head{background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;padding:26px 18px 24px}
+.head .inner{max-width:900px;margin:0 auto}
+.head h1{font-size:24px;font-weight:900;letter-spacing:.3px}
+.head p{margin-top:6px;font-size:13px;opacity:.92}
+
+.wrap{max-width:900px;margin:0 auto;padding:16px 18px 30px}
+.panel{background:#fff;border:1px solid #e2e8ee;border-radius:10px;padding:14px}
+.prog{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);font-weight:700}
+.bar{height:7px;background:#e8edf3;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3a5a9b,#0a76c9);border-radius:99px;transition:width .25s}
+
+.q{border-top:1px solid #eef1f5;margin-top:14px;padding-top:14px}
+.q:first-of-type{border-top:0;margin-top:10px}
+.qh{display:flex;gap:8px;align-items:flex-start}
+.qn{width:24px;height:24px;border-radius:6px;background:var(--box);color:var(--blue-d);font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.qt{font-size:13.8px;line-height:1.5;font-weight:600}
+.topic{margin:5px 0 0 32px;font-size:11px;color:var(--muted)}
+.opts{margin:9px 0 0 32px}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border:1px solid #e6ebf1;border-radius:7px;margin-bottom:6px;cursor:pointer;font-size:13.3px;line-height:1.45;background:#fbfcfd}
+.opt:hover{border-color:#c3d2e6;background:#f5f9fd}
+.opt input{margin-top:3px;accent-color:var(--blue);cursor:pointer;flex-shrink:0}
+.opt.sel{border-color:var(--blue);background:#eef4fc}
+.opt.right{border-color:var(--ok);background:#eaf7ee}
+.opt.wrong{border-color:var(--no);background:#fdeceb}
+.tag{margin-left:auto;font-size:10.5px;font-weight:900;letter-spacing:.4px;color:var(--ok);white-space:nowrap}
+.opt.wrong .tag{color:var(--no)}
+
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:7px;padding:10px 16px;font-size:12.5px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:.4px;font-family:inherit}
+.btn:hover{background:var(--blue-d)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid #c8d5e6}
+.btn.ghost:hover{background:#f2f7fd}
+.btn.green{background:var(--ok)}
+.hint{font-size:11.5px;color:var(--muted)}
+
+.res{display:none;margin-top:14px}
+.score{background:#fff;border:1px solid #e2e8ee;border-radius:10px;padding:16px;text-align:center}
+.score .big{font-size:34px;font-weight:900;color:var(--blue-d);line-height:1.1}
+.score .lbl{font-size:12.5px;color:var(--muted);margin-top:4px;font-weight:700}
+.score .msg{margin-top:10px;font-size:13px;font-weight:700}
+.rlist{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.ritem{background:#fff;border:1px solid #e2e8ee;border-left:4px solid var(--no);border-radius:8px;padding:11px 12px}
+.ritem.ok{border-left-color:var(--ok)}
+.ritem .rq{font-size:13px;font-weight:700;line-height:1.5}
+.ritem .ra{font-size:12.3px;margin-top:6px;line-height:1.5}
+.ritem .ra b{font-weight:800}
+.ritem .ra.you{color:var(--no)}
+.ritem .ra.right{color:var(--ok)}
+.ritem .rt{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;font-weight:800}
+
+.foot{background:#0a76c9;height:90px;margin-top:20px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;gap:10px}
+@media(max-width:820px){.topbar nav{display:none}}
+@media(max-width:480px){
+  .head h1{font-size:21px}
+  .wrap{padding:12px 12px 24px}
+  .panel{padding:12px}
+  .opts,.topic{margin-left:0}
+  .qt{font-size:13.4px}
+  .btn{flex:1;text-align:center}
+  .navrow .hint{width:100%;order:3;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><div class="logo">GT</div><span>GHAITH TEAM</span>
+    <nav><span>Home</span><span>My courses</span></nav></div>
+  <a class="tg" href="https://t.me/nursing2bu" target="_blank">@nursing2bu</a>
+</div>
+
+<div class="head">
+  <div class="inner">
+    <h1 dir="rtl" lang="ar" style="text-align:right">امتحان عشوائي</h1>
+    <p>Ten questions drawn at random from the SHOCK OSCE station. Two per page, all auto-marked.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="panel">
+    <div class="prog"><span id="plabel">Page 1 of 5</span><span id="acount">0 of 10 answered</span></div>
+    <div class="bar"><i id="fill"></i></div>
+    <div id="qbox"></div>
+    <div class="navrow">
+      <button class="btn ghost" id="prev" type="button">Previous</button>
+      <span class="hint" id="hint">Pick one answer for each question.</span>
+      <button class="btn" id="next" type="button">Next</button>
+    </div>
+  </div>
+
+  <div class="res" id="res">
+    <div class="score">
+      <div class="big" id="scoreNum">0 / 10</div>
+      <div class="lbl">Your score</div>
+      <div class="msg" id="scoreMsg"></div>
+    </div>
+    <div class="rlist" id="rlist"></div>
+    <div class="navrow">
+      <button class="btn green" id="again" type="button">New random exam</button>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">All quizzes</a>
+    </div>
+  </div>
+</div>
+
+<div class="foot"><div class="logo" style="width:34px;height:34px">GT</div> GHAITH TEAM</div>
+
+<script>
+var BANK = {
+ "Shock": [
+  {
+   "q": "The types of shock are summed up in the word CHAIN. Which set of types does it stand for?",
+   "o": [
+    "Cardiogenic, Hypovolemic, Anaphylactic, Infectious and Neurogenic",
+    "Cardiogenic, Hemorrhagic, Anaphylactic, Infectious and Nephrotic",
+    "Cardiogenic, Hypovolemic, Allergic, Ischemic and Neurogenic",
+    "Cardiogenic, Hypovolemic, Anaphylactic, Ischemic and Neurological"
+   ],
+   "a": 0
+  },
+  {
+   "q": "In cardiogenic shock, what is the core problem?",
+   "o": [
+    "The heart itself cannot pump",
+    "The circulating blood volume is too low",
+    "Histamine dilates the peripheral vessels",
+    "Microorganisms are present in the blood"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Which of these is a cause of hypovolemic shock?",
+   "o": [
+    "Severe loss of body fluids such as severe burns, vomiting and diarrhea",
+    "Cardiac tamponade",
+    "A hypersensitivity reaction to latex",
+    "Trauma to the spinal cord"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Anaphylactic shock follows a hypersensitivity reaction to which group?",
+   "o": [
+    "Drugs, food, insects, latex or odors",
+    "Bacteria, fungi, parasites or viruses",
+    "Coronary artery disease and arrhythmia",
+    "Tension pneumothorax and tension hemothorax"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Infectious (septic) shock is caused by septicemia. What does septicemia mean?",
+   "o": [
+    "Microorganisms in the blood",
+    "Loss of a large volume of blood",
+    "Failure of the heart muscle to pump",
+    "A valve problem in the heart"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Neurogenic shock follows trauma or accidents affecting which system?",
+   "o": [
+    "The sympathetic nervous system, especially the brain and spinal cord",
+    "The heart valves and coronary arteries",
+    "The mast cells of the skin",
+    "The white blood cells of the blood"
+   ],
+   "a": 0
+  },
+  {
+   "q": "How are the signs of shock described in the lecture?",
+   "o": [
+    "Characteristic signs point to the type of shock, and general signs are shared by the types",
+    "General signs appear only in cardiogenic shock",
+    "Characteristic signs are the same in all types of shock",
+    "General signs are always absent in shock"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Which two findings are the characteristic signs of cardiogenic shock?",
+   "o": [
+    "Congestive neck veins and wheezing or crackles by auscultation",
+    "Fever and chills",
+    "Thirst and decreased urine output",
+    "Bradycardia and paralysis"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Which findings are the characteristic signs of hypovolemic shock?",
+   "o": [
+    "Severe bleeding, thirst, dry mucous membranes and decreased urine output",
+    "Flushing, skin rash and edema around the eyes",
+    "Jaundice and hot flushed skin",
+    "Uncontrolled body temperature and paralysis"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Which findings are the characteristic signs of anaphylactic shock?",
+   "o": [
+    "Flushing, skin rash, edema around the eyes and bronchospasm",
+    "Fever, chills and jaundice",
+    "Congestive neck veins and crackles",
+    "Bradycardia and uncontrolled bowel function"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Which findings are the characteristic signs of infectious (septic) shock?",
+   "o": [
+    "Fever, chills, hot and flushed skin and jaundice",
+    "Thirst, dry mucous membranes and decreased urine output",
+    "Flushing and laryngospasm",
+    "Paralysis and difficulty in coordinated movement"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Which characteristic sign separates neurogenic shock from the other types?",
+   "o": [
+    "Bradycardia",
+    "Tachycardia",
+    "Fever",
+    "Thirst"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Which sequence describes the pathophysiology of anaphylactic shock?",
+   "o": [
+    "Mast cells release histamine, which causes peripheral vasodilation and hypotension",
+    "Microorganisms release pro-inflammatory cytokines, which cause vasodilation",
+    "The heart muscle fails and the neck veins become congested",
+    "Bleeding lowers the circulating blood volume"
+   ],
+   "a": 0
+  },
+  {
+   "q": "In septic shock, what happens after microorganisms enter the bloodstream?",
+   "o": [
+    "The white blood cells fight them and release pro-inflammatory cytokines, which bring on fever, chills and vasodilation",
+    "Mast cells release histamine and the airways go into spasm",
+    "The sympathetic nervous system stops working and the pulse slows",
+    "The heart valves fail and the neck veins become congested"
+   ],
+   "a": 0
+  },
+  {
+   "q": "In anaphylactic shock, what does the refractory stage mean?",
+   "o": [
+    "A stage that cannot be reversed, in which brain tissue may die",
+    "A mild stage that settles with rest",
+    "A stage in which only the skin is affected",
+    "A stage that always follows septic shock"
+   ],
+   "a": 0
+  },
+  {
+   "q": "A patient on excessive doses of diuretics goes into shock. Which type fits?",
+   "o": [
+    "Hypovolemic",
+    "Cardiogenic",
+    "Anaphylactic",
+    "Neurogenic"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Why does neurogenic shock cause uncontrolled body temperature?",
+   "o": [
+    "Trauma has affected the sympathetic nervous system, especially the brain and spinal cord",
+    "Microorganisms have infected the temperature centre",
+    "Histamine is released from the mast cells",
+    "The heart valves have been damaged"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Jaundice is listed as a characteristic sign of which type of shock?",
+   "o": [
+    "Infectious (septic)",
+    "Cardiogenic",
+    "Hypovolemic",
+    "Anaphylactic"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Blotchy or bluish skin, especially around the mouth, is listed as a general sign of which type?",
+   "o": [
+    "Hypovolemic",
+    "Neurogenic",
+    "Anaphylactic",
+    "Infectious"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Which cause belongs to cardiogenic shock rather than hypovolemic shock?",
+   "o": [
+    "Cardiac tamponade",
+    "Severe burns",
+    "Excessive intake of diuretics",
+    "Severe diarrhea"
+   ],
+   "a": 0
+  },
+  {
+   "q": "A child brought in after a road accident has lost a large amount of blood. He is thirsty, his mucous membranes are dry and his urine output is low. Which type of shock is this?",
+   "o": [
+    "Hypovolemic shock",
+    "Cardiogenic shock",
+    "Anaphylactic shock",
+    "Neurogenic shock"
+   ],
+   "a": 0
+  },
+  {
+   "q": "A patient after a myocardial infarction has congested neck veins, crackles on auscultation and a falling blood pressure. Which type of shock is this?",
+   "o": [
+    "Cardiogenic shock",
+    "Hypovolemic shock",
+    "Septic shock",
+    "Anaphylactic shock"
+   ],
+   "a": 0
+  },
+  {
+   "q": "Minutes after an insect sting a child has a flushed face, a skin rash, edema around the eyes, wheezing and hypotension. Which type of shock is this?",
+   "o": [
+    "Anaphylactic shock",
+    "Cardiogenic shock",
+    "Hypovolemic shock",
+    "Neurogenic shock"
+   ],
+   "a": 0
+  },
+  {
+   "q": "A patient has fever, chills, hot and flushed skin, jaundice and hypotension. Which type of shock is this?",
+   "o": [
+    "Infectious (septic) shock",
+    "Hypovolemic shock",
+    "Anaphylactic shock",
+    "Cardiogenic shock"
+   ],
+   "a": 0
+  },
+  {
+   "q": "After an accident with spinal cord injury the patient has bradycardia, hypotension and paralysis. Which type of shock is this?",
+   "o": [
+    "Neurogenic shock",
+    "Cardiogenic shock",
+    "Septic shock",
+    "Hypovolemic shock"
+   ],
+   "a": 0
+  },
+  {
+   "q": "A patient in anaphylactic shock does not respond to treatment and the condition is judged irreversible, with the risk of brain tissue dying. Which stage is this?",
+   "o": [
+    "The refractory stage",
+    "The intermediate stage",
+    "The stage of compensation",
+    "The stage of recovery"
+   ],
+   "a": 0
+  },
+  {
+   "q": "An older patient on diuretics has been vomiting and has diarrhea. Which two findings should the nurse expect with this type of shock?",
+   "o": [
+    "Thirst and decreased urine output",
+    "Fever and chills",
+    "Congestive neck veins and crackles",
+    "Flushing and edema around the eyes"
+   ],
+   "a": 0
+  },
+  {
+   "q": "After chest trauma the patient has a tension pneumothorax, distended neck veins and crackles. Which type of shock does this cause?",
+   "o": [
+    "Cardiogenic shock",
+    "Hypovolemic shock",
+    "Neurogenic shock",
+    "Anaphylactic shock"
+   ],
+   "a": 0
+  },
+  {
+   "q": "A patient in shock becomes confused, then drowsy, then restless. What do these findings represent?",
+   "o": [
+    "General signs of shock that appear across the types",
+    "Characteristic signs of cardiogenic shock only",
+    "Characteristic signs of neurogenic shock only",
+    "Signs that rule out shock"
+   ],
+   "a": 0
+  },
+  {
+   "q": "In anaphylactic shock the patient develops laryngospasm and difficulty breathing. What do these findings represent?",
+   "o": [
+    "Characteristic signs of anaphylactic shock",
+    "General signs shared by every type of shock",
+    "Characteristic signs of septic shock",
+    "Signs of the refractory stage only"
+   ],
+   "a": 0
+  }
+ ]
+};
+
+var PER_PAGE = 2, TOTAL = 10;
+var STATE = { items: [], ans: [], page: 0, submitted: false };
+
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+function pickExam(){
+  var pool = [];
+  Object.keys(BANK).forEach(function(t){
+    BANK[t].forEach(function(q){ pool.push({ topic: t, q: q }); });
+  });
+  var chosen = shuffle(pool).slice(0, TOTAL);
+  var items = chosen.map(function(c){
+    var opts = shuffle(c.q.o);
+    return { topic: c.topic, q: c.q.q, o: opts, a: opts.indexOf(c.q.o[c.q.a]) };
+  });
+  STATE.items = items;
+  STATE.ans = new Array(TOTAL).fill(null);
+  STATE.page = 0;
+  STATE.submitted = false;
+}
+
+function pct(){ return Math.round(STATE.page / (TOTAL / PER_PAGE) * 100); }
+
+function render(){
+  var box = document.getElementById('qbox');
+  box.innerHTML = '';
+  var start = STATE.page * PER_PAGE;
+  for (var i = start; i < start + PER_PAGE && i < TOTAL; i++){
+    var it = STATE.items[i];
+    var wrap = document.createElement('div');
+    wrap.className = 'q';
+    var h = '<div class="qh"><div class="qn">' + (i + 1) + '</div><div class="qt">' + esc(it.q) + '</div></div>';
+    h += '<div class="topic">' + esc(it.topic) + '</div><div class="opts">';
+    for (var k = 0; k < it.o.length; k++){
+      var sel = STATE.ans[i] === k ? ' sel' : '';
+      h += '<label class="opt' + sel + '" data-qi="' + i + '" data-oi="' + k + '"><input type="radio" name="q' + i + '" value="' + k + '"' + (STATE.ans[i] === k ? ' checked' : '') + '><span>' + String.fromCharCode(97 + k) + '. ' + esc(it.o[k]) + '</span></label>';
+    }
+    h += '</div>';
+    wrap.innerHTML = h;
+    box.appendChild(wrap);
+  }
+  var labels = box.querySelectorAll('.opt');
+  for (var n = 0; n < labels.length; n++){
+    labels[n].addEventListener('click', onPick);
+  }
+  document.getElementById('plabel').textContent = 'Page ' + (STATE.page + 1) + ' of ' + (TOTAL / PER_PAGE);
+  document.getElementById('fill').style.width = pct() + '%';
+  updateCount();
+  document.getElementById('prev').disabled = STATE.page === 0;
+  var last = STATE.page === (TOTAL / PER_PAGE) - 1;
+  var next = document.getElementById('next');
+  next.textContent = last ? 'Submit' : 'Next';
+  next.className = last ? 'btn green' : 'btn';
+}
+
+function onPick(e){
+  var el = e.currentTarget;
+  var qi = +el.getAttribute('data-qi'), oi = +el.getAttribute('data-oi');
+  STATE.ans[qi] = oi;
+  var opts = el.parentNode.querySelectorAll('.opt');
+  for (var i = 0; i < opts.length; i++) opts[i].classList.remove('sel');
+  el.classList.add('sel');
+  var input = el.querySelector('input'); if (input) input.checked = true;
+  updateCount();
+}
+
+function updateCount(){
+  var done = STATE.ans.filter(function(v){ return v !== null; }).length;
+  document.getElementById('acount').textContent = done + ' of ' + TOTAL + ' answered';
+  var hint = document.getElementById('hint');
+  var last = STATE.page === (TOTAL / PER_PAGE) - 1;
+  hint.textContent = last ? (done < TOTAL ? 'You can still go back and finish the unanswered ones.' : 'All answered. Submit when ready.') : 'Pick one answer for each question.';
+}
+
+function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+document.getElementById('prev').addEventListener('click', function(){
+  if (STATE.page > 0){ STATE.page--; render(); window.scrollTo(0, 0); }
+});
+
+document.getElementById('next').addEventListener('click', function(){
+  var last = STATE.page === (TOTAL / PER_PAGE) - 1;
+  if (!last){ STATE.page++; render(); window.scrollTo(0, 0); }
+  else { submit(); }
+});
+
+function submit(){
+  STATE.submitted = true;
+  var score = 0;
+  var list = document.getElementById('rlist');
+  list.innerHTML = '';
+  STATE.items.forEach(function(it, i){
+    var ok = STATE.ans[i] === it.a;
+    if (ok) score++;
+    var d = document.createElement('div');
+    d.className = 'ritem' + (ok ? ' ok' : '');
+    var h = '<div class="rt">Question ' + (i + 1) + ' &middot; ' + esc(it.topic) + '</div>';
+    h += '<div class="rq">' + esc(it.q) + '</div>';
+    if (!ok){
+      h += '<div class="ra you"><b>Your answer:</b> ' + (STATE.ans[i] === null ? 'Not answered' : esc(it.o[STATE.ans[i]])) + '</div>';
+    }
+    h += '<div class="ra right"><b>Correct answer:</b> ' + esc(it.o[it.a]) + '</div>';
+    d.innerHTML = h;
+    list.appendChild(d);
+  });
+  document.getElementById('scoreNum').textContent = score + ' / ' + TOTAL;
+  document.getElementById('scoreMsg').textContent = score >= 9 ? 'Excellent.' : (score >= 7 ? 'Good work.' : (score >= 5 ? 'Halfway there, review the misses below.' : 'Worth revisiting these topics.'));
+  document.querySelector('.panel').style.display = 'none';
+  document.getElementById('res').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+document.getElementById('again').addEventListener('click', function(){
+  pickExam();
+  document.getElementById('res').style.display = 'none';
+  document.querySelector('.panel').style.display = 'block';
+  render();
+  window.scrollTo(0, 0);
+});
+
+pickExam();
+render();
+</script>
+</body>
+</html>
