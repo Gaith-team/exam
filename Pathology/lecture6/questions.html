@@ -513,8 +513,7 @@ const QUESTIONS = RAW.map(q=>({type:'mcq',t:q.t,o:q.o,a:q.a,fixed:true}));
 
 const SHUFFLE = true;          // random order of questions and choices
 const PER_PAGE = 2;            // each set = 2 questions
-const SECONDS_MCQ = 120;       // a set of choices = 2 minutes
-const SECONDS_WRITTEN = 300;   // a set with a written question = 5 minutes
+const TOTAL_SECONDS = 40*60;   // whole quiz timer: 40 minutes
 const MARK = 1.00;
 
 function shuf(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -528,7 +527,7 @@ const QS = (SHUFFLE?shuf(QUESTIONS):[...QUESTIONS]).map(q=>{
 const total = QS.length;
 const pages = Math.ceil(total / PER_PAGE);
 const done = new Array(pages).fill(false);
-const left = Array.from({length:pages},(_,p)=>QS.slice(p*PER_PAGE,(p+1)*PER_PAGE).some(q=>q.type!=='mcq')?SECONDS_WRITTEN:SECONDS_MCQ);
+let left = TOTAL_SECONDS;
 const ans = QS.map(()=>null);
 const flags = new Array(total).fill(false);
 let page = 0, tick;
@@ -553,14 +552,14 @@ function setLabel(p){
 function updateTimer(){
   const t=$('timer');
   if(done[page]){t.textContent=setLabel(page);t.classList.remove('low');}
-  else{t.textContent='Time left '+fmt(Math.max(left[page],0));t.classList.toggle('low',left[page]<=30);}
+  else{t.textContent='Time left '+fmt(Math.max(left,0));t.classList.toggle('low',left<=30);}
 }
 function startTimer(){
   clearInterval(tick);
   tick=setInterval(()=>{
-    const a=active(); if(a===-1||page!==a) return;
-    left[a]--; updateTimer();
-    if(left[a]<=0) submitPage(a);
+    if(allDone()) return;
+    left--; updateTimer();
+    if(left<=0){ for(let p=0;p<pages;p++) done[p]=true; page=pages-1; render(); window.scrollTo({top:0,behavior:'smooth'}); }
   },1000);
 }
 
