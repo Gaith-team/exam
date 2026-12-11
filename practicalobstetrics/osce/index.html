@@ -37,6 +37,9 @@ body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#f5f7f9;color:var
 .ct h2{font-size:14.5px;font-weight:700;line-height:1.35}
 .ct p{font-size:11.5px;color:var(--muted);margin-top:3px}
 .arw{color:var(--blue);font-size:17px;font-weight:900;flex-shrink:0;opacity:.55}
+.card.feat{grid-column:1/-1;border-color:#b9d3ec;background:linear-gradient(90deg,#eef6ff,#ffffff)}
+.card.feat .num{background:#0a76c9;color:#fff}
+
 .card:hover .arw{opacity:1}
 .empty{max-width:1100px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:13px;display:none}
 
@@ -65,11 +68,6 @@ body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#f5f7f9;color:var
 <div class="head">
   <div class="inner">
     <h1 dir="rtl" lang="ar" style="text-align:right;line-height:1.5;overflow-wrap:break-word">صلّي على النبي وادعيلي 🥹❤️</h1>
-    <div class="stats">
-      <div class="stat">20 quizzes</div>
-      <div class="stat">60 questions each</div>
-      <div class="stat">OSCE &middot; True/False &middot; Images</div>
-    </div>
   </div>
 </div>
 
@@ -78,10 +76,16 @@ body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#f5f7f9;color:var
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1d2125" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
     <input id="q" type="search" placeholder="Search a topic, e.g. partogram" autocomplete="off" aria-label="Search quizzes">
   </div>
-  <div class="count" id="count">20 quizzes</div>
+  <div class="count" id="count">21 quizzes</div>
 </div>
 
 <div class="grid" id="grid">
+
+  <a class="card feat" href="random.html">
+    <div class="num">&#9733;</div>
+    <div class="ct"><h2>Random Exam</h2><p>10 questions &middot; 2 per page &middot; mixed topics</p></div>
+    <div class="arw">&rarr;</div>
+  </a>
 
   <a class="card" href="firstphysicalexamination.html">
     <div class="num">01</div>
@@ -215,6 +219,8 @@ body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#f5f7f9;color:var
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   var count = document.getElementById('count');
   var empty = document.getElementById('empty');
+  function refresh(shown){ count.textContent = shown + (shown === 1 ? ' quiz' : ' quizzes'); }
+  refresh(cards.length);
   q.addEventListener('input', function(){
     var t = q.value.trim().toLowerCase();
     var shown = 0;
