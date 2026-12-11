@@ -385,7 +385,7 @@ html[data-theme="dark"] .picker .live{color:#a78bfa}
   <div class="hero-band-meta">
     <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">-- سؤال</span></div>
     <div class="meta-pill"><i class="fa-solid fa-clock"></i> <span id="minBadge">484 Min</span></div>
-    <button class="meta-pill" id="orderBtn" onclick="toggleOrder()" style="cursor:pointer;font-family:inherit"><i class="fa-solid fa-shuffle"></i> <span id="orderTxt">مرتّب حسب الفصل</span></button>
+    <button class="meta-pill" id="orderBtn" onclick="toggleOrder()" style="cursor:pointer;font-family:inherit"><i class="fa-solid fa-shuffle"></i> <span id="orderTxt">Shuffled</span></button>
   </div>
 </div>
 
@@ -917,7 +917,7 @@ const QUESTIONS = [
 
 /* ============ ENGINE ============ */
 let questions, i, correct, wrong, answers, wrongSet, answered;
-let base = [], ordered = true, inQuiz = false;
+let base = [], ordered = false, inQuiz = false;
 let totalTime = 80*60, timeLeft, timerInterval;
 const LETTERS = ['A','B','C','D','E','F'];
 
@@ -1124,7 +1124,7 @@ function finish() {
       ${wrongSet.length ? `<button class="btn btn-retry" onclick="retryWrong()"><i class="fa-solid fa-rotate-right"></i> إعادة الخطأ (${wrongSet.length})
 
 </button>` : ''}
-      <button class="btn btn-home" onclick="init(QUESTIONS)"><i class="fa-solid fa-shuffle"></i> امتحان جديد عشوائي 🔀</button>
+      <button class="btn btn-home" onclick="ordered=false;setOrderLabel();init(currentPool(),true)"><i class="fa-solid fa-shuffle"></i> امتحان جديد عشوائي 🔀</button>
       <a href="https://gaith-team.github.io/exam/psychiatric/index.html" class="btn btn-home" style="text-decoration:none;"><i class="fa-solid fa-house"></i> 
 
 رجوع للمادة</a>
@@ -1208,8 +1208,8 @@ function startSelected(){
   totalTime=pool.length*60;
   const mb=document.getElementById('minBadge'); if(mb) mb.textContent=pool.length+' Min';
   document.getElementById('timerTxt').textContent=pool.length+':00';
-  ordered=true; setOrderLabel();
-  init(pool, false);
+  ordered=false; setOrderLabel();
+  init(pool, true);
 }
 function showPicker(){ renderPicker(); }
 selectAll();

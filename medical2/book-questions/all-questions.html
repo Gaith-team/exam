@@ -154,7 +154,7 @@ footer { background:var(--bg2); border-top:1px solid var(--bc); padding:22px 24p
   <div class="hero-band-meta">
     <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">-- سؤال</span></div>
     <div class="meta-pill"><i class="fa-solid fa-clock"></i> 101 Min</div>
-    <button class="meta-pill meta-btn" id="orderBtn" onclick="toggleOrder()"><i class="fa-solid fa-shuffle"></i> <span id="orderTxt">مرتّب حسب الموضوع</span></button>
+    <button class="meta-pill meta-btn" id="orderBtn" onclick="toggleOrder()"><i class="fa-solid fa-shuffle"></i> <span id="orderTxt">مخلوط عشوائياً</span></button>
   </div>
 </div>
 <div class="shell">
@@ -282,7 +282,7 @@ const QUESTIONS = [
 
 /* ============ ENGINE ============ */
 let questions, i, correct, wrong, answers, wrongSet, answered;
-let base = [], ordered = true;
+let base = [], ordered = false;
 let totalTime = 101*60, timeLeft, timerInterval;
 const LETTERS = ['A','B','C','D','E','F'];
 function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
@@ -299,7 +299,7 @@ function load() {
   document.getElementById('totalBadge').textContent = questions.length + ' سؤال';
   startTimer(); render();
 }
-function init(pool) { base = [...pool]; ordered = true; setOrderLabel(); load(); }
+function init(pool) { base = [...pool]; ordered = false; setOrderLabel(); load(); }
 function setOrderLabel() {
   const t = document.getElementById('orderTxt');
   if (t) t.textContent = ordered ? 'مرتّب حسب الموضوع' : 'مخلوط عشوائياً';
