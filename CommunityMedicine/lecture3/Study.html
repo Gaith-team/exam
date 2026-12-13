@@ -56,6 +56,17 @@ footer span{color:var(--accent)} footer a{display:block;margin-top:6px;font-size
   <div class="brand"><div class="logo">GT</div>GHAITH TEAM</div>
   <button class="tbtn" id="tb" aria-label="theme">🌙</button>
 </nav>
+<style>
+details.sec-coll{margin-top:28px}
+details.sec-coll>summary{list-style:none;cursor:pointer}
+details.sec-coll>summary::-webkit-details-marker{display:none}
+details.sec-coll>summary::after{content:'\25BE';margin-left:10px;font-size:13px;opacity:.9}
+details.sec-coll[open]>summary::after{content:'\25B4'}
+details.sec-coll>.coll-note{margin-top:10px;padding:12px 16px;border-radius:12px;font-size:13.5px;line-height:1.9;color:var(--text2);background:rgba(217,119,6,.10);border:1px dashed rgba(217,119,6,.4)}
+details.sec-coll>.coll-note b{color:var(--c3)}
+details.sec-coll>summary .rep{font-size:10.5px;background:rgba(255,255,255,.22);border-radius:8px;padding:2px 8px;font-weight:700;white-space:nowrap}
+@media(max-width:430px){details.sec-coll>summary{flex-wrap:wrap}details.sec-coll>summary .rep{font-size:10px}}
+</style>
 <div class="hero">
   <div class="ic">🛡️</div>
   <h1>Prevention and Control of Infectious Diseases</h1>
@@ -70,23 +81,6 @@ footer span{color:var(--accent)} footer a{display:block;margin-top:6px;font-size
 <script>
 /* en = sentence from lecture · ar = Egyptian Arabic explanation · ex = عشان تفهمها */
 const DATA = [
-{ id:'outline', title:'Outline', ic:'📋', a:'#0f766e', b:'#134e4a', items:[
- {en:'1. Introduction.',
-  ar:'١. مقدمة.',
-  ex:'الفصل بيبدأ بمقدمة قصيرة بتحدد معنى الوقاية وهدفها.'},
- {en:'2. Levels of preventions.',
-  ar:'٢. مستويات الوقاية.',
-  ex:'الجزء الأساسي في الفصل كله: مستويات الوقاية التلاتة، وكل مستوى بيتفصّل بعد كده.'},
-]},
-{ id:'objectives', title:'Learning Objectives', ic:'🎯', a:'#4338ca', b:'#312e81', items:[
- {sub:'At the end of this lecture the students should be able to:'},
- {en:'1. Introduction.',
-  ar:'١. مقدمة.',
-  ex:'الكتاب كتب نفس نقطة المقدمة هنا برضه، يعني المطلوب منك تعرف مقدمة الوقاية.'},
- {en:'2. Discuss levels of preventions.',
-  ar:'٢. مناقشة مستويات الوقاية.',
-  ex:'"Discuss" معناها تفصيل وربط، مش سرد أسماء بس. عشان كده الفصل بيشرح كل مستوى بند بند.'},
-]},
 { id:'intro', title:'Introduction', ic:'📘', a:'#d97706', b:'#92400e', items:[
  {en:'Prevention is an important part of public health and community health nursing. It aims to prevent diseases, detect them early, reduce complications, and promote a healthy life.',
   ar:'الوقاية جزء مهم من الصحة العامة وتمريض صحة المجتمع، وهدفها منع الأمراض، واكتشافها بدري، وتقليل المضاعفات، وتعزيز حياة صحية.',
@@ -435,13 +429,18 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 DATA.forEach(s=>{
   const n=s.items.filter(x=>x.en).length;
   toc.insertAdjacentHTML('beforeend',`<a href="#${s.id}">${s.ic} ${s.toc || s.title.split(' (')[0].split(' &')[0]}</a>`);
-  let h=`<section class="sec" id="${s.id}" style="--sa:${s.a};--sb:${s.b}"><div class="sec-h"><span>${s.ic}</span>${s.title}<span class="n">${n}</span></div>`;
+  let body='';
   s.items.forEach(it=>{
-    if(it.sub){h+=`<div class="sub">${esc(it.sub)}</div>`;return;}
-    h+=`<div class="card"><div class="en">${esc(it.en)}</div><div class="ar">${esc(it.ar)}</div><div class="ex"><b>عشان تفهمها:</b> ${esc(it.ex)}</div></div>`;
+    if(it.sub){body+=`<div class="sub">${esc(it.sub)}</div>`;return;}
+    body+=`<div class="card"><div class="en">${esc(it.en)}</div><div class="ar">${esc(it.ar)}</div><div class="ex"><b>عشان تفهمها:</b> ${esc(it.ex)}</div></div>`;
   });
-  content.insertAdjacentHTML('beforeend',h+'</section>');
+  if(s.coll){
+    content.insertAdjacentHTML('beforeend',`<details class="sec sec-coll" id="${s.id}" style="--sa:${s.a};--sb:${s.b}"><summary class="sec-h"><span>${s.ic}</span>${s.title}<span class="rep">الكتاب كرّره في آخر الفصل</span><span class="n">${n}</span></summary><div class="coll-note"><b>الكتاب أعاد الجزء ده هنا:</b> ${esc(s.note||'')}</div>${body}</details>`);
+  } else {
+    content.insertAdjacentHTML('beforeend',`<section class="sec" id="${s.id}" style="--sa:${s.a};--sb:${s.b}"><div class="sec-h"><span>${s.ic}</span>${s.title}<span class="n">${n}</span></div>${body}</section>`);
+  }
 });
+toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const el=document.querySelector(a.getAttribute('href'));if(el&&el.tagName==='DETAILS')el.open=true;});
 window.addEventListener('scroll',()=>{
   const d=document.documentElement;
   document.getElementById('pb').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';
