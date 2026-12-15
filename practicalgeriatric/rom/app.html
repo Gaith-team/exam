@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Range of Motion | مذاكرة وتسميع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f1e8;
+    --bg-2: #efe4d5;
+    --card: #fffdfa;
+    --ink: #2f2a26;
+    --muted: #857769;
+    --line: #e6d9c8;
+    --accent: #b4694a;
+    --accent-soft: #f3e2d7;
+    --green: #3f7d55;
+    --green-soft: #eef6ef;
+    --shadow: 0 1px 2px rgba(74, 55, 40, .06), 0 6px 18px rgba(74, 55, 40, .07);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Cairo', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+  }
+  .num, .step-num, .counter, .stat-num, .step-title { font-family: 'Inter', 'Cairo', sans-serif; }
+
+  /* ---------- sticky header ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(247, 241, 232, .92);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 860px; margin: 0 auto;
+    padding: 12px 18px 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand-title {
+    font-family: 'Inter', sans-serif; font-weight: 600;
+    font-size: 19px; letter-spacing: .2px; color: var(--accent);
+    display: block; line-height: 1.3;
+  }
+  .brand-sub { display: block; font-size: 12.5px; color: var(--muted); margin-top: -2px; }
+  .counter {
+    font-size: 15px; font-weight: 600; color: var(--ink);
+    background: var(--accent-soft); border-radius: 999px;
+    padding: 5px 14px; white-space: nowrap;
+  }
+  .progress { height: 5px; background: var(--bg-2); }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent), #c98a63);
+    border-radius: 0 4px 4px 0;
+    transition: width .25s ease;
+  }
+
+  /* ---------- layout ---------- */
+  main { max-width: 860px; margin: 0 auto; padding: 18px 18px 64px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 12px 8px; text-align: center; box-shadow: var(--shadow);
+  }
+  .stat-num { font-size: 22px; font-weight: 600; line-height: 1.2; color: var(--accent); }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .ctrl {
+    flex: 1 1 auto; min-width: 120px;
+    font-family: inherit; font-size: 13.5px; font-weight: 600;
+    color: var(--ink); background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px;
+    padding: 9px 12px; cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .ctrl:hover { background: var(--accent-soft); border-color: #dcc4b1; }
+  .ctrl:active { transform: translateY(1px); }
+  .ctrl.danger { color: #9a4b3a; }
+
+  .note {
+    font-size: 12.5px; color: var(--muted); margin: 0 0 22px;
+    text-align: center; letter-spacing: .3px;
+  }
+
+  /* ---------- sections ---------- */
+  .section { margin-bottom: 34px; }
+  .section-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .section-head h2 {
+    font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 600;
+    margin: 0; color: var(--accent);
+  }
+  .section-ar { font-size: 13px; color: var(--muted); }
+  .section-intro {
+    font-size: 14.5px; color: #5f544a; background: var(--bg-2);
+    border-radius: 14px; padding: 10px 14px; margin: 0 0 14px;
+  }
+  .done-note { text-align: center; font-size: 14px; color: var(--muted); margin: 16px 0 0; }
+
+  /* ---------- cards ---------- */
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 14px 16px 12px; margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .card:hover { box-shadow: 0 2px 4px rgba(74, 55, 40, .07), 0 10px 24px rgba(74, 55, 40, .09); }
+  .card.done { background: var(--green-soft); border-color: #b9d6c2; }
+  .card.done .step-num { background: var(--green); color: #fff; border-color: var(--green); }
+
+  .card-head { display: flex; align-items: center; gap: 10px; }
+  .step-num {
+    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 9px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13.5px; font-weight: 600;
+    color: var(--accent); background: var(--accent-soft); border: 1px solid #ecd6c7;
+    transition: background .2s ease, color .2s ease;
+  }
+  .step-title {
+    font-size: 14px; font-weight: 600; color: #4a4038;
+    filter: blur(5px); user-select: none; transition: filter .25s ease;
+    min-width: 0; overflow-wrap: anywhere; text-align: right;
+  }
+
+  .details { margin-top: 10px; }
+  .line {
+    margin: 0 0 6px; font-size: 15px; line-height: 1.85;
+    filter: blur(6px); user-select: none;
+    transition: filter .25s ease;
+    overflow-wrap: anywhere; text-align: right;
+  }
+  .line:last-child { margin-bottom: 0; }
+  .items { margin: 4px 0 6px; padding: 0; list-style: none; }
+  .items li {
+    position: relative; padding-right: 16px; margin: 0 0 4px;
+    font-size: 15px; line-height: 1.8;
+    filter: blur(6px); user-select: none; transition: filter .25s ease;
+    overflow-wrap: anywhere; text-align: right;
+  }
+  .items li::before {
+    content: "•"; position: absolute; right: 0; top: 0;
+    color: var(--accent); opacity: .55; font-size: 13px;
+  }
+  .card.revealed .step-title,
+  .card.revealed .line,
+  .card.revealed .items li { filter: none; user-select: text; }
+
+  .card-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .btn {
+    font-family: inherit; font-size: 13.5px; font-weight: 600;
+    border-radius: 11px; padding: 8px 14px; cursor: pointer;
+    border: 1px solid var(--line); background: #fdf8f2; color: var(--ink);
+    transition: background .15s ease, border-color .15s ease, color .15s ease, transform .1s ease;
+  }
+  .btn:hover { background: var(--accent-soft); border-color: #dcc4b1; }
+  .btn:active { transform: translateY(1px); }
+  .btn-done[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+  .btn-done[aria-pressed="true"]:hover { background: #376d4a; border-color: #376d4a; }
+
+  @media (max-width: 520px) {
+    body { font-size: 15px; }
+    .topbar-inner { padding: 10px 14px 8px; }
+    .brand-title { font-size: 16px; }
+    main { padding: 14px 14px 56px; }
+    .stat-num { font-size: 19px; }
+    .stat-label { font-size: 11px; }
+    .card { padding: 12px 13px 11px; border-radius: 16px; }
+    .line, .items li { font-size: 14.5px; }
+    .ctrl { flex: 1 1 100%; }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-title">Range of motion exercises</span>
+      <span class="brand-sub">مذاكرة وتسميع البروسيجر</span>
+    </div>
+    <div class="counter" dir="ltr"><span id="doneCount">0</span> / <span id="totalCount">26</span></div>
+  </div>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<main>
+  <div class="stats">
+    <div class="stat"><div class="stat-num" id="statDone">0</div><div class="stat-label">خطوات اتقالت</div></div>
+    <div class="stat"><div class="stat-num" id="statLeft">26</div><div class="stat-label">خطوات فاضلة</div></div>
+    <div class="stat"><div class="stat-num" id="statPct">0%</div><div class="stat-label">نسبة الجاهزية</div></div>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl" type="button" data-action="hide">اخفي الكل الإجابات</button>
+    <button class="ctrl" type="button" data-action="show">اظهر كل الإجابات</button>
+    <button class="ctrl danger" type="button" data-action="restart">ابدأ من الأول</button>
+  </div>
+
+  <p class="note" dir="auto">البروسيدجر ده 3 «« 3</p>
+    <section class="section" id="prep">
+      <div class="section-head">
+        <h2 dir="auto">Preparation</h2>
+        <span class="section-ar">التحضير</span>
+      </div>
+      <article class="card" data-id="prep-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Prepare my self</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Wash hands</p>
+          <p class="line" dir="auto">Wear gloves</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="prep-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Prepare environment</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Close door, window</p>
+          <p class="line" dir="auto">Good lighting</p>
+          <p class="line" dir="auto">Good ventilation</p>
+          <p class="line" dir="auto">provide privacy</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="prep-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Prepare patient</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Introduce my self</p>
+          <p class="line" dir="auto">Indentify patient</p>
+          <p class="line" dir="auto">Explain procedure to patient</p>
+          <p class="line" dir="auto">Take concent</p>
+          <p class="line" dir="auto">reassure patient</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="prep-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Elevate the bed</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Elevate bed at wist level</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="prep-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">Expose the area</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Expose the area which will make in it exercise.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="assessment">
+      <div class="section-head">
+        <h2 dir="auto">Assessment</h2>
+        <span class="section-ar">التقييم</span>
+      </div>
+      <article class="card" data-id="assessment-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Assess the joint</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">علشان لو فيه اى :-</p>
+          <ul class="items">
+            <li dir="auto">fracture</li>
+            <li dir="auto">swelling</li>
+            <li dir="auto">redness</li>
+            <li dir="auto">inflamed joint</li>
+            <li dir="auto">deformities</li>
+            <li dir="auto">pain</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="assessment-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Assess the chart</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">علشان اشوف ال diagnosis لو مريض heart, respiratory disease ده من ال contraindicated لل ROM exercises</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="assessment-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Assess the consciousness</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">علشان احدد نوع ال exercise اللى هعمله</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="principles">
+      <div class="section-head">
+        <h2 dir="auto">Principles</h2>
+        <span class="section-ar">القواعد</span>
+      </div>
+      <article class="card" data-id="principles-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Be gentle</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">لازم وانا بعمل اى exercise لاى joint اكون gently</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="principles-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">How many times?</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">اعمل ال exercise كام مرة؟! مرتين فى اليوم ، كل مرة 3 - 5 مرات و اوقف اللي بعمله لو كان المريض بيشتكي من ألم حصل Muscle spasm</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="principles-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Support the joint</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">بعمل support لاي joint من above و من below ماعدا ال ball و socket اللى هما ( hip او ال shoulder ) بعملهم support من below بس</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="exercises">
+      <div class="section-head">
+        <h2 dir="auto">ROM exercises</h2>
+        <span class="section-ar">تمرينات المدى الحركي</span>
+      </div>
+      <p class="section-intro" dir="auto">بنعمل ال exercise من ال head لحد ال toes بطريقة systematic بالترتيب علشان مننساش حاجة</p>
+      <article class="card" data-id="exercises-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Neck</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Neck</p>
+          <p class="line" dir="auto">بعمل support على ال cheeks</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+            <li dir="auto">Hyperextension</li>
+            <li dir="auto">latral flexion</li>
+            <li dir="auto">Rotation</li>
+          </ul>
+          <p class="line" dir="auto">بعمل الحركات دي للرقبة لو كان المريض معندهوش اي spine trauma او spine surgery</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="exercises-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Shoulder</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Shoulder</p>
+          <p class="line" dir="auto">نخلى بالنا انه ال support من below بس</p>
+          <p class="line" dir="auto">ال Circumduction فيها 6 حركات :-</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+            <li dir="auto">Abduction</li>
+            <li dir="auto">Adduction</li>
+            <li dir="auto">Internal rotation</li>
+            <li dir="auto">External rotation</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="exercises-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Elbow</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Elbow</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="exercises-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Forearm</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال forearm</p>
+          <ul class="items">
+            <li dir="auto">Supination</li>
+            <li dir="auto">Pronation</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="exercises-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">Wrist</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Wrist</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+            <li dir="auto">Lateral flexion</li>
+            <li dir="auto">rotation</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="exercises-6">
+        <div class="card-head">
+          <span class="step-num">6</span>
+          <span class="step-title" dir="auto">Thumb</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Thumb</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+            <li dir="auto">Hyperextension</li>
+            <li dir="auto">Abduction</li>
+            <li dir="auto">Adduction</li>
+            <li dir="auto">Opposition</li>
+          </ul>
+          <p class="line" dir="auto">بخلي ال thumb يلمس كل صابع في كف الإيد زي التسبيح كده</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="exercises-7">
+        <div class="card-head">
+          <span class="step-num">7</span>
+          <span class="step-title" dir="auto">Fingers</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال fingers</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+            <li dir="auto">Hyperextension</li>
+            <li dir="auto">Abduction</li>
+            <li dir="auto">Adduction</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="exercises-8">
+        <div class="card-head">
+          <span class="step-num">8</span>
+          <span class="step-title" dir="auto">Hip</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Hip ب زي ال shoulder</p>
+          <p class="line" dir="auto">نخلى بالنا انه ال support من below بس</p>
+          <p class="line" dir="auto">Circumduction فيها 6 حركات :-</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">extension</li>
+            <li dir="auto">abduction</li>
+            <li dir="auto">adduction</li>
+            <li dir="auto">internal rotation</li>
+            <li dir="auto">external rotation</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="exercises-9">
+        <div class="card-head">
+          <span class="step-num">9</span>
+          <span class="step-title" dir="auto">Knee</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Knee</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="exercises-10">
+        <div class="card-head">
+          <span class="step-num">10</span>
+          <span class="step-title" dir="auto">Ankle</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Ankle</p>
+          <ul class="items">
+            <li dir="auto">Dorsal flexion</li>
+            <li dir="auto">Plantar flexion</li>
+            <li dir="auto">Eversion</li>
+            <li dir="auto">Inversion</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="exercises-11">
+        <div class="card-head">
+          <span class="step-num">11</span>
+          <span class="step-title" dir="auto">Toes</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Toes زي ال fingers</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+            <li dir="auto">Abduction</li>
+            <li dir="auto">Adduction</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="exercises-12">
+        <div class="card-head">
+          <span class="step-num">12</span>
+          <span class="step-title" dir="auto">Stop if there is pain</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">لو المريض حس بألم بوقف ال exercise</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <p class="done-note" dir="auto">كده خلصنا 💯</p>
+    </section>
+    <section class="section" id="after">
+      <div class="section-head">
+        <h2 dir="auto">After the procedure</h2>
+        <span class="section-ar">بعد البروسيدجر</span>
+      </div>
+      <article class="card" data-id="after-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Comfortable position</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Put patient in comfortable position</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="after-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Remove gloves and wash hands</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Remove gloves , wash hands</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="after-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Document</span>
+        </div>
+        <div class="details">
+          <ul class="items">
+            <li dir="auto">the joint exercised</li>
+            <li dir="auto">type of exercise</li>
+            <li dir="auto">extent to which joint can be moved</li>
+            <li dir="auto">any abnormality happen</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+
+</main>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var total = cards.length;
+  var doneEl = document.getElementById('doneCount');
+  var totalEl = document.getElementById('totalCount');
+  var fill = document.getElementById('progressFill');
+  var statDone = document.getElementById('statDone');
+  var statLeft = document.getElementById('statLeft');
+  var statPct = document.getElementById('statPct');
+
+  totalEl.textContent = total;
+
+  function sync(card) {
+    var revealed = card.classList.contains('revealed');
+    var done = card.classList.contains('done');
+    var revealBtn = card.querySelector('.btn-reveal');
+    var doneBtn = card.querySelector('.btn-done');
+    revealBtn.textContent = revealed ? 'اخفي الإجابة' : 'اظهري الإجابة';
+    revealBtn.setAttribute('aria-pressed', revealed ? 'true' : 'false');
+    doneBtn.setAttribute('aria-pressed', done ? 'true' : 'false');
+  }
+
+  function update() {
+    var done = cards.filter(function (c) { return c.classList.contains('done'); }).length;
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    doneEl.textContent = done;
+    statDone.textContent = done;
+    statLeft.textContent = total - done;
+    statPct.textContent = pct + '%';
+    fill.style.width = pct + '%';
+  }
+
+  cards.forEach(function (card) {
+    card.querySelector('.btn-reveal').addEventListener('click', function () {
+      card.classList.toggle('revealed');
+      sync(card);
+    });
+    card.querySelector('.btn-done').addEventListener('click', function () {
+      card.classList.toggle('done');
+      sync(card);
+      update();
+    });
+    sync(card);
+  });
+
+  document.querySelectorAll('.ctrl').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var action = btn.getAttribute('data-action');
+      cards.forEach(function (card) {
+        if (action === 'show') card.classList.add('revealed');
+        else if (action === 'hide') card.classList.remove('revealed');
+        else if (action === 'restart') { card.classList.remove('revealed'); card.classList.remove('done'); }
+        sync(card);
+      });
+      update();
+      if (action === 'restart') window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
