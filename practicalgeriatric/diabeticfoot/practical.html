@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHAITH TEAM | Diabetic foot care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#dc2626; --accent-light:#ef4444; --accent-dark:#b91c1c; --accent-glow:rgba(220,38,38,.2);
+  --bg:#f8fafc; --bg2:#eef2f7; --card:#ffffff;
+  --text:#1a2332; --text2:#4a5568; --text3:#718096;
+  --bc:rgba(0,0,0,0.07); --success:#16a34a; --danger:#dc2626;
+  --r:16px; --tr:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"]{
+  --bg:#0d1117; --bg2:#161b22; --card:#1c2333;
+  --text:#e6edf3; --text2:#b1bac4; --text3:#7d8590;
+  --bc:rgba(255,255,255,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Outfit','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--text);
+  font-size:15.5px; line-height:1.85;
+  -webkit-text-size-adjust:100%;
+  transition:background .4s,color .4s;
+}
+
+#prog-bar{position:fixed;top:0;left:0;height:3px;z-index:999;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .25s}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:64px;
+  background:rgba(248,250,252,.93);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bc);transition:var(--tr);
+}
+[data-theme="dark"] nav{background:rgba(13,17,23,.95)}
+.nav-back{display:flex;align-items:center;gap:7px;color:var(--text2);text-decoration:none;font-size:13px;font-weight:700;padding:7px 13px;border-radius:8px;border:1px solid var(--bc);background:var(--card);transition:var(--tr)}
+.nav-back:hover{color:var(--accent);border-color:var(--accent-glow)}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:900;color:var(--text)}
+.nav-logo-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-count{font-size:12.5px;font-weight:900;color:var(--text);background:var(--bg2);border:1px solid var(--bc);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bc);background:var(--card);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:var(--tr)}
+.theme-btn:hover{border-color:var(--accent);transform:rotate(20deg)}
+
+.hero-band{
+  margin-top:64px;position:relative;overflow:hidden;text-align:center;
+  background:linear-gradient(135deg,var(--accent-dark),var(--accent),var(--accent-light));
+  padding:40px 24px 36px;
+}
+.hero-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 600px 200px at 50% 100%,rgba(255,255,255,.12) 0%,transparent 70%)}
+.hero-band-icon{position:relative;width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px}
+.hero-band h1{position:relative;font-size:clamp(20px,4vw,30px);font-weight:900;color:#fff;margin-bottom:6px;line-height:1.3}
+.hero-band p{position:relative;font-size:13px;color:rgba(255,255,255,.85)}
+.hero-band-meta{position:relative;display:flex;justify-content:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.meta-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:6px 16px;font-size:12px;font-weight:700;color:#fff}
+
+.shell{max-width:560px;margin:0 auto;padding:24px 20px 80px}
+
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-box{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 10px;text-align:center}
+.stat-box .val{font-size:20px;font-weight:900;line-height:1.25}
+.stat-box .lbl{font-size:11px;color:var(--text3);margin-top:2px}
+.stat-correct{color:var(--success)}
+.stat-remain{color:var(--accent)}
+.stat-pct{color:var(--accent-dark)}
+[data-theme="dark"] .stat-pct{color:var(--accent-light)}
+
+.prog-strip{position:sticky;top:64px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.prog-label{font-size:13px;font-weight:700;color:var(--text2);white-space:nowrap}
+.prog-track{flex:1;height:8px;background:var(--bg2);border-radius:8px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));border-radius:8px;transition:width .4s}
+.counter-badge{min-width:62px;height:34px;border-radius:17px;background:var(--bg2);border:1px solid var(--bc);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--text);padding:0 12px;flex-shrink:0}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ctrl{flex:1 1 auto;min-width:110px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--text2);background:var(--card);border:1px solid var(--bc);border-radius:12px;padding:10px 12px;cursor:pointer;transition:var(--tr)}
+.ctrl:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.ctrl.danger{color:var(--danger)}
+.ctrl.danger:hover{color:#fff;background:var(--danger);border-color:var(--danger)}
+
+.note{font-size:12px;color:var(--text3);text-align:center;margin:0 0 20px}
+
+.section{margin-bottom:26px}
+.section-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.section-head h2{font-size:15px;font-weight:900;color:var(--accent-dark);letter-spacing:.2px}
+[data-theme="dark"] .section-head h2{color:var(--accent-light)}
+.section-ar{font-size:12px;color:var(--text3);font-weight:600}
+.section-intro{font-size:13.5px;color:var(--text2);background:var(--bg2);border:1px solid var(--bc);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.done-note{text-align:center;font-size:13px;color:var(--text3);margin:14px 0 0}
+
+.card{background:var(--card);border:1px solid var(--bc);border-radius:18px;padding:14px 16px 12px;margin-bottom:10px;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:background .3s,border-color .3s,box-shadow .3s}
+.card:hover{box-shadow:0 8px 26px rgba(0,0,0,.1)}
+.card.done{background:rgba(22,163,74,.07);border-color:rgba(22,163,74,.38)}
+[data-theme="dark"] .card.done{background:rgba(22,163,74,.12);border-color:rgba(22,163,74,.45)}
+
+.card-head{display:flex;align-items:center;gap:10px}
+.step-num{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--accent);background:var(--accent-glow);border:1px solid rgba(220,38,38,.22);transition:var(--tr)}
+.card.done .step-num{background:var(--success);border-color:var(--success);color:#fff}
+.step-title{font-size:13.5px;font-weight:800;color:var(--text);visibility:hidden;opacity:0;user-select:none;transition:opacity .25s ease;min-width:0;overflow-wrap:anywhere;text-align:right}
+
+.details{margin-top:10px}
+.line{margin:0 0 6px;font-size:14.5px;line-height:1.9;filter:blur(6px);user-select:none;transition:filter .25s ease;overflow-wrap:anywhere;text-align:right}
+.line:last-child{margin-bottom:0}
+.items{margin:4px 0 6px;padding:0;list-style:none}
+.items li{position:relative;padding-right:16px;margin:0 0 4px;font-size:14.5px;line-height:1.85;filter:blur(6px);user-select:none;transition:filter .25s ease;overflow-wrap:anywhere;text-align:right}
+.items li::before{content:"\2022";position:absolute;right:0;top:0;color:var(--accent);opacity:.6;font-size:12px}
+.card.revealed .step-title,.card.revealed .line,.card.revealed .items li{filter:none;visibility:visible;opacity:1;user-select:text}
+
+.card-actions{display:flex;gap:8px;margin-top:12px}
+.btn{font-family:inherit;font-size:12.5px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--bc);background:var(--bg);color:var(--text2);transition:var(--tr)}
+.btn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.btn-done[aria-pressed="true"]{background:var(--success);border-color:var(--success);color:#fff}
+.btn-done[aria-pressed="true"]:hover{background:#128a3e;border-color:#128a3e;color:#fff}
+
+footer{text-align:center;font-size:12px;color:var(--text3);padding:6px 0 0}
+
+@media (max-width:480px){
+  nav{padding:0 12px}
+  .prog-strip{top:64px;padding:10px 11px;gap:9px}
+  .nav-brand span{display:none}
+  .nav-count{font-size:12px;padding:5px 10px}
+  .hero-band{padding:30px 16px 28px}
+  .hero-band-icon{width:58px;height:58px;border-radius:17px;font-size:26px}
+  .shell{padding:16px 14px 60px}
+  .stat-box .val{font-size:18px}
+  .ctrl{flex:1 1 100%}
+  .line,.items li{font-size:14px}
+}
+
+</style>
+</head>
+<body>
+<div id="prog-bar" style="width:0%"></div>
+
+<nav>
+  <a href="https://gaith-team.github.io/exam/" class="nav-back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> رجوع</a>
+  <div class="nav-brand">
+    <div class="nav-logo-icon">GT</div>
+    <span>GHAITH TEAM</span>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="theme">🌙</button>
+  </div>
+</nav>
+
+<div class="hero-band">
+  <div class="hero-band-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><ellipse cx="10.9" cy="15.5" rx="4.1" ry="5.2"/><ellipse cx="7.1" cy="8.3" rx="1.5" ry="1.7"/><ellipse cx="10.4" cy="6.9" rx="1.45" ry="1.6"/><ellipse cx="13.5" cy="7.3" rx="1.35" ry="1.5"/><ellipse cx="16.3" cy="8.5" rx="1.15" ry="1.35"/></svg></div>
+  <h1>✨ Diabetic foot care ✨</h1>
+  <p>practical geriatric</p>
+  <div class="hero-band-meta">
+    <div class="meta-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg> <span>14 خطوة</span></div>
+    <div class="meta-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg> <span>3 أقسام</span></div>
+  </div>
+</div>
+
+<div class="shell">
+  <div class="stats-row">
+    <div class="stat-box"><div class="val stat-correct" id="statDone">0</div><div class="lbl">خطوات اتقالت</div></div>
+    <div class="stat-box"><div class="val stat-remain" id="statLeft">14</div><div class="lbl">خطوات فاضلة</div></div>
+    <div class="stat-box"><div class="val stat-pct" id="statPct">0%</div><div class="lbl">نسبة الجاهزية</div></div>
+  </div>
+
+  <div class="prog-strip">
+    <div class="prog-label">العداد</div>
+    <div class="counter-badge" dir="ltr"><span id="doneCount">0</span> / <span id="totalCount">14</span></div>
+    <div class="prog-track"><div class="prog-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl" type="button" data-action="hide">اخفي الكل الإجابات</button>
+    <button class="ctrl" type="button" data-action="show">اظهر كل الإجابات</button>
+    <button class="ctrl danger" type="button" data-action="restart">ابدأ من الأول</button>
+  </div>
+    <section class="section" id="prep">
+      <div class="section-head">
+        <h2 dir="auto">Preparation</h2>
+        <span class="section-ar">التحضير</span>
+      </div>
+      <article class="card" data-id="prep-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Prepare myself</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">wash hand,  wear gloves</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="prep-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Prepare client</span>
+        </div>
+        <div class="details">
+          <ul class="items">
+            <li dir="auto">introduce my self</li>
+            <li dir="auto">explain the procedure</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="prep-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Prepare equipment</span>
+        </div>
+        <div class="details">
+          <ul class="items">
+            <li dir="auto">Basin with warm soapy water</li>
+            <li dir="auto">Warm water</li>
+            <li dir="auto">Towels</li>
+            <li dir="auto">Mackintosh</li>
+            <li dir="auto">Foot powder</li>
+            <li dir="auto">Moisturizier or  cream</li>
+          </ul>
+          <p class="line" dir="auto">Nails care kit :-</p>
+          <ul class="items">
+            <li dir="auto">Nail file</li>
+            <li dir="auto">Nail clippers</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="prep-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Test the water</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Test water on me Not on patient  "why?"</p>
+          <p class="line" dir="auto">as the client has neuropathy اعتلال فى الاحساس</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="procedure">
+      <div class="section-head">
+        <h2 dir="auto">The procedure</h2>
+        <span class="section-ar">خطوات البروسيدجر</span>
+      </div>
+      <div class="section-intro" dir="auto">ندخل بقى على ال procedure<br>"inspect, wash, rinse, dry, apply, apply, exercise"</div>
+      <article class="card" data-id="procedure-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Inspect the foot</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Inspect to foot</p>
+          <p class="line" dir="auto">هعمل  assess  واشوف لو فيه اى</p>
+          <ul class="items">
+            <li dir="auto">wound</li>
+            <li dir="auto">cut</li>
+            <li dir="auto">ulcers</li>
+          </ul>
+          <p class="line" dir="auto">corns:</p>
+          <p class="line" dir="auto">ده فى ال  toes وعلى شكل دواير بارزة ومؤلمة</p>
+          <p class="line" dir="auto">callus:</p>
+          <p class="line" dir="auto">جلد سميك فى باطن القدم ( heel ) واخد مساحة كبيرة من الرجل</p>
+          <p class="line" dir="auto">الاثنين دول ( corns, callus ) سببهم انه فيه  pressure  جامد على ال feet. وبيحصلوا مع مريض السكر</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="procedure-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Wash</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Wash</p>
+          <p class="line" dir="auto">هاشوف consciousness of client</p>
+          <p class="line" dir="auto">If conscious, and able to move ⬇️⬇️</p>
+          <ul class="items">
+            <li dir="auto">ask client to sit at edges of bed ورجله فى الارض</li>
+          </ul>
+          <p class="line" dir="auto">If unconscious, not able to move</p>
+          <p class="line" dir="auto">كده هعمل wash  على السرير</p>
+          <ul class="items">
+            <li dir="auto">put mackintosh under feet</li>
+          </ul>
+          <p class="line" dir="auto">هجيب  basin with warm soapy water  واحط ال. feet فيها  واجيب towel وابدا اعمل  wash فى  in circular motion  واتاكد انه عملت كل الاجزاء من ال sides, heel  وكله</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="procedure-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Rinse</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Rinse with warm water</p>
+          <p class="line" dir="auto">بعد ما اخلص  rinse  هعمل remove  لل basin with warm soapy water</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="procedure-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Dry</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Dry</p>
+          <p class="line" dir="auto">هحط ال  towel تحت ال  feet  واخلى ال feet  فى منتصف ال towel والطرفين واعمل dry  ال. technique  ده بسميه ◀️  bloating technique</p>
+          <p class="line" dir="auto">واتاكد انه عملت dry  ما بين ال toes</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="procedure-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">Apply</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Apply</p>
+          <p class="line" dir="auto">If the feet perspire heavily »» apply mild foot powder</p>
+          <p class="line" dir="auto">if the feet are dry »» apply Moisturizing cream</p>
+          <p class="line" dir="auto">مهم جدا فى الخطوة ده</p>
+          <p class="line" dir="auto">ما احطش   cream or powder بين  toes  ليه؟! هتعمل  fungal infection, bad oder</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="procedure-6">
+        <div class="card-head">
+          <span class="step-num">6</span>
+          <span class="step-title" dir="auto">Nail care</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Apply nail care</p>
+          <p class="line" dir="auto">هعمله بادى كير</p>
+          <p class="line" dir="auto">واخلى بالى جدا من دول مهمين علشان اى خطا يمكن يخلى ال client نعمله بتر</p>
+          <ul class="items">
+            <li dir="auto">File nails even with end of toes not shorter than the end of toes.</li>
+            <li dir="auto">Cut the nail straight and don’t cut the corner of nails.</li>
+            <li dir="auto">Don’t dig under toes nails or around cuticles</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="procedure-7">
+        <div class="card-head">
+          <span class="step-num">7</span>
+          <span class="step-title" dir="auto">Exercise</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Exercise</p>
+          <ul class="items">
+            <li dir="auto">هعمل exercise to foot علشان احسن ال circulation و اخلي ال patient يقعد علي ال edge of bed</li>
+            <li dir="auto">اخلي ال  toes بتاعته تعمل upward and down و اخليه يعمل circle motion في كل foot يعمل 10 times</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="education">
+      <div class="section-head">
+        <h2 dir="auto">Health education</h2>
+        <span class="section-ar">التثقيف الصحي</span>
+      </div>
+      <div class="section-intro" dir="auto">هدى ال  client ايه  health education  :-</div>
+      <article class="card" data-id="education-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Daily foot check</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">اعلمه ازاي يعمل inspection او check لو في أي Cracks or blisters or red swallowed area</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="education-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Shoes and socks</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">لو فيه أي corns او callus يستشير الدكتور اسمه podiatrist و يلبس clean, cotton and soft socks و يكون ال shoes بتاعه soft و comfortable و fit size و يتأكد انه مفيش أي foreign object قبل ما يلبس ال shoes</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="education-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Cold feet</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">لو بيحس ال foot are cold يلبس warm soaks و ميستعملش أي heating pads او hot water علشان هتسبب ليه burn</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+
+  <footer>GHAITH TEAM</footer>
+</div>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var total = cards.length;
+  var doneEl = document.getElementById('doneCount');
+  var totalEl = document.getElementById('totalCount');
+  var fill = document.getElementById('progressFill');
+  var topBar = document.getElementById('prog-bar');
+  var statDone = document.getElementById('statDone');
+  var statLeft = document.getElementById('statLeft');
+  var statPct = document.getElementById('statPct');
+
+  totalEl.textContent = total;
+
+  function sync(card) {
+    var revealed = card.classList.contains('revealed');
+    var done = card.classList.contains('done');
+    var revealBtn = card.querySelector('.btn-reveal');
+    var doneBtn = card.querySelector('.btn-done');
+    revealBtn.textContent = revealed ? 'اخفي الإجابة' : 'اظهري الإجابة';
+    revealBtn.setAttribute('aria-pressed', revealed ? 'true' : 'false');
+    doneBtn.setAttribute('aria-pressed', done ? 'true' : 'false');
+  }
+
+  function update() {
+    var done = cards.filter(function (c) { return c.classList.contains('done'); }).length;
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    doneEl.textContent = done;
+    statDone.textContent = done;
+    statLeft.textContent = total - done;
+    statPct.textContent = pct + '%';
+    fill.style.width = pct + '%';
+    topBar.style.width = pct + '%';
+  }
+
+  cards.forEach(function (card) {
+    card.querySelector('.btn-reveal').addEventListener('click', function () {
+      card.classList.toggle('revealed');
+      sync(card);
+    });
+    card.querySelector('.btn-done').addEventListener('click', function () {
+      card.classList.toggle('done');
+      sync(card);
+      update();
+    });
+    sync(card);
+  });
+
+  document.querySelectorAll('.ctrl').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var action = btn.getAttribute('data-action');
+      cards.forEach(function (card) {
+        if (action === 'show') card.classList.add('revealed');
+        else if (action === 'hide') card.classList.remove('revealed');
+        else if (action === 'restart') { card.classList.remove('revealed'); card.classList.remove('done'); }
+        sync(card);
+      });
+      update();
+      if (action === 'restart') window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  update();
+
+  var themeBtn = document.getElementById('themeBtn');
+  var theme = 'light';
+  try { theme = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  function applyTheme(t) {
+    theme = t;
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : '');
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  }
+  applyTheme(theme);
+  themeBtn.addEventListener('click', function () { applyTheme(theme === 'dark' ? 'light' : 'dark'); });
+})();
+</script>
+</body>
+</html>
