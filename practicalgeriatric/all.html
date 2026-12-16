@@ -1,0 +1,3445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHAITH TEAM | practical geriatric</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --accent:       #dc2626;
+  --accent-light: #ef4444;
+  --accent-dark:  #b91c1c;
+  --accent-glow:  rgba(220,38,38,0.2);
+  --bg:      #f8fafc;
+  --bg2:     #eef2f7;
+  --card:    #ffffff;
+  --text:    #1a2332;
+  --text2:   #4a5568;
+  --text3:   #718096;
+  --bc:      rgba(0,0,0,0.07);
+  --success: #16a34a;
+  --success-soft: rgba(22,163,74,0.08);
+  --success-line: rgba(22,163,74,0.35);
+  --r:       16px;
+  --tr:      all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"] {
+  --bg:   #0d1117; --bg2: #161b22; --card: #1c2333;
+  --text: #e6edf3; --text2: #b1bac4; --text3: #7d8590;
+  --bc:   rgba(255,255,255,0.08);
+  --success-soft: rgba(22,163,74,0.14);
+  --success-line: rgba(34,197,94,0.45);
+}
+
+body {
+  font-family: 'Outfit', 'Cairo', sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; overflow-x: hidden;
+  font-size: 16px; line-height: 1.7;
+  transition: background .4s, color .4s;
+}
+.ar { font-family: 'Cairo', 'Outfit', sans-serif; }
+
+#prog-bar {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 999;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  transition: width .2s;
+}
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; height: 64px;
+  background: rgba(248,250,252,.93); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--bc); transition: var(--tr);
+}
+[data-theme="dark"] nav { background: rgba(13,17,23,.95); }
+
+.nav-back {
+  display: flex; align-items: center; gap: 7px;
+  color: var(--text2); text-decoration: none; font-size: 13px; font-weight: 700;
+  padding: 7px 13px; border-radius: 8px; border: 1px solid var(--bc);
+  background: var(--card); transition: var(--tr);
+}
+.nav-back:hover { color: var(--accent); border-color: var(--accent-glow); transform: translateX(-3px); }
+.nav-brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 900; color: var(--text); }
+.nav-logo-icon {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 12px; font-weight: 900; letter-spacing: .5px;
+}
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.theme-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--bc);
+  background: var(--card); cursor: pointer; font-size: 15px;
+  display: flex; align-items: center; justify-content: center; transition: var(--tr);
+}
+.theme-btn:hover { border-color: var(--accent); transform: rotate(20deg); }
+
+.hero-band {
+  margin-top: 64px;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent), var(--accent-light));
+  padding: 34px 22px 30px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero-band::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 600px 200px at 50% 100%, rgba(255,255,255,.12) 0%, transparent 70%);
+}
+.hero-band-icon {
+  width: 64px; height: 64px; border-radius: 20px;
+  background: rgba(255,255,255,.2); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 27px; color: #fff; margin: 0 auto 12px;
+  border: 1.5px solid rgba(255,255,255,.35); position: relative;
+}
+.hero-band h1 { font-size: clamp(20px,4vw,30px); font-weight: 900; color: #fff; margin-bottom: 6px; position: relative; }
+.hero-band p { font-size: 13px; color: rgba(255,255,255,.85); position: relative; }
+.hero-band-meta { display: flex; justify-content: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; position: relative; }
+.meta-pill {
+  background: rgba(255,255,255,.18); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.3); border-radius: 50px;
+  padding: 6px 15px; font-size: 12px; font-weight: 700; color: #fff;
+  display: flex; align-items: center; gap: 6px;
+}
+
+.shell { max-width: 680px; margin: 0 auto; padding: 18px 16px 70px; }
+
+.prog-strip {
+  position: sticky; top: 64px; z-index: 60;
+  background: var(--card); border: 1px solid var(--bc); border-radius: var(--r);
+  padding: 12px 14px; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.05);
+}
+.prog-label { font-size: 12.5px; font-weight: 700; color: var(--text3); white-space: nowrap; }
+.counter-badge {
+  min-width: 62px; height: 34px; border-radius: 17px;
+  background: var(--bg2); border: 1px solid var(--bc);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 900; color: var(--text);
+  padding: 0 12px; flex-shrink: 0;
+}
+.prog-track { flex: 1; height: 8px; background: var(--bg2); border-radius: 8px; overflow: hidden; }
+.prog-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  border-radius: 8px; transition: width .4s;
+}
+
+.stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.stat-box {
+  background: var(--card); border: 1px solid var(--bc); border-radius: var(--r);
+  padding: 12px 8px; text-align: center;
+}
+.stat-box .val { font-size: 20px; font-weight: 900; line-height: 1.2; }
+.stat-box .lbl { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.stat-done { color: var(--success); }
+.stat-left { color: var(--accent); }
+.stat-pct  { color: var(--accent-dark); }
+[data-theme="dark"] .stat-pct { color: var(--accent-light); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.ctrl {
+  flex: 1 1 auto; min-width: 130px;
+  font-family: inherit; font-size: 13px; font-weight: 700;
+  color: var(--text); background: var(--card);
+  border: 1px solid var(--bc); border-radius: 10px;
+  padding: 10px 12px; cursor: pointer; transition: var(--tr);
+}
+.ctrl:hover { color: var(--accent); border-color: var(--accent-glow); transform: translateY(-1px); }
+.ctrl.danger { color: var(--accent-dark); }
+[data-theme="dark"] .ctrl.danger { color: var(--accent-light); }
+
+.section { margin-bottom: 30px; }
+.section-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 8px; }
+.section-bar { width: 4px; height: 18px; border-radius: 3px; background: linear-gradient(180deg, var(--accent), var(--accent-light)); flex: 0 0 auto; }
+.section-head h2 { font-size: 17px; font-weight: 900; color: var(--text); }
+.section-ar { font-size: 12.5px; color: var(--text3); font-weight: 600; }
+.section-intro {
+  font-size: 14px; color: var(--text2); background: var(--bg2);
+  border-radius: 12px; padding: 10px 13px; margin: 0 0 12px;
+}
+
+.card {
+  background: var(--card); border: 1px solid var(--bc); border-radius: 18px;
+  padding: 14px 15px 12px; margin-bottom: 11px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.05);
+  transition: var(--tr);
+}
+.card:hover { box-shadow: 0 8px 26px rgba(0,0,0,.08); transform: translateY(-1px); }
+.card.done { background: var(--success-soft); border-color: var(--success-line); }
+.card.done .step-num { background: var(--success); border-color: var(--success); color: #fff; }
+
+.card-head { display: flex; align-items: center; gap: 10px; }
+.step-num {
+  flex: 0 0 auto; width: 28px; height: 28px; border-radius: 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 900;
+  color: var(--accent); background: var(--accent-glow); border: 1px solid var(--accent-glow);
+  transition: var(--tr);
+}
+.step-title {
+  font-size: 14px; font-weight: 700; color: var(--text2);
+  visibility: hidden; opacity: 0; user-select: none;
+  transition: opacity .25s ease, filter .25s ease;
+  min-width: 0; overflow-wrap: anywhere; text-align: right;
+}
+.card.revealed .step-title { visibility: visible; opacity: 1; }
+
+.details { margin-top: 10px; }
+.line {
+  margin: 0 0 6px; font-size: 15px; line-height: 1.85;
+  filter: blur(6px); user-select: none; transition: filter .25s ease;
+  overflow-wrap: anywhere; text-align: right;
+}
+.line.ar { font-family: 'Cairo', 'Outfit', sans-serif; }
+.line.en { font-family: 'Outfit', 'Cairo', sans-serif; }
+.line:last-child { margin-bottom: 0; }
+.card.revealed .line { filter: none; user-select: text; }
+
+.card-actions { display: flex; gap: 8px; margin-top: 12px; }
+.btn {
+  font-family: inherit; font-size: 13px; font-weight: 700;
+  border-radius: 10px; padding: 8px 15px; cursor: pointer;
+  border: 1px solid var(--bc); background: var(--bg2); color: var(--text);
+  transition: var(--tr);
+}
+.btn:hover { color: var(--accent); border-color: var(--accent-glow); }
+.btn-reveal[aria-pressed="true"] { color: var(--accent); border-color: var(--accent-glow); background: var(--accent-glow); }
+.btn-done[aria-pressed="true"] { background: var(--success); border-color: var(--success); color: #fff; }
+
+footer { text-align: center; font-size: 12px; color: var(--text3); padding: 6px 0 0; }
+
+@media (max-width: 520px) {
+  body { font-size: 15px; }
+  nav { padding: 0 12px; }
+  .nav-brand span { font-size: 13.5px; }
+  .hero-band { padding: 28px 16px 24px; }
+  .shell { padding: 14px 12px 60px; }
+  .prog-strip { top: 64px; padding: 10px 11px; gap: 9px; }
+  .stat-box .val { font-size: 18px; }
+  .stat-box .lbl { font-size: 10.5px; }
+  .card { padding: 12px 12px 11px; border-radius: 16px; }
+  .line { font-size: 14.5px; }
+  .ctrl { flex: 1 1 100%; }
+}
+
+
+:root{
+  --accent:#dc2626; --accent-light:#ef4444; --accent-dark:#b91c1c; --accent-glow:rgba(220,38,38,.2);
+  --bg:#f8fafc; --bg2:#eef2f7; --card:#ffffff;
+  --text:#1a2332; --text2:#4a5568; --text3:#718096;
+  --bc:rgba(0,0,0,0.07); --success:#16a34a; --danger:#dc2626;
+  --r:16px; --tr:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"]{
+  --bg:#0d1117; --bg2:#161b22; --card:#1c2333;
+  --text:#e6edf3; --text2:#b1bac4; --text3:#7d8590;
+  --bc:rgba(255,255,255,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Outfit','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--text);
+  font-size:15.5px; line-height:1.85;
+  -webkit-text-size-adjust:100%;
+  transition:background .4s,color .4s;
+}
+
+#prog-bar{position:fixed;top:0;left:0;height:3px;z-index:999;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .25s}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:64px;
+  background:rgba(248,250,252,.93);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bc);transition:var(--tr);
+}
+[data-theme="dark"] nav{background:rgba(13,17,23,.95)}
+.nav-back{display:flex;align-items:center;gap:7px;color:var(--text2);text-decoration:none;font-size:13px;font-weight:700;padding:7px 13px;border-radius:8px;border:1px solid var(--bc);background:var(--card);transition:var(--tr)}
+.nav-back:hover{color:var(--accent);border-color:var(--accent-glow)}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:900;color:var(--text)}
+.nav-logo-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-count{font-size:12.5px;font-weight:900;color:var(--text);background:var(--bg2);border:1px solid var(--bc);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bc);background:var(--card);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:var(--tr)}
+.theme-btn:hover{border-color:var(--accent);transform:rotate(20deg)}
+
+.hero-band{
+  margin-top:64px;position:relative;overflow:hidden;text-align:center;
+  background:linear-gradient(135deg,var(--accent-dark),var(--accent),var(--accent-light));
+  padding:40px 24px 36px;
+}
+.hero-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 600px 200px at 50% 100%,rgba(255,255,255,.12) 0%,transparent 70%)}
+.hero-band-icon{position:relative;width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px}
+.hero-band h1{position:relative;font-size:clamp(20px,4vw,30px);font-weight:900;color:#fff;margin-bottom:6px;line-height:1.3}
+.hero-band p{position:relative;font-size:13px;color:rgba(255,255,255,.85)}
+.hero-band-meta{position:relative;display:flex;justify-content:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.meta-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:6px 16px;font-size:12px;font-weight:700;color:#fff}
+
+.shell{max-width:560px;margin:0 auto;padding:24px 20px 80px}
+
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-box{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 10px;text-align:center}
+.stat-box .val{font-size:20px;font-weight:900;line-height:1.25}
+.stat-box .lbl{font-size:11px;color:var(--text3);margin-top:2px}
+.stat-correct{color:var(--success)}
+.stat-remain{color:var(--accent)}
+.stat-pct{color:var(--accent-dark)}
+[data-theme="dark"] .stat-pct{color:var(--accent-light)}
+
+.prog-strip{position:sticky;top:64px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.prog-label{font-size:13px;font-weight:700;color:var(--text2);white-space:nowrap}
+.prog-track{flex:1;height:8px;background:var(--bg2);border-radius:8px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));border-radius:8px;transition:width .4s}
+.counter-badge{min-width:62px;height:34px;border-radius:17px;background:var(--bg2);border:1px solid var(--bc);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--text);padding:0 12px;flex-shrink:0}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ctrl{flex:1 1 auto;min-width:110px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--text2);background:var(--card);border:1px solid var(--bc);border-radius:12px;padding:10px 12px;cursor:pointer;transition:var(--tr)}
+.ctrl:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.ctrl.danger{color:var(--danger)}
+.ctrl.danger:hover{color:#fff;background:var(--danger);border-color:var(--danger)}
+
+.note{font-size:12px;color:var(--text3);text-align:center;margin:0 0 20px}
+
+.section{margin-bottom:26px}
+.section-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.section-head h2{font-size:15px;font-weight:900;color:var(--accent-dark);letter-spacing:.2px}
+[data-theme="dark"] .section-head h2{color:var(--accent-light)}
+.section-ar{font-size:12px;color:var(--text3);font-weight:600}
+.section-intro{font-size:13.5px;color:var(--text2);background:var(--bg2);border:1px solid var(--bc);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.done-note{text-align:center;font-size:13px;color:var(--text3);margin:14px 0 0}
+
+.card{background:var(--card);border:1px solid var(--bc);border-radius:18px;padding:14px 16px 12px;margin-bottom:10px;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:background .3s,border-color .3s,box-shadow .3s}
+.card:hover{box-shadow:0 8px 26px rgba(0,0,0,.1)}
+.card.done{background:rgba(22,163,74,.07);border-color:rgba(22,163,74,.38)}
+[data-theme="dark"] .card.done{background:rgba(22,163,74,.12);border-color:rgba(22,163,74,.45)}
+
+.card-head{display:flex;align-items:center;gap:10px}
+.step-num{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--accent);background:var(--accent-glow);border:1px solid rgba(220,38,38,.22);transition:var(--tr)}
+.card.done .step-num{background:var(--success);border-color:var(--success);color:#fff}
+.step-title{font-size:13.5px;font-weight:800;color:var(--text);filter:blur(5px);opacity:0;user-select:none;transition:filter .25s ease,opacity .25s ease;min-width:0;overflow-wrap:anywhere;text-align:right}
+
+.details{margin-top:10px}
+.line{margin:0 0 6px;font-size:14.5px;line-height:1.9;filter:blur(6px);user-select:none;transition:filter .25s ease;overflow-wrap:anywhere;text-align:right}
+.line:last-child{margin-bottom:0}
+.items{margin:4px 0 6px;padding:0;list-style:none}
+.items li{position:relative;padding-right:16px;margin:0 0 4px;font-size:14.5px;line-height:1.85;filter:blur(6px);user-select:none;transition:filter .25s ease;overflow-wrap:anywhere;text-align:right}
+.items li::before{content:"\2022";position:absolute;right:0;top:0;color:var(--accent);opacity:.6;font-size:12px}
+.card.revealed .step-title,.card.revealed .line,.card.revealed .items li{filter:none;user-select:text}
+.card.revealed .step-title{opacity:1}
+
+.card-actions{display:flex;gap:8px;margin-top:12px}
+.btn{font-family:inherit;font-size:12.5px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--bc);background:var(--bg);color:var(--text2);transition:var(--tr)}
+.btn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.btn-done[aria-pressed="true"]{background:var(--success);border-color:var(--success);color:#fff}
+.btn-done[aria-pressed="true"]:hover{background:#128a3e;border-color:#128a3e;color:#fff}
+
+footer{text-align:center;font-size:12px;color:var(--text3);padding:6px 0 0}
+
+@media (max-width:480px){
+  nav{padding:0 12px}
+  .prog-strip{top:64px;padding:10px 11px;gap:9px}
+  .nav-brand span{display:none}
+  .nav-count{font-size:12px;padding:5px 10px}
+  .hero-band{padding:30px 16px 28px}
+  .hero-band-icon{width:58px;height:58px;border-radius:17px;font-size:26px}
+  .shell{padding:16px 14px 60px}
+  .stat-box .val{font-size:18px}
+  .ctrl{flex:1 1 100%}
+  .line,.items li{font-size:14px}
+}
+
+
+
+:root{
+  --accent:#dc2626; --accent-light:#ef4444; --accent-dark:#b91c1c; --accent-glow:rgba(220,38,38,.2);
+  --bg:#f8fafc; --bg2:#eef2f7; --card:#ffffff;
+  --text:#1a2332; --text2:#4a5568; --text3:#718096;
+  --bc:rgba(0,0,0,0.07); --success:#16a34a; --danger:#dc2626;
+  --r:16px; --tr:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"]{
+  --bg:#0d1117; --bg2:#161b22; --card:#1c2333;
+  --text:#e6edf3; --text2:#b1bac4; --text3:#7d8590;
+  --bc:rgba(255,255,255,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Outfit','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--text);
+  font-size:15.5px; line-height:1.85;
+  -webkit-text-size-adjust:100%;
+  transition:background .4s,color .4s;
+}
+
+#prog-bar{position:fixed;top:0;left:0;height:3px;z-index:999;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .25s}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:64px;
+  background:rgba(248,250,252,.93);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bc);transition:var(--tr);
+}
+[data-theme="dark"] nav{background:rgba(13,17,23,.95)}
+.nav-back{display:flex;align-items:center;gap:7px;color:var(--text2);text-decoration:none;font-size:13px;font-weight:700;padding:7px 13px;border-radius:8px;border:1px solid var(--bc);background:var(--card);transition:var(--tr)}
+.nav-back:hover{color:var(--accent);border-color:var(--accent-glow)}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:900;color:var(--text)}
+.nav-logo-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-count{font-size:12.5px;font-weight:900;color:var(--text);background:var(--bg2);border:1px solid var(--bc);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bc);background:var(--card);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:var(--tr)}
+.theme-btn:hover{border-color:var(--accent);transform:rotate(20deg)}
+
+.hero-band{
+  margin-top:64px;position:relative;overflow:hidden;text-align:center;
+  background:linear-gradient(135deg,var(--accent-dark),var(--accent),var(--accent-light));
+  padding:40px 24px 36px;
+}
+.hero-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 600px 200px at 50% 100%,rgba(255,255,255,.12) 0%,transparent 70%)}
+.hero-band-icon{position:relative;width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px}
+.hero-band h1{position:relative;font-size:clamp(20px,4vw,30px);font-weight:900;color:#fff;margin-bottom:6px;line-height:1.3}
+.hero-band p{position:relative;font-size:13px;color:rgba(255,255,255,.85)}
+.hero-band-meta{position:relative;display:flex;justify-content:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.meta-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:6px 16px;font-size:12px;font-weight:700;color:#fff}
+
+.shell{max-width:560px;margin:0 auto;padding:24px 20px 80px}
+
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-box{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 10px;text-align:center}
+.stat-box .val{font-size:20px;font-weight:900;line-height:1.25}
+.stat-box .lbl{font-size:11px;color:var(--text3);margin-top:2px}
+.stat-correct{color:var(--success)}
+.stat-remain{color:var(--accent)}
+.stat-pct{color:var(--accent-dark)}
+[data-theme="dark"] .stat-pct{color:var(--accent-light)}
+
+.prog-strip{position:sticky;top:64px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.prog-label{font-size:13px;font-weight:700;color:var(--text2);white-space:nowrap}
+.prog-track{flex:1;height:8px;background:var(--bg2);border-radius:8px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));border-radius:8px;transition:width .4s}
+.counter-badge{min-width:62px;height:34px;border-radius:17px;background:var(--bg2);border:1px solid var(--bc);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--text);padding:0 12px;flex-shrink:0}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ctrl{flex:1 1 auto;min-width:110px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--text2);background:var(--card);border:1px solid var(--bc);border-radius:12px;padding:10px 12px;cursor:pointer;transition:var(--tr)}
+.ctrl:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.ctrl.danger{color:var(--danger)}
+.ctrl.danger:hover{color:#fff;background:var(--danger);border-color:var(--danger)}
+
+.note{font-size:12px;color:var(--text3);text-align:center;margin:0 0 20px}
+
+.section{margin-bottom:26px}
+.section-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.section-head h2{font-size:15px;font-weight:900;color:var(--accent-dark);letter-spacing:.2px}
+[data-theme="dark"] .section-head h2{color:var(--accent-light)}
+.section-ar{font-size:12px;color:var(--text3);font-weight:600}
+.section-intro{font-size:13.5px;color:var(--text2);background:var(--bg2);border:1px solid var(--bc);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.done-note{text-align:center;font-size:13px;color:var(--text3);margin:14px 0 0}
+
+.card{background:var(--card);border:1px solid var(--bc);border-radius:18px;padding:14px 16px 12px;margin-bottom:10px;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:background .3s,border-color .3s,box-shadow .3s}
+.card:hover{box-shadow:0 8px 26px rgba(0,0,0,.1)}
+.card.done{background:rgba(22,163,74,.07);border-color:rgba(22,163,74,.38)}
+[data-theme="dark"] .card.done{background:rgba(22,163,74,.12);border-color:rgba(22,163,74,.45)}
+
+.card-head{display:flex;align-items:center;gap:10px}
+.step-num{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--accent);background:var(--accent-glow);border:1px solid rgba(220,38,38,.22);transition:var(--tr)}
+.card.done .step-num{background:var(--success);border-color:var(--success);color:#fff}
+.step-title{font-size:13.5px;font-weight:800;color:var(--text);visibility:hidden;opacity:0;user-select:none;transition:opacity .25s ease;min-width:0;overflow-wrap:anywhere;text-align:right}
+
+.details{margin-top:10px}
+.line{margin:0 0 6px;font-size:14.5px;line-height:1.9;filter:blur(6px);user-select:none;transition:filter .25s ease;overflow-wrap:anywhere;text-align:right}
+.line:last-child{margin-bottom:0}
+.items{margin:4px 0 6px;padding:0;list-style:none}
+.items li{position:relative;padding-right:16px;margin:0 0 4px;font-size:14.5px;line-height:1.85;filter:blur(6px);user-select:none;transition:filter .25s ease;overflow-wrap:anywhere;text-align:right}
+.items li::before{content:"\2022";position:absolute;right:0;top:0;color:var(--accent);opacity:.6;font-size:12px}
+.card.revealed .step-title,.card.revealed .line,.card.revealed .items li{filter:none;visibility:visible;opacity:1;user-select:text}
+
+.card-actions{display:flex;gap:8px;margin-top:12px}
+.btn{font-family:inherit;font-size:12.5px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--bc);background:var(--bg);color:var(--text2);transition:var(--tr)}
+.btn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.btn-done[aria-pressed="true"]{background:var(--success);border-color:var(--success);color:#fff}
+.btn-done[aria-pressed="true"]:hover{background:#128a3e;border-color:#128a3e;color:#fff}
+
+footer{text-align:center;font-size:12px;color:var(--text3);padding:6px 0 0}
+
+@media (max-width:480px){
+  nav{padding:0 12px}
+  .prog-strip{top:64px;padding:10px 11px;gap:9px}
+  .nav-brand span{display:none}
+  .nav-count{font-size:12px;padding:5px 10px}
+  .hero-band{padding:30px 16px 28px}
+  .hero-band-icon{width:58px;height:58px;border-radius:17px;font-size:26px}
+  .shell{padding:16px 14px 60px}
+  .stat-box .val{font-size:18px}
+  .ctrl{flex:1 1 100%}
+  .line,.items li{font-size:14px}
+}
+
+
+
+:root{
+  --accent:#dc2626; --accent-light:#ef4444; --accent-dark:#b91c1c; --accent-glow:rgba(220,38,38,.2);
+  --bg:#f8fafc; --bg2:#eef2f7; --card:#ffffff;
+  --text:#1a2332; --text2:#4a5568; --text3:#718096;
+  --bc:rgba(0,0,0,0.07); --success:#16a34a; --danger:#dc2626;
+  --r:16px; --tr:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"]{
+  --bg:#0d1117; --bg2:#161b22; --card:#1c2333;
+  --text:#e6edf3; --text2:#b1bac4; --text3:#7d8590;
+  --bc:rgba(255,255,255,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Outfit','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--text);
+  font-size:15.5px; line-height:1.85;
+  -webkit-text-size-adjust:100%;
+  transition:background .4s,color .4s;
+}
+
+#prog-bar{position:fixed;top:0;left:0;height:3px;z-index:999;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .25s}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:64px;
+  background:rgba(248,250,252,.93);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bc);transition:var(--tr);
+}
+[data-theme="dark"] nav{background:rgba(13,17,23,.95)}
+.nav-back{display:flex;align-items:center;gap:7px;color:var(--text2);text-decoration:none;font-size:13px;font-weight:700;padding:7px 13px;border-radius:8px;border:1px solid var(--bc);background:var(--card);transition:var(--tr)}
+.nav-back:hover{color:var(--accent);border-color:var(--accent-glow)}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:900;color:var(--text)}
+.nav-logo-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-count{font-size:12.5px;font-weight:900;color:var(--text);background:var(--bg2);border:1px solid var(--bc);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bc);background:var(--card);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:var(--tr)}
+.theme-btn:hover{border-color:var(--accent);transform:rotate(20deg)}
+
+.hero-band{
+  margin-top:64px;position:relative;overflow:hidden;text-align:center;
+  background:linear-gradient(135deg,var(--accent-dark),var(--accent),var(--accent-light));
+  padding:40px 24px 36px;
+}
+.hero-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 600px 200px at 50% 100%,rgba(255,255,255,.12) 0%,transparent 70%)}
+.hero-band-icon{position:relative;width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px}
+.hero-band h1{position:relative;font-size:clamp(20px,4vw,30px);font-weight:900;color:#fff;margin-bottom:6px;line-height:1.3}
+.hero-band p{position:relative;font-size:13px;color:rgba(255,255,255,.85)}
+.hero-band-meta{position:relative;display:flex;justify-content:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.meta-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:6px 16px;font-size:12px;font-weight:700;color:#fff}
+
+.shell{max-width:560px;margin:0 auto;padding:24px 20px 80px}
+
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-box{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 10px;text-align:center}
+.stat-box .val{font-size:20px;font-weight:900;line-height:1.25}
+.stat-box .lbl{font-size:11px;color:var(--text3);margin-top:2px}
+.stat-correct{color:var(--success)}
+.stat-remain{color:var(--accent)}
+.stat-pct{color:var(--accent-dark)}
+[data-theme="dark"] .stat-pct{color:var(--accent-light)}
+
+.prog-strip{position:sticky;top:64px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.prog-label{font-size:13px;font-weight:700;color:var(--text2);white-space:nowrap}
+.prog-track{flex:1;height:8px;background:var(--bg2);border-radius:8px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));border-radius:8px;transition:width .4s}
+.counter-badge{min-width:62px;height:34px;border-radius:17px;background:var(--bg2);border:1px solid var(--bc);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--text);padding:0 12px;flex-shrink:0}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ctrl{flex:1 1 auto;min-width:110px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--text2);background:var(--card);border:1px solid var(--bc);border-radius:12px;padding:10px 12px;cursor:pointer;transition:var(--tr)}
+.ctrl:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.ctrl.danger{color:var(--danger)}
+.ctrl.danger:hover{color:#fff;background:var(--danger);border-color:var(--danger)}
+
+.note{font-size:12px;color:var(--text3);text-align:center;margin:0 0 20px}
+
+.section{margin-bottom:26px}
+.section-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.section-head h2{font-size:15px;font-weight:900;color:var(--accent-dark);letter-spacing:.2px}
+[data-theme="dark"] .section-head h2{color:var(--accent-light)}
+.section-ar{font-size:12px;color:var(--text3);font-weight:600}
+.section-intro{font-size:13.5px;color:var(--text2);background:var(--bg2);border:1px solid var(--bc);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.done-note{text-align:center;font-size:13px;color:var(--text3);margin:14px 0 0}
+
+.card{background:var(--card);border:1px solid var(--bc);border-radius:18px;padding:14px 16px 12px;margin-bottom:10px;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:background .3s,border-color .3s,box-shadow .3s}
+.card:hover{box-shadow:0 8px 26px rgba(0,0,0,.1)}
+.card.done{background:rgba(22,163,74,.07);border-color:rgba(22,163,74,.38)}
+[data-theme="dark"] .card.done{background:rgba(22,163,74,.12);border-color:rgba(22,163,74,.45)}
+
+.card-head{display:flex;align-items:center;gap:10px}
+.step-num{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--accent);background:var(--accent-glow);border:1px solid rgba(220,38,38,.22);transition:var(--tr)}
+.card.done .step-num{background:var(--success);border-color:var(--success);color:#fff}
+.step-title{font-size:13.5px;font-weight:800;color:var(--text);visibility:hidden;opacity:0;user-select:none;transition:opacity .25s ease;min-width:0;overflow-wrap:anywhere;text-align:right}
+
+.details{margin-top:10px}
+.line{margin:0 0 6px;font-size:14.5px;line-height:1.9;filter:blur(6px);user-select:none;transition:filter .25s ease;overflow-wrap:anywhere;text-align:right}
+.line:last-child{margin-bottom:0}
+.items{margin:4px 0 6px;padding:0;list-style:none}
+.items li{position:relative;padding-right:16px;margin:0 0 4px;font-size:14.5px;line-height:1.85;filter:blur(6px);user-select:none;transition:filter .25s ease;overflow-wrap:anywhere;text-align:right}
+.items li::before{content:"\2022";position:absolute;right:0;top:0;color:var(--accent);opacity:.6;font-size:12px}
+.card.revealed .step-title,.card.revealed .line,.card.revealed .items li{filter:none;visibility:visible;opacity:1;user-select:text}
+
+.card-actions{display:flex;gap:8px;margin-top:12px}
+.btn{font-family:inherit;font-size:12.5px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--bc);background:var(--bg);color:var(--text2);transition:var(--tr)}
+.btn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.btn-done[aria-pressed="true"]{background:var(--success);border-color:var(--success);color:#fff}
+.btn-done[aria-pressed="true"]:hover{background:#128a3e;border-color:#128a3e;color:#fff}
+
+footer{text-align:center;font-size:12px;color:var(--text3);padding:6px 0 0}
+
+@media (max-width:480px){
+  nav{padding:0 12px}
+  .prog-strip{top:64px;padding:10px 11px;gap:9px}
+  .nav-brand span{display:none}
+  .nav-count{font-size:12px;padding:5px 10px}
+  .hero-band{padding:30px 16px 28px}
+  .hero-band-icon{width:58px;height:58px;border-radius:17px;font-size:26px}
+  .shell{padding:16px 14px 60px}
+  .stat-box .val{font-size:18px}
+  .ctrl{flex:1 1 100%}
+  .line,.items li{font-size:14px}
+}
+
+
+
+:root{
+  --accent:#dc2626; --accent-light:#ef4444; --accent-dark:#b91c1c; --accent-glow:rgba(220,38,38,.2);
+  --bg:#f8fafc; --bg2:#eef2f7; --card:#ffffff;
+  --text:#1a2332; --text2:#4a5568; --text3:#718096;
+  --bc:rgba(0,0,0,0.07); --success:#16a34a; --danger:#dc2626;
+  --r:16px; --tr:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"]{
+  --bg:#0d1117; --bg2:#161b22; --card:#1c2333;
+  --text:#e6edf3; --text2:#b1bac4; --text3:#7d8590;
+  --bc:rgba(255,255,255,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Outfit','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--text);
+  font-size:15.5px; line-height:1.85;
+  -webkit-text-size-adjust:100%;
+  transition:background .4s,color .4s;
+}
+
+#prog-bar{position:fixed;top:0;left:0;height:3px;z-index:999;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .25s}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:64px;
+  background:rgba(248,250,252,.93);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bc);transition:var(--tr);
+}
+[data-theme="dark"] nav{background:rgba(13,17,23,.95)}
+.nav-back{display:flex;align-items:center;gap:7px;color:var(--text2);text-decoration:none;font-size:13px;font-weight:700;padding:7px 13px;border-radius:8px;border:1px solid var(--bc);background:var(--card);transition:var(--tr)}
+.nav-back:hover{color:var(--accent);border-color:var(--accent-glow)}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:900;color:var(--text)}
+.nav-logo-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-count{font-size:12.5px;font-weight:900;color:var(--text);background:var(--bg2);border:1px solid var(--bc);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bc);background:var(--card);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:var(--tr)}
+.theme-btn:hover{border-color:var(--accent);transform:rotate(20deg)}
+
+.hero-band{
+  margin-top:64px;position:relative;overflow:hidden;text-align:center;
+  background:linear-gradient(135deg,var(--accent-dark),var(--accent),var(--accent-light));
+  padding:40px 24px 36px;
+}
+.hero-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 600px 200px at 50% 100%,rgba(255,255,255,.12) 0%,transparent 70%)}
+.hero-band-icon{position:relative;width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px}
+.hero-band h1{position:relative;font-size:clamp(20px,4vw,30px);font-weight:900;color:#fff;margin-bottom:6px;line-height:1.3}
+.hero-band p{position:relative;font-size:13px;color:rgba(255,255,255,.85)}
+.hero-band-meta{position:relative;display:flex;justify-content:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.meta-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:6px 16px;font-size:12px;font-weight:700;color:#fff}
+
+.shell{max-width:560px;margin:0 auto;padding:24px 20px 80px}
+
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-box{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 10px;text-align:center}
+.stat-box .val{font-size:20px;font-weight:900;line-height:1.25}
+.stat-box .lbl{font-size:11px;color:var(--text3);margin-top:2px}
+.stat-correct{color:var(--success)}
+.stat-remain{color:var(--accent)}
+.stat-pct{color:var(--accent-dark)}
+[data-theme="dark"] .stat-pct{color:var(--accent-light)}
+
+.prog-strip{position:sticky;top:64px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.prog-label{font-size:13px;font-weight:700;color:var(--text2);white-space:nowrap}
+.prog-track{flex:1;height:8px;background:var(--bg2);border-radius:8px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));border-radius:8px;transition:width .4s}
+.counter-badge{min-width:62px;height:34px;border-radius:17px;background:var(--bg2);border:1px solid var(--bc);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--text);padding:0 12px;flex-shrink:0}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ctrl{flex:1 1 auto;min-width:110px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--text2);background:var(--card);border:1px solid var(--bc);border-radius:12px;padding:10px 12px;cursor:pointer;transition:var(--tr)}
+.ctrl:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.ctrl.danger{color:var(--danger)}
+.ctrl.danger:hover{color:#fff;background:var(--danger);border-color:var(--danger)}
+
+.note{font-size:12px;color:var(--text3);text-align:center;margin:0 0 20px}
+
+.section{margin-bottom:26px}
+.section-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.section-head h2{font-size:15px;font-weight:900;color:var(--accent-dark);letter-spacing:.2px}
+[data-theme="dark"] .section-head h2{color:var(--accent-light)}
+.section-ar{font-size:12px;color:var(--text3);font-weight:600}
+.section-intro{font-size:13.5px;color:var(--text2);background:var(--bg2);border:1px solid var(--bc);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.done-note{text-align:center;font-size:13px;color:var(--text3);margin:14px 0 0}
+
+.card{background:var(--card);border:1px solid var(--bc);border-radius:18px;padding:14px 16px 12px;margin-bottom:10px;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:background .3s,border-color .3s,box-shadow .3s}
+.card:hover{box-shadow:0 8px 26px rgba(0,0,0,.1)}
+.card.done{background:rgba(22,163,74,.07);border-color:rgba(22,163,74,.38)}
+[data-theme="dark"] .card.done{background:rgba(22,163,74,.12);border-color:rgba(22,163,74,.45)}
+
+.card-head{display:flex;align-items:center;gap:10px}
+.step-num{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--accent);background:var(--accent-glow);border:1px solid rgba(220,38,38,.22);transition:var(--tr)}
+.card.done .step-num{background:var(--success);border-color:var(--success);color:#fff}
+.step-title{font-size:13.5px;font-weight:800;color:var(--text);visibility:hidden;opacity:0;user-select:none;transition:opacity .25s ease;min-width:0;overflow-wrap:anywhere;text-align:right}
+
+.details{margin-top:10px}
+.line{margin:0 0 6px;font-size:14.5px;line-height:1.9;filter:blur(6px);user-select:none;transition:filter .25s ease;overflow-wrap:anywhere;text-align:right}
+.line:last-child{margin-bottom:0}
+.items{margin:4px 0 6px;padding:0;list-style:none}
+.items li{position:relative;padding-right:16px;margin:0 0 4px;font-size:14.5px;line-height:1.85;filter:blur(6px);user-select:none;transition:filter .25s ease;overflow-wrap:anywhere;text-align:right}
+.items li::before{content:"\2022";position:absolute;right:0;top:0;color:var(--accent);opacity:.6;font-size:12px}
+.card.revealed .step-title,.card.revealed .line,.card.revealed .items li{filter:none;visibility:visible;opacity:1;user-select:text}
+
+.card-actions{display:flex;gap:8px;margin-top:12px}
+.btn{font-family:inherit;font-size:12.5px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--bc);background:var(--bg);color:var(--text2);transition:var(--tr)}
+.btn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.btn-done[aria-pressed="true"]{background:var(--success);border-color:var(--success);color:#fff}
+.btn-done[aria-pressed="true"]:hover{background:#128a3e;border-color:#128a3e;color:#fff}
+
+footer{text-align:center;font-size:12px;color:var(--text3);padding:6px 0 0}
+
+@media (max-width:480px){
+  nav{padding:0 12px}
+  .prog-strip{top:64px;padding:10px 11px;gap:9px}
+  .nav-brand span{display:none}
+  .nav-count{font-size:12px;padding:5px 10px}
+  .hero-band{padding:30px 16px 28px}
+  .hero-band-icon{width:58px;height:58px;border-radius:17px;font-size:26px}
+  .shell{padding:16px 14px 60px}
+  .stat-box .val{font-size:18px}
+  .ctrl{flex:1 1 100%}
+  .line,.items li{font-size:14px}
+}
+
+
+
+:root{
+  --accent:#dc2626; --accent-light:#ef4444; --accent-dark:#b91c1c; --accent-glow:rgba(220,38,38,.2);
+  --bg:#f8fafc; --bg2:#eef2f7; --card:#ffffff;
+  --text:#1a2332; --text2:#4a5568; --text3:#718096;
+  --bc:rgba(0,0,0,0.07); --success:#16a34a; --danger:#dc2626;
+  --r:16px; --tr:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"]{
+  --bg:#0d1117; --bg2:#161b22; --card:#1c2333;
+  --text:#e6edf3; --text2:#b1bac4; --text3:#7d8590;
+  --bc:rgba(255,255,255,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Outfit','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--text);
+  font-size:15.5px; line-height:1.85;
+  -webkit-text-size-adjust:100%;
+  transition:background .4s,color .4s;
+}
+
+#prog-bar{position:fixed;top:0;left:0;height:3px;z-index:999;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .25s}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:64px;
+  background:rgba(248,250,252,.93);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bc);transition:var(--tr);
+}
+[data-theme="dark"] nav{background:rgba(13,17,23,.95)}
+.nav-back{display:flex;align-items:center;gap:7px;color:var(--text2);text-decoration:none;font-size:13px;font-weight:700;padding:7px 13px;border-radius:8px;border:1px solid var(--bc);background:var(--card);transition:var(--tr)}
+.nav-back:hover{color:var(--accent);border-color:var(--accent-glow)}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:900;color:var(--text)}
+.nav-logo-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-count{font-size:12.5px;font-weight:900;color:var(--text);background:var(--bg2);border:1px solid var(--bc);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bc);background:var(--card);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:var(--tr)}
+.theme-btn:hover{border-color:var(--accent);transform:rotate(20deg)}
+
+.hero-band{
+  margin-top:64px;position:relative;overflow:hidden;text-align:center;
+  background:linear-gradient(135deg,var(--accent-dark),var(--accent),var(--accent-light));
+  padding:40px 24px 36px;
+}
+.hero-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 600px 200px at 50% 100%,rgba(255,255,255,.12) 0%,transparent 70%)}
+.hero-band-icon{position:relative;width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px}
+.hero-band h1{position:relative;font-size:clamp(20px,4vw,30px);font-weight:900;color:#fff;margin-bottom:6px;line-height:1.3}
+.hero-band p{position:relative;font-size:13px;color:rgba(255,255,255,.85)}
+.hero-band-meta{position:relative;display:flex;justify-content:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.meta-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:6px 16px;font-size:12px;font-weight:700;color:#fff}
+
+.shell{max-width:560px;margin:0 auto;padding:24px 20px 80px}
+
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-box{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 10px;text-align:center}
+.stat-box .val{font-size:20px;font-weight:900;line-height:1.25}
+.stat-box .lbl{font-size:11px;color:var(--text3);margin-top:2px}
+.stat-correct{color:var(--success)}
+.stat-remain{color:var(--accent)}
+.stat-pct{color:var(--accent-dark)}
+[data-theme="dark"] .stat-pct{color:var(--accent-light)}
+
+.prog-strip{position:sticky;top:64px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.prog-label{font-size:13px;font-weight:700;color:var(--text2);white-space:nowrap}
+.prog-track{flex:1;height:8px;background:var(--bg2);border-radius:8px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));border-radius:8px;transition:width .4s}
+.counter-badge{min-width:62px;height:34px;border-radius:17px;background:var(--bg2);border:1px solid var(--bc);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--text);padding:0 12px;flex-shrink:0}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ctrl{flex:1 1 auto;min-width:110px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--text2);background:var(--card);border:1px solid var(--bc);border-radius:12px;padding:10px 12px;cursor:pointer;transition:var(--tr)}
+.ctrl:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.ctrl.danger{color:var(--danger)}
+.ctrl.danger:hover{color:#fff;background:var(--danger);border-color:var(--danger)}
+
+.note{font-size:12px;color:var(--text3);text-align:center;margin:0 0 20px}
+
+.section{margin-bottom:26px}
+.section-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.section-head h2{font-size:15px;font-weight:900;color:var(--accent-dark);letter-spacing:.2px}
+[data-theme="dark"] .section-head h2{color:var(--accent-light)}
+.section-ar{font-size:12px;color:var(--text3);font-weight:600}
+.section-intro{font-size:13.5px;color:var(--text2);background:var(--bg2);border:1px solid var(--bc);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.done-note{text-align:center;font-size:13px;color:var(--text3);margin:14px 0 0}
+
+.card{background:var(--card);border:1px solid var(--bc);border-radius:18px;padding:14px 16px 12px;margin-bottom:10px;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:background .3s,border-color .3s,box-shadow .3s}
+.card:hover{box-shadow:0 8px 26px rgba(0,0,0,.1)}
+.card.done{background:rgba(22,163,74,.07);border-color:rgba(22,163,74,.38)}
+[data-theme="dark"] .card.done{background:rgba(22,163,74,.12);border-color:rgba(22,163,74,.45)}
+
+.card-head{display:flex;align-items:center;gap:10px}
+.step-num{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--accent);background:var(--accent-glow);border:1px solid rgba(220,38,38,.22);transition:var(--tr)}
+.card.done .step-num{background:var(--success);border-color:var(--success);color:#fff}
+.step-title{font-size:13.5px;font-weight:800;color:var(--text);visibility:hidden;opacity:0;user-select:none;transition:opacity .25s ease;min-width:0;overflow-wrap:anywhere;text-align:right}
+
+.details{margin-top:10px}
+.line{margin:0 0 6px;font-size:14.5px;line-height:1.9;filter:blur(6px);user-select:none;transition:filter .25s ease;overflow-wrap:anywhere;text-align:right}
+.line:last-child{margin-bottom:0}
+.items{margin:4px 0 6px;padding:0;list-style:none}
+.items li{position:relative;padding-right:16px;margin:0 0 4px;font-size:14.5px;line-height:1.85;filter:blur(6px);user-select:none;transition:filter .25s ease;overflow-wrap:anywhere;text-align:right}
+.items li::before{content:"\2022";position:absolute;right:0;top:0;color:var(--accent);opacity:.6;font-size:12px}
+.card.revealed .step-title,.card.revealed .line,.card.revealed .items li{filter:none;visibility:visible;opacity:1;user-select:text}
+
+.card-actions{display:flex;gap:8px;margin-top:12px}
+.btn{font-family:inherit;font-size:12.5px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--bc);background:var(--bg);color:var(--text2);transition:var(--tr)}
+.btn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.btn-done[aria-pressed="true"]{background:var(--success);border-color:var(--success);color:#fff}
+.btn-done[aria-pressed="true"]:hover{background:#128a3e;border-color:#128a3e;color:#fff}
+
+footer{text-align:center;font-size:12px;color:var(--text3);padding:6px 0 0}
+
+@media (max-width:480px){
+  nav{padding:0 12px}
+  .prog-strip{top:64px;padding:10px 11px;gap:9px}
+  .nav-brand span{display:none}
+  .nav-count{font-size:12px;padding:5px 10px}
+  .hero-band{padding:30px 16px 28px}
+  .hero-band-icon{width:58px;height:58px;border-radius:17px;font-size:26px}
+  .shell{padding:16px 14px 60px}
+  .stat-box .val{font-size:18px}
+  .ctrl{flex:1 1 100%}
+  .line,.items li{font-size:14px}
+}
+
+.step-flag{font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-glow);border:1px solid rgba(220,38,38,.22);border-radius:999px;padding:2px 8px;white-space:nowrap}
+
+
+:root{
+  --accent:#dc2626; --accent-light:#ef4444; --accent-dark:#b91c1c; --accent-glow:rgba(220,38,38,.2);
+  --bg:#f8fafc; --bg2:#eef2f7; --card:#ffffff;
+  --text:#1a2332; --text2:#4a5568; --text3:#718096;
+  --bc:rgba(0,0,0,0.07); --success:#16a34a; --danger:#dc2626;
+  --r:16px; --tr:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"]{
+  --bg:#0d1117; --bg2:#161b22; --card:#1c2333;
+  --text:#e6edf3; --text2:#b1bac4; --text3:#7d8590;
+  --bc:rgba(255,255,255,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Outfit','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--text);
+  font-size:15.5px; line-height:1.85;
+  -webkit-text-size-adjust:100%;
+  transition:background .4s,color .4s;
+}
+
+#prog-bar{position:fixed;top:0;left:0;height:3px;z-index:999;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .25s}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:64px;
+  background:rgba(248,250,252,.93);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bc);transition:var(--tr);
+}
+[data-theme="dark"] nav{background:rgba(13,17,23,.95)}
+.nav-back{display:flex;align-items:center;gap:7px;color:var(--text2);text-decoration:none;font-size:13px;font-weight:700;padding:7px 13px;border-radius:8px;border:1px solid var(--bc);background:var(--card);transition:var(--tr)}
+.nav-back:hover{color:var(--accent);border-color:var(--accent-glow)}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:900;color:var(--text)}
+.nav-logo-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-count{font-size:12.5px;font-weight:900;color:var(--text);background:var(--bg2);border:1px solid var(--bc);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bc);background:var(--card);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:var(--tr)}
+.theme-btn:hover{border-color:var(--accent);transform:rotate(20deg)}
+
+.hero-band{
+  margin-top:64px;position:relative;overflow:hidden;text-align:center;
+  background:linear-gradient(135deg,var(--accent-dark),var(--accent),var(--accent-light));
+  padding:40px 24px 36px;
+}
+.hero-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 600px 200px at 50% 100%,rgba(255,255,255,.12) 0%,transparent 70%)}
+.hero-band-icon{position:relative;width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px}
+.hero-band h1{position:relative;font-size:clamp(20px,4vw,30px);font-weight:900;color:#fff;margin-bottom:6px;line-height:1.3}
+.hero-band p{position:relative;font-size:13px;color:rgba(255,255,255,.85)}
+.hero-band-meta{position:relative;display:flex;justify-content:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.meta-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:6px 16px;font-size:12px;font-weight:700;color:#fff}
+
+.shell{max-width:560px;margin:0 auto;padding:24px 20px 80px}
+
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-box{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 10px;text-align:center}
+.stat-box .val{font-size:20px;font-weight:900;line-height:1.25}
+.stat-box .lbl{font-size:11px;color:var(--text3);margin-top:2px}
+.stat-correct{color:var(--success)}
+.stat-remain{color:var(--accent)}
+.stat-pct{color:var(--accent-dark)}
+[data-theme="dark"] .stat-pct{color:var(--accent-light)}
+
+.prog-strip{position:sticky;top:64px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.prog-label{font-size:13px;font-weight:700;color:var(--text2);white-space:nowrap}
+.prog-track{flex:1;height:8px;background:var(--bg2);border-radius:8px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));border-radius:8px;transition:width .4s}
+.counter-badge{min-width:62px;height:34px;border-radius:17px;background:var(--bg2);border:1px solid var(--bc);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--text);padding:0 12px;flex-shrink:0}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ctrl{flex:1 1 auto;min-width:110px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--text2);background:var(--card);border:1px solid var(--bc);border-radius:12px;padding:10px 12px;cursor:pointer;transition:var(--tr)}
+.ctrl:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.ctrl.danger{color:var(--danger)}
+.ctrl.danger:hover{color:#fff;background:var(--danger);border-color:var(--danger)}
+
+.note{font-size:12px;color:var(--text3);text-align:center;margin:0 0 20px}
+
+.section{margin-bottom:26px}
+.section-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.section-head h2{font-size:15px;font-weight:900;color:var(--accent-dark);letter-spacing:.2px}
+[data-theme="dark"] .section-head h2{color:var(--accent-light)}
+.section-ar{font-size:12px;color:var(--text3);font-weight:600}
+.section-intro{font-size:13.5px;color:var(--text2);background:var(--bg2);border:1px solid var(--bc);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.done-note{text-align:center;font-size:13px;color:var(--text3);margin:14px 0 0}
+
+.card{background:var(--card);border:1px solid var(--bc);border-radius:18px;padding:14px 16px 12px;margin-bottom:10px;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:background .3s,border-color .3s,box-shadow .3s}
+.card:hover{box-shadow:0 8px 26px rgba(0,0,0,.1)}
+.card.done{background:rgba(22,163,74,.07);border-color:rgba(22,163,74,.38)}
+[data-theme="dark"] .card.done{background:rgba(22,163,74,.12);border-color:rgba(22,163,74,.45)}
+
+.card-head{display:flex;align-items:center;gap:10px}
+.step-num{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--accent);background:var(--accent-glow);border:1px solid rgba(220,38,38,.22);transition:var(--tr)}
+.card.done .step-num{background:var(--success);border-color:var(--success);color:#fff}
+.step-title{font-size:13.5px;font-weight:800;color:var(--text);visibility:hidden;opacity:0;user-select:none;transition:opacity .25s ease;min-width:0;overflow-wrap:anywhere;text-align:right}
+
+.details{margin-top:10px}
+.line{margin:0 0 6px;font-size:14.5px;line-height:1.9;filter:blur(6px);user-select:none;transition:filter .25s ease;overflow-wrap:anywhere;text-align:right}
+.line:last-child{margin-bottom:0}
+.items{margin:4px 0 6px;padding:0;list-style:none}
+.items li{position:relative;padding-right:16px;margin:0 0 4px;font-size:14.5px;line-height:1.85;filter:blur(6px);user-select:none;transition:filter .25s ease;overflow-wrap:anywhere;text-align:right}
+.items li::before{content:"\2022";position:absolute;right:0;top:0;color:var(--accent);opacity:.6;font-size:12px}
+.card.revealed .step-title,.card.revealed .line,.card.revealed .items li{filter:none;visibility:visible;opacity:1;user-select:text}
+
+.card-actions{display:flex;gap:8px;margin-top:12px}
+.btn{font-family:inherit;font-size:12.5px;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--bc);background:var(--bg);color:var(--text2);transition:var(--tr)}
+.btn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.btn-done[aria-pressed="true"]{background:var(--success);border-color:var(--success);color:#fff}
+.btn-done[aria-pressed="true"]:hover{background:#128a3e;border-color:#128a3e;color:#fff}
+
+footer{text-align:center;font-size:12px;color:var(--text3);padding:6px 0 0}
+
+@media (max-width:480px){
+  nav{padding:0 12px}
+  .prog-strip{top:64px;padding:10px 11px;gap:9px}
+  .nav-brand span{display:none}
+  .nav-count{font-size:12px;padding:5px 10px}
+  .hero-band{padding:30px 16px 28px}
+  .hero-band-icon{width:58px;height:58px;border-radius:17px;font-size:26px}
+  .shell{padding:16px 14px 60px}
+  .stat-box .val{font-size:18px}
+  .ctrl{flex:1 1 100%}
+  .line,.items li{font-size:14px}
+}
+
+.step-flag{font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-glow);border:1px solid rgba(220,38,38,.22);border-radius:999px;padding:2px 8px;white-space:nowrap}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:14px 0 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--bc);background:var(--bg2);color:var(--text2);border-radius:999px;padding:8px 14px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;transition:var(--tr);white-space:nowrap}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{display:none}
+.panel.active{display:block}
+</style>
+</head>
+<body>
+<div id="prog-bar" style="width:0%"></div>
+
+<nav>
+  <a href="https://gaith-team.github.io/exam/" class="nav-back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> رجوع</a>
+  <div class="nav-brand">
+    <div class="nav-logo-icon">GT</div>
+    <span>GHAITH TEAM</span>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="theme">🌙</button>
+  </div>
+</nav>
+
+<div class="hero-band">
+  <div class="hero-band-icon" id="heroIcon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6c2.9 3.4 5.2 6.2 5.2 9.3a5.2 5.2 0 0 1-10.4 0c0-3.1 2.3-5.9 5.2-9.3z"/><path d="M12 12.6c1.1 1.4 1.8 2.3 1.8 3.3a1.8 1.8 0 0 1-3.6 0c0-1 .7-1.9 1.8-3.3z"/></svg></div>
+  <h1 id="heroTitle">Burn</h1>
+  <p>practical geriatric</p>
+  <div class="hero-band-meta">
+    <div class="meta-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg> <span id="pillSteps">23 خطوة</span></div>
+    <div class="meta-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg> <span id="pillSect">3 أقسام</span></div>
+  </div>
+</div>
+
+<div class="shell">
+  <div class="tabs" role="tablist">
+    <button class="tab active" type="button" role="tab" data-tab="burns">Burns</button>
+    <button class="tab" type="button" role="tab" data-tab="rom">ROM</button>
+    <button class="tab" type="button" role="tab" data-tab="bp">BP</button>
+    <button class="tab" type="button" role="tab" data-tab="shock">Shock</button>
+    <button class="tab" type="button" role="tab" data-tab="diabeticfoot">Diabetic foot</button>
+    <button class="tab" type="button" role="tab" data-tab="bloodglucose">Blood glucose</button>
+    <button class="tab" type="button" role="tab" data-tab="insulin">Insulin</button>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box"><div class="val stat-correct" id="statDone">0</div><div class="lbl">خطوات اتقالت</div></div>
+    <div class="stat-box"><div class="val stat-remain" id="statLeft">23</div><div class="lbl">خطوات فاضلة</div></div>
+    <div class="stat-box"><div class="val stat-pct" id="statPct">0%</div><div class="lbl">نسبة الجاهزية</div></div>
+  </div>
+
+  <div class="prog-strip">
+    <div class="prog-label">العداد</div>
+    <div class="counter-badge" dir="ltr"><span id="doneCount">0</span> / <span id="totalCount">23</span></div>
+    <div class="prog-track"><div class="prog-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl" type="button" data-action="hide">اخفي الكل الإجابات</button>
+    <button class="ctrl" type="button" data-action="show">اظهر كل الإجابات</button>
+    <button class="ctrl danger" type="button" data-action="restart">ابدأ من الأول</button>
+  </div>
+
+  <div class="panel active" data-proc="burns">
+<section class="section" id="burns-thermal">
+      <div class="section-head">
+        <span class="section-bar"></span>
+        <h2 dir="auto">Thermal burn</h2>
+        <span class="section-ar ar" dir="auto">الحرق الحراري</span>
+      </div>
+      <p class="section-intro ar" dir="auto">ده بيكون نتيجة حريق Flame أو أنا مسكت حاجة سخنة Scalding of hot object يعني حاجة سخنت وقفت عليا سلقتي.</p>
+      <article class="card" data-id="burns:thermal-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Call emergency center</span>
+        </div>
+        <div class="details">
+
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:thermal-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Remove person from source of burn</span>
+        </div>
+        <div class="details">
+          <p class="line ar" dir="auto">لو هو سكالدينج بعمل REMOVE</p>
+          <p class="line ar" dir="auto">طيب لو هو مولع؟ أكيد بيحصل Panic attack</p>
+          <p class="line ar" dir="auto">فاستخدم قاعدة Stop, drop, cover and roll</p>
+          <p class="line ar" dir="auto">بايديك وانت هغطيه blanket or clothes وبعد كده أعمل ROLL</p>
+          <p class="line ar" dir="auto">وبعد كلة أعملها roll over and back</p>
+          <p class="line ar" dir="auto">بيحاول تطفلها until Flames out</p>
+          <p class="line ar" dir="auto">بعد ما النار انطفت هتكون في حروق مكوية</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:thermal-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Remove any burned, contaminated or constricting clothes</span>
+        </div>
+        <div class="details">
+
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:thermal-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Remove any jewelry and contact lenses near burned area</span>
+        </div>
+        <div class="details">
+
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:thermal-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">Don't remove any melton / adherent clothes.</span>
+        </div>
+        <div class="details">
+
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:thermal-6">
+        <div class="card-head">
+          <span class="step-num">6</span>
+          <span class="step-title" dir="auto">Cool the burn immediately with cool running water for 20:30 min</span>
+        </div>
+        <div class="details">
+          <p class="line ar" dir="auto">كل ما الماية تنزل بتسحب الحرارة عشان لو شيلتها بدري أو سبتها هتسبب skin/muscle damage</p>
+          <p class="line ar" dir="auto">طب لو مش متاح water</p>
+          <p class="line ar" dir="auto">هتجيب towel أو Soak بال Towel وتحطها على الـ burned area 20:30 min بس أعملها refreshment كل 2:3 min</p>
+          <p class="line ar" dir="auto">طب لو مش متاح بردو</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:thermal-7">
+        <div class="card-head">
+          <span class="step-num">7</span>
+          <span class="step-title" dir="auto">Cover area with vaseline gauze</span>
+        </div>
+        <div class="details">
+
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:thermal-8">
+        <div class="card-head">
+          <span class="step-num">8</span>
+          <span class="step-title" dir="auto">Keep patient warm to prevent hypothermia</span>
+        </div>
+        <div class="details">
+          <p class="line en" dir="auto">Keep Patient warm to prevent hypothermia use a clean cloth or bandage to cover burned area.</p>
+          <p class="line ar" dir="auto">مهمة عشان هو فقد سوائل كتير فلازم يبقى Warm دايماً.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="burns-electrical">
+      <div class="section-head">
+        <span class="section-bar"></span>
+        <h2 dir="auto">Electrical burn</h2>
+        <span class="section-ar ar" dir="auto">الحرق الكهربائي</span>
+      </div>
+      <p class="section-intro ar" dir="auto">ده بيكون بسبب مصدر كهرباء حد مسك سلك عريان مثلاً أو حد مسك حاجة موصلة للكهرباء</p>
+      <article class="card" data-id="burns:electrical-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Call emergency center</span>
+        </div>
+        <div class="details">
+
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:electrical-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Turn off the source of electricity if possible.</span>
+        </div>
+        <div class="details">
+
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:electrical-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Move the source away with a dry, non-conducting object</span>
+        </div>
+        <div class="details">
+          <p class="line en" dir="auto">If not, move the source away from both you and the injured person using a dry, non-conducting object made of cardboard, plastic or wood</p>
+          <p class="line ar" dir="auto">(عازلة للكهرباء عشان متأذيش)</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:electrical-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Move the person as little as possible</span>
+        </div>
+        <div class="details">
+          <p class="line en" dir="auto">move the person as little as possible because severe electric shock may cause a spinal fracture.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:electrical-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">Quickly check breathing, pulse, skin color and alertness</span>
+        </div>
+        <div class="details">
+          <p class="line en" dir="auto">Quickly check the person breathing, pulse, skin color and alertness.</p>
+          <p class="line ar" dir="auto">مدخل الكهرباء لحسمه مثلاً في الأيد فمخرج الكهرباء هيكون من حتة تانية مش من نفس المكان يعني من الأيد التانية أو رجله مثلاً</p>
+          <p class="line ar" dir="auto">فكرة هيبقى عنه burn 2</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:electrical-6">
+        <div class="card-head">
+          <span class="step-num">6</span>
+          <span class="step-title" dir="auto">Start CPR immediately</span>
+        </div>
+        <div class="details">
+          <p class="line en" dir="auto">If the person isn't breathing or no heart beat ? start CPR immediately while someone else goes for medical help</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:electrical-7">
+        <div class="card-head">
+          <span class="step-num">7</span>
+          <span class="step-title" dir="auto">Don't use water</span>
+        </div>
+        <div class="details">
+          <p class="line en" dir="auto">Don't use water - Cover any burned areas with a sterile gauze bandage if available or clean cloth.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="burns-chemical">
+      <div class="section-head">
+        <span class="section-bar"></span>
+        <h2 dir="auto">Chemical burn</h2>
+        <span class="section-ar ar" dir="auto">الحرق الكيميائي</span>
+      </div>
+      <p class="section-intro ar" dir="auto">ده بيكون حرق بسبب حاجة كيميائية زي مثلاً في البيت عندنا كلور مثلاً.</p>
+      <article class="card" data-id="burns:chemical-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Call emergency center</span>
+        </div>
+        <div class="details">
+          <p class="line ar" dir="auto">ده لازم يتنقل المستشفى برضو لإنه ممكن يكون استنشقه فيبقى مشاكل respiratory أو مشاكل airway - shock مثلاً - choking</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:chemical-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Wear gloves, mask, goggles</span>
+        </div>
+        <div class="details">
+          <p class="line en" dir="auto">wear gloves, mask, goggles</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:chemical-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Remove the victim away from the hazardous substance</span>
+        </div>
+        <div class="details">
+
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:chemical-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Remove fragments of solid chemical substances</span>
+        </div>
+        <div class="details">
+          <p class="line en" dir="auto">Remove fragments of solid chemical substances and discard contaminated clothes.</p>
+          <p class="line ar" dir="auto">طب لو المادة Powder</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:chemical-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">Brush by clean towel then flushing</span>
+        </div>
+        <div class="details">
+          <p class="line en" dir="auto">brush by clean towel from the skin and Flushing under running water 20 minute - 1 hr</p>
+          <p class="line ar" dir="auto">طب لو المادة liquid</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:chemical-6">
+        <div class="card-head">
+          <span class="step-num">6</span>
+          <span class="step-title" dir="auto">Flushing under running water</span>
+        </div>
+        <div class="details">
+          <p class="line en" dir="auto">Flushing under running water 20 minute : 1 hr</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:chemical-7">
+        <div class="card-head">
+          <span class="step-num">7</span>
+          <span class="step-title" dir="auto">Put gauze / clean clothes</span>
+        </div>
+        <div class="details">
+          <p class="line ar" dir="auto">لو حصل splash للمادة الكيميائية دي وجات في عيني يا عيني</p>
+          <p class="line ar" dir="auto">بعدين وقتها تحت الـ running water</p>
+          <p class="line ar" dir="auto">تكون الـ affected eye ← below</p>
+          <p class="line ar" dir="auto">عشان متأذيش على العين التانية</p>
+          <p class="line ar" dir="auto">ومتنساش تكون لابس جلفز</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="burns:chemical-8">
+        <div class="card-head">
+          <span class="step-num">8</span>
+          <span class="step-title" dir="auto">الحالة دي</span>
+        </div>
+        <div class="details">
+
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+  </div>
+  <div class="panel" data-proc="rom">
+<section class="section" id="rom-prep">
+      <div class="section-head">
+        <h2 dir="auto">Preparation</h2>
+        <span class="section-ar">التحضير</span>
+      </div>
+      <article class="card" data-id="rom:prep-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Prepare my self</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Wash hands</p>
+          <p class="line" dir="auto">Wear gloves</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:prep-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Prepare environment</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Close door, window</p>
+          <p class="line" dir="auto">Good lighting</p>
+          <p class="line" dir="auto">Good ventilation</p>
+          <p class="line" dir="auto">provide privacy</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:prep-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Prepare patient</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Introduce my self</p>
+          <p class="line" dir="auto">Indentify patient</p>
+          <p class="line" dir="auto">Explain procedure to patient</p>
+          <p class="line" dir="auto">Take concent</p>
+          <p class="line" dir="auto">reassure patient</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:prep-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Elevate the bed</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Elevate bed at wist level</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:prep-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">Expose the area</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Expose the area which will make in it exercise.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="rom-assessment">
+      <div class="section-head">
+        <h2 dir="auto">Assessment</h2>
+        <span class="section-ar">التقييم</span>
+      </div>
+      <article class="card" data-id="rom:assessment-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Assess the joint</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">علشان لو فيه اى :-</p>
+          <ul class="items">
+            <li dir="auto">fracture</li>
+            <li dir="auto">swelling</li>
+            <li dir="auto">redness</li>
+            <li dir="auto">inflamed joint</li>
+            <li dir="auto">deformities</li>
+            <li dir="auto">pain</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:assessment-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Assess the chart</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">علشان اشوف ال diagnosis لو مريض heart, respiratory disease ده من ال contraindicated لل ROM exercises</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:assessment-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Assess the consciousness</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">علشان احدد نوع ال exercise اللى هعمله</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="rom-principles">
+      <div class="section-head">
+        <h2 dir="auto">Principles</h2>
+        <span class="section-ar">القواعد</span>
+      </div>
+      <article class="card" data-id="rom:principles-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Be gentle</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">لازم وانا بعمل اى exercise لاى joint اكون gently</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:principles-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">How many times?</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">اعمل ال exercise كام مرة؟! مرتين فى اليوم ، كل مرة 3 - 5 مرات و اوقف اللي بعمله لو كان المريض بيشتكي من ألم حصل Muscle spasm</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:principles-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Support the joint</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">بعمل support لاي joint من above و من below ماعدا ال ball و socket اللى هما ( hip او ال shoulder ) بعملهم support من below بس</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="rom-exercises">
+      <div class="section-head">
+        <h2 dir="auto">ROM exercises</h2>
+        <span class="section-ar">تمرينات المدى الحركي</span>
+      </div>
+      <p class="section-intro" dir="auto">بنعمل ال exercise من ال head لحد ال toes بطريقة systematic بالترتيب علشان مننساش حاجة</p>
+      <article class="card" data-id="rom:exercises-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Neck</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Neck</p>
+          <p class="line" dir="auto">بعمل support على ال cheeks</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+            <li dir="auto">Hyperextension</li>
+            <li dir="auto">latral flexion</li>
+            <li dir="auto">Rotation</li>
+          </ul>
+          <p class="line" dir="auto">بعمل الحركات دي للرقبة لو كان المريض معندهوش اي spine trauma او spine surgery</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:exercises-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Shoulder</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Shoulder</p>
+          <p class="line" dir="auto">نخلى بالنا انه ال support من below بس</p>
+          <p class="line" dir="auto">ال Circumduction فيها 6 حركات :-</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+            <li dir="auto">Abduction</li>
+            <li dir="auto">Adduction</li>
+            <li dir="auto">Internal rotation</li>
+            <li dir="auto">External rotation</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:exercises-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Elbow</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Elbow</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:exercises-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Forearm</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال forearm</p>
+          <ul class="items">
+            <li dir="auto">Supination</li>
+            <li dir="auto">Pronation</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:exercises-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">Wrist</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Wrist</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+            <li dir="auto">Lateral flexion</li>
+            <li dir="auto">rotation</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:exercises-6">
+        <div class="card-head">
+          <span class="step-num">6</span>
+          <span class="step-title" dir="auto">Thumb</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Thumb</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+            <li dir="auto">Hyperextension</li>
+            <li dir="auto">Abduction</li>
+            <li dir="auto">Adduction</li>
+            <li dir="auto">Opposition</li>
+          </ul>
+          <p class="line" dir="auto">بخلي ال thumb يلمس كل صابع في كف الإيد زي التسبيح كده</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:exercises-7">
+        <div class="card-head">
+          <span class="step-num">7</span>
+          <span class="step-title" dir="auto">Fingers</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال fingers</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+            <li dir="auto">Hyperextension</li>
+            <li dir="auto">Abduction</li>
+            <li dir="auto">Adduction</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:exercises-8">
+        <div class="card-head">
+          <span class="step-num">8</span>
+          <span class="step-title" dir="auto">Hip</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Hip ب زي ال shoulder</p>
+          <p class="line" dir="auto">نخلى بالنا انه ال support من below بس</p>
+          <p class="line" dir="auto">Circumduction فيها 6 حركات :-</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">extension</li>
+            <li dir="auto">abduction</li>
+            <li dir="auto">adduction</li>
+            <li dir="auto">internal rotation</li>
+            <li dir="auto">external rotation</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:exercises-9">
+        <div class="card-head">
+          <span class="step-num">9</span>
+          <span class="step-title" dir="auto">Knee</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Knee</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:exercises-10">
+        <div class="card-head">
+          <span class="step-num">10</span>
+          <span class="step-title" dir="auto">Ankle</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Ankle</p>
+          <ul class="items">
+            <li dir="auto">Dorsal flexion</li>
+            <li dir="auto">Plantar flexion</li>
+            <li dir="auto">Eversion</li>
+            <li dir="auto">Inversion</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:exercises-11">
+        <div class="card-head">
+          <span class="step-num">11</span>
+          <span class="step-title" dir="auto">Toes</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ال Toes زي ال fingers</p>
+          <ul class="items">
+            <li dir="auto">Flexion</li>
+            <li dir="auto">Extension</li>
+            <li dir="auto">Abduction</li>
+            <li dir="auto">Adduction</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:exercises-12">
+        <div class="card-head">
+          <span class="step-num">12</span>
+          <span class="step-title" dir="auto">Stop if there is pain</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">لو المريض حس بألم بوقف ال exercise</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <p class="done-note" dir="auto">كده خلصنا 💯</p>
+    </section>
+    <section class="section" id="rom-after">
+      <div class="section-head">
+        <h2 dir="auto">After the procedure</h2>
+        <span class="section-ar">بعد البروسيدجر</span>
+      </div>
+      <article class="card" data-id="rom:after-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Comfortable position</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Put patient in comfortable position</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:after-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Remove gloves and wash hands</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Remove gloves , wash hands</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="rom:after-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Document</span>
+        </div>
+        <div class="details">
+          <ul class="items">
+            <li dir="auto">the joint exercised</li>
+            <li dir="auto">type of exercise</li>
+            <li dir="auto">extent to which joint can be moved</li>
+            <li dir="auto">any abnormality happen</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+  </div>
+  <div class="panel" data-proc="bp">
+<section class="section" id="bp-myself">
+      <div class="section-head">
+        <h2 dir="auto">Prepare myself</h2>
+        <span class="section-ar">تجهيز نفسي</span>
+      </div>
+      <article class="card" data-id="bp:myself-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Prepare myself</span>
+        </div>
+        <div class="details">
+          <ul class="items">
+            <li dir="auto">Hand washing</li>
+            <li dir="auto">Wear gloves</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="bp-environment">
+      <div class="section-head">
+        <h2 dir="auto">Prepare environment</h2>
+        <span class="section-ar">تجهيز المكان</span>
+      </div>
+      <article class="card" data-id="bp:environment-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Prepare environment</span>
+        </div>
+        <div class="details">
+          <ul class="items">
+            <li dir="auto">Good light</li>
+            <li dir="auto">Good ventilation</li>
+            <li dir="auto">Keep privacy</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="bp-equipment">
+      <div class="section-head">
+        <h2 dir="auto">Prepare equipment</h2>
+        <span class="section-ar">تجهيز الأدوات</span>
+      </div>
+      <article class="card" data-id="bp:equipment-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Prepare equipment</span>
+        </div>
+        <div class="details">
+          <ul class="items">
+            <li dir="auto">Sphygmomanometer with appropriate size cuff.</li>
+            <li dir="auto">Stethoscope</li>
+            <li dir="auto">Alcohol</li>
+            <li dir="auto">Cotton</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:equipment-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Check the sphygmomanometer</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">هتاكد انه ال Sphygmomanometer شغال كويس</p>
+          <p class="line" dir="auto">لو ال  lock  ناحية الامبول الاسمر يبقى مقفول لو الناحية الثانية يبقى مفتوح</p>
+          <p class="line" dir="auto">هقفل ال valve واعمل inflate بضغط على ال  bulb لو الزئبق ارتفع يبقى شغال بعدها بق  هفتح ال  valve  واعمل  deflate  وبعدها اقفله</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="bp-stethoscope">
+      <div class="section-head">
+        <h2 dir="auto">Stethoscope</h2>
+        <span class="section-ar">السماعة</span>
+      </div>
+      <article class="card" data-id="bp:stethoscope-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Ensure it works</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Ensure functioning</p>
+          <ul class="items">
+            <li dir="auto">هحط ال  earpieces  فى  ears</li>
+            <li dir="auto">هعمل tap  على ال  diaphragm</li>
+            <li dir="auto">هتاكد انه  tubing انها سليمه ومفيهاش اى (cracks or leaks)</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:stethoscope-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Clean the diaphragm</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Clean diaphragm in circular motion</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:stethoscope-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Clean the earpiece</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Clean earpiece from inner to outer</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="bp-patient">
+      <div class="section-head">
+        <h2 dir="auto">Prepare patient</h2>
+        <span class="section-ar">تجهيز المريض</span>
+      </div>
+      <article class="card" data-id="bp:patient-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Prepare patient</span>
+        </div>
+        <div class="details">
+          <ul class="items">
+            <li dir="auto">Identify Pt</li>
+            <li dir="auto">Introduce myself</li>
+            <li dir="auto">Explain procedure</li>
+            <li dir="auto">Take consent</li>
+            <li dir="auto">Reassure Pt</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:patient-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Sitting position</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">put Pt in Sitting position,  feet on floor, legs uncrossed</p>
+          <p class="line" dir="auto">و ال Arm  فى  supination واحطها على table</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:patient-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Expose the arm</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Expose arm</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:patient-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Assess the site</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Assess site for wound or shunt → مش هعمل فى المكان ده</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:patient-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">Assess the brachial artery</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Assess brachial artery</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="bp-procedure">
+      <div class="section-head">
+        <h2 dir="auto">Procedure steps</h2>
+        <span class="section-ar">خطوات القياس</span>
+      </div>
+      <article class="card" data-id="bp:procedure-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Sphygmomanometer at heart level</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Put sphygmomanometer at heart level</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:procedure-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Cuff position</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Put cuff above antecubital fossa (1 inch≈ 2.5 cm)</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:procedure-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Tubes over the artery</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Tubes over brachial artery</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:procedure-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Cuff tightness</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Ensure cuff not too tight &amp; covers 2/3 of upper arm</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:procedure-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">Diaphragm on the artery</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Put diaphragm of stethoscope on brachial artery</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:procedure-6">
+        <div class="card-head">
+          <span class="step-num">6</span>
+          <span class="step-title" dir="auto">No tube contact</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Ensure tube not touching anything</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:procedure-7">
+        <div class="card-head">
+          <span class="step-num">7</span>
+          <span class="step-title" dir="auto">Palpate radial artery</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Palpate radial artery</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:procedure-8">
+        <div class="card-head">
+          <span class="step-num">8</span>
+          <span class="step-title" dir="auto">Inflate</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">هعمل Inflate لل cuff لحد ما ال pulse يختفى ازود 30mmHg</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:procedure-9">
+        <div class="card-head">
+          <span class="step-num">9</span>
+          <span class="step-title" dir="auto">Deflate gradually</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">هفتح ال  valve  ب gradually  واعمل  deflate</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:procedure-10">
+        <div class="card-head">
+          <span class="step-num">10</span>
+          <span class="step-title" dir="auto">Watch the mercury</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">عينى بق على ال  mercury</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:procedure-11">
+        <div class="card-head">
+          <span class="step-num">11</span>
+          <span class="step-title" dir="auto">Systolic &amp; diastolic</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">اول صوت يبقى اسمعها  ده systolic   واخر صوت يبقى diastolic</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:procedure-12">
+        <div class="card-head">
+          <span class="step-num">12</span>
+          <span class="step-title" dir="auto">Record the reading</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Record systolic &amp; diastolic (first &amp; last sound heard)</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:procedure-13">
+        <div class="card-head">
+          <span class="step-num">13</span>
+          <span class="step-title" dir="auto">Remeasure if needed</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">If needed → remeasure after 2 min</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:procedure-14">
+        <div class="card-head">
+          <span class="step-num">14</span>
+          <span class="step-title" dir="auto">Note the readings</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Record readings in patient note,Report abnormalities</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="bp-after">
+      <div class="section-head">
+        <h2 dir="auto">After the procedure</h2>
+        <span class="section-ar">بعد البروسيدجر والتوثيق</span>
+      </div>
+      <article class="card" data-id="bp:after-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">After the procedure</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Reposition patient,  Remove gloves, Hand washing.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bp:after-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Documentation</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Documentation</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+  </div>
+  <div class="panel" data-proc="shock">
+<section class="section" id="shock-conscious">
+      <div class="section-head">
+        <h2 dir="auto">If client is conscious</h2>
+        <span class="section-ar">لو المريض واعى</span>
+      </div>
+      <article class="card" data-id="shock:conscious-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Trendelenburg position</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">put pt in trendelenburg position</p>
+          <ul class="items">
+            <li dir="auto">supine position  بقعده على ظهره</li>
+            <li dir="auto">elevate leg above heart level</li>
+          </ul>
+          <p class="line" dir="auto">بحط  blanket تحت ال  leg  علشان تبقى  more comfortable وعلشان احافظ على  warmth  واعملها cover  بال blanket</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="shock:conscious-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Loosen tight clothes</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">بعمل  lossen  لاى tigh clothes  علشان ال  circulation  وال breathing</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="shock:conscious-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Ask about the cause</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">بساله شويه اسئلة فطرت ايه؟  ،  خد علاج ايه؟  ،  عندك اى مرض مزمن؟  علشان اعرف causes of shock  واعالجه</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="shock:conscious-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Thirst</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">If the client complains of thirst, moist lips with water but don't give any thing to drink</p>
+          <p class="line" dir="auto">⬇️</p>
+          <p class="line" dir="auto">ليه؟!  علشان هوه مش واعى وممكن يحصله aspiration</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="shock:conscious-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">Monitor every 10 min</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">assess pulse, responsiveness, pulse  every 10 min</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="shock:conscious-6">
+        <div class="card-head">
+          <span class="step-num">6</span>
+          <span class="step-title" dir="auto">Recovery position</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">put client in recovery position</p>
+          <p class="line" dir="auto">لمده 10 min  او لحد ما يستعيد وعيه</p>
+          <ul class="items">
+            <li dir="auto">بحطه  in left side</li>
+            <li dir="auto">ال left arm  بحطها حولين head</li>
+            <li dir="auto">ال left leg بتكون straight</li>
+            <li dir="auto">ال right leg بتكون  flexed</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="shock-unconscious">
+      <div class="section-head">
+        <h2 dir="auto">If patient is unconscious</h2>
+        <span class="section-ar">لو المريض فاقد الوعى</span>
+      </div>
+      <p class="section-intro" dir="auto">بعمل check لل  ABC</p>
+      <article class="card" data-id="shock:unconscious-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Airway</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Head tilt chin lift</p>
+          <ul class="items">
+            <li dir="auto">هحط one  hand على  forhead</li>
+            <li dir="auto">هحط  fingers of the other hand تحت ال chin واعمل  lift لل  chin</li>
+          </ul>
+          <p class="line" dir="auto">Jaw thrust maneuver</p>
+          <p class="line" dir="auto">ده بعمله  لو  client  عنده ( head fracture, headsurgery, any problem in spinal)</p>
+          <ul class="items">
+            <li dir="auto">بحط  fingers  على  mandible</li>
+            <li dir="auto">بال thumb بعمل  open airway</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="shock:unconscious-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Breathing</span>
+        </div>
+        <div class="details">
+          <ul class="items">
+            <li dir="auto">Look chest movement</li>
+            <li dir="auto">Listen breathing sound</li>
+            <li dir="auto">Feel moist on my cheeks</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="shock:unconscious-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Circulation</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">بعمل check  لل  pulse  بال 2 finger  على  carotid  او femoral</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="shock:unconscious-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">If no pulse but breathing present</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Chest compressions + rescue breaths (30:2)</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="shock:unconscious-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">If no breathing but pulse present</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ادّي rescue breathing فقط بمعدل :  نفس كل 5–6 sec</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="shock:unconscious-6">
+        <div class="card-head">
+          <span class="step-num">6</span>
+          <span class="step-title" dir="auto">If no pulse , no breathing</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">بعمل  CPR</p>
+          <p class="line" dir="auto">30 compressions : 2 breaths</p>
+          <p class="line" dir="auto">مش هوقف الا</p>
+          <ul class="items">
+            <li dir="auto">ال  client  عمل  response</li>
+            <li dir="auto">انا بقيت exhausted</li>
+            <li dir="auto">حد جه هكمل مكانى</li>
+            <li dir="auto">لو فاق بحطه فى ال  recovery position</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="shock-after">
+      <div class="section-head">
+        <h2 dir="auto">After the procedure</h2>
+        <span class="section-ar">بعد البروسيدجر والتوثيق</span>
+      </div>
+      <article class="card" data-id="shock:after-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Refer to hospital</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">referrad to hospital</p>
+          <p class="line" dir="auto">علشان يطمن على نفسه وميحصلوش اى نشاكل تانى</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="shock:after-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Assess vital signs</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Assess medical vital signs especially level of consciousness, breathing</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="shock:after-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Reassure</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">reassure</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="shock:after-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Document</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Document  كل اللى عملته</p>
+          <p class="line" dir="auto">in complete, conscise, accurate manner</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+  </div>
+  <div class="panel" data-proc="diabeticfoot">
+<section class="section" id="diabeticfoot-prep">
+      <div class="section-head">
+        <h2 dir="auto">Preparation</h2>
+        <span class="section-ar">التحضير</span>
+      </div>
+      <article class="card" data-id="diabeticfoot:prep-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Prepare myself</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">wash hand,  wear gloves</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="diabeticfoot:prep-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Prepare client</span>
+        </div>
+        <div class="details">
+          <ul class="items">
+            <li dir="auto">introduce my self</li>
+            <li dir="auto">explain the procedure</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="diabeticfoot:prep-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Prepare equipment</span>
+        </div>
+        <div class="details">
+          <ul class="items">
+            <li dir="auto">Basin with warm soapy water</li>
+            <li dir="auto">Warm water</li>
+            <li dir="auto">Towels</li>
+            <li dir="auto">Mackintosh</li>
+            <li dir="auto">Foot powder</li>
+            <li dir="auto">Moisturizier or  cream</li>
+          </ul>
+          <p class="line" dir="auto">Nails care kit :-</p>
+          <ul class="items">
+            <li dir="auto">Nail file</li>
+            <li dir="auto">Nail clippers</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="diabeticfoot:prep-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Test the water</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Test water on me Not on patient  "why?"</p>
+          <p class="line" dir="auto">as the client has neuropathy اعتلال فى الاحساس</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="diabeticfoot-procedure">
+      <div class="section-head">
+        <h2 dir="auto">The procedure</h2>
+        <span class="section-ar">خطوات البروسيدجر</span>
+      </div>
+      <div class="section-intro" dir="auto">ندخل بقى على ال procedure<br>"inspect, wash, rinse, dry, apply, apply, exercise"</div>
+      <article class="card" data-id="diabeticfoot:procedure-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Inspect the foot</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Inspect to foot</p>
+          <p class="line" dir="auto">هعمل  assess  واشوف لو فيه اى</p>
+          <ul class="items">
+            <li dir="auto">wound</li>
+            <li dir="auto">cut</li>
+            <li dir="auto">ulcers</li>
+          </ul>
+          <p class="line" dir="auto">corns:</p>
+          <p class="line" dir="auto">ده فى ال  toes وعلى شكل دواير بارزة ومؤلمة</p>
+          <p class="line" dir="auto">callus:</p>
+          <p class="line" dir="auto">جلد سميك فى باطن القدم ( heel ) واخد مساحة كبيرة من الرجل</p>
+          <p class="line" dir="auto">الاثنين دول ( corns, callus ) سببهم انه فيه  pressure  جامد على ال feet. وبيحصلوا مع مريض السكر</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="diabeticfoot:procedure-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Wash</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Wash</p>
+          <p class="line" dir="auto">هاشوف consciousness of client</p>
+          <p class="line" dir="auto">If conscious, and able to move ⬇️⬇️</p>
+          <ul class="items">
+            <li dir="auto">ask client to sit at edges of bed ورجله فى الارض</li>
+          </ul>
+          <p class="line" dir="auto">If unconscious, not able to move</p>
+          <p class="line" dir="auto">كده هعمل wash  على السرير</p>
+          <ul class="items">
+            <li dir="auto">put mackintosh under feet</li>
+          </ul>
+          <p class="line" dir="auto">هجيب  basin with warm soapy water  واحط ال. feet فيها  واجيب towel وابدا اعمل  wash فى  in circular motion  واتاكد انه عملت كل الاجزاء من ال sides, heel  وكله</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="diabeticfoot:procedure-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Rinse</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Rinse with warm water</p>
+          <p class="line" dir="auto">بعد ما اخلص  rinse  هعمل remove  لل basin with warm soapy water</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="diabeticfoot:procedure-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Dry</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Dry</p>
+          <p class="line" dir="auto">هحط ال  towel تحت ال  feet  واخلى ال feet  فى منتصف ال towel والطرفين واعمل dry  ال. technique  ده بسميه ◀️  bloating technique</p>
+          <p class="line" dir="auto">واتاكد انه عملت dry  ما بين ال toes</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="diabeticfoot:procedure-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">Apply</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Apply</p>
+          <p class="line" dir="auto">If the feet perspire heavily »» apply mild foot powder</p>
+          <p class="line" dir="auto">if the feet are dry »» apply Moisturizing cream</p>
+          <p class="line" dir="auto">مهم جدا فى الخطوة ده</p>
+          <p class="line" dir="auto">ما احطش   cream or powder بين  toes  ليه؟! هتعمل  fungal infection, bad oder</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="diabeticfoot:procedure-6">
+        <div class="card-head">
+          <span class="step-num">6</span>
+          <span class="step-title" dir="auto">Nail care</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Apply nail care</p>
+          <p class="line" dir="auto">هعمله بادى كير</p>
+          <p class="line" dir="auto">واخلى بالى جدا من دول مهمين علشان اى خطا يمكن يخلى ال client نعمله بتر</p>
+          <ul class="items">
+            <li dir="auto">File nails even with end of toes not shorter than the end of toes.</li>
+            <li dir="auto">Cut the nail straight and don’t cut the corner of nails.</li>
+            <li dir="auto">Don’t dig under toes nails or around cuticles</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="diabeticfoot:procedure-7">
+        <div class="card-head">
+          <span class="step-num">7</span>
+          <span class="step-title" dir="auto">Exercise</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Exercise</p>
+          <ul class="items">
+            <li dir="auto">هعمل exercise to foot علشان احسن ال circulation و اخلي ال patient يقعد علي ال edge of bed</li>
+            <li dir="auto">اخلي ال  toes بتاعته تعمل upward and down و اخليه يعمل circle motion في كل foot يعمل 10 times</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="diabeticfoot-education">
+      <div class="section-head">
+        <h2 dir="auto">Health education</h2>
+        <span class="section-ar">التثقيف الصحي</span>
+      </div>
+      <div class="section-intro" dir="auto">هدى ال  client ايه  health education  :-</div>
+      <article class="card" data-id="diabeticfoot:education-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Daily foot check</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">اعلمه ازاي يعمل inspection او check لو في أي Cracks or blisters or red swallowed area</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="diabeticfoot:education-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Shoes and socks</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">لو فيه أي corns او callus يستشير الدكتور اسمه podiatrist و يلبس clean, cotton and soft socks و يكون ال shoes بتاعه soft و comfortable و fit size و يتأكد انه مفيش أي foreign object قبل ما يلبس ال shoes</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="diabeticfoot:education-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Cold feet</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">لو بيحس ال foot are cold يلبس warm soaks و ميستعملش أي heating pads او hot water علشان هتسبب ليه burn</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+  </div>
+  <div class="panel" data-proc="bloodglucose">
+<section class="section" id="bloodglucose-prep">
+      <div class="section-head">
+        <h2 dir="auto">Preparation</h2>
+        <span class="section-ar">التحضير</span>
+      </div>
+      <article class="card" data-id="bloodglucose:prep-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Prepare myself</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">wash hand, wear gloves</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bloodglucose:prep-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Prepare client</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">introduce my self, explain procedure</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bloodglucose:prep-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Patient hand hygiene</span>
+          <span class="step-flag">اهم خطوه</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ask patient to wash hand</p>
+          <p class="line" dir="auto">ليه بقى؟!</p>
+          <p class="line" dir="auto">علشان لو واكل اى حلويات او مسك اى حاجة ممكن تاثر على ال  measurement</p>
+          <p class="line" dir="auto">to keep accurate measurement.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bloodglucose:prep-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Prepare equipment</span>
+        </div>
+        <div class="details">
+          <ul class="items">
+            <li dir="auto">Glucometer</li>
+            <li dir="auto">lancing device</li>
+            <li dir="auto">test strip</li>
+            <li dir="auto">lancet</li>
+            <li dir="auto">cottons</li>
+            <li dir="auto">alcohol</li>
+            <li dir="auto">safety box</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="bloodglucose-procedure">
+      <div class="section-head">
+        <h2 dir="auto">The procedure</h2>
+        <span class="section-ar">خطوات البروسيدجر</span>
+      </div>
+      <article class="card" data-id="bloodglucose:procedure-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Prepare lancing device</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">اول حاجة بعملها prepare lancing device</p>
+          <ul class="items">
+            <li dir="auto">بعمل  اربعة twist</li>
+            <li dir="auto">بمسك اول حاجة  القلم صح الاول بال non dominant hand  بحط ال thumb وال index  على الحزام اللى فيه الزار  وبال dominant hand بلفه 1,2,3 ناحية ال right<br>اول ما فتح كده اعمل open  لل end cap</li>
+            <li dir="auto">بحط بق ال lancet  فى المكان المخصص لها  واعمل twist لل  cap بتاعها ثلاث مرات كده واعمل  remove</li>
+            <li dir="auto">بعدها هعمل  close  لل end cap واعمل  twist ناحية ال  left</li>
+            <li dir="auto">وبعد كده اضبط ال  dial  ايه ده بقى?!<br> depth of skin puncture<br>بضبطته من 1:2</li>
+            <li dir="auto">اخر twist  هعمر الجهاز بعمل  poll back</li>
+          </ul>
+          <p class="line" dir="auto">وبكده جهز معايا هسيبه</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bloodglucose:procedure-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Load the test strip</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">prepare test strip</p>
+          <ul class="items">
+            <li dir="auto">لو هى جديده اول مرة افتحها هعمل<br>document date opening</li>
+            <li dir="auto">لو مش جديده هعمل<br>check date opening<br>ليه علشان لها مده وتبقى expired</li>
+            <li dir="auto">هعمل open لل test strip واخد واحده وامسكها من ال  middle  وتكون ال absorbent hole  لبره ولفوق والجزء المخطط ده اسمه contact bars  ده اللى بدخله فى ال  glucometer</li>
+            <li dir="auto">اول ما بدخل ال  test strip  فى الجهاز بينور كده<br>اشتغل استنى 3 دقايق</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bloodglucose:procedure-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Go to the patient</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">اروح بق لل  patient</p>
+          <ul class="items">
+            <li dir="auto">اجيب cotton with alcohol  واعمل clean  لل  thumb  وبعدها اعمل  dry  ب  dry cotton<br>علشان لو فيه اى  alcohol  بياثر على ال  measurement</li>
+            <li dir="auto">بختار المكان اللى هشك فيه يبقى فى ال sides<br>not center or tips<br>ليه بق؟!<br>" These area more sensitive and painful to patient "</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bloodglucose:procedure-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Lance the thumb</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">هجيب بق ال  lancing device  واضغط على ال  release button  كده ال  patient  اتشك</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bloodglucose:procedure-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">Remove the first drop</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">اول نقطة دم هتظهر هعمل لها remove ليه؟!</p>
+          <p class="line" dir="auto">لان ممكن يكون فيها alcohol  او انا بشك يكون طلع مع ال blood  ايه tissue fluid</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="bloodglucose:procedure-6">
+        <div class="card-head">
+          <span class="step-num">6</span>
+          <span class="step-title" dir="auto">Read and document the result</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">ببعد عن المكان شوية واعمل gentle pressure واول ما الاقى نقطة دم كبيرة وكافيه اجيب الجهاز وابدا اعمل  touch  بالمكان بتاع ال absorbent hole  هيبدا الجهاز يعمل  count  ب 5,4,3,2,1 وال. result  هتظهر على الشاشة  هعملها document</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="bloodglucose-after">
+      <div class="section-head">
+        <h2 dir="auto">After the test</h2>
+        <span class="section-ar">بعد التحليل</span>
+      </div>
+      <article class="card" data-id="bloodglucose:after-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Dispose of the sharps</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">remove lancet, test strip and put them in safety box</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+  </div>
+  <div class="panel" data-proc="insulin">
+<section class="section" id="insulin-tools">
+      <div class="section-head">
+        <h2 dir="auto">Tools</h2>
+        <span class="section-ar">الأدوات</span>
+      </div>
+      <div class="section-intro" dir="auto">عندنا 3 tools  :-<br>Syringe<br>Pen<br>Bump</div>
+    </section>
+    <section class="section" id="insulin-syringe">
+      <div class="section-head">
+        <h2 dir="auto">Insulin Injection by Syringe</h2>
+        <span class="section-ar">بالحقنة</span>
+      </div>
+      <div class="section-intro" dir="auto">✨ Insulin Injection by Syringe ✨</div>
+      <article class="card" data-id="insulin:syringe-1">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <span class="step-title" dir="auto">Prepare equipment</span>
+        </div>
+        <div class="details">
+          <ul class="items">
+            <li dir="auto">Insulin vial</li>
+            <li dir="auto">Insulin syringe (U-100)</li>
+            <li dir="auto">Alcohol swab</li>
+            <li dir="auto">Cotton</li>
+            <li dir="auto">Sharps container</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-2">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <span class="step-title" dir="auto">Prepare myself</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">wash hands , wear gloves</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-3">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <span class="step-title" dir="auto">Prepare client</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">introduce my self , explain procedure</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-4">
+        <div class="card-head">
+          <span class="step-num">4</span>
+          <span class="step-title" dir="auto">Position the patient</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">put patient in comfortable position</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-5">
+        <div class="card-head">
+          <span class="step-num">5</span>
+          <span class="step-title" dir="auto">Check the physician order</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Check physician order (type – units – time).</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-6">
+        <div class="card-head">
+          <span class="step-num">6</span>
+          <span class="step-title" dir="auto">Inspect the vial</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">inspect insulin vial (name – concentration – expiry date).</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-7">
+        <div class="card-head">
+          <span class="step-num">7</span>
+          <span class="step-title" dir="auto">Cloudy insulin</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">If insulin is cloudy  → roll the vial gently between hands.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-8">
+        <div class="card-head">
+          <span class="step-num">8</span>
+          <span class="step-title" dir="auto">Draw air</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">هشوف insulin units واسحب زيها  air  فى ال syringe</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-9">
+        <div class="card-head">
+          <span class="step-num">9</span>
+          <span class="step-title" dir="auto">Inject air into the vial</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Insert needle into vial and inject air.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-10">
+        <div class="card-head">
+          <span class="step-num">10</span>
+          <span class="step-title" dir="auto">Withdraw the dose</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Turn vial upside down and withdraw correct dose.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-11">
+        <div class="card-head">
+          <span class="step-num">11</span>
+          <span class="step-title" dir="auto">Tap out the air bubbles</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Remove air bubbles</p>
+          <p class="line" dir="auto">هعمل  taping والسن لسه موجود فى ال  vial علشان معملش اهدار للانسولين وارجع تانى اسحب بحيث اخد ال units  مضبوطة</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-12">
+        <div class="card-head">
+          <span class="step-num">12</span>
+          <span class="step-title" dir="auto">Choose the site</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Choose site (abdomen – thigh – upper arm).</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-13">
+        <div class="card-head">
+          <span class="step-num">13</span>
+          <span class="step-title" dir="auto">Clean the site</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Clean site with alcohol and  wait to dry.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-14">
+        <div class="card-head">
+          <span class="step-num">14</span>
+          <span class="step-title" dir="auto">Pinch the skin fold</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Pinch skin fold.</p>
+          <p class="line" dir="auto">علشان اتاكد انه السن دخل فى ال  subcutaneous tissue</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-15">
+        <div class="card-head">
+          <span class="step-num">15</span>
+          <span class="step-title" dir="auto">Insert the needle</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Insert needle at:</p>
+          <ul class="items">
+            <li dir="auto">90° if pt is normal / fat</li>
+            <li dir="auto">45° if pt is thin</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-16">
+        <div class="card-head">
+          <span class="step-num">16</span>
+          <span class="step-title" dir="auto">Inject slowly</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Inject insulin slowly.</p>
+          <ul class="items">
+            <li dir="auto">واستنى حوالى  5- 10 min قبل ما اشيل ال  needle</li>
+          </ul>
+          <p class="line" dir="auto">علشان اتاكد انه ال insulin  كله دخل</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-17">
+        <div class="card-head">
+          <span class="step-num">17</span>
+          <span class="step-title" dir="auto">Withdraw the needle</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Withdraw needle and apply light pressure (don’t massage).</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+      <article class="card" data-id="insulin:syringe-18">
+        <div class="card-head">
+          <span class="step-num">18</span>
+          <span class="step-title" dir="auto">Dispose of the syringe</span>
+        </div>
+        <div class="details">
+          <p class="line" dir="auto">Dispose syringe safely.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-reveal" type="button" aria-pressed="false">اظهري الإجابة</button>
+          <button class="btn btn-done" type="button" aria-pressed="false">قلتُها ✓</button>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <footer>GHAITH TEAM</footer>
+</div>
+
+<script>
+(function () {
+  var STORE = 'gt-practicalgeriatric-v1';
+  var PROCS = [{"k": "burns", "label": "Burns", "title": "Burn", "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2.6c2.9 3.4 5.2 6.2 5.2 9.3a5.2 5.2 0 0 1-10.4 0c0-3.1 2.3-5.9 5.2-9.3z\"/><path d=\"M12 12.6c1.1 1.4 1.8 2.3 1.8 3.3a1.8 1.8 0 0 1-3.6 0c0-1 .7-1.9 1.8-3.3z\"/></svg>", "steps": 23, "sections": 3}, {"k": "rom", "label": "ROM", "title": "Range of motion exercises", "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"2.1\" fill=\"#fff\" stroke=\"none\"/><path d=\"M12 3.4v3.6\"/><path d=\"M12 17v3.6\"/><path d=\"M3.4 12H7\"/><path d=\"M17 12h3.6\"/><path d=\"M6.6 6.6l2.5 2.5\"/><path d=\"M14.9 14.9l2.5 2.5\"/><path d=\"M17.4 6.6l-2.5 2.5\"/><path d=\"M9.1 14.9l-2.5 2.5\"/></svg>", "steps": 26, "sections": 5}, {"k": "bp", "label": "BP", "title": "✨ Blood pressure ✨", "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M12 12l4.4-2.7\"/><circle cx=\"12\" cy=\"12\" r=\"1.3\" fill=\"#fff\" stroke=\"none\"/><path d=\"M12 3.4v1.7\"/><path d=\"M20.6 12h-1.7\"/><path d=\"M3.4 12h1.7\"/><path d=\"M6 6l1.2 1.2\"/><path d=\"M18 6l-1.2 1.2\"/></svg>", "steps": 28, "sections": 7}, {"k": "shock", "label": "Shock", "title": "✨ Shock ✨", "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.4 12h3.6l1.9-5.4 3.1 10.8 2.2-5.4h6.4\"/></svg>", "steps": 16, "sections": 3}, {"k": "diabeticfoot", "label": "Diabetic foot", "title": "✨ Diabetic foot care ✨", "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"#fff\"><ellipse cx=\"10.9\" cy=\"15.5\" rx=\"4.1\" ry=\"5.2\"/><ellipse cx=\"7.1\" cy=\"8.3\" rx=\"1.5\" ry=\"1.7\"/><ellipse cx=\"10.4\" cy=\"6.9\" rx=\"1.45\" ry=\"1.6\"/><ellipse cx=\"13.5\" cy=\"7.3\" rx=\"1.35\" ry=\"1.5\"/><ellipse cx=\"16.3\" cy=\"8.5\" rx=\"1.15\" ry=\"1.35\"/></svg>", "steps": 14, "sections": 3}, {"k": "bloodglucose", "label": "Blood glucose", "title": "✨ Blood Glouse Test ✨", "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2.8c3.3 4.3 6.1 7.5 6.1 10.7a6.1 6.1 0 0 1-12.2 0C5.9 10.3 8.7 7.1 12 2.8z\"/><path d=\"M9.6 13.9a2.5 2.5 0 0 0 2.4 2.5\"/></svg>", "steps": 11, "sections": 3}, {"k": "insulin", "label": "Insulin", "title": "✨ Insulin Injection ✨", "icon": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m18 2 4 4\"/><path d=\"m17 7 3-3\"/><path d=\"M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5\"/><path d=\"m9 11 4 4\"/><path d=\"m5 19-3 3\"/><path d=\"m14 4 6 6\"/></svg>", "steps": 18, "sections": 2}];
+  var state = { tab: PROCS[0].k, procs: {} };
+  try {
+    var raw = JSON.parse(localStorage.getItem(STORE) || '{}');
+    if (raw && typeof raw === 'object') {
+      if (raw.tab) state.tab = raw.tab;
+      if (raw.procs && typeof raw.procs === 'object') state.procs = raw.procs;
+    }
+  } catch (e) {}
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+  function pstate(k) { if (!state.procs[k]) state.procs[k] = { d: [], o: [] }; return state.procs[k]; }
+  function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function cardsOf(k) {
+    var p = document.querySelector('.panel[data-proc="' + k + '"]');
+    return p ? Array.prototype.slice.call(p.querySelectorAll('.card')) : [];
+  }
+  var doneEl = document.getElementById('doneCount');
+  var totalEl = document.getElementById('totalCount');
+  var fill = document.getElementById('progressFill');
+  var topBar = document.getElementById('prog-bar');
+  var statDone = document.getElementById('statDone');
+  var statLeft = document.getElementById('statLeft');
+  var statPct = document.getElementById('statPct');
+  var heroTitle = document.getElementById('heroTitle');
+  var heroIcon = document.getElementById('heroIcon');
+  var pillSteps = document.getElementById('pillSteps');
+  var pillSect = document.getElementById('pillSect');
+
+  function sync(card) {
+    var revealed = card.classList.contains('revealed');
+    var done = card.classList.contains('done');
+    var revealBtn = card.querySelector('.btn-reveal');
+    var doneBtn = card.querySelector('.btn-done');
+    revealBtn.textContent = revealed ? 'اخفي الإجابة' : 'اظهري الإجابة';
+    revealBtn.setAttribute('aria-pressed', revealed ? 'true' : 'false');
+    doneBtn.setAttribute('aria-pressed', done ? 'true' : 'false');
+  }
+
+  function counters(k) {
+    var cards = cardsOf(k), total = cards.length, done = 0;
+    cards.forEach(function (c) { if (c.classList.contains('done')) done++; });
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    doneEl.textContent = done;
+    totalEl.textContent = total;
+    statDone.textContent = done;
+    statLeft.textContent = total - done;
+    statPct.textContent = pct + '%';
+    fill.style.width = pct + '%';
+    topBar.style.width = pct + '%';
+  }
+
+  function activate(k, skipScroll) {
+    var meta = PROCS.filter(function (x) { return x.k === k; })[0] || PROCS[0];
+    k = meta.k;
+    state.tab = k;
+    Array.prototype.forEach.call(document.querySelectorAll('.panel'), function (p) {
+      p.classList.toggle('active', p.getAttribute('data-proc') === k);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+      var on = t.getAttribute('data-tab') === k;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    heroTitle.textContent = meta.title;
+    heroIcon.innerHTML = meta.icon;
+    pillSteps.textContent = meta.steps + ' خطوة';
+    pillSect.textContent = meta.sections + ' أقسام';
+    counters(k);
+    save();
+    if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  PROCS.forEach(function (meta) {
+    var st = pstate(meta.k);
+    cardsOf(meta.k).forEach(function (card) {
+      var id = card.getAttribute('data-id');
+      if (st.d.indexOf(id) > -1) card.classList.add('done');
+      if (st.o.indexOf(id) > -1) card.classList.add('revealed');
+      sync(card);
+    });
+  });
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var tab = t.closest('.tab');
+    if (tab) { activate(tab.getAttribute('data-tab')); return; }
+    var card = t.closest('.card');
+    if (card) {
+      var k = card.closest('.panel').getAttribute('data-proc');
+      var st = pstate(k), id = card.getAttribute('data-id');
+      if (t.classList.contains('btn-reveal')) {
+        card.classList.toggle('revealed');
+        if (card.classList.contains('revealed')) st.o = uniq(st.o.concat([id]));
+        else st.o = st.o.filter(function (x) { return x !== id; });
+        sync(card); save();
+      } else if (t.classList.contains('btn-done')) {
+        card.classList.toggle('done');
+        if (card.classList.contains('done')) st.d = uniq(st.d.concat([id]));
+        else st.d = st.d.filter(function (x) { return x !== id; });
+        sync(card); counters(k); save();
+      }
+      return;
+    }
+    var ctrl = t.closest('.ctrl');
+    if (ctrl) {
+      var action = ctrl.getAttribute('data-action');
+      var k2 = state.tab, st2 = pstate(k2);
+      cardsOf(k2).forEach(function (c) {
+        var id2 = c.getAttribute('data-id');
+        if (action === 'show') {
+          c.classList.add('revealed');
+          st2.o = uniq(st2.o.concat([id2]));
+        } else if (action === 'hide') {
+          c.classList.remove('revealed');
+          st2.o = st2.o.filter(function (x) { return x !== id2; });
+        } else if (action === 'restart') {
+          c.classList.remove('revealed');
+          c.classList.remove('done');
+        }
+        sync(c);
+      });
+      if (action === 'restart') { st2.d = []; st2.o = []; }
+      counters(k2); save();
+      if (action === 'restart') window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  var themeBtn = document.getElementById('themeBtn');
+  var theme = 'light';
+  try { theme = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  function applyTheme(t) {
+    theme = t;
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : '');
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  }
+  applyTheme(theme);
+  themeBtn.addEventListener('click', function () { applyTheme(theme === 'dark' ? 'light' : 'dark'); });
+
+  activate(state.tab, true);
+})();
+</script>
+</body>
+</html>
