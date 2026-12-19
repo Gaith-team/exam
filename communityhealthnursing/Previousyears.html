@@ -62,6 +62,14 @@ footer a{color:#229ED9;text-decoration:none}
 .exp{font-size:12px;color:#555;margin-top:6px;background:#eef6f4;padding:6px 8px;border-radius:3px}
 .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .hide{display:none}
+.opt.ok{background:#dcfce7;border-radius:4px}
+.opt.no{background:#fee2e2;border-radius:4px}
+.opt.ok span{color:#15803d}
+.opt.no span{color:#b91c1c}
+.fb{margin:2px 0 10px;padding:8px 10px;border-radius:4px;font-size:13px;direction:ltr;text-align:left;line-height:1.6}
+.fb.ok{background:#dcfce7;color:#15803d;border:1px solid #86efac}
+.fb.no{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.fb .exp{color:#555}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}header a{display:none}}
 .qtext img{display:block;max-width:100%;max-height:260px;margin:0 auto 12px;border-radius:8px;background:#fff}
 .it .q img{max-height:90px;display:block;margin:6px 0;border-radius:6px}
@@ -473,8 +481,38 @@ function render(){
   $('qno').innerHTML = 'Question No. ' + (cur+1) + (q.topic ? ' <span class="tp">'+q.topic+'</span>' : '');
   $('qbody').style.fontSize = size+'px';
   $('qbody').innerHTML = `<div class="qtext" style="font-size:${size}px">${q.t}</div>` +
-    q.o.map((o,i)=>`<label class="opt" style="font-size:${size}px"><input type="radio" name="o" value="${i}" ${sel[cur]===i?'checked':''} onchange="sel[cur]=${i}"> <span>${o}</span></label>`).join('');
+    q.o.map((o,i)=>`<label class="opt" style="font-size:${size}px"><input type="radio" name="o" value="${i}" ${sel[cur]===i?'checked':''} onchange="pick(${i})"> <span>${o}</span></label>`).join('');
+  applyFeedback();
   refresh();
+}
+
+function pick(i){
+  if(sel[cur]===i) return;
+  sel[cur]=i;
+  applyFeedback();
+}
+
+function applyFeedback(){
+  const q = Q[cur], chosen = sel[cur];
+  const labels = [...document.querySelectorAll('#qbody .opt')];
+  let box = document.getElementById('fb');
+  if(chosen===null || chosen===undefined){
+    labels.forEach(l=>l.classList.remove('ok','no'));
+    if(box) box.remove();
+    return;
+  }
+  labels.forEach((lb,i)=>{
+    lb.classList.remove('ok','no');
+    if(i===q.a) lb.classList.add('ok');
+    else if(i===chosen) lb.classList.add('no');
+  });
+  if(!box){ box = document.createElement('div'); box.id='fb'; $('qbody').appendChild(box); }
+  const right = chosen===q.a;
+  box.className = 'fb ' + (right ? 'ok' : 'no');
+  box.innerHTML = (right
+      ? '✔ <b>Correct</b>'
+      : '✖ <b>Wrong</b> — correct answer: <b>' + q.o[q.a] + '</b>')
+    + (q.exp ? '<div class="exp">💬 ' + q.exp + '</div>' : '');
 }
 
 function status(i){
