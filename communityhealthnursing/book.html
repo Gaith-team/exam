@@ -28,6 +28,10 @@ header a{position:absolute;left:16px;top:11px;color:#fff;font-size:13px;text-dec
 .opt.ok{background:#dcfce7;border-color:var(--ok)}
 .opt.no{background:#fee2e2;border-color:var(--no)}
 .opt.lock{cursor:default}
+.fb{margin:2px 0 10px;padding:8px 10px;border-radius:6px;font-size:13px;direction:ltr;text-align:left;line-height:1.6}
+.fb.ok{background:#dcfce7;color:#15803d;border:1px solid #86efac}
+.fb.no{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.fb .exp{color:#555}
 .bar{display:flex;justify-content:space-between;padding:10px;gap:6px;flex-wrap:wrap;border-top:1px solid var(--bd);margin:0 6px 6px}
 .b{background:var(--grad);color:#fff;border:0;padding:9px 12px;font-weight:bold;font-size:13px;border-radius:2px;cursor:pointer}
 .b:hover{filter:brightness(1.12)}
@@ -252,8 +256,38 @@ function render(){
   $('qno').innerHTML = 'Question No. ' + (cur+1) + (q.topic ? ' <span class="tp">'+q.topic+'</span>' : '');
   $('qbody').style.fontSize = size+'px';
   $('qbody').innerHTML = `<div class="qtext" style="font-size:${size}px">${q.t}</div>` +
-    q.o.map((o,i)=>`<label class="opt" style="font-size:${size}px"><input type="radio" name="o" value="${i}" ${sel[cur]===i?'checked':''} onchange="sel[cur]=${i}"> <span>${o}</span></label>`).join('');
+    q.o.map((o,i)=>`<label class="opt" style="font-size:${size}px"><input type="radio" name="o" value="${i}" ${sel[cur]===i?'checked':''} onchange="pick(${i})"> <span>${o}</span></label>`).join('');
+  applyFeedback();
   refresh();
+}
+
+function pick(i){
+  if(sel[cur]===i) return;
+  sel[cur]=i;
+  applyFeedback();
+}
+
+function applyFeedback(){
+  const q = Q[cur], chosen = sel[cur];
+  const labels = [...document.querySelectorAll('#qbody .opt')];
+  let box = document.getElementById('fb');
+  if(chosen===null || chosen===undefined){
+    labels.forEach(l=>l.classList.remove('ok','no'));
+    if(box) box.remove();
+    return;
+  }
+  labels.forEach((lb,i)=>{
+    lb.classList.remove('ok','no');
+    if(i===q.a) lb.classList.add('ok');
+    else if(i===chosen) lb.classList.add('no');
+  });
+  if(!box){ box = document.createElement('div'); box.id='fb'; $('qbody').appendChild(box); }
+  const right = chosen===q.a;
+  box.className = 'fb ' + (right ? 'ok' : 'no');
+  box.innerHTML = (right
+      ? '✔ <b>Correct</b>'
+      : '✖ <b>Wrong</b> — correct answer: <b>' + q.o[q.a] + '</b>')
+    + (q.exp ? '<div class="exp">💬 ' + q.exp + '</div>' : '');
 }
 
 function status(i){
