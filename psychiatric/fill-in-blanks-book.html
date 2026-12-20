@@ -137,7 +137,7 @@ function build(){
     h+='<article class="q" id="q'+n+'"><div class="qh"><span class="qn">'+n+'</span><span class="qs">'+esc(q.sec)+'</span></div><div class="qb">'+body+row+ans+'</div></article>';
   });
   app.innerHTML=h;
-  Q.forEach((q,i)=>{const n=i+1;if(state['v'+n]!==undefined){document.getElementById('in'+n).value=state['v'+n];}});
+  Q.forEach((q,i)=>{const n=i+1;if(state['v'+n]!==undefined){const el=document.getElementById('in'+n);el.value=state['v'+n];fit(el);}});
   Q.forEach((q,i)=>{const n=i+1;if(state['r'+n]){show(n,state['ok'+n]);}});
   setDone();
 }
@@ -177,9 +177,10 @@ app.addEventListener('click',e=>{
     if(t){t.scrollIntoView({behavior:'smooth',block:'start'});const i=t.querySelector('input');if(i)setTimeout(()=>i.focus({preventScroll:true}),350);}
   }
 });
+function fit(t){const n=(t.value||'').length;t.style.width=Math.min(Math.max(9,n+2),34)+'ch';}
 app.addEventListener('input',e=>{
   const t=e.target;if(!t.id||t.id.slice(0,2)!=='in')return;
-  state['v'+t.id.slice(2)]=t.value;save();
+  fit(t);state['v'+t.id.slice(2)]=t.value;save();
 });
 app.addEventListener('keydown',e=>{
   if(e.key!=='Enter')return;
