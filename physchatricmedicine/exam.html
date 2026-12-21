@@ -227,6 +227,18 @@ nav {
 }
 .opt.disabled { pointer-events: none; }
 
+/* BALLOONS */
+#balloons { position: fixed; inset: 0; pointer-events: none; z-index: 998; overflow: hidden; }
+.balloon { position: absolute; bottom: -70px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: floatUp 1.5s cubic-bezier(.3,.6,.4,1) forwards; opacity: 0; }
+.balloon::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 24px;
+  background: rgba(0,0,0,.15); }
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(.85); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-78vh) scale(1.05) rotate(6deg); opacity: 0; }
+}
+
 /* FEEDBACK */
 .feedback-bar {
   margin: 14px 18px; padding: 12px 16px; border-radius: 12px;
@@ -403,6 +415,7 @@ footer {
 </head>
 <body>
 
+<div id="balloons"></div>
 <div id="prog-bar" style="width:0%"></div>
 
 <nav>
@@ -555,6 +568,23 @@ let totalTime = 70*60, timeLeft, timerInterval;
 let currentPool = [];
 const LETTERS = ['A','B','C','D','E','F'];
 
+function balloons() {
+  var box = document.getElementById('balloons');
+  if (!box) return;
+  var colors = ['#7c3aed','#8b5cf6','#16a34a','#f59e0b','#ec4899','#3b82f6'];
+  for (var k = 0; k < 14; k++) {
+    var b = document.createElement('div');
+    b.className = 'balloon';
+    b.style.left = (6 + Math.random() * 88) + '%';
+    b.style.background = colors[k % colors.length];
+    b.style.animationDelay = (Math.random() * 0.25) + 's';
+    b.style.width = (26 + Math.random() * 16) + 'px';
+    b.style.height = (34 + Math.random() * 20) + 'px';
+    box.appendChild(b);
+    (function (el) { setTimeout(function () { el.remove(); }, 1900); })(b);
+  }
+}
+
 function shuffle(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -676,8 +706,9 @@ function choose(v) {
   const fb = document.createElement('div');
   fb.className = 'feedback-bar ' + (ok ? 'ok' : 'no');
   fb.innerHTML = ok
-    ? `<span class="feedback-icon">🥳</span> <span>ما شاء الله عليك 🎉</span>`
-    : `<span class="feedback-icon">😢</span> <span>ركز ونحاول فيها تاني</span>`;
+    ? `<span class="feedback-icon">🎈</span> <span>عسل، كمل</span>`
+    : `<span class="feedback-icon">📳</span> <span>ركز نحاول فيها تاني</span>`;
+  if (ok) { balloons(); } else if (navigator.vibrate) { try { navigator.vibrate([45,60,45]); } catch(e) {} }
 
   const card = document.querySelector('.q-card');
   card.querySelector('.options').after(fb);
