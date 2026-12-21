@@ -227,6 +227,23 @@ nav {
 }
 .opt.disabled { pointer-events: none; }
 
+/* ANSWER OVERLAY */
+.answer-overlay { position: fixed; left: 50%; top: 50%; z-index: 1000;
+  transform: translate(-50%, -46%) scale(.94); opacity: 0; pointer-events: none;
+  min-width: 270px; max-width: 84vw; padding: 24px 34px 22px; border-radius: 22px;
+  text-align: center; background: rgba(255,255,255,.94);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid rgba(16,24,40,.07); box-shadow: 0 24px 60px rgba(16,24,40,.20), 0 2px 8px rgba(16,24,40,.06);
+  transition: opacity .26s ease, transform .38s cubic-bezier(.22,1,.36,1); }
+[data-theme="dark"] .answer-overlay { background: rgba(28,35,51,.94); border-color: rgba(255,255,255,.09);
+  box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+.answer-overlay.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.answer-overlay .ao-icon { font-size: 30px; line-height: 1; margin-bottom: 10px; }
+.answer-overlay .ao-title { font-size: 21px; font-weight: 900; letter-spacing: .2px; line-height: 1.4; }
+.answer-overlay.ok .ao-title { color: #15803d; }
+.answer-overlay.no .ao-title { color: #b91c1c; }
+.answer-overlay .ao-sub { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--text3); line-height: 1.7; }
+
 /* BALLOONS */
 #balloons { position: fixed; inset: 0; pointer-events: none; z-index: 998; overflow: hidden; }
 .balloon { position: absolute; bottom: -70px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
@@ -415,6 +432,7 @@ footer {
 </head>
 <body>
 
+<div id="answerOverlay" class="answer-overlay"></div>
 <div id="balloons"></div>
 <div id="prog-bar" style="width:0%"></div>
 
@@ -432,8 +450,8 @@ footer {
 
 <div class="hero-band">
   <div class="hero-band-icon">🧠</div>
-  <h1>Psychiatric medicine <span style="font-size:.5em;background:rgba(255,255,255,.22);padding:4px 14px;border-radius:50px;vertical-align:middle;margin-inline-start:10px;font-weight:800">شامل</span></h1>
-  <p>شامل · 65 سؤال من الكتاب والسلايدات</p>
+  <h1>شامل</h1>
+  <p>Psychiatric medicine</p>
   <div class="hero-band-meta">
     <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">-- سؤال</span></div>
     <div class="meta-pill"><i class="fa-solid fa-clock"></i> 70 Min</div>
@@ -567,6 +585,20 @@ let questions, i, correct, wrong, answers, wrongSet, answered;
 let totalTime = 70*60, timeLeft, timerInterval;
 let currentPool = [];
 const LETTERS = ['A','B','C','D','E','F'];
+
+var autoNextTimer = null, overlayTimer = null;
+function showOverlay(kind) {
+  var el = document.getElementById('answerOverlay');
+  if (!el) return;
+  el.className = 'answer-overlay ' + kind;
+  el.innerHTML = kind === 'ok'
+    ? '<div class="ao-icon">🎉</div><div class="ao-title">ما شاء الله عليك</div><div class="ao-sub">إجابة صح — السؤال اللي بعده جاي</div>'
+    : '<div class="ao-icon">📳</div><div class="ao-title">ركز نحاول فيها تاني</div><div class="ao-sub">اضغط «السؤال التالي» لما تكون جاهز</div>';
+  void el.offsetWidth;
+  el.classList.add('show');
+  clearTimeout(overlayTimer);
+  overlayTimer = setTimeout(function () { el.classList.remove('show'); }, kind === 'ok' ? 1500 : 2600);
+}
 
 function balloons() {
   var box = document.getElementById('balloons');
@@ -703,21 +735,15 @@ function choose(v) {
     else if (idx === v) el.classList.add('wrong');
   });
 
-  const fb = document.createElement('div');
-  fb.className = 'feedback-bar ' + (ok ? 'ok' : 'no');
-  fb.innerHTML = ok
-    ? `<span class="feedback-icon">🎈</span> <span>عسل، كمل</span>`
-    : `<span class="feedback-icon">📳</span> <span>ركز نحاول فيها تاني</span>`;
-  if (ok) { balloons(); } else if (navigator.vibrate) { try { navigator.vibrate([45,60,45]); } catch(e) {} }
-
   const card = document.querySelector('.q-card');
-  card.querySelector('.options').after(fb);
-  if (q.exp) {
-    const exp = document.createElement('div');
-    exp.className = 'explanation';
-    exp.style.display = 'block';
-    exp.innerHTML = '<b>💬 شرح:</b> ' + q.exp;
-    fb.after(exp);
+  if (ok) {
+    balloons();
+    showOverlay('ok');
+    clearTimeout(autoNextTimer);
+    autoNextTimer = setTimeout(function () { next(); }, 1650);
+  } else {
+    if (navigator.vibrate) { try { navigator.vibrate([45, 60, 45]); } catch (e) {} }
+    showOverlay('no');
   }
 
   const ab = document.createElement('div');
