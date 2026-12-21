@@ -69,6 +69,20 @@ nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-i
 .prog-label { font-size:13px; font-weight:700; color:var(--text2); white-space:nowrap; }
 .prog-track { flex:1; height:8px; background:var(--bg2); border-radius:8px; overflow:hidden; }
 .prog-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--c3),var(--c4),var(--c2)); border-radius:8px; transition:width .4s; }
+.pick-head { font-size:13px; font-weight:800; color:var(--text2); margin:0 0 10px; direction:rtl; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; direction:rtl; }
+.chip { display:inline-flex; align-items:center; gap:7px; padding:9px 14px; border-radius:999px; border:1.5px solid var(--bc);
+        background:var(--card); color:var(--text2); font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; transition:var(--tr); }
+.chip:hover { border-color:var(--c2); color:var(--c2); transform:translateY(-1px); }
+.chip .cnt { font-size:11px; font-weight:800; padding:1px 7px; border-radius:999px; background:var(--bg2); border:1px solid var(--bc); color:var(--text3); }
+.chip.on { background:var(--grad-soft); border-color:transparent; color:#fff; box-shadow:0 6px 16px var(--accent-glow); }
+.chip.on .cnt { background:rgba(255,255,255,.22); border-color:transparent; color:#fff; }
+.chip.rand { border-style:dashed; }
+.fb-title { font-weight:900; }
+.fb-right { font-weight:700; color:var(--text); background:rgba(21,128,61,.12); padding:3px 10px; border-radius:8px; }
+.fb-msg { font-weight:600; color:var(--text3); font-size:12.5px; }
+.opt .tag-right { margin-inline-start:auto; font-size:11px; font-weight:900; padding:2px 8px; border-radius:6px; background:rgba(21,128,61,.14); color:var(--success); }
+.opt .tag-yours { margin-inline-start:auto; font-size:11px; font-weight:900; padding:2px 8px; border-radius:6px; background:rgba(220,38,38,.12); color:var(--danger); }
 .q-card { background:var(--card); border:1px solid var(--bc); border-radius:20px; overflow:hidden; box-shadow:0 4px 20px rgba(15,70,70,.08); }
 .q-header { background:var(--grad); padding:6px 18px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
 .q-num { background:rgba(255,255,255,.2); border-radius:8px; padding:3px 10px; font-size:11px; font-weight:700; color:#fff; }
@@ -160,10 +174,8 @@ footer { background:var(--bg2); border-top:1px solid var(--bc); padding:22px 24p
     <div class="verse-ref" id="verseRef"></div>
     <div class="verse-tip" id="verseTip"></div>
   </div>
-  <div class="topic-pick">
-    <label for="topicSel"><i class="fa-solid fa-filter"></i> إختار محاضرة:</label>
-    <select id="topicSel"></select>
-  </div>
+  <div class="pick-head"><i class="fa-solid fa-filter"></i> إختار المحاضرة اللي تحلّها لوحدها، أو اسأل عشوائي:</div>
+  <div class="chips" id="chips"></div>
   <div class="stats-row">
     <div class="stat-box"><div class="val stat-correct" id="sCorrect">0</div><div class="lbl">✔ صحيح</div></div>
     <div class="stat-box"><div class="val stat-wrong" id="sWrong">0</div><div class="lbl">✖ خطأ</div></div>
@@ -336,26 +348,6 @@ const QUESTIONS = [
   {t:"What happens to Brucella bacilli when milk is pasteurized?",o:["They multiply rapidly","They become more virulent","They are killed","They become dormant"],a:2,s:"Brucellosis"},
   {t:"What type of disease is brucellosis?",o:["Viral disease","Fungal disease","Bacterial zoonotic disease","Parasitic disease"],a:2,s:"Brucellosis"},
   {t:"Which of the following is a preventive measure for brucellosis in animals?",o:["Administering human antibiotics to all farm animals","Active immunization of young calves in endemic areas","Keeping animals indoors at all times","Feeding animals only processed food"],a:1,s:"Brucellosis"},
-  /* AIDS / HIV */
-  {t:"What is the causative agent of AIDS?",o:["Bacteria","HIV type I &amp; II","Fungus","Parasite"],a:1,s:"AIDS / HIV"},
-  {t:"What is the defining CD4 cell count threshold for an AIDS diagnosis?",o:["&lt; 500 cells/mm3","&lt; 350 cells/mm3","&lt; 200 cells/mm3","&lt; 100 cells/mm3"],a:2,s:"AIDS / HIV"},
-  {t:"Which of the following is NOT a mode of HIV transmission?",o:["Sexual contact","Mosquito bites","Contact with infected blood","Perinatal infection"],a:1,s:"AIDS / HIV"},
-  {t:"The incubation period for HIV can range from:",o:["1-3 weeks","1-3 months","6 months to 7 years","10-15 years"],a:2,s:"AIDS / HIV"},
-  {t:"Which of the following is considered a high-risk group for HIV infection?",o:["Children in daycare","Office workers","IV drug users","Vegetarians"],a:2,s:"AIDS / HIV"},
-  {t:"What is the primary target of HIV in the immune system?",o:["B-lymphocytes","Natural killer cells","Neutrophils","T-helper (CD4) cells"],a:3,s:"AIDS / HIV"},
-  {t:"Which of the following is a symptom of AIDS-related complex (ARC)?",o:["High blood pressure","Increased appetite","Weight gain","Generalized lymphadenopathy"],a:3,s:"AIDS / HIV"},
-  {t:"A person with HIV is infectious:",o:["Only when showing symptoms","From onset of infection throughout life","Only during the first year of infection","Only during the last stages of AIDS"],a:1,s:"AIDS / HIV"},
-  {t:"Which opportunistic malignancy is most classically associated with AIDS?",o:["Hodgkin's lymphoma","Kaposi's sarcoma","Glioblastoma","Basal cell carcinoma"],a:1,s:"AIDS / HIV"},
-  {t:"Which of these is TRUE regarding HIV transmission?",o:["It can be transmitted by sharing food","It can be transmitted by mosquitoes","It can be transmitted through kissing","It can be transmitted by sneezing"],a:2,s:"AIDS / HIV"},
-  {t:"The \"window period\" in HIV infection refers to:",o:["The time between infection and seroconversion (antibody detection)","The chronic phase with no symptoms","The terminal stage of AIDS","The period of high viral load post-seroconversion"],a:0,s:"AIDS / HIV"},
-  {t:"Which antigen is detected during the \"window period\" of HIV infection?",o:["gp120","p24","Reverse transcriptase","Integrase"],a:1,s:"AIDS / HIV"},
-  {t:"Which test is used to confirm HIV infection after a positive ELISA screening?",o:["PCR","Western blot","Rapid antigen test","Viral culture"],a:1,s:"AIDS / HIV"},
-  {t:"Which of the following is a MAJOR sign in the standard case definition of AIDS?",o:["Persistent cough &gt; 1 month","Weight loss ≥10% of body weight","Generalized pruritic dermatitis","Herpes zoster"],a:1,s:"AIDS / HIV"},
-  {t:"Which is a MINOR sign in AIDS case definition?",o:["Chronic diarrhea &gt;1 month","Oropharyngeal candidiasis","Prolonged fever &gt;1 month","Kaposi's sarcoma"],a:1,s:"AIDS / HIV"},
-  {t:"The \"honeymoon phase\" of HIV refers to:",o:["Asymptomatic chronic infection","Acute seroconversion illness","Terminal immunodeficiency","Latent TB reactivation"],a:0,s:"AIDS / HIV"},
-  {t:"What is the prognosis of untreated AIDS?",o:["Reversible with antibiotics","Fatal within years due to opportunistic infections","Spontaneous remission in 50% of cases","Chronic but non-life-threatening"],a:1,s:"AIDS / HIV"},
-  {t:"Which measure is ineffective for HIV prevention?",o:["Pre-marital serological testing","Avoiding breastfeeding","Antiretroviral therapy for pregnant women","Chemoprophylaxis with penicillin"],a:3,s:"AIDS / HIV"},
-  {t:"AIDS is NOT transmitted by:",o:["Inhalation.","Kissing.","Sexual contact.","Perinatally."],a:0,s:"AIDS / HIV"},
   /* Nosocomial Infection */
   {t:"What is a hospital acquired infection (nosocomial infection)?",o:["An infection that patients have before entering the hospital","An infection that only affects hospital staff","An infection acquired by a patient while receiving care in a medical center","An infection that cannot be treated with antibiotics"],a:2,s:"Nosocomial Infection"},
 ];
@@ -373,7 +365,7 @@ const NO_MSG = ["ركز يا سكر 😔","مفيش مشكلة، الغلطة ب
 
 let questions, i, correct, wrong, answers, wrongSet, answered, pool = QUESTIONS;
 const LETTERS = ['A','B','C','D','E','F'];
-const TOPIC_ICON = {"General Epidemiology":"🧬","Communicable Diseases":"🦠","Prevention and Control of Infectious Diseases":"🛡️","Typhoid Fever":"🌡️","Poliomyelitis":"🦽","Viral Hepatitis (B and C)":"🩸","Measles":"🔴","Tuberculosis":"🫁","Rabies":"🐕","Brucellosis":"🐄","AIDS / HIV":"🎗️","Nosocomial Infection":"🏥"};
+const TOPIC_ICON = {"General Epidemiology":"🧬","Communicable Diseases":"🦠","Prevention and Control of Infectious Diseases":"🛡️","Typhoid Fever":"🌡️","Poliomyelitis":"🦽","Viral Hepatitis (B and C)":"🩸","Measles":"🔴","Tuberculosis":"🫁","Rabies":"🐕","Brucellosis":"🐄","Nosocomial Infection":"🏥"};
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
 function shuffleOptions(q) {
@@ -388,15 +380,21 @@ function showVerse() {
   document.getElementById('verseTip').textContent = v.tip;
 }
 const topics = [...new Set(QUESTIONS.map(q => q.s))];
-const sel = document.getElementById('topicSel');
-sel.innerHTML = `<option value="-1">كل المحاضرات (${QUESTIONS.length})</option>` +
-  topics.map((t, k) => `<option value="${k}">${TOPIC_ICON[t] || '📌'} ${t} (${QUESTIONS.filter(q => q.s === t).length})</option>`).join('');
-sel.addEventListener('change', () => {
-  const v = +sel.value;
-  pool = v < 0 ? QUESTIONS : QUESTIONS.filter(q => q.s === topics[v]);
-  init(pool);
+let activeTopic = 'ALL';
+function buildChips() {
+  const wrap = document.getElementById('chips');
+  wrap.innerHTML =
+    `<button class="chip rand${activeTopic === 'ALL' ? ' on' : ''}" data-t="ALL"><i class="fa-solid fa-shuffle"></i> عشوائي — كل المحاضرات <span class="cnt">${QUESTIONS.length}</span></button>` +
+    topics.map(t => `<button class="chip${activeTopic === t ? ' on' : ''}" data-t="${t.replace(/"/g,'&quot;')}">${TOPIC_ICON[t] || '📌'} ${t} <span class="cnt">${QUESTIONS.filter(q => q.s === t).length}</span></button>`).join('');
+}
+document.getElementById('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  activeTopic = b.dataset.t;
+  buildChips();
+  init(activeTopic === 'ALL' ? QUESTIONS : QUESTIONS.filter(q => q.s === activeTopic));
 });
-document.getElementById('topicsBadge').textContent = topics.length + ' موضوع';
+buildChips();
+document.getElementById('topicsBadge').textContent = topics.length + ' محاضرة';
 function init(p) {
   pool = p || pool;
   questions = shuffle([...pool]).map(shuffleOptions);
@@ -460,12 +458,22 @@ function choose(v) {
   q.o.forEach((_, idx) => {
     const el = document.getElementById('opt' + idx);
     el.classList.add('disabled');
-    if (idx === q.a) el.classList.add('correct');
-    else if (idx === v) el.classList.add('wrong');
+    const letter = el.querySelector('.opt-letter');
+    if (idx === q.a) {
+      el.classList.add('correct');
+      if (letter) letter.textContent = '✔';
+      el.insertAdjacentHTML('beforeend', '<span class="tag-right">الإجابة الصحيحة</span>');
+    } else if (idx === v) {
+      el.classList.add('wrong');
+      if (letter) letter.textContent = '✖';
+      el.insertAdjacentHTML('beforeend', '<span class="tag-yours">إجابتك</span>');
+    }
   });
   const fb = document.createElement('div');
   fb.className = 'feedback-bar ' + (ok ? 'ok' : 'no');
-  fb.innerHTML = `<span>${ok ? pick(OK_MSG) : pick(NO_MSG)}</span>`;
+  fb.innerHTML = ok
+    ? `<span class="fb-title">✔ إجابة صحيحة</span> <span class="fb-msg">${pick(OK_MSG)}</span>`
+    : `<span class="fb-title">✖ إجابة غلط</span> <span class="fb-right">الصح: ${q.o[q.a]}</span> <span class="fb-msg">${pick(NO_MSG)}</span>`;
   const card = document.querySelector('.q-card');
   card.querySelector('.options').after(fb);
   card.querySelector('.nav-btns').innerHTML = `<button class="btn btn-next" onclick="next()">
