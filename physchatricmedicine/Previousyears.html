@@ -351,6 +351,43 @@ footer {
 .footer-brand span { color: var(--accent); }
 .footer-tg { display: flex; align-items: center; gap: 5px; text-decoration: none; color: #229ED9; font-size: 12px; font-weight: 600; }
 
+/* ===== LECTURE MENU ===== */
+.tp-all {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  color: #fff; border-radius: var(--r); padding: 16px 18px; cursor: pointer;
+  font-size: 15px; font-weight: 900; margin-bottom: 8px;
+  box-shadow: 0 6px 20px var(--accent-glow); transition: var(--tr);
+}
+.tp-all:hover { transform: translateY(-2px); }
+.tp-all b { background: rgba(255,255,255,.22); border-radius: 50px; padding: 5px 12px; font-size: 12px; font-weight: 900; white-space: nowrap; }
+.tp-ch {
+  font-size: 13px; font-weight: 900; color: var(--accent);
+  margin: 20px 2px 10px; padding-right: 2px;
+}
+.tp-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--card); border: 1px solid var(--bc); border-radius: 14px;
+  padding: 13px 16px; margin-bottom: 9px; cursor: pointer;
+  transition: var(--tr); box-shadow: 0 2px 10px rgba(0,0,0,.04);
+}
+.tp-card:hover { border-color: var(--accent); transform: translateX(-3px); box-shadow: 0 6px 18px var(--accent-glow); }
+.tp-card.nb { border-right: 3px solid var(--warn); }
+.tp-ar { font-size: 14px; font-weight: 800; color: var(--text); }
+.tp-en { font-size: 11px; color: var(--text3); margin-top: 3px; direction: ltr; text-align: right; }
+.tp-card b {
+  flex-shrink: 0; background: var(--accent-glow); color: var(--accent);
+  border-radius: 50px; padding: 5px 12px; font-size: 12px; font-weight: 900;
+}
+
+/* ANSWER LINE AFTER CHOOSING */
+.ans-bar {
+  margin: 0 18px 14px; padding: 10px 14px; border-radius: 10px;
+  background: var(--bg2); border: 1px solid var(--bc);
+  font-size: 13px; color: var(--text2); line-height: 1.6;
+}
+.ans-bar b { color: var(--success); }
+
 @media (max-width: 480px) {
   nav { padding: 0 14px; }
   .shell { padding: 16px 14px 60px; }
@@ -383,6 +420,8 @@ footer {
     <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">-- سؤال</span></div>
     <div class="meta-pill"><i class="fa-solid fa-clock"></i> 50 Min</div>
     <div class="meta-pill"><i class="fa-solid fa-shuffle"></i> Shuffled</div>
+    <div class="meta-pill" id="topicBadge" style="display:none"><i class="fa-solid fa-book"></i> <span>—</span></div>
+    <div class="meta-pill" style="cursor:pointer" onclick="showMenu()"><i class="fa-solid fa-list"></i> المحاضرات</div>
   </div>
 </div>
 
@@ -423,12 +462,257 @@ footer {
 
 <script>
 const QUESTIONS = [
+{"t": "Delusions are all of the following except:", "o": ["fixed, false beliefs that conflict with reality", "occur in the course of psychosis", "all delusions are bizarre", "types of delusions include persecutory, erotomanic and nihilistic delusions"], "a": 2, "ans": "c) all delusions are bizarre", "lec": 0},
+{"t": "Perception in the absence of external stimulus is known as:", "o": ["hallucination", "illusion", "pseudo hallucination", "cognitive impairment"], "a": 0, "ans": "a) hallucination", "lec": 0},
+{"t": "Regarding NEUROSIS all of the following are true except:", "o": ["mild psychiatric disorder with mild impairment", "loss of contact with reality", "personality not affected", "patient is usually insightful"], "a": 1, "ans": "b) loss of contact with reality", "lec": 0},
+{"t": "In psychosis personality is not affected.", "o": ["True", "False"], "a": 1, "ans": "b) False", "lec": 0},
+{"t": "Types of hallucination include(s):", "o": ["auditory", "tactile", "visual", "all of the above"], "a": 3, "ans": "d) all of the above", "lec": 0},
+{"t": "Miss-interpretation of stimulus is:", "o": ["delusion", "illusion", "avolition", "hallucination"], "a": 1, "ans": "b) illusion", "lec": 0},
+{"t": "Hypnagogic hallucinations and hypnopompic hallucinations are considered normal phenomena.", "o": ["True", "False"], "a": 0, "ans": "a) True", "lec": 0},
+{"t": "A false fixed belief is defined as:", "o": ["delusion", "illusion", "hallucination", "over-valued idea"], "a": 0, "ans": "a) delusion", "lec": 0},
+{"t": "All the following are symptoms of psychosis except:", "o": ["loss of insight", "delusion", "hallucinations", "elevated mood"], "a": 3, "ans": "d) elevated mood", "lec": 0},
+{"t": "All the following are neurotic diseases except:", "o": ["depression", "OCD", "anxiety", "schizophrenia"], "a": 3, "ans": "d) schizophrenia", "lec": 0},
+{"t": "Mood disorder include:", "o": ["schizophrenia", "depression", "phobia", "hoarding disorder"], "a": 1, "ans": "b) depression", "lec": 1},
+{"t": "Bipolar disorder presentation include:", "o": ["hypomania", "social phobia", "OCD", "GAD"], "a": 0, "ans": "a) hypomania", "lec": 1},
+{"t": "Mania involves all of the following except:", "o": ["depressed mood", "increase in motor activity", "decreased need for sleep", "increased sexual desire"], "a": 0, "ans": "a) depressed mood", "lec": 1},
+{"t": "Which of the following is symptom of depression:", "o": ["depressed mood", "anhedonia", "loss of body weight", "all of the above"], "a": 3, "ans": "d) all of the above", "lec": 1},
+{"t": "Elevated mood is symptom of depression.", "o": ["True", "False"], "a": 1, "ans": "b) False", "lec": 1},
+{"t": "Psychotherapy can be used in treatment of depression.", "o": ["True", "False"], "a": 0, "ans": "a) True", "lec": 1},
+{"t": "The main mood stabilizing medication in bipolar disorder is:", "o": ["fluoxetine", "lorazepam", "lithium", "risperidone"], "a": 2, "ans": "c) lithium", "lec": 1},
+{"t": "Antipsychotics can be used in treatment of bipolar disorder.", "o": ["True", "False"], "a": 0, "ans": "a) True", "lec": 1},
+{"t": "About inducing manic episode or switching, which of the following classes of drugs is causative:", "o": ["benzodiazepines", "atypical antipsychotics", "antidepressants", "mood stabilizers"], "a": 2, "ans": "c) antidepressants", "lec": 1},
+{"t": "Drugs used in treatment of bipolar disorders include:", "o": ["mood stabilizers", "antipsychotics", "antidepressants", "all of the above"], "a": 3, "ans": "d) all of the above", "lec": 1},
+{"t": "A 28-year-old university graduate had 3 episodes of disturbed mood, one of which was characterized by being very energetic and impulsive to the degree of being admitted to psychiatry ward where he was treated with olanzapine 10 mg daily. After discharge he has been completely normal for the past 4 months. He does not abuse drugs and is healthy otherwise. What is the most pertinent drug to add?", "o": ["clozapine", "valproate", "imipramine", "alprazolam"], "a": 1, "ans": "b) valproate", "lec": 1},
+{"t": "A 29-year-old woman is noticed by her husband, over the last two weeks, to have excessive talking, overambitious ideas, tense mood and decreased need for sleep. The most appropriate drug is:", "o": ["procyclidine", "lithium", "quetiapine", "paroxetine"], "a": 2, "ans": "c) quetiapine", "lec": 1},
+{"t": "A 41-year-old man presented with 3-week history of lack of motivation, fatigue, excessive self-blame, poor appetite, social isolation and delaying his tasks. He has no previous history of psychiatric or medical disorders. What is the most likely diagnosis?", "o": ["Major depressive disorder, recurrent type", "Dysthymic disorder", "Major depressive disorder, single episode", "Depression due to underlying medical problem"], "a": 2, "ans": "c) Major depressive disorder, single episode", "lec": 1},
+{"t": "A 44-year-old woman had 3 episodes of lack of motivation, fatigue, excessive self- blame, poor appetite, social isolation and chest tightness. Each episode lasts for about 2 months. What is the most likely diagnosis?", "o": ["Major depressive disorder", "Dysthymic disorder", "Bipolar mood disorder", "Cyclothymic disorder"], "a": 0, "ans": "a) Major depressive disorder", "lec": 1},
+{"t": "A 26-year-old married man has 4-year history of tiredness, low self-confidence, lack of enjoyment, difficulty making decisions and insufficient sleep. The most appropriate treatment is:", "o": ["carbamazepine", "amitriptyline", "electroconvulsive therapy", "escitalopram"], "a": 3, "ans": "d) escitalopram", "lec": 1},
+{"t": "Anxiety disorders include all of the following except:", "o": ["social phobia", "panic disorder", "generalized anxiety disorder", "bipolar disorder"], "a": 3, "ans": "d) bipolar disorder", "lec": 2},
+{"t": "A disorder which is characterized by generalized, persistent, excessive anxiety or worry (apprehensive expectation) about number of events is:", "o": ["panic disorder", "bipolar disorder", "generalized anxiety disorder", "schizophrenia"], "a": 2, "ans": "c) generalized anxiety disorder", "lec": 2},
+{"t": "Generalized anxiety disorder is pervasive condition in which the sufferer experiences:", "o": ["fear of fear", "continual apprehension and anxiety about future events", "continual flashbacks to past events", "desire to check that the environment is safe"], "a": 1, "ans": "b) continual apprehension and anxiety about future events", "lec": 2},
+{"t": "Causes of anxiety disorders include:", "o": ["low levels of acetylcholine", "dysfunction of serotonin and noradrenaline", "abnormality in prefrontal cortex", "increased level of dopamine"], "a": 1, "ans": "b) dysfunction of serotonin and noradrenaline", "lec": 2},
+{"t": "Causes of panic disorder include:", "o": ["low level of GABA", "increased dopamine level", "decreased size of prefrontal cortex", "increased level of GABA"], "a": 0, "ans": "a) low level of GABA", "lec": 2},
+{"t": "Persistent fear of social situations in which the individual is exposed to unfamiliar people refers to:", "o": ["social phobia", "agoraphobia", "generalized anxiety disorder", "depressive disorder"], "a": 0, "ans": "a) social phobia", "lec": 2},
+{"t": "Agoraphobia refers to:", "o": ["fear and avoidance of heights", "fear and avoidance of animals", "fear and avoidance of blood", "fear and avoidance of places or situations from which escape may be difficult"], "a": 3, "ans": "d) fear and avoidance of places or situations from which escape may be difficult", "lec": 2},
+{"t": "Which of the following physical symptoms are associated with panic attacks:", "o": ["palpitations", "feeling of choking", "sweating", "all of the above"], "a": 3, "ans": "d) all of the above", "lec": 2},
+{"t": "Panic disorder is characterized by:", "o": ["depressed mood", "sense of impending death", "fear of specific object", "decreased need for sleep"], "a": 1, "ans": "b) sense of impending death", "lec": 2},
+{"t": "DSM-5 states that for panic disorder to be diagnosed, panic attacks must be followed by least week of persistent worry about having another attack or maladaptive behavioral changes.", "o": ["True", "False"], "a": 1, "ans": "b) False", "lec": 2},
+{"t": "Specific phobias are defined as:", "o": ["discrete periods of intense fear, impending doom or discomfort accompanied by anxiety symptoms", "generalized, persistent, excessive anxiety or worry about number of events", "repetitive, purposeful physical or mental behaviours performed in response to an obsession", "fear of specific people, objects or situations (e.g. flying, heights, animals, blood)"], "a": 3, "ans": "d) fear of specific people, objects or situations (e.g. flying, heights, animals, blood)", "lec": 2},
+{"t": "Which of the following is drug treatment for generalized anxiety disorder:", "o": ["serotonin reuptake inhibitors (SSRIs)", "antibiotics", "antipsychotic drugs", "anti-inflammatory drugs"], "a": 0, "ans": "a) serotonin reuptake inhibitors (SSRIs)", "lec": 2},
+{"t": "Which of the following is drug treatment for social phobia:", "o": ["serotonin reuptake inhibitors (SSRIs)", "antibiotics", "antipsychotic drugs", "anti-inflammatory drugs"], "a": 0, "ans": "a) serotonin reuptake inhibitors (SSRIs)", "lec": 2},
+{"t": "Drugs used in treatment of anxiety disorders include:", "o": ["selective serotonin reuptake inhibitors (SSRIs)", "tricyclic antidepressants", "benzodiazepines", "all of the above"], "a": 3, "ans": "d) all of the above", "lec": 2},
+{"t": "Symptoms of anxiety disorders include both physical and psychological symptoms.", "o": ["True", "False"], "a": 0, "ans": "a) True", "lec": 2},
+{"t": "A 32-year-old man presented with intense worries when he becomes in the middle of row in the mosque as escape seems difficult. The most likely diagnosis is:", "o": ["panic disorder", "specific phobia", "agoraphobia", "social phobia"], "a": 2, "ans": "c) agoraphobia", "lec": 2},
+{"t": "A 20-year-old college student presented with repeated bouts of palpitation, sweating and excessive worries when he uses public transport. The most likely diagnosis is:", "o": ["generalized anxiety disorder", "posttraumatic disorder", "agoraphobia with panic attacks", "social phobia"], "a": 2, "ans": "c) agoraphobia with panic attacks", "lec": 2},
+{"t": "A 37-year-old woman has one-year history of epigastric discomfort, sweating, dysmenorrhea, feeling of restlessness, sensitivity to noise, tinnitus and dizziness. The initial management step should be:", "o": ["citalopram 20 mg", "exclusion of anemia", "brain CT scan", "alprazolam for 2 weeks"], "a": 1, "ans": "b) exclusion of anemia", "lec": 2},
+{"t": "A 23-year-old man presented with extreme fear whenever he enters an elevator (lift). The most appropriate statement about his treatment is:", "o": ["psychodynamic therapy", "olanzapine 5 mg", "behavior therapy", "insight-oriented therapy"], "a": 2, "ans": "c) behavior therapy", "lec": 2},
+{"t": "Most common group of psychiatric disorders are:", "o": ["eating disorders", "psychotic disorders", "anxiety disorders", "mood disorders"], "a": 2, "ans": "c) anxiety disorders", "lec": 2},
+{"t": "Obsessions are best described as:", "o": ["voluntary thoughts that bring pleasure", "repetitive physical actions", "intrusive and unwanted thoughts or impulses", "positive affirmations"], "a": 2, "ans": "c) intrusive and unwanted thoughts or impulses", "lec": 3},
+{"t": "A persistent, recurrent, intrusive, senseless idea for the individual, who attempts to suppress or neutralize and recognizes as absurd and product of his or her own mind, refers to:", "o": ["compulsions", "obsessions", "illusions", "delusions"], "a": 1, "ans": "b) obsessions", "lec": 3},
+{"t": "Which of the following is an example of compulsion:", "o": ["fear of contamination", "hearing voices", "repeated hand-washing", "having intrusive images"], "a": 2, "ans": "c) repeated hand-washing", "lec": 3},
+{"t": "Compulsions are usually performed to:", "o": ["make others happy", "pass the time", "reduce anxiety or prevent harm", "improve memory"], "a": 2, "ans": "c) reduce anxiety or prevent harm", "lec": 3},
+{"t": "In Obsessive Compulsive Disorder, compulsions are generally thought to be which of the following:", "o": ["repetitive behaviour patterns that the individual feels driven to perform in order to prevent some negative outcome happening", "repetitive thoughts about harming or distressing others", "overwhelming desires to behave in an inappropriate fashion", "ritualised worrying about negative outcome of events"], "a": 0, "ans": "a) repetitive behaviour patterns that the individual feels driven to perform in order to prevent some negative outcome happening", "lec": 3},
+{"t": "What typically increases when person resists their compulsion:", "o": ["happiness", "appetite", "anxiety", "memory"], "a": 2, "ans": "c) anxiety", "lec": 3},
+{"t": "A person with OCD may avoid certain situations because:", "o": ["they are lazy", "they are confused", "the situations trigger their symptoms", "they do not like people"], "a": 2, "ans": "c) the situations trigger their symptoms", "lec": 3},
+{"t": "Which of the following is considered mental compulsion:", "o": ["hand-washing", "cleaning", "repeating thoughts", "rearranging objects"], "a": 2, "ans": "c) repeating thoughts", "lec": 3},
+{"t": "Compulsions can be both mental and physical acts.", "o": ["True", "False"], "a": 0, "ans": "a) True", "lec": 3},
+{"t": "Which of the following is common comorbid condition with OCD:", "o": ["appendicitis", "major depressive disorder", "epilepsy", "asthma"], "a": 1, "ans": "b) major depressive disorder", "lec": 3},
+{"t": "CBT for OCD includes:", "o": ["ignoring the problem", "exposure and response prevention", "group meditation", "art therapy only"], "a": 1, "ans": "b) exposure and response prevention", "lec": 3},
+{"t": "Which medication is commonly used to treat OCD:", "o": ["paracetamol", "fluoxetine", "amoxicillin", "haloperidol"], "a": 1, "ans": "b) fluoxetine", "lec": 3},
+{"t": "Which of the following is an example of an obsession:", "o": ["washing hands", "repeating numbers", "fear of harming someone without reason", "organizing books"], "a": 2, "ans": "c) fear of harming someone without reason", "lec": 3},
+{"t": "Dementia is typically associated with:", "o": ["fluctuating consciousness", "stable consciousness and progressive cognitive decline", "acute onset and full recovery", "coma"], "a": 1, "ans": "b) stable consciousness and progressive cognitive decline", "lec": 4},
+{"t": "Sundowning refers to:", "o": ["early morning confusion", "worsening of the symptoms night", "temporary improvement in the evening", "hallucinations dawn"], "a": 1, "ans": "b) worsening of the symptoms night", "lec": 4},
+{"t": "The most common cause of dementia is:", "o": ["Parkinson's disease", "head trauma", "Alzheimer's disease", "stroke"], "a": 2, "ans": "c) Alzheimer's disease", "lec": 4},
+{"t": "In vascular dementia, cognitive decline is most evident in:", "o": ["language only", "long-term memory", "information processing speed and executive function", "emotional control"], "a": 2, "ans": "c) information processing speed and executive function", "lec": 4},
+{"t": "Visual hallucinations are common in:", "o": ["Alzheimer's disease", "Lewy body dementia", "vascular dementia", "fronto-temporal dementia"], "a": 1, "ans": "b) Lewy body dementia", "lec": 4},
+{"t": "Fronto-temporal dementia primarily affects:", "o": ["motor function", "language and personality", "short-term memory", "balance and gait"], "a": 1, "ans": "b) language and personality", "lec": 4},
+{"t": "All the following are types of dementia except:", "o": ["Alzheimer's dementia", "Lewy body dementia", "vascular dementia", "manic dementia"], "a": 3, "ans": "d) manic dementia", "lec": 4},
+{"t": "Age is one of the dementia risk factors.", "o": ["True", "False"], "a": 0, "ans": "a) True", "lec": 4},
+{"t": "Which is hallmark of delirium:", "o": ["gradual memory decline", "stable attention", "sudden disturbance in attention and awareness", "irreversibility"], "a": 2, "ans": "c) sudden disturbance in attention and awareness", "lec": 4},
+{"t": "Delirium symptoms typically:", "o": ["worsen steadily over years", "do not change throughout the day", "fluctuate during the day", "are only present during sleep"], "a": 2, "ans": "c) fluctuate during the day", "lec": 4},
+{"t": "Which of the following is common cause of delirium:", "o": ["emotional trauma", "hypertension", "electrolyte disturbance", "anxiety"], "a": 2, "ans": "c) electrolyte disturbance", "lec": 4},
+{"t": "Hypoactive delirium is characterized by:", "o": ["agitation and hyperactivity", "mood lability and combativeness", "lethargy and reduced psychomotor activity", "confabulation"], "a": 2, "ans": "c) lethargy and reduced psychomotor activity", "lec": 4},
+{"t": "Which investigation is often done in suspected delirium:", "o": ["colonoscopy", "CT brain", "bone marrow analysis", "audiogram"], "a": 1, "ans": "b) CT brain", "lec": 4},
+{"t": "Delirium is distinguished from dementia by its:", "o": ["gradual onset", "long duration", "stable cognitive function", "rapid onset and fluctuation"], "a": 3, "ans": "d) rapid onset and fluctuation", "lec": 4},
+{"t": "Which of the following is not risk factor for delirium:", "o": ["young adult age", "preexisting dementia", "alcohol dependency", "sensory impairment"], "a": 0, "ans": "a) young adult age", "lec": 4},
+{"t": "Which of the following is main risk factor for delirium:", "o": ["childhood trauma", "obesity", "female gender", "alcohol abuse"], "a": 3, "ans": "d) alcohol abuse", "lec": 4},
+{"t": "A key feature of delirium is disturbance in:", "o": ["mood", "speech fluency", "attention", "procedural memory"], "a": 2, "ans": "c) attention", "lec": 4},
+{"t": "Delirium is chronic syndrome.", "o": ["True", "False"], "a": 1, "ans": "b) False", "lec": 4},
+{"t": "Worldwide lifetime prevalence of schizophrenia is:", "o": ["1%", "2%", "3%", "4%"], "a": 0, "ans": "a) 1%", "lec": 5},
+{"t": "About the age of onset of schizophrenia in men, which of the following is correct:", "o": ["10 - 20 years", "15 - 25 years", "30 - 40 years", "throughout childhood"], "a": 1, "ans": "b) 15 - 25 years", "lec": 5},
+{"t": "Schizophrenic symptoms may result from:", "o": ["increased limbic dopamine activity", "high levels of expressed emotion", "genetic susceptibility", "all of the above"], "a": 3, "ans": "d) all of the above", "lec": 5},
+{"t": "All symptoms are part of paranoid schizophrenia except:", "o": ["delusions of persecution", "auditory hallucinations", "catatonic behavior", "none of these"], "a": 2, "ans": "c) catatonic behavior", "lec": 5},
+{"t": "Which of the following factors are good prognostic points in schizophrenia:", "o": ["onset after 35 years of age", "onset before 20 years of age", "absence of stressor", "absence of depression"], "a": 0, "ans": "a) onset after 35 years of age", "lec": 5},
+{"t": "Psychological treatment of schizophrenia is:", "o": ["using antipsychotics", "using ECT", "educating the patient and the family members", "none of these"], "a": 2, "ans": "c) educating the patient and the family members", "lec": 5},
+{"t": "In schizophrenia, psychotic symptoms such as hallucinations, delusions, disorganized speech and grossly disorganized or catatonic behaviours are known as:", "o": ["negative symptoms", "positive symptoms", "mediating symptoms", "catastrophic symptoms"], "a": 1, "ans": "b) positive symptoms", "lec": 5},
+{"t": "All the following are negative symptoms except:", "o": ["avolition", "hallucination", "flat affect", "alogia"], "a": 1, "ans": "b) hallucination", "lec": 5},
+{"t": "All are symptoms of schizophrenia except:", "o": ["auditory hallucination", "delusions", "depressed mood", "alogia"], "a": 2, "ans": "c) depressed mood", "lec": 5},
+{"t": "Which of the following is type of schizophrenia:", "o": ["paranoid", "hebephrenic", "undifferentiated", "all of the above"], "a": 3, "ans": "d) all of the above", "lec": 5},
+{"t": "What are the types of delusional disorder:", "o": ["grandiose", "jealous", "persecutory", "somatic", "all of the above"], "a": 4, "ans": "e) all of the above", "lec": 5},
+{"t": "Risk factors of schizophrenia:", "o": ["genetic", "environmental", "social", "all of the above"], "a": 3, "ans": "d) all of the above", "lec": 5},
+{"t": "Management of schizophrenia includes which of the following:", "o": ["antipsychotics", "social support", "cognitive behavioral therapy", "family therapy", "all of the above"], "a": 4, "ans": "e) all of the above", "lec": 5},
+{"t": "Psychopharmacology that is indicated for treatment of schizophrenia includes:", "o": ["antidepressants", "mood stabilizers", "antipsychotics", "anxiolytics"], "a": 2, "ans": "c) antipsychotics", "lec": 5},
+{"t": "Indication for using antipsychotics includes all of the following except:", "o": ["acute mania", "schizophrenia", "delusional disorder", "mild depression"], "a": 3, "ans": "d) mild depression", "lec": 5},
+{"t": "Which of the following antipsychotic drugs has the high risk of potentially fatal agranulocytosis and risk of seizures high doses:", "o": ["haloperidol", "risperidone", "clozapine", "chlorpromazine"], "a": 2, "ans": "c) clozapine", "lec": 5},
+{"t": "Which of the following antipsychotic drugs has high affinity for D2 and 5-HT2 receptors:", "o": ["droperidol", "chlorpromazine", "thiothixene", "risperidone"], "a": 3, "ans": "d) risperidone", "lec": 5},
+{"t": "Extrapyramidal movement disorders are seen with patients treated with typical antipsychotics.", "o": ["True", "False"], "a": 0, "ans": "a) True", "lec": 5},
+{"t": "A 32-year-old man has long history of recurrent mental illness maintained on medication that helped in reducing the number and the severity of his relapses. Three days before, he abruptly discontinued his medication upon the request of faith- healer. Then he developed repeated fits. The best management is:", "o": ["prescribe him haloperidol 10 mg", "resume his previous medication", "admit him in the psychiatric ward", "give him alprazolam 2 mg three times day"], "a": 1, "ans": "b) resume his previous medication", "lec": 5},
+{"t": "Management of dissociative disorders involves all of the following except:", "o": ["ensuring that there really is no organic basis", "treating any underlying mood disorder", "exploring with the patient and the family any secondary gain", "admission in the hospital till improvement"], "a": 3, "ans": "d) admission in the hospital till improvement", "lec": 6},
+{"t": "As regards dissociative disorders, all of the following are true except:", "o": ["have clear relationship with stressful events", "they are more common in men", "includes dissociative motor and sensory deficits", "in dissociative amnesia upsetting and personal information is forgotten"], "a": 1, "ans": "b) they are more common in men", "lec": 6},
+{"t": "In conversion disorder, the symptoms:", "o": ["are intentionally produced", "always match known neurological syndromes", "are not explained by any medical condition", "occur mainly during sleep"], "a": 2, "ans": "c) are not explained by any medical condition", "lec": 6},
+{"t": "Conversion disorder is more commonly observed in:", "o": ["children under 5", "men with high IQ", "women from rural backgrounds", "teenagers from urban schools"], "a": 2, "ans": "c) women from rural backgrounds", "lec": 6},
+{"t": "Which therapy is often effective for conversion disorder:", "o": ["exposure therapy", "electroconvulsive therapy", "insight-oriented therapy", "psychoanalysis only"], "a": 2, "ans": "c) insight-oriented therapy", "lec": 6},
+{"t": "In conversion disorder, painful memories or thoughts are repressed and converted into more acceptable and bearable physical symptoms.", "o": ["True", "False"], "a": 0, "ans": "a) True", "lec": 6},
+{"t": "Somatization disorder is characterized by multiple physical symptoms with no physical explanation; patients persistently refuse to accept the advice of doctors that they are well.", "o": ["True", "False"], "a": 0, "ans": "a) True", "lec": 6},
+{"t": "Hypochondriasis is preoccupation with serious illness such as cancer that is regarded as excessive by an observer; the ideas may be exaggerated in degree or importance.", "o": ["True", "False"], "a": 0, "ans": "a) True", "lec": 6},
+{"t": "Dysmorphophobia is an excessive preoccupation with imagined or barely noticeable defects in physical appearance, like the size of the nose although is normal.", "o": ["True", "False"], "a": 0, "ans": "a) True", "lec": 6},
+{"t": "All the following are somatoform disorders except:", "o": ["somatization", "schizophrenia", "body dysmorphophobia", "conversion"], "a": 1, "ans": "b) schizophrenia", "lec": 6},
+{"t": "Common personality disorders associated with somatoform disorders:", "o": ["paranoid", "schizoid", "histrionic", "all of the above"], "a": 2, "ans": "c) histrionic", "lec": 6},
+{"t": "Which symptom is NOT typically associated with somatic symptom disorder:", "o": ["pain symptoms", "hallucinations", "gastrointestinal symptoms", "sexual symptoms"], "a": 1, "ans": "b) hallucinations", "lec": 6},
+{"t": "Which of the following is diagnostic criterion for somatic symptom disorder:", "o": ["single physical symptom lasting one week", "persistent symptomatology for over 6 months", "only neurological symptoms", "symptoms only during adolescence"], "a": 1, "ans": "b) persistent symptomatology for over 6 months", "lec": 6},
+{"t": "Side effect usually reported from anti-depressant drugs is:", "o": ["sexual dysfunction", "headache", "QT upset", "serotonin syndrome", "all of the above"], "a": 4, "ans": "e) all of the above", "lec": 7},
+{"t": "A 31-year-old man has been complaining of nausea, abdominal discomfort, loss of appetite and sexual dysfunction. Three weeks before, his doctor started him on medication for depression. The most likely medication was:", "o": ["lamotrigine", "mirtazapine", "risperidone", "paroxetine"], "a": 3, "ans": "d) paroxetine", "lec": 7},
+{"t": "A 53-year-old hypertensive man on antihypertensive medications was referred to psychiatry clinic for evaluation of loss of pleasure, poor erection, poor appetite and disturbed sleep. The most appropriate management step:", "o": ["start him on paroxetine 50 mg", "investigate him for hypothyroidism", "review side effects of his medications", "add propranolol to his medications"], "a": 2, "ans": "c) review side effects of his medications", "lec": 7},
+{"t": "Indication of antidepressant use includes all the following except:", "o": ["major depressive disorders (MDD)", "anxiety spectrum disorders", "obsessive compulsive disorder (OCD)", "manic episode in bipolar disorder"], "a": 3, "ans": "d) manic episode in bipolar disorder", "lec": 7},
+{"t": "Antidepressant treatment has been associated with an increased risk of suicidal thoughts, particularly in adolescents and young adults.", "o": ["True", "False"], "a": 0, "ans": "a) True", "lec": 7},
+{"t": "All the following are true as regards lithium except:", "o": ["appears to reduce suicide", "most adverse effects are dose and plasma level related", "not associated with teratogenic effect", "lithium increases the risk of hypothyroidism"], "a": 2, "ans": "c) not associated with teratogenic effect", "lec": 7},
+{"t": "Hyperandrogenism in women, polycystic ovaries, hirsutism and gingival hyperplasia are side effects of:", "o": ["lithium", "valproic acid", "carbamazepine", "lamotrigine"], "a": 1, "ans": "b) valproic acid", "lec": 7},
+{"t": "As regards skin rashes associated with mood stabilizers, which is false:", "o": ["common but most skin rashes are not serious", "Stevens-Johnson syndrome is common side effect", "SJS is an emergency that requires hospital admission", "occur with lamotrigine and carbamazepine"], "a": 1, "ans": "b) Stevens-Johnson syndrome is common side effect", "lec": 7},
+{"t": "Which of the following factors is associated with higher risk of suicide among youth:", "o": ["thoughts of many options and possibilities", "avoids talking about suicidal intentions", "no previous suicide attempt", "previous suicide attempt"], "a": 3, "ans": "d) previous suicide attempt", "lec": 8},
+{"t": "Which of the following is NOT significant indicator of possible suicide risk among elderly people:", "o": ["loss of appetite", "stooped, withdrawn, fatigued", "increased sense of connectedness with and interest in other people", "lack of eye contact"], "a": 2, "ans": "c) increased sense of connectedness with and interest in other people", "lec": 8},
+{"t": "The single best predictor of future suicide attempts and completions is:", "o": ["impulsivity", "drug and alcohol abuse", "previous history of suicide", "have weapon"], "a": 2, "ans": "c) previous history of suicide", "lec": 8},
+{"t": "Most common psychiatric disorder with suicide:", "o": ["mood disorder", "personality disorder", "drug abuse", "anxiety disorder"], "a": 0, "ans": "a) mood disorder", "lec": 8},
+{"t": "Which of the following is risk factor for suicide:", "o": ["mental disorder", "chronic painful diseases", "family history of suicide", "stressful life event", "all of them"], "a": 4, "ans": "e) all of them", "lec": 8},
+{"t": "Regard gender as risk factor for suicide, which of the following is true:", "o": ["gender does not affect risk of suicidality", "male commit suicide more", "male attempt suicide more", "female commit and attempt suicide more"], "a": 1, "ans": "b) male commit suicide more", "lec": 8},
+{"t": "Which one of the following personality disorders is more susceptible for suicide:", "o": ["borderline", "obsessive", "avoidant", "narcissistic"], "a": 0, "ans": "a) borderline", "lec": 8},
+{"t": "Which one of the following psychiatric illnesses is more susceptible for suicide:", "o": ["social phobia", "schizophrenia", "adjustment disorder", "autism"], "a": 1, "ans": "b) schizophrenia", "lec": 8},
+{"t": "Self-injurious behavior with nonfatal outcome accompanied by evidence that the person intended to die is considered:", "o": ["suicidal gesture", "suicide", "suicidal ideas", "suicidal attempt"], "a": 3, "ans": "d) suicidal attempt", "lec": 8},
+{"t": "Females die by suicide more frequently than males.", "o": ["True", "False"], "a": 1, "ans": "b) False", "lec": 8},
+{"t": "Suicide runs in families. It is hereditary condition that cannot be prevented.", "o": ["True", "False"], "a": 1, "ans": "b) False", "lec": 8},
+{"t": "Suicide usually occurs out of the blue - without any warning.", "o": ["True", "False"], "a": 1, "ans": "b) False", "lec": 8},
+{"t": "Which of the following are indications of ECT:", "o": ["manic episodes", "schizophrenia", "major depression", "all of the above"], "a": 3, "ans": "d) all of the above", "lec": 8},
+{"t": "Which of the following symptoms of schizophrenia is an indication for ECT:", "o": ["catatonia", "anhedonia", "flat affect", "avolition"], "a": 0, "ans": "a) catatonia", "lec": 8},
+{"t": "Regarding ECT electrode placement:", "o": ["only can be unilateral", "only can be bilateral", "can be three electrodes", "can be both unilateral and bilateral"], "a": 3, "ans": "d) can be both unilateral and bilateral", "lec": 8},
+{"t": "Regarding unilateral electrode placement:", "o": ["is more effective", "is more painful", "is better regarding memory affection", "gives more rapid response"], "a": 2, "ans": "c) is better regarding memory affection", "lec": 8},
+{"t": "What is the best accepted placement of electrodes in unilateral ECT:", "o": ["foot", "chest", "parietotemporal", "hand"], "a": 2, "ans": "c) parietotemporal", "lec": 8},
+{"t": "Which of the following is more common indication for ECT:", "o": ["bipolar affective disorders", "parkinsonism", "intractable epilepsy", "neuroleptic malignant syndrome"], "a": 0, "ans": "a) bipolar affective disorders", "lec": 8},
+{"t": "Electroconvulsive therapy is treatment, usually for severe depression, that involves provoking seizures using controlled doses of electrical current applied through electrodes attached to the head.", "o": ["True", "False"], "a": 0, "ans": "a) True", "lec": 8},
+{"t": "Side effects of ECT include cognitive impairment and amnesia.", "o": ["True", "False"], "a": 0, "ans": "a) True", "lec": 8},
+{"t": "ECT can be used for the treatment of the following except:", "o": ["severe depressive illness", "severe episode of mania", "catatonic schizophrenia", "phobia"], "a": 3, "ans": "d) phobia", "lec": 8},
+{"t": "Which of the following is side effect of ECT:", "o": ["fractures", "amnesia", "hypertension", "all of the above"], "a": 1, "ans": "b) amnesia", "lec": 8},
+{"t": "First step in management of suicidal attempt is:", "o": ["treatment of the underlying mental disorder", "ECT", "medical stabilization", "psychotherapy"], "a": 2, "ans": "c) medical stabilization", "lec": 8},
+{"t": "One indication for hospitalization in psychiatric emergency is:", "o": ["mild depression", "well-controlled schizophrenia", "grossly disorganized behavior", "regular outpatient visits"], "a": 2, "ans": "c) grossly disorganized behavior", "lec": 9},
+{"t": "A 47-year-old businessman, alcoholic for more than 10 years, has marital problems. Recently he lost 3 million SR in the stock market. He became insomniac and agitated. He sent message to his wife asking her to forgive him. His son brought him to the Emergency Department. What is the most urgent step?", "o": ["amitriptyline 50 mg", "hospitalization", "lorazepam 2 mg", "reassurance and explanation"], "a": 1, "ans": "b) hospitalization", "lec": 9},
+{"t": "The characteristic personality trait of Cluster B is:", "o": ["emotional unstable disorder", "fearful disorder", "eccentric disorder", "none of these"], "a": 0, "ans": "a) emotional unstable disorder", "lec": 10},
+{"t": "The characteristic personality trait of Cluster A is:", "o": ["erratic disorder", "fearful disorder", "eccentric disorder", "none of these"], "a": 2, "ans": "c) eccentric disorder", "lec": 10},
+{"t": "Which cluster of personality disorders is described as odd or eccentric:", "o": ["Cluster A", "Cluster B", "Cluster C", "Cluster D"], "a": 0, "ans": "a) Cluster A", "lec": 10},
+{"t": "Which disorder is characterized by odd behavior or odd thinking:", "o": ["borderline personality disorder", "schizoid personality disorder", "narcissistic personality disorder", "schizotypal personality disorder"], "a": 3, "ans": "d) schizotypal personality disorder", "lec": 10},
+{"t": "A person who is highly suspicious and interprets neutral actions as threatening likely has:", "o": ["avoidant personality disorder", "narcissistic personality disorder", "paranoid personality disorder", "histrionic personality disorder"], "a": 2, "ans": "c) paranoid personality disorder", "lec": 10},
+{"t": "Schizoid personality disorder is mainly characterized by:", "o": ["fear of rejection", "preference for social attention", "lack of interest in relationships", "impulsive behavior"], "a": 2, "ans": "c) lack of interest in relationships", "lec": 10},
+{"t": "Which personality disorder involves magical thinking and odd beliefs:", "o": ["borderline", "histrionic", "schizotypal", "dependent"], "a": 2, "ans": "c) schizotypal", "lec": 10},
+{"t": "Borderline personality disorder is commonly associated with:", "o": ["excessive work devotion", "fear of abandonment and unstable relationships", "grandiosity", "need for control"], "a": 1, "ans": "b) fear of abandonment and unstable relationships", "lec": 10},
+{"t": "Which therapy is considered the most effective for borderline personality disorder:", "o": ["psychoanalysis", "dialectical behavior therapy (DBT)", "group therapy only", "electroconvulsive therapy"], "a": 1, "ans": "b) dialectical behavior therapy (DBT)", "lec": 10},
+{"t": "A person with grandiose sense of self-importance and lack of empathy may have:", "o": ["dependent personality disorder", "narcissistic personality disorder", "obsessive-compulsive personality disorder", "paranoid personality disorder"], "a": 1, "ans": "b) narcissistic personality disorder", "lec": 10},
+{"t": "Constant attention-seeking behavior and shallow emotions are signs of:", "o": ["schizoid personality disorder", "avoidant personality disorder", "histrionic personality disorder", "antisocial personality disorder"], "a": 2, "ans": "c) histrionic personality disorder", "lec": 10},
+{"t": "Antisocial personality disorder is often linked with:", "o": ["high empathy", "rule-following behavior", "disregard for others' rights", "fear of embarrassment"], "a": 2, "ans": "c) disregard for others' rights", "lec": 10},
+{"t": "A person who avoids relationships due to fear of criticism might be diagnosed with:", "o": ["dependent personality disorder", "avoidant personality disorder", "schizotypal personality disorder", "narcissistic personality disorder"], "a": 1, "ans": "b) avoidant personality disorder", "lec": 10},
+{"t": "Which personality disorder shows excessive reliance on others for decision-making:", "o": ["avoidant", "schizoid", "dependent", "antisocial"], "a": 2, "ans": "c) dependent", "lec": 10},
+{"t": "What is common feature of obsessive-compulsive personality disorder (OCPD):", "o": ["impulsive behavior", "preoccupation with order and control", "social withdrawal", "magical thinking"], "a": 1, "ans": "b) preoccupation with order and control", "lec": 10},
+{"t": "Which treatment is most suitable for avoidant personality disorder:", "o": ["cognitive-behavioral therapy", "electroconvulsive therapy", "psychoanalysis only", "hypnosis"], "a": 0, "ans": "a) cognitive-behavioral therapy", "lec": 10},
+{"t": "In the case of avoidant personality disorder, which of the following features are observed within the patient:", "o": ["pervasive psychological dependence on others", "feelings of inadequacy, social inhibition", "rigid conformity to rules", "sense of grandiosity"], "a": 1, "ans": "b) feelings of inadequacy, social inhibition", "lec": 10},
+{"t": "In the case of obsessive-compulsive personality disorder, which of the following features are observed within the patient:", "o": ["pervasive psychological dependence on others", "feelings of inadequacy, social inhibition", "rigid conformity to rules and moral codes", "none of the above"], "a": 2, "ans": "c) rigid conformity to rules and moral codes", "lec": 10},
+{"t": "The most effective therapy for personality disorders is:", "o": ["ECT", "depot antipsychotic", "cognitive behavioral therapy", "none of these"], "a": 2, "ans": "c) cognitive behavioral therapy", "lec": 10},
+{"t": "Fady never obeyed any law and rights that are dedicated to others. For this, he has to get punishment often. Which type of personality disorder does he possess?", "o": ["antisocial personality disorder", "borderline personality disorder", "narcissistic personality disorder", "histrionic personality disorder"], "a": 0, "ans": "a) antisocial personality disorder", "lec": 10},
+{"t": "Which of the following is subtype of Dramatic/Emotional Personality Disorders:", "o": ["paranoid personality disorder", "schizotypical personality disorder", "histrionic personality disorder", "schizoid personality disorder"], "a": 2, "ans": "c) histrionic personality disorder", "lec": 10},
+{"t": "The term sociopath or psychopath is sometimes used to describe which type of personality disorder:", "o": ["histrionic personality disorder", "antisocial personality disorder", "paranoid personality disorder", "schizotypal personality disorder"], "a": 1, "ans": "b) antisocial personality disorder", "lec": 10},
+{"t": "A 29-year-old woman has long history of instability in mood, behavior and relationships. She had several intense anger outbursts with destructive behavior. What is the most likely personality disorder she has?", "o": ["schizoid PD", "borderline PD", "schizotypal PD", "avoidant PD"], "a": 1, "ans": "b) borderline PD", "lec": 10},
+{"t": "A 33-year-old man has excessive perfectionism that interferes with task completion, and excessive devotion to productivity to the exclusion of leisure activities. What is the most likely personality disorder he has?", "o": ["schizotypal PD", "obsessive-compulsive PD", "schizoid PD", "borderline PD"], "a": 1, "ans": "b) obsessive-compulsive PD", "lec": 10},
+{"t": "A 28-year-old woman has dedicated seeking of approval, preoccupation with entitlement, wealth and power. Her fantasies have always been excessive and unreasonable. What is the most likely personality disorder she has?", "o": ["dependent PD", "histrionic PD", "narcissistic PD", "antisocial PD"], "a": 2, "ans": "c) narcissistic PD", "lec": 10},
+{"t": "What is the primary goal during the management of aggressive behavior in emergency settings?", "o": ["sedate the patient immediately", "ensure safety of all involved", "isolate the patient permanently", "avoid giving any instructions"], "a": 1, "ans": "b) ensure safety of all involved", "lec": 11},
+{"t": "What is the main purpose of using restraints?", "o": ["to punish the patient", "to avoid documentation", "to manage behavior as last resort", "to replace all other treatments"], "a": 2, "ans": "c) to manage behavior as last resort", "lec": 11},
+{"t": "What is the appropriate action after rapid tranquillization?", "o": ["leave the patient alone", "start oral feeding", "monitor vital signs", "move patient to another unit"], "a": 2, "ans": "c) monitor vital signs", "lec": 11},
+{"t": "Which of the following is mechanical restraint?", "o": ["seclusion room", "sedative injection", "handcuffs", "verbal instructions"], "a": 2, "ans": "c) handcuffs", "lec": 11},
+{"t": "Seclusion involves:", "o": ["physical holding", "forced medication", "isolation in supervised area", "verbal calming"], "a": 2, "ans": "c) isolation in supervised area", "lec": 11},
+{"t": "What should be done every 15 minutes for patient in four-point restraint?", "o": ["give oral medication", "loosen or release each limb", "change the restraint type", "give food and fluids"], "a": 1, "ans": "b) loosen or release each limb", "lec": 11},
+{"t": "What should nursing staff do to prevent skin breakdown from cuff restraints?", "o": ["tighten the cuffs", "remove restraints completely", "use padding", "avoid movement"], "a": 2, "ans": "c) use padding", "lec": 11},
+{"t": "Which of the following is risk factor for violent behavior?", "o": ["good social support", "compliance with treatment", "high risk of suicide", "mild anxiety"], "a": 2, "ans": "c) high risk of suicide", "lec": 11},
+{"t": "When is chemical restraint usually used?", "o": ["to reward good behavior", "during outpatient visits", "when urgent sedation is needed", "to avoid diagnosis"], "a": 2, "ans": "c) when urgent sedation is needed", "lec": 11},
+{"t": "What is guideline for using restraints?", "o": ["use the most restrictive method", "use restraints to control minor behavior", "always follow written policy", "never monitor the patient"], "a": 2, "ans": "c) always follow written policy", "lec": 11},
+{"t": "Which setting is best for managing highly agitated patient?", "o": ["busy emergency hall", "open waiting area", "single room with minimal stimulation", "shared ward"], "a": 2, "ans": "c) single room with minimal stimulation", "lec": 11},
+{"t": "What should be avoided after patient is released from restraints?", "o": ["providing emotional support", "gradual reduction of restrictions", "making the patient feel guilty", "monitoring for side effects"], "a": 2, "ans": "c) making the patient feel guilty", "lec": 11},
+{"t": "Bipolar disorder used to be known as:", "o": ["manic depression", "antisocial personality disorder", "social phobia", "depressive disorder"], "a": 0, "ans": "a) manic depression", "nb": 0},
+{"t": "A 35-year-old mother of three children recently delivered baby with congenital defect. Three weeks later she became excessively worried, crying, hopeless, agitated and socially withdrawn. Her husband reported that she always has low frustration tolerance when she faces moderate stresses. The most likely diagnosis is:", "o": ["post traumatic stress disorder", "acute stress disorder", "brief psychotic disorder", "adjustment disorder"], "a": 3, "ans": "d) adjustment disorder", "nb": 0},
+{"t": "A 30-year-old woman lost her husband ten days ago in road traffic accident. She has not shown any emotional reaction. Her condition reflects:", "o": ["normal adjustment reaction", "an abnormal grief", "adjustment disorder", "acute stress disorder"], "a": 1, "ans": "b) an abnormal grief", "nb": 0},
+{"t": "A 28-year-old man witnessed the death of his friend in road traffic accident two weeks ago. Since then he suffers from bouts of excessive fear of driving his car, extreme distress on exposure to reminders of that accident, and bad dreams. The following is an appropriate management step:", "o": ["overcome denial", "olanzapine 15 mg", "amitriptyline 50 mg", "crisis intervention"], "a": 0, "ans": "a) overcome denial", "nb": 0},
+{"t": "A 19-year-old woman college student failed 3 weeks ago in two subjects. She came to the outpatient psychiatry clinic with 5-day history of lack of sleep, very poor appetite, excessive crying episodes, lack of pleasure and loss of hope. The most appropriate management step is:", "o": ["lorazepam 2 mg/day", "crisis intervention", "risperidone 4 mg/day", "behavioral therapy"], "a": 1, "ans": "b) crisis intervention", "nb": 0},
+{"t": "A 14-year-old boy was brought by his father because of 7-day history of very severe distress and intense fear whenever he goes to his uncle's house. Ten days ago, two of his relatives raped him. The most likely diagnosis is:", "o": ["agoraphobia", "acute stress disorder", "post traumatic stress disorder", "social phobia"], "a": 1, "ans": "b) acute stress disorder", "nb": 0},
+{"t": "A 27-year-old woman has been suffering lack of enjoyment, low self-esteem, insomnia, poor concentration and fatigue for more than 3 years. She has no medical diseases. What is the most likely diagnosis?", "o": ["Bipolar II mood disorder", "Bipolar I mood disorder", "Cyclothymic disorder", "Dysthymic disorder"], "a": 3, "ans": "d) Dysthymic disorder", "nb": 0},
+{"t": "One of the following is considered to be symptom of post-traumatic stress disorder (PTSD):", "o": ["increased arousal", "avoidance", "re-experiencing", "all of the above"], "a": 3, "ans": "d) all of the above", "nb": 0},
+{"t": "The most common triggering event for youth suicide is:", "o": ["loss of valued relationship", "loss of job", "failure school", "hormonal changes during puberty"], "a": 0, "ans": "a) loss of valued relationship", "nb": 0},
+{"t": "Most teenage suicides involve drugs and alcohol.", "o": ["True", "False"], "a": 0, "ans": "a) True", "nb": 0},
+{"t": "What is common comorbidity with somatic symptom disorder?", "o": ["schizophrenia", "depressive disorders", "bipolar disorder", "ADHD"], "a": 1, "ans": "b) depressive disorders", "nb": 0},
+{"t": "Factitious disorder is characterized by:", "o": ["unconscious production of symptoms", "malingering for financial gain", "intentional deception without external rewards", "genuine symptoms from medical cause"], "a": 2, "ans": "c) intentional deception without external rewards", "nb": 0},
+{"t": "What is clue for suspecting factitious disorder?", "o": ["clear and consistent history", "dramatic presentation of unexplained symptoms", "willingness to stop treatment", "rapid symptom resolution"], "a": 1, "ans": "b) dramatic presentation of unexplained symptoms", "nb": 0},
+{"t": "In managing factitious disorder, the recommended approach is to:", "o": ["use direct confrontation", "avoid any psychiatric referral", "provide empathic, non-confrontational care", "immediately discharge the patient"], "a": 2, "ans": "c) provide empathic, non-confrontational care", "nb": 0},
+{"t": "Which of the following is main treatment for dementia:", "o": ["antidepressants", "acetylcholinesterase inhibitors", "antipsychotics", "mood stabilizers"], "a": 1, "ans": "b) acetylcholinesterase inhibitors", "nb": 0},
+{"t": "What is the most common type of schizophrenia?", "o": ["paranoid", "catatonic", "undifferentiated", "disorganized"], "a": 0, "ans": "a) paranoid", "nb": 0},
+{"t": "The detected prevalence of paranoid personality disorder within the general population is:", "o": ["less than 1%", "0.5 to 2.5%", "3%", "5%"], "a": 1, "ans": "b) 0.5 to 2.5%", "nb": 0},
+{"t": "ECT can be used to treat psychiatric disorders in pregnancy.", "o": ["True", "False"], "a": 0, "ans": "a) True", "nb": 0},
+{"t": "ECT has another name: brain resynchronization device.", "o": ["True", "False"], "a": 1, "ans": "b) False", "nb": 0},
+{"t": "Which is the best unit for quantification of ECT stimulus?", "o": ["watts", "joules", "millicoulombs (mC)", "volt"], "a": 3, "ans": "d) volt", "nb": 0},
+{"t": "As regards antidepressant-induced hyponatremia, all the following are true except:", "o": ["are more likely due to SIADH", "can lead to nausea, fatigue, headache and cognitive impairment", "rapid correction of hyponatremia is beneficial", "can lead to life threatening symptoms such as coma and seizures"], "a": 2, "ans": "c) rapid correction of hyponatremia is beneficial", "nb": 0},
+{"t": "As regards SSRI drugs increased bleeding, all are true except:", "o": ["is attributed to platelet dysfunction", "risk increased in older individuals and those with history of GI bleed", "is attributed to thrombocytopenia", "can manifest as skin bruises and petechial hemorrhage"], "a": 2, "ans": "c) is attributed to thrombocytopenia", "nb": 0},
+{"t": "Citalopram prescribed doses greater than 40 mg/day is associated with:", "o": ["QT interval prolongation", "liver impairment", "hypotension", "bleeding"], "a": 0, "ans": "a) QT interval prolongation", "nb": 0},
+{"t": "Neurotoxicity normal plasma levels has also been described as brain lithium levels may not be reflected in the plasma.", "o": ["True", "False"], "a": 0, "ans": "a) True", "nb": 0},
+{"t": "Fetal abnormalities, particularly neural tube defects including spina bifida, and cleft palate have clear link with:", "o": ["lithium", "valproic acid", "carbamazepine", "lamotrigine"], "a": 1, "ans": "b) valproic acid", "nb": 0},
+{"t": "Prior to using antipsychotics which of the following must be done:", "o": ["complete blood count", "lipid profile", "ECG", "fasting blood sugar", "all of the above"], "a": 4, "ans": "e) all of the above", "nb": 0},
+{"t": "The apparent lack of empathy and the tendency to exploit others for self-benefit has lead psychologists to compare narcissistic personality disorder with which one of the following:", "o": ["histrionic personality disorder", "antisocial personality disorder", "paranoid personality disorder", "schizotypal personality disorder"], "a": 1, "ans": "b) antisocial personality disorder", "nb": 0},
+{"t": "Personality disorders are an enduring pattern of behaviour that persists from childhood into adulthood, and because of this fact, one of the best predictors of APD in adulthood is diagnosis of:", "o": ["conduct disorder", "attention deficit disorder", "attachment disorder"], "a": 0, "ans": "a) conduct disorder", "nb": 0},
+{"t": "An 18-year-old man with diagnosis of fetal alcohol spectrum disorder comes to the clinic for review. He complains of difficulty sticking to task with poor time management, and according to his boss he appears irritable, gets bored, and has been known to throw food around the restaurant. What is your diagnosis?", "o": ["depression", "ADHD", "conduct disorder", "bipolar affective disorder"], "a": 1, "ans": "b) ADHD", "nb": 1},
+{"t": "In the same 18-year-old man with fetal alcohol spectrum disorder, which of the following is the most appropriate treatment?", "o": ["tricyclic antidepressant", "SSRIs", "diazepam", "methylphenidate"], "a": 3, "ans": "d) methylphenidate", "nb": 1},
+{"t": "A 17-year-old male who has had difficulty concentrating on things for long periods of time and is hyperactive has recently been prescribed drug for treatment of his hyperactivity. What drug is most likely to have been prescribed?", "o": ["methylphenidate", "diazepam", "fluoxetine", "modafinil"], "a": 0, "ans": "a) methylphenidate", "nb": 1},
+{"t": "In the same 17-year-old male with hyperactivity, what is your diagnosis?", "o": ["MDD", "ADHD", "OCD", "bipolar affective disorder"], "a": 1, "ans": "b) ADHD", "nb": 1},
+{"t": "Autistic spectrum disorder does not include one of the following:", "o": ["autism", "Asperger syndrome", "oppositional defiant disorder", "childhood disintegrative disorder"], "a": 2, "ans": "c) oppositional defiant disorder", "nb": 1},
+{"t": "Autism is more common in:", "o": ["female more than male", "male more than female", "equally affected male and female", "not significantly detected"], "a": 1, "ans": "b) male more than female", "nb": 1},
+{"t": "One of the following is genetic disorder associated with autism:", "o": ["tuberous sclerosis", "Down syndrome", "not associated with any genetic disorder", "fetal alcohol syndrome"], "a": 0, "ans": "a) tuberous sclerosis", "nb": 1},
+{"t": "The brain of an autistic child as shown in imaging studies is:", "o": ["increased brain volume in occipital, parietal and temporal lobes", "decreased brain volume in occipital, parietal and temporal lobes", "frontal lobe hypoperfusion", "lower frontal lobe metabolism"], "a": 0, "ans": "a) increased brain volume in occipital, parietal and temporal lobes", "nb": 1},
+{"t": "A mother came to the clinic complaining that her child has delayed speech, does not share other children in playing, has extreme distress small changes, and needs to eat the same food every day. What is your diagnosis?", "o": ["intellectual disability", "autism", "eating disorder", "language disorder"], "a": 1, "ans": "b) autism", "nb": 1},
+{"t": "One of the following is not true about Asperger syndrome:", "o": ["previously known as high functioning autism", "now considered level 2 autistic spectrum disorder", "later onset", "no language deficit"], "a": 1, "ans": "b) now considered level 2 autistic spectrum disorder", "nb": 1},
+{"t": "A binge-eating episode is associated with which of the following according to the DSM- IV-TR diagnostic criteria for binge eating disorder?", "o": ["eating much more rapidly than normal", "eating until feeling uncomfortably full", "eating large amounts of food when not feeling physically hungry", "all answers true"], "a": 3, "ans": "d) all answers true", "nb": 2},
+{"t": "Which of the following is common treatment for bulimia?", "o": ["family therapy", "cognitive behaviour therapy", "psychodynamic therapy", "humanistic therapy"], "a": 1, "ans": "b) cognitive behaviour therapy", "nb": 2},
+{"t": "Which of the following characteristics has regularly been implicated in the aetiology of eating disorders?", "o": ["perfectionism", "narcissism", "extraversion", "introversion"], "a": 0, "ans": "a) perfectionism", "nb": 2},
+{"t": "Concerning ionotropic receptors, which statement is true:", "o": ["they give very slow response", "they are G-protein coupled", "they only give excitatory responses", "glutamate lacks these types of receptors", "GABAa and GABAc receptors represent this type"], "a": 4, "ans": "e) GABAa and GABAc receptors represent this type", "nb": 3},
+{"t": "GABA is:", "o": ["an inhibitory peptide neurotransmitter", "secreted within the basal ganglia", "acts only on metabotropic receptors", "the precursor of glutamate", "is antagonized by strychnine"], "a": 0, "ans": "a) an inhibitory peptide neurotransmitter", "nb": 3},
+{"t": "The bodies of cholinergic neurons are concentrated in the:", "o": ["basal nucleus of Meynert", "basal ganglia", "cerebellum", "reticular formation", "cerebral cortex"], "a": 0, "ans": "a) basal nucleus of Meynert", "nb": 3},
+{"t": "Nicotinic receptors in the brain:", "o": ["are involved in decreasing attention", "decrease in Alzheimer disease", "present only postsynaptically", "are of the metabotropic type mainly", "their activation induces the onset of NREM sleep"], "a": 1, "ans": "b) decrease in Alzheimer disease", "nb": 3}
+];
 
+const LECTURES = [
+{"ar": "المقدمة والأعراض", "en": "1. Introduction and Symptomatology"},
+{"ar": "اضطرابات المزاج", "en": "2. Mood Disorders"},
+{"ar": "اضطرابات القلق", "en": "3. Anxiety Disorders"},
+{"ar": "الوسواس القهري", "en": "4. Obsessive Compulsive Disorder"},
+{"ar": "الاضطرابات العضوية (الخرف والهذيان)", "en": "5. Organic Brain Disorder (Dementia and Delirium)"},
+{"ar": "الفصام والاضطرابات الذهانية", "en": "6. Schizophrenia and Other Psychotic Disorders"},
+{"ar": "الاضطرابات النفسية الجسدية والجسدية الشكل", "en": "7. Psychosomatic and Somatoform Disorders"},
+{"ar": "علم الأدوية النفسية", "en": "8. Psychopharmacology"},
+{"ar": "الانتحار والعلاج بالصدمة الكهربائية", "en": "9. Suicide and ECT"},
+{"ar": "الطب النفسي الطارئ", "en": "10. Emergency Psychiatry"},
+{"ar": "اضطرابات الشخصية", "en": "11. Personality Disorders"},
+{"ar": "التقييد والعزل", "en": "12. Restraints and Seclusions"}
+];
+
+const NOTBOOK = [
+{"ar": "حالات مش مشروحة في المحاضرات", "en": "Not in the book: conditions the lectures do not cover"},
+{"ar": "طب نفس الأطفال والمراهقين", "en": "Not in the book: child and adolescent psychiatry"},
+{"ar": "اضطرابات الأكل", "en": "Not in the book: eating disorders"},
+{"ar": "النواقل العصبية والمستقبلات", "en": "Not in the book: neurotransmitters and receptors"}
 ];
 
 /* ============ ENGINE ============ */
 let questions, i, correct, wrong, answers, wrongSet, answered;
 let totalTime = 50*60, timeLeft, timerInterval;
+let currentPool = [];
 const LETTERS = ['A','B','C','D','E','F'];
 
 function shuffle(arr) {
@@ -442,7 +726,7 @@ function shuffle(arr) {
 function randomizeQuestions() {
   if (!QUESTIONS.length) return;
   if (!confirm('🔀 هل تريد بدء الامتحان من جديد بترتيب أسئلة عشوائي؟')) return;
-  init(QUESTIONS);
+  init(currentPool.length ? currentPool : QUESTIONS);
 }
 
 /* COMING SOON */
@@ -466,6 +750,7 @@ function showSoon() {
 
 function init(pool) {
   if (!pool || !pool.length) { showSoon(); return; }
+  currentPool = pool;
   document.getElementById('statsRow').style.display = '';
   document.getElementById('progStrip').style.display = '';
   questions = shuffle([...pool]);
@@ -563,6 +848,11 @@ function choose(v) {
     fb.after(exp);
   }
 
+  const ab = document.createElement('div');
+  ab.className = 'ans-bar';
+  ab.innerHTML = '<b>الإجابة الصحيحة:</b> <span dir="ltr">' + q.ans + '</span>';
+  card.querySelector('.nav-btns').before(ab);
+
   const navBtns = card.querySelector('.nav-btns');
   navBtns.innerHTML = `<button class="btn btn-next" onclick="next()">
     ${i < questions.length - 1 ? '<i class="fa-solid fa-arrow-left"></i> السؤال التالي' : '<i class="fa-solid fa-flag-checkered"></i> إنهاء الامتحان'}
@@ -637,7 +927,8 @@ function finish() {
       ${wrongSet.length ? `<button class="btn btn-retry" onclick="retryWrong()"><i class="fa-solid fa-rotate-right"></i> إعادة الخطأ (${wrongSet.length})
 
 </button>` : ''}
-      <button class="btn btn-home" onclick="init(QUESTIONS)"><i class="fa-solid fa-shuffle"></i> امتحان جديد عشوائي 🔀</button>
+      <button class="btn btn-home" onclick="init(currentPool)"><i class="fa-solid fa-shuffle"></i> امتحان جديد عشوائي 🔀</button>
+      <button class="btn btn-home" onclick="showMenu()"><i class="fa-solid fa-list"></i> اختيار محاضرة تانية</button>
       <a href="https://gaith-team.github.io/exam/psychiatric/index.html" class="btn btn-home" style="text-decoration:none;"><i class="fa-solid fa-house"></i> 
 
 رجوع للمادة</a>
@@ -662,6 +953,42 @@ function retryWrong() {
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
+/* ============ MENU: اختيار المحاضرة ============ */
+function startPool(pool, label) {
+  if (!pool || !pool.length) return;
+  const tb = document.getElementById('topicBadge');
+  tb.style.display = '';
+  tb.innerHTML = '<i class="fa-solid fa-book"></i> <span>' + label + '</span>';
+  init(pool);
+}
+function startLecture(li) { startPool(QUESTIONS.filter(q => q.lec === li), LECTURES[li].ar); }
+function startNotBook(j) { startPool(QUESTIONS.filter(q => q.nb === j), NOTBOOK[j].ar); }
+
+function showMenu() {
+  clearInterval(timerInterval);
+  document.getElementById('statsRow').style.display = 'none';
+  document.getElementById('progStrip').style.display = 'none';
+  document.getElementById('prog-bar').style.width = '0';
+  document.getElementById('totalBadge').textContent = QUESTIONS.length + ' سؤال';
+  document.getElementById('topicBadge').style.display = 'none';
+  const cnt = i => QUESTIONS.filter(q => q.lec === i).length;
+  const cntN = j => QUESTIONS.filter(q => q.nb === j).length;
+  const nbTotal = NOTBOOK.reduce((s, _, j) => s + cntN(j), 0);
+  document.getElementById('app').innerHTML =
+    '<div class="tp-all" onclick="startPool(QUESTIONS, \'كل الأسئلة\')"><span>🎯 كل الأسئلة (عشوائي)</span><b>' + QUESTIONS.length + ' سؤال</b></div>' +
+    '<div class="tp-ch">📚 المحاضرات</div>' +
+    LECTURES.map((L, li) =>
+      '<div class="tp-card" onclick="startLecture(' + li + ')"><div><div class="tp-ar">' + L.ar +
+      '</div><div class="tp-en">' + L.en + '</div></div><b>' + cnt(li) + '</b></div>').join('') +
+    '<div class="tp-ch">📄 أسئلة غير موجودة في الكتاب</div>' +
+    NOTBOOK.map((S, j) =>
+      '<div class="tp-card nb" onclick="startNotBook(' + j + ')"><div><div class="tp-ar">' + S.ar +
+      '</div><div class="tp-en">' + S.en + '</div></div><b>' + cntN(j) + '</b></div>').join('') +
+    '<div style="margin-top:18px;font-size:12px;color:var(--text3);text-align:center">' +
+    QUESTIONS.length + ' سؤال · ' + LECTURES.length + ' محاضرة · ' + nbTotal + ' سؤال خارج الكتاب</div>';
+  window.scrollTo({top: 0});
+}
+
 /* THEME */
 const themeBtn = document.getElementById('themeBtn');
 let theme = localStorage.getItem('theme') || 'light';
@@ -675,7 +1002,7 @@ applyTheme(theme);
 themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
 
 /* START */
-init(QUESTIONS);
+showMenu();
 </script>
 </body>
 </html>
