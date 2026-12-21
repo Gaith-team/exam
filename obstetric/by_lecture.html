@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> GHAITH TEAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+html { scroll-behavior: auto; overflow-anchor: none; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --accent:       #db2777;
+  --accent-light: #ec4899;
+  --accent-dark:  #be185d;
+  --accent-glow:  rgba(219,39,119,0.2);
+  --bg:      #f8fafc;
+  --bg2:     #eef2f7;
+  --card:    #ffffff;
+  --text:    #1a2332;
+  --text2:   #4a5568;
+  --text3:   #718096;
+  --bc:      rgba(0,0,0,0.07);
+  --success: #16a34a;
+  --danger:  #dc2626;
+  --warn:    #be185d;
+  --r:       16px;
+  --tr:      all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"] {
+  --bg:   #0d1117; --bg2: #161b22; --card: #1c2333;
+  --text: #e6edf3; --text2: #b1bac4; --text3: #7d8590;
+  --bc:   rgba(255,255,255,0.08);
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; overflow-x: hidden;
+  transition: background .4s, color .4s;
+}
+
+/* PROGRESS TOP */
+#prog-bar {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 999;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  transition: width .2s;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px; height: 64px;
+  background: rgba(248,250,252,.93); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--bc); transition: var(--tr);
+}
+[data-theme="dark"] nav { background: rgba(13,17,23,.95); }
+
+.nav-back {
+  display: flex; align-items: center; gap: 7px;
+  color: var(--text2); text-decoration: none; font-size: 13px; font-weight: 700;
+  padding: 7px 13px; border-radius: 8px; border: 1px solid var(--bc);
+  background: var(--card); transition: var(--tr);
+}
+.nav-back:hover { color: var(--accent); border-color: var(--accent-glow); transform: translateX(3px); }
+.nav-brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 900; color: var(--text); }
+.nav-logo-icon {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 12px; font-weight: 900;
+}
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.theme-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--bc);
+  background: var(--card); cursor: pointer; font-size: 15px;
+  display: flex; align-items: center; justify-content: center; transition: var(--tr);
+}
+.theme-btn:hover { border-color: var(--accent); transform: rotate(20deg); }
+
+/* HERO BAND */
+.hero-band {
+  margin-top: 64px;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent), var(--accent-light));
+  padding: 40px 24px 36px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero-band::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 600px 200px at 50% 100%, rgba(255,255,255,.12) 0%, transparent 70%);
+}
+.hero-band-icon {
+  width: 68px; height: 68px; border-radius: 20px;
+  background: rgba(255,255,255,.2); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; margin: 0 auto 14px; border: 1.5px solid rgba(255,255,255,.35);
+}
+.hero-band h1 { font-size: clamp(20px,4vw,30px); font-weight: 900; color: #fff; margin-bottom: 6px; }
+.hero-band p { font-size: 13px; color: rgba(255,255,255,.8); }
+.hero-band-meta {
+  display: flex; justify-content: center; gap: 24px; margin-top: 20px;
+  flex-wrap: wrap;
+}
+.meta-pill {
+  background: rgba(255,255,255,.18); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.3); border-radius: 50px;
+  padding: 6px 16px; font-size: 12px; font-weight: 700; color: #fff;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* EXAM SHELL */
+.shell { max-width: 560px; margin: 0 auto; padding: 24px 20px 80px; }
+
+/* STATS ROW */
+.stats-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px;
+}
+.stat-box {
+  background: var(--card); border: 1px solid var(--bc); border-radius: var(--r);
+  padding: 12px 10px; text-align: center;
+}
+.stat-box .val { font-size: 20px; font-weight: 900; }
+.stat-box .lbl { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.stat-correct { color: var(--success); }
+.stat-wrong   { color: var(--danger); }
+.stat-remain  { color: var(--accent); }
+
+/* PROGRESS STRIP */
+.prog-strip {
+  background: var(--card); border: 1px solid var(--bc); border-radius: var(--r);
+  padding: 14px 16px; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 14px;
+}
+.prog-label { font-size: 13px; font-weight: 700; color: var(--text2); white-space: nowrap; }
+.prog-track { flex: 1; height: 8px; background: var(--bg2); border-radius: 8px; overflow: hidden; }
+.prog-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  border-radius: 8px; transition: width .4s;
+}
+
+/* QUESTION CARD */
+.q-card {
+  background: var(--card); border: 1px solid var(--bc);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+  transition: box-shadow .3s;
+}
+.q-header {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  padding: 4px 18px 4px;
+  display: flex; align-items: center; gap: 8px;
+}
+.q-num {
+  background: rgba(255,255,255,.2); border-radius: 8px;
+  padding: 3px 10px; font-size: 11px; font-weight: 700; color: #fff;
+}
+.q-text {
+  padding: 22px 18px 14px; font-size: 15px; font-weight: 700; color: var(--text);
+  line-height: 1.65; border-bottom: 1px solid var(--bc);
+  text-align: left; direction: ltr;
+}
+.options { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
+
+/* OPTION */
+.opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; border-radius: 12px;
+  border: 1.5px solid var(--bc); background: var(--bg);
+  cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text);
+  transition: var(--tr); user-select: none;
+  direction: ltr; text-align: left;
+}
+.opt:hover:not(.disabled) {
+  border-color: var(--accent); background: var(--accent-glow);
+  transform: translateX(3px);
+}
+.opt-letter {
+  width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+  background: var(--bg2); border: 1px solid var(--bc);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 900; color: var(--text3);
+  transition: var(--tr);
+}
+.opt.correct { border-color: var(--success); background: rgba(22,163,74,.08); }
+.opt.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+.opt.wrong { border-color: var(--danger); background: rgba(220,38,38,.07); }
+.opt.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+.opt.disabled { pointer-events: none; }
+
+/* FEEDBACK */
+.feedback-bar {
+  margin: 14px 18px; padding: 12px 16px; border-radius: 12px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 700;
+  animation: popIn .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn { from{transform:scale(.8);opacity:0} to{transform:scale(1);opacity:1} }
+.feedback-bar.ok { background: rgba(22,163,74,.1); color: var(--success); border: 1px solid rgba(22,163,74,.25); }
+.feedback-bar.no { background: rgba(220,38,38,.08); color: var(--danger); border: 1px solid rgba(220,38,38,.2); }
+.feedback-icon { font-size: 20px; }
+
+/* EXPLANATION */
+.explanation {
+  margin: 0 18px 14px; padding: 12px 14px;
+  background: var(--bg2);
+  border-radius: 10px; border-right: 3px solid var(--accent);
+  font-size: 13px; color: var(--text2); line-height: 1.6;
+  display: none;
+}
+
+/* NAV BTNS */
+.nav-btns { padding: 4px 18px 18px; display: flex; gap: 10px; }
+.btn {
+  flex: 1; padding: 13px; border: none; border-radius: 12px;
+  font-size: 14px; font-weight: 900; cursor: pointer;
+  font-family: 'Outfit', sans-serif; transition: var(--tr);
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+}
+.btn-next {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  color: #fff; box-shadow: 0 4px 14px var(--accent-glow);
+}
+.btn-next:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--accent-glow); }
+.btn-skip {
+  background: var(--bg2); color: var(--text2); border: 1px solid var(--bc); flex: 0 0 auto; padding: 13px 18px;
+}
+.btn-skip:hover { border-color: var(--warn); color: var(--warn); }
+
+/* ===== RESULTS ===== */
+.result-hero {
+  text-align: center; padding: 36px 20px 28px;
+  background: var(--card); border-radius: 20px;
+  border: 1px solid var(--bc); margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+}
+.score-ring {
+  width: 110px; height: 110px; border-radius: 50%; margin: 0 auto 18px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; border: 5px solid var(--bg2);
+  position: relative;
+}
+.score-ring svg { position: absolute; inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px); transform: rotate(-90deg); }
+.score-ring circle { fill: none; stroke-width: 5; stroke-linecap: round; }
+.ring-bg { stroke: var(--bg2); }
+.ring-fill { stroke: var(--accent); transition: stroke-dashoffset 1s ease; }
+.score-num { font-size: 28px; font-weight: 900; color: var(--text); }
+.score-pct { font-size: 12px; color: var(--text3); }
+.result-grade { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+.result-sub { font-size: 14px; color: var(--text2); }
+.result-stats {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 20px;
+}
+.rs { background: var(--bg2); border-radius: 10px; padding: 12px 8px; text-align: center; }
+.rs .n { font-size: 20px; font-weight: 900; }
+.rs .l { font-size: 11px; color: var(--text3); }
+
+/* REPORT ITEMS */
+.report-item {
+  background: var(--card); border: 1px solid var(--bc); border-radius: 14px;
+  padding: 16px; margin-bottom: 10px; border-right: 4px solid var(--bc);
+}
+.report-item.ok { border-right-color: var(--success); }
+.report-item.no { border-right-color: var(--danger); }
+.report-item .ri-q { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.report-item .ri-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; margin-top: 5px; color: var(--text2);
+}
+.ri-badge {
+  padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; flex-shrink: 0;
+}
+.ri-yours { background: rgba(220,38,38,.1); color: var(--danger); }
+.ri-right { background: rgba(22,163,74,.1); color: var(--success); }
+
+.result-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.btn-retry { background: linear-gradient(135deg, var(--accent-dark), var(--accent)); color: #fff; }
+.btn-retry:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--accent-glow); }
+.btn-home { background: var(--bg2); color: var(--text); border: 1px solid var(--bc); }
+.btn-home:hover { border-color: var(--accent); color: var(--accent); }
+
+/* BOOST (قرآن / تحفيز كل 10 دقايق) */
+#boost {
+  position: fixed; left: 50%; bottom: 24px;
+  transform: translate(-50%, 30px); opacity: 0;
+  width: min(92vw, 460px); z-index: 1000;
+  padding: 16px 18px; border-radius: 16px;
+  background: var(--card); border: 1.5px solid var(--accent); color: var(--text);
+  box-shadow: 0 10px 40px var(--accent-glow);
+  text-align: center; direction: rtl;
+  transition: all .5s cubic-bezier(.34,1.56,.64,1);
+  pointer-events: none;
+}
+#boost.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+#boost .b-tag { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+#boost .b-txt { font-size: 17px; font-weight: 700; line-height: 1.9; }
+#boost .b-src { font-size: 12px; color: var(--text3); margin-top: 6px; }
+#boost .b-x {
+  position: absolute; top: 6px; left: 10px; background: none; border: none;
+  color: var(--text3); font-size: 16px; cursor: pointer;
+}
+#boost.quran .b-txt { font-family: 'Amiri','Traditional Arabic',serif; font-size: 21px; }
+
+/* FOOTER */
+footer {
+  background: var(--bg2); border-top: 1px solid var(--bc);
+  padding: 22px 24px; display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.footer-brand { font-size: 14px; font-weight: 700; }
+.footer-brand span { color: var(--accent); }
+.footer-tg { display: flex; align-items: center; gap: 5px; text-decoration: none; color: #229ED9; font-size: 12px; font-weight: 600; }
+
+@media (max-width: 480px) {
+  nav { padding: 0 14px; }
+  .shell { padding: 16px 14px 60px; }
+  .nav-brand span { display: none; }
+  .hero-band { padding: 30px 16px 28px; }
+}
+
+.tp-all{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-light));color:#fff;font-weight:800;cursor:pointer;margin-bottom:6px}
+.tp-ch{direction:ltr;text-align:left;margin:20px 4px 8px;font-size:13px;font-weight:800;color:var(--accent)}
+.tp-card{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;margin-bottom:8px;border-radius:12px;background:var(--card);border:1px solid var(--bc);cursor:pointer;transition:var(--tr)}
+.tp-card:hover{border-color:var(--accent);transform:translateX(-3px)}
+.tp-card b{min-width:34px;text-align:center;padding:4px 8px;border-radius:8px;background:var(--accent-glow);color:var(--accent);font-size:13px}
+.tp-ar{font-weight:700;font-size:15px;direction:ltr;text-align:left}.tp-en{font-size:12px;color:var(--text3);direction:ltr;text-align:right;margin-top:2px}
+</style>
+</head>
+<body>
+
+<div id="prog-bar" style="width:0%"></div>
+
+<nav>
+  <a href="https://gaith-team.github.io/exam/obstetric/index.html" class="nav-back"><i class="fa-solid fa-arrow-right"></i> رجوع</a>
+  <div class="nav-brand">
+    <div class="nav-logo-icon">GT</div>
+    <span>GHAITH TEAM</span>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn">🌙</button>
+  </div>
+</nav>
+
+<div class="hero-band">
+  <div class="hero-band-icon">🤰</div>
+  <h1>أسئلة دكتور أسماء أبو العنين </h1>
+  <p>تمريض النساء والتوليد</p>
+  <div class="hero-band-meta">
+    <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">-- سؤال</span></div>
+    <div class="meta-pill" id="topicBadge"><i class="fa-solid fa-book"></i> كل المنهج</div>
+    <div class="meta-pill" style="cursor:pointer" onclick="showMenu()"><i class="fa-solid fa-list"></i> المحاضرات</div>
+  </div>
+</div>
+
+<div class="shell">
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="val stat-correct" id="sCorrect">0</div>
+      <div class="lbl">✔ صحيح</div>
+    </div>
+    <div class="stat-box">
+      <div class="val stat-wrong" id="sWrong">0</div>
+      <div class="lbl">✖ خطأ</div>
+    </div>
+    <div class="stat-box">
+      <div class="val stat-remain" id="sRemain">--%</div>
+      <div class="lbl">⏳ متبقي</div>
+    </div>
+  </div>
+
+  <!-- PROGRESS STRIP -->
+  <div class="prog-strip">
+    <div class="prog-label" id="progLabel">سؤال ١</div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+
+  <!-- APP -->
+  <div id="app"></div>
+</div>
+
+<div id="boost"></div>
+
+<footer>
+  <div class="footer-brand">GHAITH <span>TEAM</span></div>
+  <a href="https://t.me/nursing2bu" target="_blank" class="footer-tg">
+    <i class="fa-brands fa-telegram"></i> @nursing2bu
+  </a>
+</footer>
+
+<script>
+const QUESTIONS = [
+{"t": "Which of the following best describes the function of the fallopian tubes?", "o": ["Acidic environment, that protects against ascending infections.", "Site for fertilization and transport of the ovum/zygote", "Passageway for the fetus during childbirth", "Organ that retains and nourishes the fetus until labor"], "a": 1, "c": 0, "exp": "📖 الكتاب ص29"},
+{"t": "Which ligament extends from the cervix to the sacrum and helps support the uterus?", "o": ["Uterosacral ligament", "Round ligament", "Cardinal ligament", "Broad ligament"], "a": 0, "c": 0, "exp": "📖 الكتاب ص33"},
+{"t": "Which of the following diameters is considered the shortest anteroposterior diameter of the pelvic inlet?", "o": ["Obstetric conjugate", "Diagonal conjugate", "Anatomical conjugate", "External conjugate"], "a": 0, "c": 0, "exp": "📖 الكتاب ص18"},
+{"t": "The ovaries are covered by cuboidal epithelium and contain medulla and cortex", "o": ["True", "False"], "a": 0, "c": 0, "exp": "📖 الكتاب ص27"},
+{"t": "Which part of the Fallopian tube is responsible for picking up the ovum after ovulation?", "o": ["Interstitial part", "Ampulla", "Isthmus", "Infundibulum with fimbria"], "a": 3, "c": 0, "exp": "📖 الكتاب ص29"},
+{"t": "What is the organ that brings a zygote?", "o": ["Vagina", "Cervix", "Uterus", "Breast"], "a": 2, "c": 0, "exp": "⚠️ مش موجود في الكتاب — السؤال غير واضح وغير مذكور (وظيفة الرحم في الكتاب: يحمي الجنين)"},
+{"t": "The female clitoris is homologous to which of the following male body parts:", "o": ["Scrotum", "Prostate", "Penis", "Frenulum"], "a": 2, "c": 0, "exp": "📖 الكتاب ص24"},
+{"t": "The ovaries correspond to the ......... in male.", "o": ["Prostate", "Testes", "Penis"], "a": 1, "c": 0, "exp": "⚠️ مش موجود في الكتاب — التناظر المبيض/الخصية غير مذكور"},
+{"t": "The uterus is a hollow, muscular and ............ organ.", "o": ["Pear-shaped", "Almond-shaped", "Orange-shaped"], "a": 0, "c": 0, "exp": "📖 الكتاب ص30"},
+{"t": "The mucus membrane on a base of connective tissue and changing in the thickness", "o": ["The myometrium", "Endometrium", "The perimetrium"], "a": 1, "c": 0, "exp": "📖 الكتاب ص32"},
+{"t": "The area in which the openings of urethra and vagina are situated & enclosed by the labia minora.", "o": ["The perineal body", "Vaginal opening", "Vestibule", "None of the above"], "a": 2, "c": 0, "exp": "📖 الكتاب ص25"},
+{"t": "The posterior vaginal wall is shorter than anterior wall.", "o": ["True", "False"], "a": 1, "c": 0, "exp": "📖 الكتاب ص34"},
+{"t": "The ampulla is a narrow area between the cavity and the cervix, which is 7mm long.", "o": ["True", "False"], "a": 1, "c": 0, "exp": "📖 الكتاب ص31"},
+{"t": "Supravaginal portion situated below the attachment site that protrudes into the vagina.", "o": ["True", "False"], "a": 1, "c": 0, "exp": "📖 الكتاب ص31"},
+{"t": "Anterior fontanel is triangular in shape", "o": ["True", "False"], "a": 1, "c": 0, "exp": "📖 الكتاب ص24"},
+{"t": "What happens if fertilization does not occur after ovulation?", "o": ["The corpus luteum degenerates, leading to menstruation", "A new ovulation occurs immediately", "Estrogen and progesterone levels continue to rise", "The endometrial lining remains intact and is maintained"], "a": 0, "c": 1, "exp": "📖 الكتاب ص44"},
+{"t": "Which phase of the ovarian cycle occurs after ovulation and before menstruation?", "o": ["Ovulatory phase", "Menstrual phase", "Follicular phase", "Luteal phase"], "a": 3, "c": 1, "exp": "📖 الكتاب ص41"},
+{"t": "Menorrhagia refers to abnormally light menstrual bleeding", "o": ["True", "False"], "a": 1, "c": 1, "exp": "📖 الكتاب ص40"},
+{"t": "Which of the following hormone is responsible for stimulating the release of an egg from the follicle (ovulation)?", "o": ["FSH (Follicle-Stimulating Hormone)", "Estrogen", "LH (Luteinizing Hormone)", "Progesterone"], "a": 2, "c": 1, "exp": "📖 الكتاب ص42"},
+{"t": "Spinnbarkeit is an indicator of ovulation which is characterized as:", "o": ["Thin watery mucus which can be stretched into a long strand about 10 cm.", "Thick mucus that is detached from the cervix during ovulation.", "Thin mucus that is yellowish in color with fishy odor.", "Thick mucus vaginal discharge influenced by high level of estrogen."], "a": 0, "c": 1, "exp": "📖 الكتاب ص44"},
+{"t": "During which of the following phases of the menstrual cycle is ideal for implantation of a fertilized egg to occur?", "o": ["Ischemic phase", "Proliferative phase", "Menstrual phase", "Secretory phase"], "a": 3, "c": 1, "exp": "📖 الكتاب ص45"},
+{"t": "The process of rupture of graafian follicles is known as:", "o": ["Menstruation", "Fertilization", "Ovulation", "Conception"], "a": 2, "c": 1, "exp": "📖 الكتاب ص42"},
+{"t": "The hormone responsible for the maturation of the graafian follicle is:", "o": ["FSH", "Progesterone", "Estrogen", "LH"], "a": 0, "c": 1, "exp": "📖 الكتاب ص42"},
+{"t": "At the secretory phase of the menstrual cycle, the uterus is under the effect of estrogen.", "o": ["True", "False"], "a": 1, "c": 1, "exp": "📖 الكتاب ص45"},
+{"t": "Estrogen hormone is responsible in proliferative phase.", "o": ["True", "False"], "a": 0, "c": 1, "exp": "📖 الكتاب ص44"},
+{"t": "The ovary is under the influence of FSH in the secretory phase.", "o": ["True", "False"], "a": 1, "c": 1, "exp": "📖 الكتاب ص42"},
+{"t": "By which week of pregnancy is the placenta fully formed?", "o": ["8 weeks", "20 weeks", "16 weeks", "12 weeks"], "a": 3, "c": 2, "exp": "📖 الكتاب ص58"},
+{"t": "The umbilical cord contains two veins and one artery", "o": ["True", "False"], "a": 1, "c": 2, "exp": "📖 الكتاب ص59"},
+{"t": "If the color of the amniotic fluid is green is an indicated sign of fetal distress", "o": ["True", "False"], "a": 0, "c": 2, "exp": "📖 الكتاب ص60"},
+{"t": "Which part of the sperm contains genetic characteristics?", "o": ["Head", "Tail", "Middle piece", "Neck"], "a": 0, "c": 2, "exp": "📖 الكتاب ص53"},
+{"t": "After implantation of fertilized ovum on the endometrium is changed to morula", "o": ["True", "False"], "a": 1, "c": 2, "exp": "📖 الكتاب ص57"},
+{"t": "Prostaglandins help sperm movement", "o": ["True", "False"], "a": 0, "c": 2, "exp": "📖 الكتاب ص55"},
+{"t": "Fertilization occurs at the middle part of the fallopian tube", "o": ["True", "False"], "a": 0, "c": 2, "exp": "📖 الكتاب ص54"},
+{"t": "The nurse observes the woman's amniotic fluid and decides that it appears normal, because it is:", "o": ["Clear and dark amber in color.", "Milky, greenish yellow, containing shreds of mucus.", "Clear, almost colorless, and containing little white specks.", "Cloudy, greenish-yellow, and containing little white specks."], "a": 2, "c": 2, "exp": "📖 الكتاب ص59 — الكتاب: clear pale؛ تفصيلة white specks غير مذكورة"},
+{"t": "Which lies directly over the blastocyst and separates it from the cavity", "o": ["Decidua vera", "Decidua basalis", "Decidua capsularis"], "a": 2, "c": 2, "exp": "📖 الكتاب ص57"},
+{"t": "Stage of fertilized ovum which can do implantation is:", "o": ["Zygote", "Blastocyst", "Morula", "4 cell stage"], "a": 1, "c": 2, "exp": "📖 الكتاب ص56"},
+{"t": "At term placenta weighs approximately:", "o": ["500 gm", "1200 gm", "100 gm", "800 gm"], "a": 0, "c": 2, "exp": "📖 الكتاب ص59"},
+{"t": "Which of the following is not a part of product of conception?", "o": ["Decidua", "Fetus", "Amniotic fluid", "Membranes, placenta"], "a": 0, "c": 2, "exp": "⚠️ مش موجود في الكتاب — مكونات products of conception غير مذكورة"},
+{"t": "The average length of the umbilical cord at term", "o": ["35-40 cm", "80-100 cm", "50 cm", "15-25 cm"], "a": 2, "c": 2, "exp": "📖 الكتاب ص59"},
+{"t": "The inner cell mass of blastocyst is called the embryonic mass and will form embryo", "o": ["True", "False"], "a": 0, "c": 2, "exp": "📖 الكتاب ص57"},
+{"t": "Umbilical cord contains 2 arteries and 2 veins", "o": ["True", "False"], "a": 1, "c": 2, "exp": "📖 الكتاب ص59"},
+{"t": "Oogenesis is the creation of an ovum in the ovary", "o": ["True", "False"], "a": 0, "c": 2, "exp": "⚠️ مش موجود في الكتاب — oogenesis غير مذكورة"},
+{"t": "Decidua vera which lies directly over the blastocyst and separates it from the uterine cavity.", "o": ["True", "False"], "a": 1, "c": 2, "exp": "📖 الكتاب ص57"},
+{"t": "Which hormone is secreted by the placenta and is primarily responsible for maintenance of the pregnancy?", "o": ["Prolactin", "Estrogen", "Progesterone", "Human chorionic gonadotropin"], "a": 2, "c": 3, "exp": "📖 الكتاب ص65"},
+{"t": "As pregnancy progresses, the abdominal muscles may separate because of stretching of the abdominal wall. What is this condition called?", "o": ["Diastasis recti abdominis", "Rectus muscle strain", "Separation of the linea alba", "Abdominal wall separation"], "a": 0, "c": 3, "exp": "📖 الكتاب ص71"},
+{"t": "At 24 weeks of gestation, where is the uterine fundus expected to be located when measuring fundal height?", "o": ["At the xiphoid process", "At the level of the umbilicus", "At the symphysis pubis", "Midway between the umbilicus and symphysis pubis"], "a": 1, "c": 3, "exp": "⚠️ مش موجود في الكتاب — ارتفاع قاع الرحم بالأسابيع غير مذكور"},
+{"t": "A pregnant woman complains of heart burn (pyrosis). What is the most likely physiological cause?", "o": ["A decrease gastrin production", "Increased acidity of gastric secretion", "Increased gastric motility", "Relaxation of the cardiac sphincter due to progesterone"], "a": 3, "c": 3, "exp": "📖 الكتاب ص66"},
+{"t": "Which of the following is a characteristic posture of pregnancy?", "o": ["Kyphosis", "Lordosis", "Hyperextension", "Scoliosis"], "a": 1, "c": 3, "exp": "📖 الكتاب ص71"},
+{"t": "During pregnancy maternal estrogen increases markedly. Most of this estrogen is produced by which of the following?", "o": ["Ovaries", "Endometrium", "Adrenal", "Fetus"], "a": 0, "c": 3, "exp": "⚠️ سؤال فيه مشكلة — الكتاب: الإستروجين بيتنتج أساسًا من المشيمة، والمشيمة مش ضمن الاختيارات (ص65)"},
+{"t": "The brown line from the umbilicus until the symphysis pubis is", "o": ["Chloasma", "Striae gravidarum", "Linea nigra"], "a": 2, "c": 3, "exp": "📖 الكتاب ص72"},
+{"t": "Which of the following is derived from mesoderm?", "o": ["Lining of GIT", "Brain", "Liver", "Skeletal system"], "a": 3, "c": 3, "exp": "⚠️ مش موجود في الكتاب — المشتقات من mesoderm غير مذكورة"},
+{"t": "The main causes of constipation during pregnancy are", "o": ["Decrease physical exertion.", "Changes in the diet", "Relaxation of the smooth muscle system", "Obstruction of the lower bowel by the presenting part"], "a": 2, "c": 3, "exp": "📖 الكتاب ص67"},
+{"t": "Bluish violet discoloration of the vagina is called Chadwick's sign", "o": ["True", "False"], "a": 0, "c": 3, "exp": "📖 الكتاب ص63"},
+{"t": "The glomerular filtration rate increases in pregnancy.", "o": ["True", "False"], "a": 0, "c": 3, "exp": "📖 الكتاب ص68"},
+{"t": "A nurse teaches a pregnant woman about the signs of pregnancy during second trimester. Which finding should the woman expect?", "o": ["Amenorrhea", "Braxton Hicks contractions", "Abdominal enlargement", "Quickening"], "a": 3, "c": 4, "exp": "📖 الكتاب ص81"},
+{"t": "Palmer's sign described as uterine contractions felt during bimanual examination", "o": ["True", "False"], "a": 0, "c": 4, "exp": "📖 الكتاب ص79"},
+{"t": "A 35-year-old woman suspects she may be pregnant. The physician notes in chart that the lower uterine segment is soft. This finding is known as", "o": ["Chadwick's Sign", "Ballottement", "Hegar's Sign", "Goodell's Sign"], "a": 2, "c": 4, "exp": "📖 الكتاب ص79"},
+{"t": "The gestational sac can be visualized at 6 weeks by trans abdominal ultrasound", "o": ["True", "False"], "a": 0, "c": 4, "exp": "📖 الكتاب ص80"},
+{"t": "Which of following is the common symptom during second trimester of pregnancy?", "o": ["Morning sickness", "Quickening", "Chadwick's sign", "Frequency of micturition"], "a": 1, "c": 4, "exp": "📖 الكتاب ص81"},
+{"t": "Which of the following fundal heights indicates less than 12 weeks' gestation when the date of the LMP is unknown?", "o": ["Uterus in the pelvis.", "Uterus at the xiphoid.", "Uterus in the abdomen.", "Uterus at the umbilicus."], "a": 0, "c": 4, "exp": "⚠️ مش موجود في الكتاب — ارتفاع القاع أقل من 12 أسبوع غير مذكور"},
+{"t": "Perception of fetal movement by multigravida pregnant woman:", "o": ["6-8 weeks", "16-18 weeks", "20-24 weeks", "None of the above"], "a": 1, "c": 4, "exp": "📖 الكتاب ص81"},
+{"t": "During a prenatal visit, the nurse is able to feel fetal movements & auscultate the F.H.R with a fetoscope, these changes of pregnancy are known as:", "o": ["Expected changes.", "Probable changes", "Positive changes", "Presumptive changes"], "a": 2, "c": 4, "exp": "📖 الكتاب ص84"},
+{"t": "Softening related to increased vascularity and slight hypertrophy of cervix", "o": ["Goodell's sign", "Palmer sign", "Chadwick's sign."], "a": 0, "c": 4, "exp": "📖 الكتاب ص79"},
+{"t": "The pregnant uterus reaches the umbilical level at", "o": ["9 weeks", "10 weeks", "24 weeks", "36 weeks"], "a": 2, "c": 4, "exp": "⚠️ مش موجود في الكتاب — ارتفاع قاع الرحم بالأسابيع غير مذكور"},
+{"t": "A woman who is 36 weeks' pregnant tells the nurse that she is having difficulty sleeping because she feels uncomfortable at night. Which sleeping position should the nurse recommend?", "o": ["Lying in the prone position with the head turned to one side", "Lying on her back with one pillow under her head", "Lying on her back with a pillow under her knees", "Lying on her left side with a pillow between her knees"], "a": 3, "c": 5, "exp": "📖 الكتاب ص91"},
+{"t": "The pregnant women with hypertension at 30 weeks, when plan the antenatal visit, which time of the following is scheduled?", "o": ["Every 4 weeks", "Every 2 weeks", "Every 1 week", "Hospitalization"], "a": 2, "c": 5, "exp": "📖 الكتاب ص87"},
+{"t": "Pregnant woman informs the nurse that her last normal menstrual period was on September 19th, 2025. Using Naegele's rule, which of the following would the nurse determine to be the woman's estimated date of delivery (EDD)?", "o": ["August 12, 2026", "June 26, 2026", "July 26, 2025", "June 20, 2026"], "a": 1, "c": 5, "exp": "📖 الكتاب ص98"},
+{"t": "Persistent vomiting during pregnancy is consider minor discomfort of pregnancy", "o": ["True", "False"], "a": 1, "c": 5, "exp": "📖 الكتاب ص92"},
+{"t": "When planning a diet with a pregnant woman, what's the nurse FIRST action?", "o": ["Teach the woman about the food pyramid.", "Caution the woman to avoid large doses of vitamins, especially those that are fat soluble.", "Instruct the woman to limit the intake of fatty foods.", "Review the woman's current dietary intake."], "a": 3, "c": 5, "exp": "⚠️ مش موجود في الكتاب — أول خطوة في تخطيط الدايت غير مذكورة"},
+{"t": "The best time for Folic acid supplementation during pregnancy is:", "o": ["First trimester.", "Second trimester.", "Third trimester.", "All trimesters of pregnancy."], "a": 0, "c": 5, "exp": "⚠️ مش موجود في الكتاب — توقيت حمض الفوليك غير مذكور"},
+{"t": "Pregnant woman arrives at a prenatal clinic for the first prenatal assessment. She tells the nurse that the first day of last menstrual period was September 19th, 2020. The nurse determines the estimated date of confinement using Naegele's rule:", "o": ["July 26, 2020.", "June 12, 2021.", "June 26, 2021.", "July 12, 2021."], "a": 2, "c": 5, "exp": "📖 الكتاب ص98"},
+{"t": "During a prenatal visit at 38 weeks, a nurse assesses the fetal heart rate. The nurse determines that the fetal heart rate is normal if which of the following is noted?", "o": ["80 BPM.", "100 BPM.", "150 BPM.", "180 BPM."], "a": 2, "c": 5, "exp": "⚠️ مش موجود في الكتاب — معدل نبض الجنين الطبيعي غير مذكور"},
+{"t": "Which of the following refers to gravida?", "o": ["Number of term pregnancies a female has had.", "Number of children a female has delivered.", "Number of times a female has been pregnant.", "A serious pregnancy."], "a": 2, "c": 5, "exp": "⚠️ مش موجود في الكتاب — تعريف gravida غير مذكور"},
+{"t": "A normal pregnant woman is in her 33rd week of gestation. The nurse would assist the woman in scheduling her next appointment in ......... weeks.", "o": ["4", "2", "3", "1"], "a": 1, "c": 5, "exp": "📖 الكتاب ص87"},
+{"t": "Which of the following is not routine investigation of A.N.C:", "o": ["Urine analysis", "Hb concentration", "VDRL", "Blood sugar"], "a": 2, "c": 5, "exp": "📖 الكتاب ص90"},
+{"t": "The last menstrual period was June 30; the expected date of confinement (EDC) is approximately:", "o": ["March 23", "March 28", "April 7", "March 7"], "a": 2, "c": 5, "exp": "📖 الكتاب ص98"},
+{"t": "Normal FHR is:", "o": ["80-100 bpm", "120-160 bpm", "80-120 bpm", "60-100 bpm"], "a": 1, "c": 5, "exp": "⚠️ مش موجود في الكتاب — معدل نبض الجنين الطبيعي غير مذكور"},
+{"t": "On palpation of the fundus you get a hard mass. The fetal part is:", "o": ["Sacrum", "Head", "Hand", "Leg"], "a": 1, "c": 5, "exp": "⚠️ مش موجود في الكتاب — Leopold palpation غير مذكور"},
+{"t": "On palpation of the left side of the abdomen revealed smooth curved part, this is:", "o": ["Extremities", "Head of the fetus", "Back of the fetus", "Breech"], "a": 2, "c": 5, "exp": "⚠️ مش موجود في الكتاب — Leopold palpation غير مذكور"},
+{"t": "A woman should be visiting the antenatal clinic once every month in the first 7 months in normal pregnancy.", "o": ["True", "False"], "a": 0, "c": 5, "exp": "📖 الكتاب ص87"},
+{"t": "When does a nurse determine that a woman has entered the second stage of labor?", "o": ["The cervix is fully dilated (10 cm)", "The woman reports increasing back pain", "The woman experiences rupture of membranes with fluid leakage", "Uterine contractions become regular and strong"], "a": 0, "c": 6, "exp": "📖 الكتاب ص108"},
+{"t": "Which of the following findings is most characteristic of false labor pain?", "o": ["Irregular uterine contractions that are relieved by rest or analgesics", "Progressive cervical effacement and dilatation", "Uterine contractions that progressively increase in intensity and frequency.", "Presence of a bloody show associated with cervical dilatation"], "a": 0, "c": 6, "exp": "📖 الكتاب ص106"},
+{"t": "Which of the following is NOT considered a definitive sign of true labor?", "o": ["Progressive cervical dilatation and effacement", "Bulging of the membranes during uterine contractions", "Bloody show", "Lightening"], "a": 3, "c": 6, "exp": "📖 الكتاب ص106"},
+{"t": "When the fetal head is at the level of the ischial spine, it is said that the station of the head is", "o": ["Station \"-1\"", "Station \"0\"", "Station \"+1\"", "Station \"+2\""], "a": 1, "c": 6, "exp": "📖 الكتاب ص103"},
+{"t": "When determining the duration of a uterine contraction the right technique is to time it from:", "o": ["The beginning of one contraction to the end of the same contraction.", "The end of one contraction to the beginning of another contraction.", "The acme point of one contraction to the acme point of another contraction.", "The beginning of one contraction to the end of another contraction."], "a": 0, "c": 6, "exp": "📖 الكتاب ص108"},
+{"t": "Which of the following refers to engagement?", "o": ["When the presenting part goes through the pelvic inlet.", "When the presenting part is level with the ischial spines.", "When the greatest biparietal diameter of the fetal head passes the pelvic inlet.", "When the presenting part goes through the pelvic outlet."], "a": 2, "c": 6, "exp": "📖 الكتاب ص110"},
+{"t": "Which of the following is a characteristic of first stage of labor?", "o": ["Pushing with contractions.", "Gradual cervical dilation.", "Crowning of the head.", "Delivery of the head."], "a": 1, "c": 6, "exp": "📖 الكتاب ص109"},
+{"t": "After doing Leopold's maneuvers, the nurse determines that the fetus is in the ROP position. To auscultate the fetal heart tones, the Doppler is placed:", "o": ["Above the umbilicus at the midline.", "Above the umbilicus on the left side.", "Below the umbilicus on the right side.", "Below the umbilicus near the left groin."], "a": 2, "c": 6, "exp": "📖 الكتاب ص113 — سؤال من كويز الكتاب بدون مفتاح"},
+{"t": "After the vaginal delivery, the nurse observes that the umbilical cord elongates and a spurt of blood from the vagina. The nurse documents these observations as signs of:", "o": ["Hematoma.", "Placenta previa.", "Uterine atony.", "Placental separation."], "a": 3, "c": 6, "exp": "📖 الكتاب ص112"},
+{"t": "A 31-year-old multipara is admitted to the birthing room after initial examination reveals her cervix to be at 8 cm, completely effaced (100 %), and at 0 station. What is this phase?", "o": ["Active phase.", "Transitional phase.", "Latent phase.", "Expulsive phase."], "a": 1, "c": 6, "exp": "📖 الكتاب ص109 — الكتاب بيسمي 8-10 سم active deceleration مش transitional"},
+{"t": "Mechanism of central separation of placenta is known as:", "o": ["Dunken method", "Schultz method", "Negele rule"], "a": 1, "c": 6, "exp": "📖 الكتاب ص112"},
+{"t": "Which option describes the proper order of the cardinal movements of labor (mechanism of labor)", "o": ["Engagement, internal rotation, descent, flexion", "Engagement, external rotation, descent, extension", "Engagement, extension, internal rotation, flexion", "Engagement, flexion, internal rotation, extension, external rotation"], "a": 3, "c": 6, "exp": "📖 الكتاب ص111"},
+{"t": "Heba has been experiencing regular, coordinated contractions with cervical dilatation moving from 4 cm to 6 cm in the last half hour, and membranes are still intact. Heba is in which stage of labor?", "o": ["Latent phase of the first stage of labor", "Active phase of the first stage of labor", "The 3rd stage of labor", "The 2nd stage of labor"], "a": 1, "c": 6, "exp": "📖 الكتاب ص109"},
+{"t": "In vertex presentation, the position is determined by the relationship of what fetal part to mother's pelvis?", "o": ["Mentum", "Sacrum", "Sinciput", "Occiput"], "a": 3, "c": 6, "exp": "📖 الكتاب ص102"},
+{"t": "The time between the beginning of one uterine contraction to the end of the same contraction is:", "o": ["Intensity", "Duration", "Intervals", "Frequency"], "a": 1, "c": 6, "exp": "📖 الكتاب ص108"},
+{"t": "A woman just delivered a healthy girl, but the placenta has not yet been delivered. What stage of labor does this scenario represent?", "o": ["1st stage", "2nd stage", "3rd stage", "4th stage"], "a": 2, "c": 6, "exp": "📖 الكتاب ص108"},
+{"t": "Frequency is times of contraction per 10 min", "o": ["True", "False"], "a": 0, "c": 6, "exp": "📖 الكتاب ص109 — الكتاب بيعرّف frequency بشكل مختلف في صفحة 108 والجدول في 109 بيؤكد عدد الانقباضات لكل 10 د"},
+{"t": "Which of the following is the denominator of face presentation?", "o": ["Scapula.", "Mentum.", "Sacrum.", "Brow."], "a": 1, "c": 6, "exp": "📖 الكتاب ص102"},
+{"t": "Normal labor is expulsion of fetus and placenta.", "o": ["True", "False"], "a": 1, "c": 6, "exp": "⚠️ سؤال فيه مشكلة — تعريف الولادة الطبيعية غير مذكور والمفتاح مش واضح (ص108)"},
+{"t": "The sacrum is denominator in breech presentation", "o": ["True", "False"], "a": 0, "c": 6, "exp": "📖 الكتاب ص102"},
+{"t": "To ensure that the baby breathes immediately after the head is delivered, the nurse's priority action is to suction the nose then the mouth to remove mucus secretions", "o": ["True", "False"], "a": 1, "c": 7, "exp": "📖 الكتاب ص124"},
+{"t": "Which term describes the stage when the fetal head remains visible at the vaginal ring without receding between contractions?", "o": ["Engagement of the fetal head", "Expulsion of the fetal head", "Crowning", "External rotation of the fetal head"], "a": 2, "c": 7, "exp": "📖 الكتاب ص121"},
+{"t": "During the immediate postpartum period, the nurse plans to take the woman's vital signs:", "o": ["Every 30 minutes during the first hour and then every hour for the next two hours.", "Every 15 minutes during the first hour and then every 30 minutes for the next two hours.", "Every hour for the first 2 hours and then every 4 hours", "Every 5 minutes for the first 30 minutes and then every hour for the next 4 hours."], "a": 1, "c": 7, "exp": "📖 الكتاب ص123 — الكتاب: كل 15 د أول ساعة ثم كل 30 د الساعة التانية؛ الاختيار الأقرب B"},
+{"t": "Which of the following is an advantage of episiotomy over lacerations?", "o": ["It is more difficult to repair than laceration.", "It is more painful than laceration.", "It involves more blood loss than laceration.", "Heals faster than laceration."], "a": 3, "c": 7, "exp": "⚠️ مش موجود في الكتاب — ميزة episiotomy مقابل laceration غير مذكورة"},
+{"t": "A woman is admitted to hospital in early active labor. The priority nursing intervention on the admission of this woman would be:", "o": ["Auscultating the fetal heart.", "Taking an obstetric history.", "Asking the woman when she last ate.", "Ascertaining whether the membranes were ruptured."], "a": 0, "c": 7, "exp": "📖 الكتاب ص118 — الأولوية غير منصوصة حرفيًا"},
+{"t": "During the fourth stage of labor a full bladder increases the risk of", "o": ["Hemorrhage", "Disseminated intravascular coagulation.", "Infection", "Shock"], "a": 0, "c": 7, "exp": "📖 الكتاب ص123"},
+{"t": "Following delivery of healthy baby, which one is first to be done:", "o": ["To place baby on comfortable position", "To clear airway and maintain patent airway", "Eye care for newborn", "Clamping the umbilical cord"], "a": 1, "c": 7, "exp": "📖 الكتاب ص124 — الأولوية غير منصوصة حرفيًا (الكتاب: تنظيف مجرى الهواء أول ما الرأس تنزل)"},
+{"t": "During first stage of labor the nurse should help women to bear down during contraction and relax in between.", "o": ["True", "False"], "a": 1, "c": 7, "exp": "📖 الكتاب ص121"},
+{"t": "After head delivery the anterior shoulder should be delivered firstly", "o": ["True", "False"], "a": 1, "c": 7, "exp": "📖 الكتاب ص122 — تم تعديل الإجابة حسب الكتاب: حسب نص الكتاب الكتف الخلفي بيتولد الأول؛ راجعها مع الدكتورة لأنها بتخالف الشائع"},
+{"t": "During active method of placental delivery, ergometrine should be given after delivery of anterior shoulder.", "o": ["True", "False"], "a": 0, "c": 7, "exp": "📖 الكتاب ص123"},
+{"t": "The umbilical cord stump frequently sloughs off approximately at:", "o": ["2nd day after delivery", "10th day after delivery.", "5th day after delivery", "15th day after delivery"], "a": 1, "c": 7, "exp": "⚠️ مش موجود في الكتاب — موعد سقوط الحبل السري غير مذكور"},
+{"t": "The most important nursing assessment during the fourth stage of labor is distention of the bladder.", "o": ["True", "False"], "a": 0, "c": 7, "exp": "📖 الكتاب ص123 — \"أهم\" تقييم غير منصوص؛ الكتاب بيذكر المثانة الممتلئة"},
+{"t": "Uterine involution is the process where the uterus enlarges after delivery", "o": ["True", "False"], "a": 1, "c": 8, "exp": "📖 الكتاب ص130"},
+{"t": "Which of the following cervical changes is commonly observed during the early postpartum period?", "o": ["The cervix remains dilated at 6 cm", "The cervix becomes rounded", "The cervix returns to its pre-pregnancy shape.", "The cervix appears edematous and bruised"], "a": 3, "c": 8, "exp": "📖 الكتاب ص132"},
+{"t": "Abdominal laxity has no role in causing urinary retention after delivery", "o": ["True", "False"], "a": 1, "c": 8, "exp": "📖 الكتاب ص133"},
+{"t": "By the third postpartum day, plasma volume primarily restored through which of the following physiological adaptations?", "o": ["Increased cardiac output", "Due to the shift of extracellular fluid into the vascular space", "Decreased renal excretion of water", "Hemoconcentration due to fluid loss"], "a": 1, "c": 8, "exp": "📖 الكتاب ص133"},
+{"t": "During assessment of a woman on the third postpartum day, the nurse notes that the breasts are firm and warm (engorgement). What is the most appropriate nursing intervention?", "o": ["Encourage exclusive breastfeeding", "Assess the woman's temperature and pulse rate", "Massage the breasts", "Manually express breast milk"], "a": 2, "c": 8, "exp": "📖 الكتاب ص136 — تم تعديل الإجابة حسب الكتاب: الكتاب بيقول engorgement → massage"},
+{"t": "A nurse is performing an assessment on a mother who just delivered a healthy newborn. The nurse checks the uterine fundus immediately at:", "o": ["The level of the umbilicus.", "Above the level of the umbilicus.", "One fingerbreadth above the symphysis pubis.", "To the right of the abdomen."], "a": 0, "c": 8, "exp": "📖 الكتاب ص130 — الكتاب: القاع 2سم تحت السرة بعد الولادة؛ الاختيار الأقرب A"},
+{"t": "The process of returning the uterus to its prepregnant status is termed:", "o": ["Atrophy.", "Retrographic change.", "Involution.", "Subinvolution."], "a": 2, "c": 8, "exp": "📖 الكتاب ص130"},
+{"t": "What is hormone responsible of milk secretion?", "o": ["Estrogen hormone.", "Prolactin hormone.", "Progesterone hormone.", "Luteinizing hormone."], "a": 1, "c": 8, "exp": "📖 الكتاب ص139"},
+{"t": "A nurse is preparing to perform a fundal assessment on a postpartum woman. The initial nursing action in performing this assessment is which of the following?", "o": ["Ask the woman to turn on her side.", "Ask the woman to lie flat on her back with the knees and legs flat and straight.", "Ask the woman to urinate and empty her bladder.", "Massage the fundus gently before determining the level of the fundus."], "a": 2, "c": 8, "exp": "📖 الكتاب ص123 — مش منصوص حرفيًا (الكتاب بيقول المثانة الممتلئة بتسبب atony)"},
+{"t": "The lochia on the first few days after delivery is characterized as", "o": ["Pinkish with some blood clots.", "Whitish with some mucus.", "Reddish with some mucus.", "Serous with some brown tinged mucus."], "a": 2, "c": 8, "exp": "📖 الكتاب ص132"},
+{"t": "Which of the following describes the vaginal discharge on the first day after delivery?", "o": ["Lochia alba.", "Lochia serosa.", "Lochia rubra.", "Show."], "a": 2, "c": 8, "exp": "📖 الكتاب ص132"},
+{"t": "White discharge from the genital tract during puerperium", "o": ["Lochia rubra", "Lochia serosa", "Lochia alba"], "a": 2, "c": 8, "exp": "📖 الكتاب ص132"},
+{"t": "Immediately after delivery the uterus weight is 500gm.", "o": ["True", "False"], "a": 1, "c": 8, "exp": "📖 الكتاب ص130"},
+{"t": "Lochia serosa is white discharge that lasts one day only", "o": ["True", "False"], "a": 1, "c": 8, "exp": "📖 الكتاب ص132"},
+{"t": "Involution is the return of uterus to pregravid state", "o": ["True", "False"], "a": 0, "c": 8, "exp": "📖 الكتاب ص130"},
+{"t": "Vaginal discharge on the first day after labor is lochia alba", "o": ["True", "False"], "a": 1, "c": 8, "exp": "📖 الكتاب ص132"},
+{"t": "Uterus after delivery at term normally weighs 200 gm", "o": ["True", "False"], "a": 1, "c": 8, "exp": "📖 الكتاب ص130"},
+{"t": "Which of the following measures would the nurse include in the teaching plan as methods to prevent breast engorgement?", "o": ["Feeding the neonate a maximum of 5 minutes per side on the first day.", "Wearing a supportive brassiere with nipple shields.", "Breast-feeding the neonate at frequent intervals.", "Decreasing fluid intake for the first 24 to 48 hours."], "a": 2, "c": 8, "exp": "⚠️ مش موجود في الكتاب — الوقاية من احتقان الثدي غير مذكورة (الكتاب: massage)"},
+{"t": "Six hours after delivery, the nurse notes that a woman's fundus is two fingerbreadths above the umbilicus and deviated to the right of the midline. What is the most likely cause of this finding?", "o": ["Retained placental fragments", "Bladder distention", "Normal involution", "Second-degree uterine atony"], "a": 1, "c": 8, "exp": "⚠️ مش موجود في الكتاب — انحراف قاع الرحم بسبب المثانة غير مذكور"},
+{"t": "On which of the postpartum days can the client expect lochia serosa", "o": ["Days 3 to 4 postpartum", "Days 3 to 10 postpartum", "Days 10-14 postpartum", "Days 14 to 42 postpartum"], "a": 1, "c": 8, "exp": "📖 الكتاب ص132 — الكتاب: serosa من يوم 6-10؛ الاختيار الأقرب B"},
+{"t": "Incomplete abortion, the end is already dilated and there is severe vaginal bleeding", "o": ["True", "False"], "a": 0, "c": 9, "exp": "📖 الكتاب ص144"},
+{"t": "After evacuation of a molar pregnancy, how often should follow-up be done during the first year?", "o": ["Every 4 months", "Every 3 months", "Every 6 months", "Every 1 month"], "a": 3, "c": 9, "exp": "📖 الكتاب ص152"},
+{"t": "Which of the following is a risk factor for developing a vesicular mole (hydatidiform mole)?", "o": ["Use of prescribed medications", "Polycystic ovary syndrome (PCOS)", "History of previous spontaneous abortion", "Well-controlled diabetes mellitus"], "a": 2, "c": 9, "exp": "📖 الكتاب ص150"},
+{"t": "Ectopic pregnancy most commonly occurs in which part of the fallopian tube?", "o": ["Fimbriae", "Isthmus", "Ampulla", "Infundibulum"], "a": 2, "c": 9, "exp": "⚠️ مش موجود في الكتاب — موضع الحمل خارج الرحم الأشهر (ampulla) غير مذكور؛ الكتاب بيقول بس قناة فالوب"},
+{"t": "Uterine size is smaller than expected for gestational age in which condition", "o": ["Threatened abortion", "Inevitable abortion", "Incomplete abortion", "Missed abortion"], "a": 3, "c": 9, "exp": "⚠️ مش موجود في الكتاب — حجم الرحم أصغر في missed abortion غير مذكور"},
+{"t": "Which of the following signs will differentiate threatened abortion from inevitable abortion?", "o": ["Severity of bleeding.", "Dilation of the cervix.", "Nature and location of pain.", "Presence of uterine contraction."], "a": 1, "c": 9, "exp": "📖 الكتاب ص144"},
+{"t": "Mona, 39 years old, is 7 weeks pregnant. She attended the outpatient clinic for follow up, complaining of severe vaginal bleeding (prune juice), headache, and moderate pain. The obstetrician told her that her fetus never developed and her pregnancy is abnormal. What is the expected nursing diagnosis of this case?", "o": ["Ectopic pregnancy.", "Inevitable abortion.", "Vesicular mole.", "Normal pregnancy."], "a": 2, "c": 9, "exp": "📖 الكتاب ص150"},
+{"t": "The uterus is small for gestational date in case of:", "o": ["Vesicular mole.", "Threatened abortion.", "Missed abortion.", "Criminal abortion."], "a": 2, "c": 9, "exp": "⚠️ مش موجود في الكتاب — حجم الرحم أصغر في missed abortion غير مذكور"},
+{"t": "What is the most significant symptom of ectopic pregnancy?", "o": ["Sharp pain.", "Fainting.", "Pallor.", "Cold clammy skin."], "a": 0, "c": 9, "exp": "📖 الكتاب ص149"},
+{"t": "In threatened abortion, the size of uterus", "o": ["Smaller than expected.", "Larger than expected.", "Corresponds to duration of amenorrhea.", "None of the above."], "a": 2, "c": 9, "exp": "⚠️ مش موجود في الكتاب — حجم الرحم في threatened abortion غير مذكور"},
+{"t": "A 32-year-old gravida 3 para 0 at 13 weeks gestation presents to the emergency room with profuse vaginal bleeding after coitus. She also has mild abdominal cramps. Examination shows soft abdomen and the cervical os to be more than 2 cm in diameter and the presence of clots and tissues in the vaginal vault. U/S shows products of conception still present in the uterus. The most probable diagnosis in this case is:", "o": ["Inevitable abortion", "Threatened abortion", "Incomplete abortion", "Placental abruption"], "a": 2, "c": 9, "exp": "📖 الكتاب ص144"},
+{"t": "All of the following are causes of bleeding in early pregnancy except", "o": ["Abortion", "Placenta previa.", "Hydatidiform mole", "Ectopic pregnancy"], "a": 1, "c": 9, "exp": "📖 الكتاب ص143"},
+{"t": "Chromosomal abnormalities are a common cause of early miscarriage.", "o": ["True", "False"], "a": 0, "c": 9, "exp": "⚠️ مش موجود في الكتاب — سبب الإجهاض (chromosomal) غير مذكور"},
+{"t": "Partial molar pregnancy is caused by a single sperm or two sperms combining with an egg which has lost its DNA.", "o": ["True", "False"], "a": 1, "c": 9, "exp": "📖 الكتاب ص150"},
+{"t": "Salpingotomy is an option of surgical management in tubal pregnancy to conserve the tube.", "o": ["True", "False"], "a": 0, "c": 9, "exp": "⚠️ مش موجود في الكتاب — salpingotomy غير مذكورة (الكتاب: salpingectomy وlaparoscopy)"},
+{"t": "Ectopic pregnancy remains an important cause of maternal mortality in the third trimester.", "o": ["True", "False"], "a": 1, "c": 9, "exp": "⚠️ مش موجود في الكتاب — الحمل خارج الرحم كسبب وفاة في الثلث التالت غير مذكور"},
+{"t": "Methotrexate is a drug given for women as treatment of ectopic pregnancy.", "o": ["True", "False"], "a": 0, "c": 9, "exp": "📖 الكتاب ص149"},
+{"t": "Vaginal bleeding in molar pregnancy is prune juice", "o": ["True", "False"], "a": 0, "c": 9, "exp": "⚠️ مش موجود في الكتاب — وصف prune juice غير مذكور"},
+{"t": "Pain is the first sign in ectopic pregnancy.", "o": ["True", "False"], "a": 0, "c": 9, "exp": "⚠️ مش موجود في الكتاب — الألم أول علامة غير منصوص (الكتاب بيبدأ بالـ amenorrhea)"},
+{"t": "In pregnant woman diagnosed with severe concealed abruption placentae, which complication should the nurse monitor most closely?", "o": ["Disseminated Intravascular Coagulation (DIC)", "Polyhydramnios", "Hyperemesis gravidarum", "Gestational diabetes mellitus"], "a": 0, "c": 10, "exp": "📖 الكتاب ص163"},
+{"t": "Placenta previa as a type of antepartum hemorrhage characterized by which of the following?", "o": ["Painful bleeding from a normally implanted placenta during the third trimester", "Painful vaginal bleeding caused by a low-lying placenta in late pregnancy", "Recurrent painless vaginal bleeding during the third trimester", "Continuous vaginal bleeding during late pregnancy"], "a": 2, "c": 10, "exp": "📖 الكتاب ص156"},
+{"t": "Placenta previa is more commonly associated with which of the following risk factors?", "o": ["Oligohydramnios, young maternal age, and primigravidity", "Short umbilical cord, polyhydramnios, and substance abuse", "Previous cesarean delivery, multiparity, and advanced maternal age", "Gestational hypertension and obesity in primigravida women"], "a": 2, "c": 10, "exp": "📖 الكتاب ص155"},
+{"t": "Cardinal symptoms of placenta previa is painful, causeless and recurrent 2nd or 3rd trimester vaginal bleeding", "o": ["True", "False"], "a": 1, "c": 10, "exp": "📖 الكتاب ص156"},
+{"t": "Per vaginal examination under double set-up technique is indicated in active treatment of placenta previa", "o": ["True", "False"], "a": 0, "c": 10, "exp": "📖 الكتاب ص158"},
+{"t": "Abruption placentae is a serious complication of pregnancy characterized by which of the following?", "o": ["Sudden onset of painful vaginal bleeding with a rigid, tender uterus.", "Implantation of the placenta in the lower uterine segment.", "Intermittent, painless vaginal spotting throughout the third trimester", "Painless, bright red vaginal bleeding in the third trimester."], "a": 0, "c": 10, "exp": "📖 الكتاب ص163"},
+{"t": "A pregnant woman is diagnosed with partial placenta previa. In explaining the diagnosis, the nurse tells the woman that the usual management for partial placenta previa is:", "o": ["Activity limited to bed rest", "Platelet infusion", "Immediate cesarean delivery", "Induction with oxytocin"], "a": 0, "c": 10, "exp": "📖 الكتاب ص158"},
+{"t": "Which of the following is described as a separation of a normally implanted placenta during the second half of pregnancy?", "o": ["Placenta previa.", "Ectopic pregnancy.", "Incompetent cervix.", "Abruptio placenta."], "a": 3, "c": 10, "exp": "📖 الكتاب ص160"},
+{"t": "Which of the following describes placenta previa marginalis?", "o": ["Cervical opening is completely covered by the placenta.", "Cervical opening is partially covered by the placenta.", "The edge of placenta reaches internal os but does not cover it.", "No answer is correct."], "a": 2, "c": 10, "exp": "📖 الكتاب ص156"},
+{"t": "Maha is pregnant in third trimester and arrives at the obstetrics emergency room with painless vaginal bleeding. Which of the following conditions is suspected?", "o": ["Placenta previa.", "Premature labor.", "Abruptio placentae.", "Sexually transmitted disease."], "a": 0, "c": 10, "exp": "📖 الكتاب ص155"},
+{"t": "What is the following fetal complication of placenta previa?", "o": ["Fetal malformation.", "Oliguria.", "Coagulation defect.", "Prolonged labor."], "a": 0, "c": 10, "exp": "📖 الكتاب ص158"},
+{"t": "Which of the following is the main cause of placenta abruption?", "o": ["Hypertension.", "Tumor.", "Trauma.", "Smoking."], "a": 0, "c": 10, "exp": "📖 الكتاب ص160"},
+{"t": "A nurse in the postpartum unit is caring for a woman who has just delivered a newborn following a pregnancy with placenta previa. Which of the following complications can be associated with this condition?", "o": ["Disseminated intravascular coagulation", "Chronic hypertension", "Infection", "Hemorrhage"], "a": 3, "c": 10, "exp": "📖 الكتاب ص158"},
+{"t": "Which of the following conditions is most likely to be associated with disseminated intravascular coagulation?", "o": ["Placenta previa.", "Placenta abruption.", "Placental insufficiency.", "Placenta accreta."], "a": 1, "c": 10, "exp": "📖 الكتاب ص163"},
+{"t": "Which of the following is a symptom of placenta previa?", "o": ["Bright red, painless vaginal bleeding", "Quickening", "Nausea and vomiting", "Dizziness"], "a": 0, "c": 10, "exp": "📖 الكتاب ص156"},
+{"t": "All of the following maternal factors are highly associated with abruption placenta EXCEPT?", "o": ["Preeclampsia", "Smoking", "Polyhydramnios", "Past cesarean births"], "a": 3, "c": 10, "exp": "📖 الكتاب ص160"},
+{"t": "Conservative treatment of placenta previa is indicated in all of them except:", "o": ["Delayed termination of pregnancy till (37-38th w).", "Indicated in presentations after the 37th week", "If baby is alive, small amount of bleeding", "Patient not in labor."], "a": 1, "c": 10, "exp": "📖 الكتاب ص157"},
+{"t": "A 35-year-old gravida 3, para 2 woman who is 38 weeks pregnant presents to the emergency department (ED) with painless, bright red vaginal bleeding that started 2 hours ago. The bleeding has now stopped. Her vital signs are stable. Past medical history is significant for 2 prior cesarean sections. Which of the following is contraindicated in the acute management of this patient?", "o": ["Digital pelvic examination", "Fetal cardio-tocography", "Intravenous (IV) access", "Trans-vaginal or trans-abdominal ultrasound"], "a": 0, "c": 10, "exp": "📖 الكتاب ص158 — منع الفحص الشرجي/المهبلي في previa غير منصوص حرفيًا (الكتاب بيذكر double set-up في العمليات بس)"},
+{"t": "A pregnant woman for the sixth time is at increased risk for placenta previa.", "o": ["True", "False"], "a": 0, "c": 10, "exp": "📖 الكتاب ص155"},
+{"t": "Active treatment of placenta previa is termination of pregnancy.", "o": ["True", "False"], "a": 0, "c": 10, "exp": "📖 الكتاب ص158"},
+{"t": "Oliguria means that the urine output 100 C.C/day or no urine output", "o": ["True", "False"], "a": 1, "c": 11, "exp": "📖 الكتاب ص176"},
+{"t": "Women with malnutrition are at increased risk for developing preeclampsia", "o": ["True", "False"], "a": 0, "c": 11, "exp": "📖 الكتاب ص174"},
+{"t": "During follow-up visits for a pregnant woman with a history of pregnancy induced hypertension (PIH), which finding should the nurse assess most carefully at each visit?", "o": ["Resolution of dependent edema", "Reduction in urinary protein levels", "Sudden or excessive maternal weight gain", "Reduction in maternal pulse rate"], "a": 2, "c": 11, "exp": "📖 الكتاب ص175"},
+{"t": "What are the clinical features of the clonic stage of eclampsia?", "o": ["Involuntary passage of urine and stool", "Opisthotonus (arching of the back muscles)", "Generalized rhythmic jerking of voluntary muscles", "Cyanosis due to respiratory muscle involvement"], "a": 2, "c": 11, "exp": "📖 الكتاب ص182"},
+{"t": "A nurse is reviewing the laboratory results of a pregnant woman suspected of having HELLP syndrome. What does the \"LP\" in HELLP stand for?", "o": ["Low perfusion", "Low protein", "Low platelets count", "Low prothrombin"], "a": 2, "c": 11, "exp": "📖 الكتاب ص174"},
+{"t": "Aya, 28-year-old primigravida with 33 weeks of pregnancy suddenly complains of headache and blurred vision. Her blood pressure is 180/110 and urine albumin is +3. The line of further management is:", "o": ["Wait and watch.", "Lower segment cesarean section (LSCS).", "Induction of labor.", "Anticonvulsant + antihypertensive therapy."], "a": 3, "c": 11, "exp": "📖 الكتاب ص181"},
+{"t": "Which of the following refers to severe preeclampsia?", "o": ["Proteinuria greater than 0.3 gram in 24-hour period.", "Proteinuria greater than 1 gram in 24-hour period.", "Proteinuria greater than 5 gram in 24-hour period.", "Proteinuria greater than 7.5 gram in 24-hour period."], "a": 2, "c": 11, "exp": "📖 الكتاب ص177"},
+{"t": "A homecare nurse visits a pregnant woman who has a diagnosis of mild preeclampsia and who is being monitored for pregnancy induced hypertension (PIH). Which assessment finding indicates signs of the preeclampsia and the need to notify the physician?", "o": ["The woman complains of a headache and blurred vision.", "Blood pressure reading is at the prenatal baseline.", "Dependent edema has resolved.", "Urinary output has increased."], "a": 0, "c": 11, "exp": "📖 الكتاب ص178"},
+{"t": "The nurse is reviewing the laboratory test results of a pregnant woman. Which one of the following findings would alert the nurse to the development of HELLP syndrome?", "o": ["Hyperglycemia.", "Leukocytosis.", "Elevated platelet count.", "Elevated liver enzymes."], "a": 3, "c": 11, "exp": "📖 الكتاب ص174"},
+{"t": "How would the nurse check for clonus in a woman with preeclampsia?", "o": ["Assess the patellar and bicep tendon with a reflex hammer and grade the reaction.", "Assess for muscular rigidity by having the patient extend the arms and place resistance against the arms.", "Assess for beating of the foot when the foot is quickly dorsiflexed.", "Assess for dorsiflexion of the foot by quickly plantar flexing the foot."], "a": 2, "c": 11, "exp": "⚠️ مش موجود في الكتاب — فحص clonus غير مذكور"},
+{"t": "When administering magnesium sulfate to a woman with preeclampsia, the nurse understands that this drug is given to:", "o": ["Prevent seizures.", "Reduce blood pressure.", "Slow the process of labor.", "Increase diuresis."], "a": 0, "c": 11, "exp": "📖 الكتاب ص178"},
+{"t": "What medication is used as seizure prophylaxis during labor and postpartum?", "o": ["Magnesium sulfate", "Phenobarbital", "Valproic acid", "Carbamazepine"], "a": 0, "c": 11, "exp": "📖 الكتاب ص178"},
+{"t": "When caring for a client with preeclampsia, which action is a priority?", "o": ["Monitoring the client's labor carefully and preparing for a fast delivery", "Continually assessing the fetal tracing for signs of fetal distress", "Checking vital signs every 15 minutes to watch for increasing blood pressure", "Reducing visual and auditory stimulation"], "a": 0, "c": 11, "exp": "⚠️ مش موجود في الكتاب — أولوية رعاية preeclampsia غير منصوصة"},
+{"t": "HELLP of preeclampsia complication means:", "o": ["Hemolysis, elevated liver enzymes, low WBCs.", "Hemolysis, elevated liver enzymes, low RBCs.", "Hypertension, elevated liver enzymes, low platelets.", "Hemolysis, elevated liver enzymes, low platelets."], "a": 3, "c": 11, "exp": "📖 الكتاب ص174"},
+{"t": "Developing high blood pressure during pregnancy always means you have preeclampsia", "o": ["True", "False"], "a": 1, "c": 11, "exp": "📖 الكتاب ص172"},
+{"t": "Pre-eclampsia can cause disseminated intravascular coagulopathy (DIC).", "o": ["True", "False"], "a": 0, "c": 11, "exp": "📖 الكتاب ص174 — الكتاب بيذكر تغيرات تجلط في HELLP بس DIC مش منصوص مع preeclampsia"},
+{"t": "Proteinuria develops earlier in women with preexisting hypertension than other women with pre-eclampsia.", "o": ["True", "False"], "a": 1, "c": 11, "exp": "⚠️ مش موجود في الكتاب — توقيت البروتينوريا غير مذكور"},
+{"t": "Pre-eclampsia commonly necessitates the use of antihypertensive agents in the puerperium.", "o": ["True", "False"], "a": 0, "c": 11, "exp": "📖 الكتاب ص186 — الكتاب بيقول متابعة الضغط بعد الولادة مش antihypertensive صراحة"},
+{"t": "Combined oral contraceptive is a preferred contraceptive method for cardiac women after delivery", "o": ["True", "False"], "a": 1, "c": 12, "exp": "📖 الكتاب ص198"},
+{"t": "In a high-risk pregnancy exclude fetal congenital anomaly by USG and fetal ECHO. During which gestational age are those tests most accurately performed?", "o": ["Around 20 weeks of gestation", "Around 16 weeks of gestation", "Around 36 weeks of gestation", "Around 32 weeks of gestation"], "a": 0, "c": 12, "exp": "📖 الكتاب ص195"},
+{"t": "What is the estimated maternal mortality rate associated with cardiac disease during pregnancy among Egyptian women?", "o": ["12.8%", "0.145", "0.105", "0.140"], "a": 0, "c": 12, "exp": "📖 الكتاب ص191"},
+{"t": "What is the most common cause of heart failure during pregnancy?", "o": ["Obesity", "Viral myocarditis", "Chronic hypertension with severe preeclampsia", "Mitral valve stenosis"], "a": 3, "c": 12, "exp": "📖 الكتاب ص191"},
+{"t": "The nurse can assist the cardiac pregnant woman to a comfortable position as:", "o": ["Supine position.", "Upright position.", "Semi-Fowler's position.", "Dorsal recumbent position."], "a": 2, "c": 12, "exp": "📖 الكتاب ص198"},
+{"t": "Which of the following is a cardiac danger sign of pregnant woman?", "o": ["Fatigue with activity.", "Angina pain.", "Intolerant exercise.", "Persistent headache."], "a": 1, "c": 12, "exp": "📖 الكتاب ص193"},
+{"t": "In pregnancy with heart disease, the risk of cardiac complications increases at?", "o": ["10-12 weeks", "20-22 weeks", "30-32 weeks", "40-42 weeks"], "a": 2, "c": 12, "exp": "⚠️ مش موجود في الكتاب — توقيت زيادة مخاطر القلب غير مذكور"},
+{"t": "A pregnant woman suffering from heart disease feels slight dyspnea and palpitation with ordinary activity. Her cardiac function status is class", "o": ["1", "2", "3", "4"], "a": 1, "c": 12, "exp": "📖 الكتاب ص192"},
+{"t": "A pregnant woman suffering from heart disease gets breathless and excessive fatigue on doing ordinary activity but is comfortable at rest. Her cardiac function status is class", "o": ["1", "2", "3", "4"], "a": 2, "c": 12, "exp": "📖 الكتاب ص192"},
+{"t": "Which of the following contraceptive methods is contraindicated in a woman with heart disease?", "o": ["Combined Oral Contraceptive Pills", "Intra Uterine Device", "Diaphragm", "Condom"], "a": 0, "c": 12, "exp": "📖 الكتاب ص198"},
+{"t": "The nurse should take temperature before providing digitalis for cardiac pregnant women.", "o": ["True", "False"], "a": 1, "c": 12, "exp": "📖 الكتاب ص195"},
+{"t": "During 3rd stage of labor, the woman with 4th degree of cardiac disease should be administered ergometrine.", "o": ["True", "False"], "a": 1, "c": 12, "exp": "📖 الكتاب ص197"},
+{"t": "Oxytocin is administered for cardiac women to shorten the second stage of labor.", "o": ["True", "False"], "a": 1, "c": 12, "exp": "📖 الكتاب ص197"},
+{"t": "Insulin requirements decrease as pregnancy progresses due to improved insulin sensitivity", "o": ["True", "False"], "a": 1, "c": 13, "exp": "📖 الكتاب ص207"},
+{"t": "Which mechanism best explains the development of gestational diabetes in a high-risk pregnant woman (BMI >30) at 26 weeks gestation?", "o": ["Increased insulin resistance caused by placental hormones", "Absolute insulin deficiency caused by autoimmune destruction of pancreatic beta cells", "Excess Insulin production due to fetal pancreatic overstimulation", "Decreased renal threshold for glucose resulting in persistent glycosuria"], "a": 0, "c": 13, "exp": "📖 الكتاب ص202"},
+{"t": "In infants of diabetic mothers, hyperbilirubinemia is primarily caused by which of the following?", "o": ["Increased Insulin secretion causing accelerated red blood cell destruction", "Immaturity of liver function associated with increased breakdown of red blood cells", "Elevated calcium levels leading to impaired bilirubin metabolism", "Reduced liver enzyme activity secondary to vitamin K deficiency"], "a": 1, "c": 13, "exp": "📖 الكتاب ص204"},
+{"t": "A fasting glucose level of 95 mg/dl on awakening is considered a target for women with gestational diabetes", "o": ["True", "False"], "a": 0, "c": 13, "exp": "📖 الكتاب ص207"},
+{"t": "Pregnancy is diabetogenic because of rising levels of human placental lactogen hormones, estrogen, progesterone, and adrenal cortisol.", "o": ["True", "False"], "a": 0, "c": 13, "exp": "📖 الكتاب ص202"},
+{"t": "Which of the following is a risk factor for developing gestational diabetes mellitus?", "o": ["Negative family history of diabetes", "Polyhydramnios.", "Mother between 20-45 years old", "Primipara."], "a": 1, "c": 13, "exp": "📖 الكتاب ص203"},
+{"t": "What is the standard test for diagnosis of diabetes mellitus?", "o": ["Glucose tolerance test.", "Glucose challenge test.", "Fasting blood sugar.", "Glycosylated hemoglobin A1c."], "a": 0, "c": 13, "exp": "📖 الكتاب ص205"},
+{"t": "Which of the following instructions are necessary for a pregnant woman who is to undergo a glucose challenge test (GCT)?", "o": ["Consume a low fat diet for 48 hours prior to testing.", "Fast for 12 hours prior to testing.", "There are no dietary restrictions prior to testing.", "Consume a consistent carbohydrate diet (60 g) prior to testing."], "a": 2, "c": 13, "exp": "⚠️ مش موجود في الكتاب — تعليمات الصيام قبل GCT غير مذكورة"},
+{"t": "Which of the following instructions would be the priority, when developing a plan of care for a woman newly diagnosed with gestational diabetes?", "o": ["Dietary intake.", "Exercise.", "Medication.", "Glucose monitoring."], "a": 0, "c": 13, "exp": "⚠️ مش موجود في الكتاب — أولوية خطة الرعاية غير منصوصة"},
+{"t": "Which of the following refers to major neonatal complication that is carefully monitored after the birth of the newborn of a diabetic mother?", "o": ["Hypoglycemia.", "Hypoinsulinemia.", "Hypercalcemia.", "Hypobilirubinemia."], "a": 0, "c": 13, "exp": "📖 الكتاب ص204"},
+{"t": "The results of a pregnant woman's glucose challenge test were 158 mg/dL. What is the next test that the nurse will include in the teaching plan?", "o": ["Urinalysis.", "Amniocentesis.", "Nonstress test.", "Oral glucose tolerance test (OGTT)."], "a": 3, "c": 13, "exp": "📖 الكتاب ص205"},
+{"t": "Risk factors of diabetes mellitus include all of the following EXCEPT?", "o": ["Obesity", "Polyhydramnios.", "Mother over 45 years of age and less than 20 years", "Primipara"], "a": 3, "c": 13, "exp": "📖 الكتاب ص203"},
+{"t": "Diabetes mellitus associated with pregnancy is a significant factor contributing to perinatal morbidity.", "o": ["True", "False"], "a": 0, "c": 13, "exp": "📖 الكتاب ص203"},
+{"t": "Neonatal hypobilirubinemia is fetal complication of diabetes mellitus.", "o": ["True", "False"], "a": 1, "c": 13, "exp": "📖 الكتاب ص204"},
+{"t": "A pregnant woman complains of tingling and numbness in her hands and feet. Which treatment is most appropriate?", "o": ["Ferrous fumarate injection (IM)", "Vitamin B6 oral tablets", "Oral folic acid", "Vitamin B12 injection (IM)"], "a": 3, "c": 14, "exp": "📖 الكتاب ص216"},
+{"t": "A nurse is caring for a woman in labor at 39 weeks' gestation, preparing to deliver her second child. She has a history of anemia during most of her pregnancy. What is the nurse's greatest concern?", "o": ["Neonatal hyperbilirubinemia", "Hydatidiform mole", "Chorioamnionitis", "Postpartum hemorrhage"], "a": 3, "c": 14, "exp": "📖 الكتاب ص214"},
+{"t": "A pregnant woman taking iron supplements reports that her stool has become dark black. What should the nurse do?", "o": ["Switch to another medication", "Reassure her that this is a normal side effect", "Stop the iron immediately", "Report as a gastrointestinal bleeding sign"], "a": 1, "c": 14, "exp": "📖 الكتاب ص217"},
+{"t": "Pregnant woman is considered anemic when the hemoglobin below 11gm/dl in 1st trimester", "o": ["True", "False"], "a": 0, "c": 14, "exp": "📖 الكتاب ص211"},
+{"t": "What is the cause of pernicious anemia?", "o": ["Iron deficiency.", "Vitamin B12 deficiency.", "Folic acid deficiency", "Vitamin B6 deficiency"], "a": 1, "c": 14, "exp": "📖 الكتاب ص212"},
+{"t": "Which of the following is a cause of microcytic anemia?", "o": ["Vitamin B12 deficiency.", "Folic acid deficiency", "Iron deficiency", "Vitamin B6 deficiency"], "a": 2, "c": 14, "exp": "📖 الكتاب ص211"},
+{"t": "The most appropriate nursing recommendation for the pregnant woman who takes iron supplement to enhance the absorption is which of the following?", "o": ["Take iron supplements before meal.", "Take iron supplements with orange juice.", "Take iron supplements within the meal to enhance absorption.", "Take iron supplements with food help reduce constipation."], "a": 1, "c": 14, "exp": "📖 الكتاب ص217"},
+{"t": "Pregnant woman is considered severe anemic when the hemoglobin is:", "o": ["Below 7 gm/dl.", "Below 10 gm/dl.", "Below 9 gm/dl.", "Below 11 gm/dl."], "a": 0, "c": 14, "exp": "📖 الكتاب ص212"},
+{"t": "Which of the following is most likely to affect the fetus if the woman is severely anemic during pregnancy?", "o": ["Large for gestational age (LGA) fetus.", "Hemorrhage.", "Small for gestational age (SGA) baby", "Erythroblastosis fetalis."], "a": 2, "c": 14, "exp": "📖 الكتاب ص214"},
+{"t": "The most common type of anemia during pregnancy is due to which of the following:", "o": ["Iron deficiency anemia.", "Folic acid deficiency", "Sickle cell anemia"], "a": 0, "c": 14, "exp": "📖 الكتاب ص212"},
+{"t": "Android pelvis (male pelvis) the brim heart shaped with straight sacrum which prevents fetal rotation", "o": ["True", "False"], "a": 0, "c": 15, "exp": "📖 الكتاب ص227"},
+{"t": "What is the priority nursing action when labor is progressing more rapidly than expected (precipitous labor)", "o": ["Suspect placental abruption and prepare for emergency management", "Stop oxytocin infusion if it is being administered", "Assess fetal heart rate immediately", "Administer a tocolytic medication to slow uterine contractions"], "a": 2, "c": 15, "exp": "📖 الكتاب ص240"},
+{"t": "Prolapsed umbilical cord is NOT commonly associated with which of the following condition?", "o": ["Polyhydramnios (hydramnios)", "Intact membranes", "Premature rupture of membranes", "Twins pregnancy"], "a": 1, "c": 15, "exp": "📖 الكتاب ص118"},
+{"t": "Which of the following best defines cephalopelvic disproportion (CPD) during labor?", "o": ["Excessive uterine stretching in multiple pregnancy", "Decreased placental perfusion causing fetal distress", "Fetal head is too large to fit through the maternal pelvis", "Prolonged labor due to weak uterine contractions"], "a": 2, "c": 15, "exp": "📖 الكتاب ص227"},
+{"t": "Which of the following best describes a pathological uterine contraction ring?", "o": ["It is characterized by uterine contractions lasting longer than 90 seconds", "It indicates a reduction of the essential pelvic diameters by 1 cm or more", "It occurs at the junction between the upper and lower uterine segments", "It usually occurs around a groove in the fetal body"], "a": 2, "c": 15, "exp": "📖 الكتاب ص226"},
+{"t": "A nurse is assigned to care for a woman with hypotonic uterine contraction and signs of slowing labor. The nurse would expect to note which of the following prescribed treatments for this condition?", "o": ["Medication that will provide sedation.", "Increased hydration.", "Oxytocin infusion.", "Administration of a tocolytic medication."], "a": 2, "c": 15, "exp": "📖 الكتاب ص224"},
+{"t": "Which of the following refers to occipito posterior position?", "o": ["It is vertex presentation with fetal head hyperextended.", "It is vertex presentation with fetal back directed posteriorly.", "It is vertex presentation with fetal limbs directed anteriorly.", "It is vertex presentation with fetal face directed posteriorly."], "a": 1, "c": 15, "exp": "📖 الكتاب ص231"},
+{"t": "Fetal malpresentation includes:", "o": ["Breech presentation", "Face", "Brow."], "a": 0, "c": 15, "exp": "⚠️ سؤال فيه مشكلة — أكتر من إجابة صح (Face وBrow كمان malpresentation حسب الكتاب) (ص233)"},
+{"t": "Premature rupture of membranes is most strictly defined as spontaneous rupture at the end of?", "o": ["The second stage of labor", "The 32nd week of gestation", "The 3rd stage of labor", "First stage of labor"], "a": 3, "c": 15, "exp": "⚠️ مش موجود في الكتاب — تعريف PROM غير مذكور"},
+{"t": "Uterine contraction is the primary power involved in labor and delivery.", "o": ["True", "False"], "a": 0, "c": 15, "exp": "📖 الكتاب ص222"},
+{"t": "Prolapsed umbilical cord is associated with all of the following except:", "o": ["Premature rupture of membranes.", "Hydramnios", "Twins.", "Post-term pregnancy."], "a": 3, "c": 15, "exp": "📖 الكتاب ص238 — post-term مش مذكور كسبب؛ باقي الاختيارات مذكورة"},
+{"t": "Which of the following is the most common type of breech presentation?", "o": ["Incomplete breech.", "Complete breech.", "Frank breech.", "Footling breech."], "a": 2, "c": 15, "exp": "📖 الكتاب ص236"},
+{"t": "The greater danger in breech presentation?", "o": ["Cord prolapse", "Rupture of uterus", "Precipitate labour", "Prolapse of foot"], "a": 0, "c": 15, "exp": "📖 الكتاب ص237"},
+{"t": "The safest position for a woman who is in labour with cord prolapse:", "o": ["Supine position", "Fowler's position", "Trendelenburg position", "Lithotomy position"], "a": 2, "c": 15, "exp": "📖 الكتاب ص239"},
+{"t": "The pathological retraction ring of Bandl is associated with:", "o": ["Preterm labour", "Obstructed labour", "Precipitate labour", "Abruptio placenta"], "a": 1, "c": 15, "exp": "📖 الكتاب ص226"},
+{"t": "A brow presentation is a cephalic presentation in which the head is midway between flexion and extension.", "o": ["True", "False"], "a": 0, "c": 15, "exp": "📖 الكتاب ص234"},
+{"t": "When labor process is slow down called arrest of labor.", "o": ["True", "False"], "a": 1, "c": 15, "exp": "📖 الكتاب ص222"},
+{"t": "When the fetus is rapidly expelled and the duration of labor is less than 3 hours, it is called preterm labor.", "o": ["True", "False"], "a": 1, "c": 15, "exp": "📖 الكتاب ص225"},
+{"t": "Prolonged labor can be defined as prolongation of the process of labour than the normal standard limits.", "o": ["True", "False"], "a": 0, "c": 15, "exp": "📖 الكتاب ص222"},
+{"t": "Mentum is denominator in brow presentation.", "o": ["True", "False"], "a": 1, "c": 15, "exp": "📖 الكتاب ص102 — الكتاب بيذكر denominator للـ face (M) بس، والـ brow مش مذكور"},
+{"t": "Which of the following is considered a maternal complication of puerperal sepsis?", "o": ["Hypovolemic shock", "Secondary Infertility", "Hypertension", "Postpartum fever"], "a": 1, "c": 16, "exp": "📖 الكتاب ص251"},
+{"t": "In cases of postpartum uterine atony, vaginal bleeding is usually sudden, profuse, and bright red immediately after delivery", "o": ["True", "False"], "a": 1, "c": 16, "exp": "📖 الكتاب ص244"},
+{"t": "Routine prophylactic antibiotics are given to all postpartum women to prevent puerperal sepsis", "o": ["True", "False"], "a": 1, "c": 16, "exp": "📖 الكتاب ص252"},
+{"t": "A woman develops heavy vaginal bleeding 30 minutes after delivery. On examination, the uterus is soft, boggy, and enlarged. The bleeding improves after uterine massage. What is the most likely cause?", "o": ["Cervical laceration", "Uterine atony", "Retained placenta fragments", "Coagulation disorder"], "a": 1, "c": 16, "exp": "📖 الكتاب ص243"},
+{"t": "Upon assessment, the nurse got the following findings: two perineal pads highly saturated with blood within 2 hours postpartum, pulse rate = 80 bpm, fundus soft, and boundaries not well defined. The appropriate nursing diagnosis is:", "o": ["Normal blood loss", "Blood volume deficiency", "Inadequate tissue perfusion related to hemorrhage", "Hemorrhage related to uterine atony."], "a": 3, "c": 16, "exp": "📖 الكتاب ص165 — التشخيص التمريضي للنزيف من atony غير منصوص حرفيًا"},
+{"t": "Nurse is preparing to assess the uterine fundus of a woman during the immediate postpartum period. When the nurse palpates the fundus, she feels the uterus is soft and boggy. Which of the following nursing interventions should be appropriate initially?", "o": ["Massage the fundus until it is firm.", "Elevate the mother's legs.", "Push on the uterus to assist in expressing clots.", "Encourage the mother to void."], "a": 0, "c": 16, "exp": "📖 الكتاب ص247 — الكتاب بيرتب: تفريغ المثانة ثم تدليك الرحم"},
+{"t": "When the uterus is firm and contracted after delivery but there is bright fresh vaginal bleeding, the nurse should suspect which of the following:", "o": ["Uterine hypercontractility.", "Uterine inversion.", "Uterine atony.", "Laceration of soft tissues of the cervix and vagina"], "a": 3, "c": 16, "exp": "📖 الكتاب ص244"},
+{"t": "The nurse should anticipate that hemorrhage related to uterine atony may occur postnatally. Which of the following causes this condition?", "o": ["Excessive analgesia was given to the woman.", "Placental delivery occurred within thirty minutes after the baby was born.", "An episiotomy had to be done to facilitate delivery of the head.", "The labor and delivery lasted for 12 hours."], "a": 0, "c": 16, "exp": "📖 الكتاب ص243"},
+{"t": "The nurse is assessing woman's lochia on a 1-day postpartum period. The nurse notes that the lochia is red and has a foul-smelling odor. The nurse determines that the assessment finding is:", "o": ["Normal.", "Indicates the presence of infection.", "Indicates the need for increasing oral fluids.", "Indicates the need for increasing ambulation."], "a": 1, "c": 16, "exp": "📖 الكتاب ص251"},
+{"t": "Which of the following complications is most likely responsible for a secondary postpartum hemorrhage?", "o": ["Uterine subinvolution.", "Perineal laceration.", "Clotting deficiency.", "Cervical laceration."], "a": 0, "c": 16, "exp": "📖 الكتاب ص248"},
+{"t": "The following complications during pregnancy increase the risk of postpartum hemorrhage (PPH) except:", "o": ["Heart disease.", "Twin pregnancy.", "Macrosomia.", "Hydramnios."], "a": 0, "c": 16, "exp": "📖 الكتاب ص243"},
+{"t": "Which of the following: fever, foul lochial discharge and subinvolution of the uterus are signs of?", "o": ["Puerperal psychosis", "Postpartum hemorrhage", "Puerperal sepsis", "Hypertensive disorder"], "a": 2, "c": 16, "exp": "📖 الكتاب ص251"},
+{"t": "Commonest cause of postpartum hemorrhage?", "o": ["Atonicity of the uterus", "Trauma to the genital tract", "Forceps delivery", "Blood coagulopathy"], "a": 0, "c": 16, "exp": "📖 الكتاب ص243"},
+{"t": "Puerperal sepsis refers to any widespread bacterial infection of the reproductive tract in a woman following childbirth.", "o": ["True", "False"], "a": 1, "c": 16, "exp": "⚠️ سؤال فيه مشكلة — تعريف الكتاب مختلف (عدوى جرح + حرارة 38.5 + علامة أخرى) والمفتاح مش واضح (ص250)"},
+{"t": "Which barrier method covers the entire vaginal canal?", "o": ["Cervical cap", "Spermicides", "Diaphragm", "Female condom"], "a": 3, "c": 17, "exp": "📖 الكتاب ص261"},
+{"t": "When providing contraceptive counseling to a lactating mother, the nurse decide the best option is", "o": ["Progestin-only pills", "Copper IUD", "Estrogen injections", "Combined oral contraceptive pills"], "a": 0, "c": 17, "exp": "📖 الكتاب ص258"},
+{"t": "All the following refers to the mechanism of action of estrogen as a contraception EXCEPT:", "o": ["Change cervical mucus and decrease sperm penetration.", "Increase tubal motility.", "It has effect on endometrium which becomes unsuitable for implantation.", "Inhibition of hypothalamus ovarian axis leading to suppress ovulation."], "a": 1, "c": 17, "exp": "⚠️ مش موجود في الكتاب — آلية عمل الإستروجين كمانع حمل غير مذكورة"},
+{"t": "The most fertile days of a woman's cycle can vary from month to month.", "o": ["True", "False"], "a": 0, "c": 17, "exp": "⚠️ مش موجود في الكتاب — تغير أيام الخصوبة غير مذكور (الكتاب: safe period ثابتة يوم 8-18)"},
+{"t": "Which of the following refers to advantage of male condom:", "o": ["Decrease sexual pleasure to male and female.", "Not require medical supervision.", "Allergy to latex.", "Increase failure rate."], "a": 1, "c": 17, "exp": "⚠️ مش موجود في الكتاب — مميزات الكوندوم الرجالي غير مذكورة"},
+{"t": "Which of the following refers to term of tied-off the fallopian tubes?", "o": ["Vasectomy.", "IUD.", "Tubal ligation.", "Abstinence."], "a": 2, "c": 17, "exp": "📖 الكتاب ص262"},
+{"t": "Male procedure for sterility, seen as a permanent form of birth control.", "o": ["Depo provera.", "Tubal ligation.", "Diaphragm.", "Vasectomy."], "a": 3, "c": 17, "exp": "📖 الكتاب ص258"},
+{"t": "Which of the following is a precaution must be considered before using chemical contraception method?", "o": ["It is used down in the vagina.", "Used one day before coitus.", "No douche used for at least 6 hours after coitus.", "Used only one time and never repeated."], "a": 2, "c": 17, "exp": "📖 الكتاب ص261"},
+{"t": "The contraceptive method which serves as a protection from sexually transmitted diseases (STDs):", "o": ["Diaphragm.", "Condom.", "IUD.", "Vasectomy."], "a": 1, "c": 17, "exp": "⚠️ مش موجود في الكتاب — حماية الكوندوم من الأمراض المنقولة جنسيًا غير مذكورة"},
+{"t": "From physiological method of family planning all the following EXCEPT?", "o": ["Lactation amenorrhea method", "Fertility awareness method", "Female condom", "Coital interruption method"], "a": 2, "c": 17, "exp": "📖 الكتاب ص258"},
+{"t": "The mode of action of IUCD is all the following EXCEPT?", "o": ["Act as mechanical barriers preventing ovum implantation in the endometrium", "Increase uterine and tubal motility", "It can initiate sterile inflammatory reaction", "Decrease endometrial prostaglandin"], "a": 3, "c": 17, "exp": "⚠️ مش موجود في الكتاب — آلية عمل اللولب غير مذكورة بالتفصيل"},
+{"t": "Which of the following is an indication of IUCD:", "o": ["Previous ectopic pregnancy", "Severe anemia", "Malignant diseases", "None of the above"], "a": 3, "c": 17, "exp": "📖 الكتاب ص260"},
+{"t": "Women should avoid pregnancy for three months after discontinuing birth control pills.", "o": ["True", "False"], "a": 1, "c": 17, "exp": "⚠️ مش موجود في الكتاب — تجنب الحمل بعد وقف الحبوب غير مذكور"},
+{"t": "Norplant can be inserted under the skin in a woman's arm to provide effective contraception", "o": ["True", "False"], "a": 0, "c": 17, "exp": "📖 الكتاب ص259"},
+{"t": "Intra-uterine contraceptive device (IUCD) can be used effectively during lactation", "o": ["True", "False"], "a": 0, "c": 17, "exp": "📖 الكتاب ص260"},
+{"t": "The woman education regarding modifiable risk factors for prolapse should include information on", "o": ["Avoiding pelvic examinations", "Maintaining a healthy weight", "Maintaining vigorous exercise", "Increasing fluid intake"], "a": 1, "c": 18, "exp": "📖 الكتاب ص269"},
+{"t": "In which degree of uterine prolapse the whole uterus completely protruded outside the vulva?", "o": ["First degree", "Second degree", "Fourth degree", "Third degree"], "a": 3, "c": 18, "exp": "📖 الكتاب ص269"},
+{"t": "The fascia overlying the levator ani muscles provide support to the middle part of the vagina", "o": ["True", "False"], "a": 0, "c": 18, "exp": "📖 الكتاب ص270"},
+{"t": "Weakness of pelvic floor muscle provide adequate support of the uterus.", "o": ["True", "False"], "a": 1, "c": 18, "exp": "📖 الكتاب ص270"},
+{"t": "Which of the following means anterior vaginal prolapse?", "o": ["Cystocele.", "Vesicovaginal.", "Rectocele.", "Enterocele."], "a": 0, "c": 18, "exp": "📖 الكتاب ص268"},
+{"t": "In which degree of uterine prolapse, the cervix protrudes from the vulva on straining?", "o": ["First degree.", "Second degree.", "Third degree.", "Fourth degree."], "a": 1, "c": 18, "exp": "📖 الكتاب ص269"},
+{"t": "Uterine prolapse is the herniation of the uterus into or beyond the vagina as a result of strength of the ligamentous and fascia supports.", "o": ["True", "False"], "a": 1, "c": 18, "exp": "📖 الكتاب ص266"},
+{"t": "Uterine prolapse occurs when the cardinal-uterosacral ligament is attenuated.", "o": ["True", "False"], "a": 0, "c": 18, "exp": "📖 الكتاب ص270"},
+{"t": "The cervix protrudes from the vagina in patient with first degree of uterine prolapse", "o": ["True", "False"], "a": 1, "c": 18, "exp": "📖 الكتاب ص269"},
+{"t": "If the front wall of the vagina is prolapsing below the bladder is called cystocele.", "o": ["True", "False"], "a": 0, "c": 18, "exp": "📖 الكتاب ص268"},
+{"t": "Secondary infertility means the woman had at least one previous pregnancy", "o": ["True", "False"], "a": 0, "c": 19, "exp": "📖 الكتاب ص280"},
+{"t": "Which term refers to decreased sperm motility (weakness)?", "o": ["Asthenospermia", "Necrospermia", "Oligospermia", "Azoospermia"], "a": 0, "c": 19, "exp": "📖 الكتاب ص280"},
+{"t": "When assessing the adequacy of sperm for conception to occur, which of the following is the most helpful criterion?", "o": ["Sperm count", "Sperm maturity only", "Sperm motility & maturity.", "Semen volume"], "a": 2, "c": 19, "exp": "📖 الكتاب ص284 — معيار الكفاءة غير منصوص حرفيًا"},
+{"t": "A menopausal woman complains of vaginal dryness. Which nursing intervention is most appropriate?", "o": ["Increase salt intake", "Advise complete sexual abstinence", "Encourage high caffeine intake", "Recommend water-based lubricants"], "a": 3, "c": 20, "exp": "📖 الكتاب ص299"},
+{"t": "Hormone replacement therapy is suitable for all menopausal women", "o": ["True", "False"], "a": 1, "c": 20, "exp": "⚠️ مش موجود في الكتاب — HRT غير مذكور في الكتاب"},
+{"t": "Which of the following is the most accurate definition of menopause?", "o": ["Permanent cessation of menstruation for 12 consecutive months", "Irregular menstrual cycle after age 40", "Decrease in estrogen levels only", "Absence of menstruation for 6 months"], "a": 0, "c": 20, "exp": "📖 الكتاب ص289"},
+{"t": "Which hormone decline is primary responsible for menopausal symptoms?", "o": ["Luteinizing", "Prolactin", "Estrogen", "Testosterone"], "a": 2, "c": 20, "exp": "📖 الكتاب ص289"},
+{"t": "Ovulation always occurs in the early menstrual cycle and around menopause.", "o": ["True", "False"], "a": 1, "c": 20, "exp": "📖 الكتاب ص293 — مش منصوص حرفيًا"}
+];
+const TOPICS = [{"ar": "Anatomy of female genital tract", "en": "Anatomy of female genital tract"}, {"ar": "Menstruation", "en": "Menstruation"}, {"ar": "Fertilization", "en": "Fertilization"}, {"ar": "Physiological changes with pregnancy", "en": "Physiological changes with pregnancy"}, {"ar": "Diagnosis of pregnancy", "en": "Diagnosis of pregnancy"}, {"ar": "Antenatal care", "en": "Antenatal care"}, {"ar": "Mechanism of normal labor", "en": "Mechanism of normal labor"}, {"ar": "Management of normal labor", "en": "Management of normal labor"}, {"ar": "Normal puerperium", "en": "Normal puerperium"}, {"ar": "Bleeding in early pregnancy", "en": "Bleeding in early pregnancy"}, {"ar": "Bleeding in late pregnancy", "en": "Bleeding in late pregnancy"}, {"ar": "Hypertensive disorders (PIH)", "en": "Hypertensive disorders (PIH)"}, {"ar": "Heart disease with pregnancy", "en": "Heart disease with pregnancy"}, {"ar": "Gestational DM", "en": "Gestational DM"}, {"ar": "Anemia during pregnancy", "en": "Anemia during pregnancy"}, {"ar": "Abnormal labor", "en": "Abnormal labor"}, {"ar": "Abnormal puerperium", "en": "Abnormal puerperium"}, {"ar": "Family planning", "en": "Family planning"}, {"ar": "Genital prolapse", "en": "Genital prolapse"}, {"ar": "Infertility", "en": "Infertility"}, {"ar": "Menopause", "en": "Menopause"}];
+const CHAPTERS = [{"n": "Chapter I: Normal Pregnancy", "ids": [0, 1, 2, 3, 4, 5]}, {"n": "Chapter II: Normal Labour", "ids": [6, 7]}, {"n": "Chapter III: Normal Puerperium", "ids": [8]}, {"n": "Chapter IV: Abnormal Pregnancy", "ids": [9, 10, 11, 12, 13, 14]}, {"n": "Chapter V: Abnormal Labour", "ids": [15]}, {"n": "Chapter VI: Abnormal Puerperium", "ids": [16]}, {"n": "Chapter VII: Gynecology", "ids": [17, 18, 19, 20]}];
+
+/* ============ ENGINE ============ */
+let questions, i, correct, wrong, answers, wrongSet, answered;
+const LETTERS = ['A','B','C','D','E','F'];
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function init(pool) {
+  document.querySelector('.stats-row').style.display='';
+  document.querySelector('.prog-strip').style.display='';
+  questions = shuffle([...pool]);
+  i = 0; correct = 0; wrong = 0;
+  answers = new Array(questions.length).fill(null);
+  wrongSet = []; answered = 0;
+  document.getElementById('totalBadge').textContent = questions.length + ' سؤال';
+  startBoost();
+  resetApp();
+  render();
+}
+
+/* ============ BOOST: قرآن / جملة تحفيزية كل 10 دقايق ============ */
+const BOOST_EVERY_MS = 10 * 60 * 1000;
+const QURAN = [
+  {t:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا", s:"سورة الشرح"},
+  {t:"وَقُل رَّبِّ زِدْنِي عِلْمًا", s:"سورة طه"},
+  {t:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ", s:"سورة البقرة"},
+  {t:"وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", s:"سورة الطلاق"},
+  {t:"لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", s:"سورة البقرة"},
+  {t:"وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ", s:"سورة النجم"},
+  {t:"وَاصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ", s:"سورة هود"},
+  {t:"وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ", s:"سورة آل عمران"},
+  {t:"إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ", s:"سورة الرعد"},
+  {t:"وَاللَّهُ يُحِبُّ الصَّابِرِينَ", s:"سورة آل عمران"}
+];
+const MOTIVATE = [
+  "كمّل يا بطل، كل سؤال بتحله بيقربك من النجاح 💪",
+  "التعب النهارده هو فرحتك بكرة، متوقفش دلوقتي 🔥",
+  "إنت أقرب للهدف مما تتخيل، خد نفس وكمّل 🌟",
+  "اللي بيذاكر بجد عمره ما بيندم، كمّل 📚",
+  "ركّز شوية كمان، المجهود ده مش هيضيع أبدًا ✨",
+  "ممرض شاطر في المستقبل بيبدأ من مذاكرة النهارده 🩺",
+  "مفيش حاجة اسمها مستحيل، في بس لسه ما حاولتش كفاية 🚀",
+  "خطوة خطوة وهتوصل، المهم متوقفش ❤️",
+  "كل غلطة بتتعلم منها النهارده هتبقى إجابة صح في الامتحان 🎯",
+  "فخور بيك إنك لسه مكمّل، كمّل للآخر 🏆"
+];
+
+let boostInterval, boostHideT, boostCount = 0, qi = 0, mi = 0;
+const qOrder = shuffle([...QURAN.keys()]);
+const mOrder = shuffle([...MOTIVATE.keys()]);
+
+function showBoost() {
+  boostCount++;
+  const box = document.getElementById('boost');
+  const closeBtn = `<button class="b-x" onclick="document.getElementById('boost').classList.remove('show')">✕</button>`;
+  if (boostCount % 2 === 1) {            // الأولى قرآن، التانية تحفيز، وهكذا
+    const q = QURAN[qOrder[qi++ % qOrder.length]];
+    box.className = 'quran';
+    box.innerHTML = `${closeBtn}<div class="b-tag">📖 آية</div><div class="b-txt">﴿ ${q.t} ﴾</div><div class="b-src">${q.s}</div>`;
+  } else {
+    const m = MOTIVATE[mOrder[mi++ % mOrder.length]];
+    box.className = '';
+    box.innerHTML = `${closeBtn}<div class="b-tag">💡 تحفيز</div><div class="b-txt">${m}</div>`;
+  }
+  requestAnimationFrame(() => box.classList.add('show'));
+  clearTimeout(boostHideT);
+  boostHideT = setTimeout(() => box.classList.remove('show'), 12000);
+}
+
+function startBoost() {
+  clearInterval(boostInterval);
+  boostCount = 0;
+  document.getElementById('boost').classList.remove('show');
+  boostInterval = setInterval(showBoost, BOOST_EVERY_MS);
+}
+function stopBoost() {
+  clearInterval(boostInterval);
+  document.getElementById('boost').classList.remove('show');
+}
+
+/* TOP UI */
+function updateTop() {
+  const total = questions.length;
+  document.getElementById('sCorrect').textContent = correct;
+  document.getElementById('sWrong').textContent = wrong;
+  document.getElementById('sRemain').textContent = Math.round(((total - answered) / total) * 100) + '%';
+  document.getElementById('progLabel').textContent = 'سؤال ' + (i + 1) + ' / ' + total;
+  document.getElementById('progFill').style.width = ((i + 1) / total * 100) + '%';
+  document.getElementById('prog-bar').style.width = ((i + 1) / total * 100) + '%';
+}
+
+/* RENDER QUESTION */
+function resetApp() {
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+  app.style.minHeight = '';
+}
+function render() {
+  updateTop();
+  const q = questions[i];
+  const app = document.getElementById('app');
+  const y = window.scrollY;
+  if (app.offsetHeight) app.style.minHeight = app.offsetHeight + 'px'; /* الارتفاع ما بينزلش */
+  app.innerHTML = `
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-num">سؤال ${i + 1} / ${questions.length}</div>
+      </div>
+      <div class="q-text">
+        ${q.s ? `<div style="margin-bottom:14px;padding:12px;background:var(--bg2);border-radius:12px;font-size:13px;line-height:1.8;color:var(--text2);">${q.s}</div>` : ''}
+        ${q.t}
+      </div>
+      <div class="options">
+        ${q.o.map((o, idx) => `
+          <div class="opt" id="opt${idx}" onclick="choose(${idx})">
+            <div class="opt-letter">${LETTERS[idx] || idx + 1}</div>
+            ${o}
+          </div>
+        `).join('')}
+      </div>
+      <div class="nav-btns">
+        <button class="btn btn-skip" onclick="skip()"><i class="fa-solid fa-forward"></i> تخطي</button>
+      </div>
+    </div>`;
+  window.scrollTo(0, y); /* نفس مكان السكرول بالظبط */
+}
+
+/* CHOOSE */
+function choose(v) {
+  if (answers[i] !== null) return;
+  answers[i] = v;
+  answered++;
+  const q = questions[i];
+  const ok = v === q.a;
+  ok ? correct++ : wrong++;
+  updateTop();
+
+  q.o.forEach((_, idx) => {
+    const el = document.getElementById('opt' + idx);
+    el.classList.add('disabled');
+    if (idx === q.a) el.classList.add('correct');
+    else if (idx === v) el.classList.add('wrong');
+  });
+
+  const fb = document.createElement('div');
+  fb.className = 'feedback-bar ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = ok
+    ? `<span class="feedback-icon">🎉</span> <span>شطور جدا ، اللهم بارك</span>`
+    : `<span class="feedback-icon">😔</span> <span>ركز يا سكر</span>`;
+
+  const card = document.querySelector('.q-card');
+  card.querySelector('.options').after(fb);
+  if (q.exp) {
+    const exp = document.createElement('div');
+    exp.className = 'explanation';
+    exp.style.display = 'block';
+    exp.innerHTML = '<b>💬 شرح:</b> ' + q.exp;
+    fb.after(exp);
+  }
+
+  const navBtns = card.querySelector('.nav-btns');
+  navBtns.innerHTML = `<button class="btn btn-next" onclick="next()">
+    ${i < questions.length - 1 ? '<i class="fa-solid fa-arrow-left"></i> السؤال التالي' : '<i class="fa-solid fa-flag-checkered"></i> إنهاء الامتحان'}
+  </button>`;
+}
+
+/* SKIP */
+function skip() {
+  if (answers[i] === null) { answers[i] = -1; answered++; wrongSet.push(questions[i]); wrong++; updateTop(); }
+  next();
+}
+
+/* NEXT — من غير أي سكرول: الشاشة تفضل ثابتة */
+function next() {
+  if (i < questions.length - 1) { i++; render(); }
+  else finish();
+}
+
+/* FINISH */
+function finish() {
+  stopBoost();
+  const total = questions.length;
+  const score = Math.round((correct / total) * 100);
+
+  questions.forEach((q, idx) => {
+    if (answers[idx] !== q.a) wrongSet.push({...q, myAns: answers[idx]});
+  });
+  wrongSet = [...new Map(wrongSet.map(q => [q.t, q])).values()];
+
+  let grade, gradeColor;
+  if (score >= 90) { grade = '🥇 ممتاز'; gradeColor = 'var(--success)'; }
+  else if (score >= 75) { grade = '🥈 جيد جداً'; gradeColor = 'var(--accent)'; }
+  else if (score >= 60) { grade = '🥉 جيد'; gradeColor = 'var(--warn)'; }
+  else { grade = '📚 راجع تاني'; gradeColor = 'var(--danger)'; }
+
+  const circ = 2 * Math.PI * 45;
+  const offset = circ - (score / 100) * circ;
+
+  const reportHTML = questions.map((q, idx) => {
+    const ok = answers[idx] === q.a;
+    return `<div class="report-item ${ok ? 'ok' : 'no'}">
+      <div class="ri-q">${ok ? '✅' : '❌'} ${q.t}</div>
+      ${!ok ? `
+        <div class="ri-row"><span class="ri-badge ri-yours">إجابتك</span> ${answers[idx] >= 0 ? q.o[answers[idx]] : 'تم التخطي'}</div>
+        <div class="ri-row"><span class="ri-badge ri-right">الصحيح</span> ${q.o[q.a]}</div>
+      ` : ''}
+    </div>`;
+  }).join('');
+
+  document.getElementById('prog-bar').style.width = '100%';
+  document.getElementById('app').style.minHeight = '';
+  document.getElementById('app').innerHTML = `
+    <div class="result-hero">
+      <div class="score-ring">
+        <svg viewBox="0 0 110 110">
+          <circle class="ring-bg" cx="55" cy="55" r="45" stroke-dasharray="${circ}" stroke-dashoffset="0"/>
+          <circle class="ring-fill" cx="55" cy="55" r="45" stroke-dasharray="${circ}" stroke-dashoffset="${circ}"
+            style="stroke:${gradeColor}" id="ringFill"/>
+        </svg>
+        <div class="score-num">${score}</div>
+        <div class="score-pct">%</div>
+      </div>
+      <div class="result-grade" style="color:${gradeColor}">${grade}</div>
+      <div class="result-sub">أجبت على ${answered} من ${total} سؤال</div>
+      <div class="result-stats">
+        <div class="rs"><div class="n" style="color:var(--success)">${correct}</div><div class="l">صحيح</div></div>
+        <div class="rs"><div class="n" style="color:var(--danger)">${wrong}</div><div class="l">خطأ</div></div>
+        <div class="rs"><div class="n" style="color:var(--accent)">${total - answered < 0 ? 0 : total - answered}</div><div class="l">تخطي</div></div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      ${wrongSet.length ? `<button class="btn btn-retry" onclick="retryWrong()"><i class="fa-solid fa-rotate-right"></i> إعادة الخطأ (${wrongSet.length})</button>` : ''}
+      <button class="btn btn-home" onclick="showMenu()"><i class="fa-solid fa-list"></i> اختيار محاضرة تانية</button>
+      <a href="https://gaith-team.github.io/exam/obstetric/index.html" class="btn btn-home" style="text-decoration:none;"><i class="fa-solid fa-house"></i> رجوع للمادة</a>
+    </div>
+
+    <div style="margin-top:28px">
+      <div style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--text2)">📋 تقرير مفصّل</div>
+      ${reportHTML}
+    </div>`;
+
+  setTimeout(() => { document.getElementById('ringFill').style.strokeDashoffset = offset; }, 100);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* RETRY WRONG */
+function retryWrong() {
+  const pool = [...wrongSet];
+  questions = shuffle(pool); i = 0; correct = 0; wrong = 0;
+  answers = new Array(questions.length).fill(null);
+  wrongSet = []; answered = 0;
+  startBoost(); resetApp(); render();
+}
+
+
+/* ============ MENU: اختيار المحاضرة ============ */
+function startTopic(ci) {
+  const pool = ci < 0 ? QUESTIONS : QUESTIONS.filter(q => q.c === ci);
+  document.getElementById('topicBadge').innerHTML = '<i class="fa-solid fa-book"></i> ' + (ci < 0 ? 'كل المنهج' : TOPICS[ci].ar);
+  init(pool);
+}
+function showMenu() {
+  stopBoost();
+  document.querySelector('.stats-row').style.display = 'none';
+  document.querySelector('.prog-strip').style.display = 'none';
+  document.getElementById('prog-bar').style.width = '0';
+  document.getElementById('totalBadge').textContent = QUESTIONS.length + ' سؤال';
+  document.getElementById('topicBadge').innerHTML = '<i class="fa-solid fa-book"></i> اختار محاضرة';
+  const cnt = TOPICS.map((_, i) => QUESTIONS.filter(q => q.c === i).length);
+  const app = document.getElementById('app');
+  app.style.minHeight = '';
+  app.innerHTML = `<div class="tp-all" onclick="startTopic(-1)"><span>🎯 كل المنهج (عشوائي)</span><b>${QUESTIONS.length} سؤال</b></div>` +
+    CHAPTERS.map(ch => `<div class="tp-ch">${ch.n}</div>` + ch.ids.filter(i => cnt[i]).map(i =>
+      `<div class="tp-card" onclick="startTopic(${i})"><div><div class="tp-ar">${TOPICS[i].ar}</div></div><b>${cnt[i]}</b></div>`).join('')).join('');
+  window.scrollTo({top: 0});
+}
+
+/* THEME */
+const themeBtn = document.getElementById('themeBtn');
+let theme = localStorage.getItem('theme') || 'light';
+function applyTheme(t) {
+  theme = t;
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : '');
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', t);
+}
+applyTheme(theme);
+themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+
+/* START */
+showMenu();
+</script>
+</body>
+</html>
