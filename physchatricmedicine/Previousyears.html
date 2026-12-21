@@ -423,7 +423,7 @@ footer {
   <p>physchatric medicine</p>
   <div class="hero-band-meta">
     <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">-- سؤال</span></div>
-    <div class="meta-pill"><i class="fa-solid fa-clock"></i> 50 Min</div>
+    <div class="meta-pill"><i class="fa-solid fa-clock"></i> 200 Min</div>
     <div class="meta-pill"><i class="fa-solid fa-shuffle"></i> Shuffled</div>
     <div class="meta-pill" id="topicBadge" style="display:none"><i class="fa-solid fa-book"></i> <span>—</span></div>
     <div class="meta-pill" style="cursor:pointer" onclick="showMenu()"><i class="fa-solid fa-list"></i> المحاضرات</div>
@@ -451,7 +451,7 @@ footer {
   <div class="prog-strip" id="progStrip">
     <div class="prog-label" id="progLabel">سؤال ١</div>
     <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
-    <div class="timer-badge" id="timerBadge"><i class="fa-regular fa-clock"></i> <span id="timerTxt">50:00</span></div>
+    <div class="timer-badge" id="timerBadge"><i class="fa-regular fa-clock"></i> <span id="timerTxt">200:00</span></div>
   </div>
 
   <!-- APP -->
@@ -693,7 +693,7 @@ const LECTURES = [
 
 /* ============ ENGINE ============ */
 let questions, i, correct, wrong, answers, wrongSet, answered;
-let totalTime = 50*60, timeLeft, timerInterval;
+let totalTime = 200*60, timeLeft, timerInterval;
 let currentPool = [];
 const LETTERS = ['A','B','C','D','E','F'];
 
@@ -835,7 +835,7 @@ function choose(v) {
   let where;
   if (q.r === 'b') where = 'الإجابة في صفحة ' + q.pg + ' من الكتاب';
   else if (q.r === 's') where = 'الإجابة في سلايد ' + q.pg;
-  else where = 'السؤال مش في الكتاب ولا في سلايدات المحاضرات';
+  else where = 'الإجابة الصحيحة: ' + q.o[q.a];
   ab.innerHTML = '<div class="gh-t">🎯 ركز مع غيث: ' + where + '</div>' +
                  '<div class="gh-ar">' + q.xa + '</div>' +
                  '<div class="gh-en">' + q.xe + '</div>';
@@ -950,7 +950,7 @@ function startPool(pool, label) {
   init(pool);
 }
 function startLecture(li) { startPool(QUESTIONS.filter(q => q.lec === li), LECTURES[li].en); }
-function startNotBook() { startPool(QUESTIONS.filter(q => q.nb === 0), 'أسئلة شبه الكتاب والسلايدات بس مش مكتوبة نصًا'); }
+function startNotBook() { startPool(QUESTIONS.filter(q => q.nb === 0), 'بره المنهج'); }
 function bookPool() { return QUESTIONS.filter(q => q.lec !== undefined); }
 
 function showMenu() {
@@ -969,8 +969,8 @@ function showMenu() {
     LECTURES.map((L, li) =>
       '<div class="tp-card" onclick="startLecture(' + li + ')"><div class="tp-name">' + L.en +
       '</div></div>').join('') +
-    '<div class="tp-ch">📄 أسئلة شبه الكتاب والسلايدات بس مش مكتوبة نصًا</div>' +
-    '<div class="tp-card nb" onclick="startNotBook()"><div class="tp-name ar">أسئلة شبه الكتاب والسلايدات بس مش مكتوبة نصًا</div></div>' +
+    '<div class="tp-ch">📄 بره المنهج</div>' +
+    '<div class="tp-card nb" onclick="startNotBook()"><div class="tp-name ar">بره المنهج</div></div>' +
     '<div style="margin-top:22px;font-size:13px;color:var(--text2);text-align:center;line-height:1.9">ادعيلي كتير والله يعلم ربنا كم التعب فيه وهتتصدق عني وعنك بـ ٣٠ جنية</div>';
   window.scrollTo({top: 0});
 }
