@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHAITH TEAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --accent:       #7c3aed;
+  --accent-light: #8b5cf6;
+  --accent-dark:  #6d28d9;
+  --accent-glow:  rgba(124,58,237,0.2);
+  --bg:      #f8fafc;
+  --bg2:     #eef2f7;
+  --card:    #ffffff;
+  --text:    #1a2332;
+  --text2:   #4a5568;
+  --text3:   #718096;
+  --bc:      rgba(0,0,0,0.07);
+  --success: #16a34a;
+  --danger:  #dc2626;
+  --warn:    #6d28d9;
+  --r:       16px;
+  --tr:      all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"] {
+  --bg:   #0d1117; --bg2: #161b22; --card: #1c2333;
+  --text: #e6edf3; --text2: #b1bac4; --text3: #7d8590;
+  --bc:   rgba(255,255,255,0.08);
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; overflow-x: hidden;
+  transition: background .4s, color .4s;
+}
+
+/* PROGRESS TOP */
+#prog-bar {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 999;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  transition: width .2s;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px; height: 64px;
+  background: rgba(248,250,252,.93); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--bc); transition: var(--tr);
+}
+[data-theme="dark"] nav { background: rgba(13,17,23,.95); }
+
+.nav-back {
+  display: flex; align-items: center; gap: 7px;
+  color: var(--text2); text-decoration: none; font-size: 13px; font-weight: 700;
+  padding: 7px 13px; border-radius: 8px; border: 1px solid var(--bc);
+  background: var(--card); transition: var(--tr);
+}
+.nav-back:hover { color: var(--accent); border-color: var(--accent-glow); transform: translateX(3px); }
+.nav-brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 900; color: var(--text); }
+.nav-logo-icon {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 12px; font-weight: 900;
+}
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.shuffle-btn {
+  border: 1px solid var(--bc);
+  background: var(--bg2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
+  font-family: inherit;
+}
+.shuffle-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.theme-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--bc);
+  background: var(--card); cursor: pointer; font-size: 15px;
+  display: flex; align-items: center; justify-content: center; transition: var(--tr);
+}
+.theme-btn:hover { border-color: var(--accent); transform: rotate(20deg); }
+
+/* HERO BAND */
+.hero-band {
+  margin-top: 64px;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent), var(--accent-light));
+  padding: 40px 24px 36px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero-band::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 600px 200px at 50% 100%, rgba(255,255,255,.12) 0%, transparent 70%);
+}
+.hero-band-icon {
+  width: 68px; height: 68px; border-radius: 20px;
+  background: rgba(255,255,255,.2); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; margin: 0 auto 14px; border: 1.5px solid rgba(255,255,255,.35);
+}
+.hero-band h1 { font-size: clamp(20px,4vw,30px); font-weight: 900; color: #fff; margin-bottom: 6px; }
+.hero-band p { font-size: 13px; color: rgba(255,255,255,.8); }
+.hero-band-meta {
+  display: flex; justify-content: center; gap: 24px; margin-top: 20px;
+  flex-wrap: wrap;
+}
+.meta-pill {
+  background: rgba(255,255,255,.18); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.3); border-radius: 50px;
+  padding: 6px 16px; font-size: 12px; font-weight: 700; color: #fff;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* EXAM SHELL */
+.shell { max-width: 560px; margin: 0 auto; padding: 24px 20px 80px; }
+
+/* STATS ROW */
+.stats-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px;
+}
+.stat-box {
+  background: var(--card); border: 1px solid var(--bc); border-radius: var(--r);
+  padding: 12px 10px; text-align: center;
+}
+.stat-box .val { font-size: 20px; font-weight: 900; }
+.stat-box .lbl { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.stat-correct { color: var(--success); }
+.stat-wrong   { color: var(--danger); }
+.stat-remain  { color: var(--accent); }
+
+/* PROGRESS STRIP */
+.prog-strip {
+  background: var(--card); border: 1px solid var(--bc); border-radius: var(--r);
+  padding: 14px 16px; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 14px;
+}
+.prog-label { font-size: 13px; font-weight: 700; color: var(--text2); white-space: nowrap; }
+.prog-track { flex: 1; height: 8px; background: var(--bg2); border-radius: 8px; overflow: hidden; }
+.prog-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  border-radius: 8px; transition: width .4s;
+}
+.timer-badge {
+  min-width: 64px; height: 36px; border-radius: 18px;
+  background: var(--bg2); border: 1px solid var(--bc);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 900; color: var(--text);
+  gap: 5px; padding: 0 12px; flex-shrink: 0;
+}
+.timer-badge.warn { color: var(--warn); border-color: rgba(217,119,6,.3); background: rgba(217,119,6,.08); }
+.timer-badge.danger { color: var(--danger); border-color: rgba(220,38,38,.3); background: rgba(220,38,38,.08); animation: pulse .8s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.6} }
+
+/* QUESTION CARD */
+.q-card {
+  background: var(--card); border: 1px solid var(--bc);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+  transition: box-shadow .3s;
+}
+.q-header {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  padding: 4px 18px 4px;
+  display: flex; align-items: center; gap: 8px;
+}
+.q-num {
+  background: rgba(255,255,255,.2); border-radius: 8px;
+  padding: 3px 10px; font-size: 11px; font-weight: 700; color: #fff;
+}
+.q-text {
+  padding: 22px 18px 14px; font-size: 15px; font-weight: 700; color: var(--text);
+  line-height: 1.65; border-bottom: 1px solid var(--bc);
+  text-align: left; direction: ltr;
+}
+.options { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
+
+/* OPTION */
+.opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; border-radius: 12px;
+  border: 1.5px solid var(--bc); background: var(--bg);
+  cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text);
+  transition: var(--tr); user-select: none;
+  direction: ltr; text-align: left;
+}
+.opt:hover:not(.disabled) {
+  border-color: var(--accent); background: var(--accent-glow);
+  transform: translateX(3px);
+}
+.opt-letter {
+  width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+  background: var(--bg2); border: 1px solid var(--bc);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 900; color: var(--text3);
+  transition: var(--tr);
+}
+.opt.correct {
+  border-color: var(--success); background: rgba(22,163,74,.08);
+}
+.opt.correct .opt-letter {
+  background: var(--success); color: #fff; border-color: var(--success);
+}
+.opt.wrong {
+  border-color: var(--danger); background: rgba(220,38,38,.07);
+}
+.opt.wrong .opt-letter {
+  background: var(--danger); color: #fff; border-color: var(--danger);
+}
+.opt.disabled { pointer-events: none; }
+
+/* FEEDBACK */
+.feedback-bar {
+  margin: 14px 18px; padding: 12px 16px; border-radius: 12px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 700;
+  animation: popIn .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn { from{transform:scale(.8);opacity:0} to{transform:scale(1);opacity:1} }
+.feedback-bar.ok { background: rgba(22,163,74,.1); color: var(--success); border: 1px solid rgba(22,163,74,.25); }
+.feedback-bar.no { background: rgba(220,38,38,.08); color: var(--danger); border: 1px solid rgba(220,38,38,.2); }
+.feedback-icon { font-size: 20px; }
+
+/* EXPLANATION */
+.explanation {
+  margin: 0 18px 14px; padding: 12px 14px;
+  background: rgba(var(--accent-rgb),.06);
+  border-radius: 10px; border-right: 3px solid var(--accent);
+  font-size: 13px; color: var(--text2); line-height: 1.6;
+  display: none;
+}
+
+/* NAV BTNS */
+.nav-btns { padding: 4px 18px 18px; display: flex; gap: 10px; }
+.btn {
+  flex: 1; padding: 13px; border: none; border-radius: 12px;
+  font-size: 14px; font-weight: 900; cursor: pointer;
+  font-family: 'Outfit', sans-serif; transition: var(--tr);
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+}
+.btn-next {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  color: #fff; box-shadow: 0 4px 14px var(--accent-glow);
+}
+.btn-next:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--accent-glow); }
+.btn-skip {
+  background: var(--bg2); color: var(--text2); border: 1px solid var(--bc); flex: 0 0 auto; padding: 13px 18px;
+}
+.btn-skip:hover { border-color: var(--warn); color: var(--warn); }
+
+/* ===== COMING SOON ===== */
+.soon-card {
+  background: var(--card); border: 1px solid var(--bc);
+  border-radius: 20px; padding: 40px 24px 34px; text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+  direction: rtl;
+}
+.soon-icon {
+  width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 20px;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 38px; box-shadow: 0 8px 24px var(--accent-glow);
+  animation: float 2.4s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.soon-title { font-size: 24px; font-weight: 900; color: var(--accent); margin-bottom: 14px; }
+.soon-count {
+  display: inline-block; background: var(--accent-glow); color: var(--accent);
+  border-radius: 50px; padding: 6px 18px; font-size: 14px; font-weight: 900; margin-bottom: 16px;
+}
+.soon-text { font-size: 15px; font-weight: 600; color: var(--text2); line-height: 2; }
+.soon-wait { margin-top: 18px; font-size: 16px; font-weight: 900; color: var(--text); }
+
+/* ===== RESULTS ===== */
+.result-hero {
+  text-align: center; padding: 36px 20px 28px;
+  background: var(--card); border-radius: 20px;
+  border: 1px solid var(--bc); margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+}
+.score-ring {
+  width: 110px; height: 110px; border-radius: 50%; margin: 0 auto 18px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; border: 5px solid var(--bg2);
+  position: relative;
+}
+.score-ring svg { position: absolute; inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px); transform: rotate(-90deg); }
+.score-ring circle { fill: none; stroke-width: 5; stroke-linecap: round; }
+.ring-bg { stroke: var(--bg2); }
+.ring-fill { stroke: var(--accent); transition: stroke-dashoffset 1s ease; }
+.score-num { font-size: 28px; font-weight: 900; color: var(--text); }
+.score-pct { font-size: 12px; color: var(--text3); }
+.result-grade { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+.result-sub { font-size: 14px; color: var(--text2); }
+.result-stats {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 20px;
+}
+.rs { background: var(--bg2); border-radius: 10px; padding: 12px 8px; text-align: center; }
+.rs .n { font-size: 20px; font-weight: 900; }
+.rs .l { font-size: 11px; color: var(--text3); }
+
+/* REPORT ITEMS */
+.report-item {
+  background: var(--card); border: 1px solid var(--bc); border-radius: 14px;
+  padding: 16px; margin-bottom: 10px; border-right: 4px solid var(--bc);
+}
+.report-item.ok { border-right-color: var(--success); }
+.report-item.no { border-right-color: var(--danger); }
+.report-item .ri-q { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.report-item .ri-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; margin-top: 5px; color: var(--text2);
+}
+.ri-badge {
+  padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; flex-shrink: 0;
+}
+.ri-yours { background: rgba(220,38,38,.1); color: var(--danger); }
+.ri-right { background: rgba(22,163,74,.1); color: var(--success); }
+
+.result-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.btn-retry { background: linear-gradient(135deg, var(--accent-dark), var(--accent)); color: #fff; }
+.btn-retry:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--accent-glow); }
+.btn-home { background: var(--bg2); color: var(--text); border: 1px solid var(--bc); }
+.btn-home:hover { border-color: var(--accent); color: var(--accent); }
+
+/* FOOTER */
+footer {
+  background: var(--bg2); border-top: 1px solid var(--bc);
+  padding: 22px 24px; display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.footer-brand { font-size: 14px; font-weight: 700; }
+.footer-brand span { color: var(--accent); }
+.footer-tg { display: flex; align-items: center; gap: 5px; text-decoration: none; color: #229ED9; font-size: 12px; font-weight: 600; }
+
+/* ===== LECTURE MENU ===== */
+.tp-all {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  color: #fff; border-radius: var(--r); padding: 16px 18px; cursor: pointer;
+  font-size: 15px; font-weight: 900; margin-bottom: 8px;
+  box-shadow: 0 6px 20px var(--accent-glow); transition: var(--tr);
+}
+.tp-all:hover { transform: translateY(-2px); }
+.tp-all b { background: rgba(255,255,255,.22); border-radius: 50px; padding: 5px 12px; font-size: 12px; font-weight: 900; white-space: nowrap; }
+.tp-ch {
+  font-size: 13px; font-weight: 900; color: var(--accent);
+  margin: 20px 0 10px; text-align: center;
+}
+.tp-card {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--card); border: 1px solid var(--bc); border-radius: 14px;
+  padding: 15px 18px; margin-bottom: 9px; cursor: pointer;
+  transition: var(--tr); box-shadow: 0 2px 10px rgba(0,0,0,.04);
+  text-align: center;
+}
+.tp-card:hover { border-color: var(--accent); transform: translateX(-3px); box-shadow: 0 6px 18px var(--accent-glow); }
+.tp-card.nb { border-right: 3px solid var(--warn); }
+.tp-name { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.45; direction: ltr; }
+.tp-name.ar { direction: rtl; }
+.tp-card b {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  background: var(--accent-glow); color: var(--accent);
+  border-radius: 50px; padding: 5px 12px; font-size: 12px; font-weight: 900;
+}
+
+/* ANSWER LINE AFTER CHOOSING */
+.ans-bar {
+  margin: 6px 18px 4px; padding: 12px 14px; border-radius: 10px;
+  background: var(--bg2); border: 1px solid var(--bc);
+  direction: rtl; text-align: right;
+}
+.ans-bar .gh-t { font-size: 13px; font-weight: 900; color: var(--accent); }
+.ans-bar .gh-ar { margin-top: 8px; font-size: 13px; color: var(--text); line-height: 1.85; }
+.ans-bar .gh-en { margin-top: 8px; font-size: 12px; color: var(--text3); line-height: 1.6; direction: ltr; text-align: left; border-top: 1px dashed var(--bc); padding-top: 8px; }
+
+@media (max-width: 480px) {
+  nav { padding: 0 14px; }
+  .shell { padding: 16px 14px 60px; }
+  .nav-brand span { display: none; }
+  .hero-band { padding: 30px 16px 28px; }
+}
+</style>
+</head>
+<body>
+
+<div id="prog-bar" style="width:0%"></div>
+
+<nav>
+  <a href="https://gaith-team.github.io/exam/psychiatric/index.html" class="nav-back"><i class="fa-solid fa-arrow-right"></i> رجوع</a>
+  <div class="nav-brand">
+    <div class="nav-logo-icon">GT</div>
+    <span>GHAITH TEAM</span>
+  </div>
+  <div class="nav-right">
+    <button class="shuffle-btn" onclick="randomizeQuestions()" title="ترتيب الأسئلة عشوائياً">🔀 عشوائي</button>
+    <button class="theme-btn" id="themeBtn">🌙</button>
+  </div>
+</nav>
+
+<div class="hero-band">
+  <div class="hero-band-icon">🧠</div>
+  <h1>امتحان السايكتري — رابعة تمريض</h1>
+  <p>Physchatric medicine · 65 سؤال من الكتاب والسلايدات</p>
+  <div class="hero-band-meta">
+    <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">-- سؤال</span></div>
+    <div class="meta-pill"><i class="fa-solid fa-clock"></i> 120 Min</div>
+    <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> ترتيب الامتحان</div>
+    <div class="meta-pill" id="topicBadge" style="display:none"><i class="fa-solid fa-book"></i> <span>—</span></div>
+    <div class="meta-pill" style="cursor:pointer" onclick="showMenu()"><i class="fa-solid fa-list"></i> المحاضرات</div>
+  </div>
+</div>
+
+<div class="shell">
+  <!-- STATS -->
+  <div class="stats-row" id="statsRow">
+    <div class="stat-box">
+      <div class="val stat-correct" id="sCorrect">0</div>
+      <div class="lbl">✔ صحيح</div>
+    </div>
+    <div class="stat-box">
+      <div class="val stat-wrong" id="sWrong">0</div>
+      <div class="lbl">✖ خطأ</div>
+    </div>
+    <div class="stat-box">
+      <div class="val stat-remain" id="sRemain">--%</div>
+      <div class="lbl">⏳ متبقي</div>
+    </div>
+  </div>
+
+  <!-- PROGRESS STRIP -->
+  <div class="prog-strip" id="progStrip">
+    <div class="prog-label" id="progLabel">سؤال ١</div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="timer-badge" id="timerBadge"><i class="fa-regular fa-clock"></i> <span id="timerTxt">120:00</span></div>
+  </div>
+
+  <!-- APP -->
+  <div id="app"></div>
+</div>
+
+<footer>
+  <div class="footer-brand">GHAITH <span>TEAM</span></div>
+  <a href="https://t.me/nursing2bu" target="_blank" class="footer-tg">
+    <i class="fa-brands fa-telegram"></i> @nursing2bu
+  </a>
+</footer>
+
+<script>
+const QUESTIONS = [
+{"n": 1, "t": "Delusions are all of the following except:", "o": ["Fixed, false beliefs that conflict with reality", "Occur in the course of psychosis", "All delusions are bizarre", "Types of delusions include persecutory, erotomanic and nihilistic"], "a": 2, "r": "b", "pg": 6, "lec": 0, "xe": "Delusions are fixed false beliefs, but they do not all have to be bizarre.", "xa": "الـ delusions أفكار ثابتة غلط، بس مش شرط كلها تكون bizarre."},
+{"n": 2, "t": "Perception in the absence of external stimulus is known as:", "o": ["Hallucination", "Illusions", "delusions", "Cognitive impairment"], "a": 0, "r": "b", "pg": 5, "lec": 0, "xe": "A hallucination is perception without an external stimulus; an illusion is a misinterpretation of a real one.", "xa": "الـ hallucination إحساس من غير stimulus خارجي، أما الـ illusion فده تفسير غلط لحاجة موجودة أصلاً."},
+{"n": 3, "t": "Regarding NEUROSIS all of the following are true except:", "o": ["Mild psychiatric disorder with mild impairment", "Loss contact with reality", "Personality not affected", "Patient is usually insightful"], "a": 1, "r": "b", "pg": 13, "lec": 0, "xe": "Neurosis keeps contact with reality; loss of contact with reality is psychosis.", "xa": "الـ neurosis بيفضل فيها contact with reality، وفقدان الـ contact with reality ده psychosis."},
+{"n": 4, "t": "As regard dissociative disorders all of the following are true accept:", "o": ["Have a clear relationship with stressful events", "They are more common in men", "It includes dissociative motor and sensory deficits.", "In dissociative amnesia upsetting and personal information is forgotten"], "a": 1, "r": "b", "pg": 100, "lec": 6, "xe": "Dissociative and conversion disorders are commoner in women.", "xa": "الـ dissociative والـ conversion disorders أشيع في الستات."},
+{"n": 5, "t": "Management of dissociative disorders involves all of the following except", "o": ["Ensuring that there really is no organic basis", "Treating any underlying mood disorder", "Exploring with the patient and the family any ‘secondary gain", "Admission in the hospital till improvement"], "a": 0, "r": "b", "pg": 100, "lec": 6, "xe": "Book p100 lists (a), (b) and (c) as management and makes (d) hospital admission the exception; your doctor's key marks (a) instead, so answer (a) in his exam.", "xa": "الكتاب (ص 100) بيحط a و b و c جوّه الـ management، والـ exception فيه هو d (admission). مفتاح دكتورك بيقول a، فالامتحان امشي على مفتاحه، واعرف الفرق للـ oral."},
+{"n": 6, "t": "Mood disorder include", "o": ["Schizophrenia", "Depression", "Phobia", "Hoarding disorder"], "a": 1, "r": "b", "pg": 16, "lec": 1, "xe": "Mood disorders include depression and bipolar disorder.", "xa": "الـ mood disorders تشمل الـ depression والـ bipolar disorder."},
+{"n": 7, "t": "Hypoactive delirium characterized by", "o": ["Patient is sleepy", "Anxiety", "Hallucinations", "Restlessness"], "a": 0, "r": "b", "pg": 63, "lec": 4, "xe": "Hypoactive delirium shows lethargy and reduced psychomotor activity.", "xa": "الـ hypoactive delirium بيتسم بالخمول وقلة النشاط الحركي."},
+{"n": 8, "t": "Bipolar disorder presentation include", "o": ["Hypomania", "Social phobia", "OCD", "GAD"], "a": 0, "r": "b", "pg": 20, "lec": 1, "xe": "Bipolar presentations include hypomania as well as mania and depression.", "xa": "الـ bipolar بيتضمن hypomania جنب الـ mania والـ depression."},
+{"n": 9, "t": "Which of the following is common cause Dementia?", "o": ["Stroke", "Infection", "Alzheimer", "Depression"], "a": 2, "r": "b", "pg": 59, "lec": 4, "xe": "Alzheimer's disease is the most common form of dementia; vascular dementia is second.", "xa": "الـ Alzheimer أشهر سبب للـ dementia، والـ vascular dementia بيجي بعده (الكتاب ص 59)."},
+{"n": 10, "t": "Persistent fear of social situations in which the individual is exposed to unfamiliar people refers to:", "o": ["Social phobia", "Agoraphobia", "Generalized anxiety disorder", "Depressive disorder"], "a": 0, "r": "b", "pg": 35, "lec": 2, "xe": "Fear of social situations with scrutiny by others is social phobia.", "xa": "الخوف من المواقف الاجتماعية اللي فيها scrutiny من الناس = social phobia."},
+{"n": 11, "t": "A disorder which is characterized by generalized, persistent, excessive anxiety or worry (apprehensive expectation) about a number of events is:", "o": ["Panic disorder", "Bipolar disorder", "Generalized anxiety disorder", "Schizophrenia"], "a": 2, "r": "b", "pg": 34, "lec": 2, "xe": "Generalized, persistent, excessive worry about many things is generalized anxiety disorder.", "xa": "قلق معمم ومستمر ومفرط في حاجات كتير = generalized anxiety disorder."},
+{"n": 12, "t": "Anxiety disorders include all of the following except", "o": ["Social phobia", "Panic disorder", "Generalized anxiety disorder", "Bipolar disorder"], "a": 3, "r": "b", "pg": 25, "lec": 2, "xe": "Bipolar disorder is a mood disorder, not an anxiety disorder.", "xa": "الـ bipolar disorder من الـ mood disorders مش من الـ anxiety disorders."},
+{"n": 13, "t": "Which of the following is a Drug treatment for generalized anxiety disorder:", "o": ["Serotonin reuptake inhibitors (SSRIs)", "Antibiotics", "Antipsychotic drugs", "Anti-inflammatory drugs"], "a": 0, "r": "b", "pg": 37, "lec": 2, "xe": "SSRIs are first-line drug treatment for generalized anxiety disorder.", "xa": "الـ SSRIs أول خط دوائي في الـ generalized anxiety disorder."},
+{"n": 14, "t": "Causes of anxiety disorders include:", "o": ["Low levels of acetylcholine", "Dysfunction of serotonin and noradrenaline", "Abnormality in prefrontal cortex", "Increase level of dopamine"], "a": 1, "r": "b", "pg": 27, "lec": 2, "xe": "Anxiety is linked to serotonin and noradrenaline dysfunction.", "xa": "الـ anxiety مرتبط بخلل في الـ serotonin والـ noradrenaline."},
+{"n": 15, "t": "A persistent, recurrent, intrusive, senseless for the individual, who attempts to suppress or neutralize them and recognizes them as absurd and a product of his or her own mind refers to", "o": ["Compulsions", "Obsessions", "Illusions", "Delusions"], "a": 1, "r": "b", "pg": 6, "lec": 3, "xe": "A recurrent intrusive senseless idea that the person sees as absurd is an obsession.", "xa": "فكرة متكررة ومقتحمة ومالهاش معنى والمريض شايفها absurd = obsession."},
+{"n": 16, "t": "Agoraphobia refers to:", "o": ["Fear and avoidance of heights", "Fear and avoidance of animals", "Fear and avoidance of blood", "Fear and avoidance of places or situations from which escape may be difficult"], "a": 3, "r": "b", "pg": 35, "lec": 2, "xe": "Agoraphobia is fear and avoidance of places or situations where escape is difficult.", "xa": "الـ agoraphobia خوف وتجنب للأماكن اللي صعب فيها الهروب."},
+{"n": 17, "t": "Which of the following physical symptoms are associated with Panic attacks:", "o": ["Palpitations", "Feeling of choking", "Sweating", "All of the above"], "a": 3, "r": "b", "pg": 33, "lec": 2, "xe": "Panic attacks combine palpitations, sweating, tremor, dyspnoea and fear of dying, so all of the above.", "xa": "الـ panic attack فيها palpitations و sweating و tremor و dyspnoea وخوف من الموت، فالإجابة all of the above."},
+{"n": 18, "t": "Psychopharmacology that indicated for treatment of schizophrenia includes", "o": ["Anti-depressant", "Mood stabilizers", "Antipsychotics", "Anxiolytics"], "a": 2, "r": "b", "pg": 104, "lec": 5, "xe": "Antipsychotics are the drug treatment for schizophrenia.", "xa": "الـ antipsychotics هي العلاج الدوائي للـ schizophrenia."},
+{"n": 19, "t": "Indication for using antipsychotics includes all of the following except", "o": ["Acute mania", "Schizophrenia", "Delusional disorder", "Mild depression"], "a": 3, "r": "b", "pg": 104, "lec": 5, "xe": "Mild depression is not an indication for antipsychotics.", "xa": "الـ mild depression مش indication لاستخدام الـ antipsychotics."},
+{"n": 20, "t": "Types of hallucination inculde(s)", "o": ["auditory", "tactile", "visual", "all of the above"], "a": 3, "r": "b", "pg": 5, "lec": 0, "xe": "Hallucinations may be auditory, tactile or visual, so all the listed types occur.", "xa": "الـ hallucinations ممكن تكون auditory أو tactile أو visual، فكل الأنواع دي موجودة."},
+{"n": 21, "t": "About inducing a manic episode or “switching”, which of the following class of drugs is causative?", "o": ["Benzodiazepines", "Atypical antipsychotics", "Antidepressants", "Mood stabilizers."], "a": 2, "r": "b", "pg": 108, "lec": 1, "xe": "Antidepressants can trigger a manic switch in bipolar disorder.", "xa": "الـ antidepressants ممكن تعمل manic switch في مريض الـ bipolar (الكتاب ص 108). مفتاح دكتورك c وده اللي في الكتاب."},
+{"n": 22, "t": "About the  age  of  onset  of  schizophrenia  in  men, which of the following is CORRECT", "o": ["10 – 20 years.", "15 – 25 years", "30 – 40 years", "Throughout childhood"], "a": 1, "r": "b", "pg": 67, "lec": 5, "xe": "Onset in men is typically 15 to 25 years, earlier than in women.", "xa": "البداية في الرجالة عادة من 15 لـ 25 سنة، يعني أبكر من الستات."},
+{"n": 23, "t": "Schizophrenic symptoms may result from", "o": ["Increased limbic dopamine activity", "high levels of expressed emotion", "genetic susceptibility", "all of the above"], "a": 3, "r": "b", "pg": 76, "lec": 5, "xe": "Symptoms come from dopamine activity, expressed emotion and genetic susceptibility, so all of the above.", "xa": "الأعراض بتيجي من نشاط الـ dopamine والـ expressed emotion والاستعداد الوراثي، فالإجابة all of the above."},
+{"n": 24, "t": "Worldwide lifetime prevalence of schizophrenia is ?", "o": ["1%", "2%", "3%", "4%"], "a": 0, "r": "b", "pg": 67, "lec": 5, "xe": "Worldwide lifetime prevalence of schizophrenia is about 1%.", "xa": "الـ lifetime prevalence للـ schizophrenia حوالي 1% عالمياً."},
+{"n": 25, "t": "all symptoms are part of paranoid schizophrenia except", "o": ["delusions of persecution", "auditory hallucinations", "catatonic behavior", "none of these"], "a": 2, "r": "b", "pg": 75, "lec": 5, "xe": "Catatonic behaviour is not part of paranoid schizophrenia.", "xa": "السلوك الـ catatonic مش جزء من الـ paranoid schizophrenia."},
+{"n": 26, "t": "Which of the following factors are good prognostic points in Schizophrenia?", "o": ["Onset after 35 years of age", "Onset before 20 years of age", "Absence of stressor", "Absence of depression"], "a": 0, "r": "b", "pg": 88, "lec": 5, "xe": "Onset after 35 years is a good prognostic point.", "xa": "البداية بعد سن 35 من علامات prognosis الحسنة."},
+{"n": 27, "t": "Psychological treatment of Schizophrenia is", "o": ["Using antipsychotics", "Using ECT", "Educating the patient and the family members", "None of these"], "a": 2, "r": "b", "pg": 89, "lec": 5, "xe": "Psychological treatment centres on educating the patient and the family.", "xa": "العلاج النفسي بيركز على توعية المريض وأهله."},
+{"n": 28, "t": "The characteristic personality trait of Cluster A is:", "o": ["Erratic disorder", "Fearful disorder", "Eccentric disorder", "None of these"], "a": 2, "r": "b", "pg": 129, "lec": 11, "xe": "Cluster A is the odd and eccentric group.", "xa": "الـ Cluster A هو المجموعة الغريبة الأطوار."},
+{"n": 29, "t": "Which disorder is characterized by odd behavior or odd thinking?", "o": ["Borderline personality disorder", "Schizoid Personality disorder", "Narcissistic Personality Disorder", "Schizotypal personality Disorder"], "a": 3, "r": "b", "pg": 130, "lec": 11, "xe": "Odd behaviour and odd thinking with magical beliefs is schizotypal disorder.", "xa": "سلوك غريب وتفكير غريب مع magical beliefs = schizotypal disorder."},
+{"n": 30, "t": "In the case of Avoidant Personality Disorder, which of the following features are observed within the patient?", "o": ["Pervasive psychological dependence on others", "Feelings of inadequacy, social inhibition", "Rigid conformity to rules", "None of the above"], "a": 1, "r": "b", "pg": 136, "lec": 11, "xe": "Avoidant PD features are feelings of inadequacy and social inhibition.", "xa": "سمات الـ avoidant PD هي الإحساس بالنقص والـ social inhibition."},
+{"n": 32, "t": "the most effective therapy for personality disorders is", "o": ["ECT", "Depot antipsychotic", "cognitive behavioral therapy", "none of these"], "a": 2, "r": "b", "pg": 132, "lec": 11, "xe": "CBT is the most effective psychological treatment for personality disorders.", "xa": "الـ CBT هو أكتر علاج نفسي فعال لاضطرابات الشخصية."},
+{"n": 33, "t": "In the case of Obsessive-Compulsive Personality Disorder, which of the following features are observed within the patient?", "o": ["Pervasive psychological dependence on others", "Feelings of inadequacy, social inhibition", "Rigid conformity to rules and moral codes", "None of the above"], "a": 2, "r": "b", "pg": 138, "lec": 11, "xe": "OCPD shows rigid conformity to rules and moral codes.", "xa": "الـ OCPD فيه التزام جامد بالقواعد والأخلاق."},
+{"n": 34, "t": "Fady never obeyed any law and rights that are dedicated to others. For this, he has to get punishment often. Which type of personality disorder does he possess?", "o": ["Antisocial personality disorder", "Borderline personality disorder", "Narcissistic personality disorder", "Histrionic personality disorder"], "a": 0, "r": "b", "pg": 135, "lec": 11, "xe": "Breaking laws and violating the rights of others from an early age is antisocial personality disorder.", "xa": "كسر القوانين وانتهاك حقوق الناس من سن صغير = antisocial personality disorder."},
+{"n": 35, "t": "Which of the following factors is associated with higher risk of suicide among youth?", "o": ["thoughts of many options and possibilities", "avoids talking about suicidal intentions", "no previous suicide attempt", "a previous suicide attempt"], "a": 3, "r": "b", "pg": 124, "lec": 8, "xe": "A previous suicide attempt is the strongest risk factor in young people.", "xa": "محاولة انتحار سابقة أقوى risk factor في الشباب."},
+{"n": 36, "t": "Which of the following is NOT a significant indicator of possible suicide risk among elderly people", "o": ["loss of appetite", "stooped, withdrawn, fatigued", "increased sense of connectedness with and interest in other people", "lack of eye contact"], "a": 2, "r": "b", "pg": 125, "lec": 8, "xe": "A sense of connectedness is protective, not an indicator of risk.", "xa": "الإحساس بالتواصل والدعم عامل حماية مش مؤشر خطر."},
+{"n": 38, "t": "The single best predictor of future suicide attempts and completions is", "o": ["impulsivity", "drug and alcohol abuse", "pervious history of suicide", "have a weapon"], "a": 2, "r": "b", "pg": 124, "lec": 8, "xe": "A previous history of suicide attempts is the single best predictor.", "xa": "تاريخ محاولات انتحار سابقة هو أفضل predictor منفرد."},
+{"n": 39, "t": "most common psychiatric disorder with suicide", "o": ["mood disorder", "personality disorder", "drug abuse", "anxiety disorder"], "a": 0, "r": "b", "pg": 123, "lec": 8, "xe": "Mood disorders are the psychiatric illness most often linked with suicide.", "xa": "الـ mood disorders هي أشهر مرض نفسي مرتبط بالانتحار."},
+{"n": 40, "t": "Mania involves all of the following except:", "o": ["Depressed  mood", "increase motor activity", "Decreased need for sleep", "increased  sexual desire"], "a": 0, "r": "b", "pg": 20, "lec": 1, "xe": "Mania raises mood; depressed mood belongs to depression, not mania.", "xa": "الـ mania بترفع المزاج، والـ depressed mood دي بتاعة الـ depression مش الـ mania."},
+{"n": 41, "t": "Symptoms of Anxiety Disorders include both physical and psychological symptoms", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 25, "lec": 2, "xe": "Anxiety has both physical and psychological symptoms.", "xa": "الـ anxiety ليها أعراض physical وأعراض psychological."},
+{"n": 42, "t": "DSM-5 states that for panic disorder to be diagnosed, panic attacks must be followed by at least a week of persistent worry about having another attack or maladaptive behavioral changes", "o": ["TRUE", "FALSE"], "a": 1, "r": "b", "pg": 33, "lec": 2, "xe": "DSM-5 needs recurrent unexpected attacks plus a month of worry; one attack is not enough.", "xa": "الـ DSM-5 بيطلب نوبات متكررة غير متوقعة زائد شهر من القلق، فنوبة واحدة مش كفاية."},
+{"n": 43, "t": "Elevated mood is symptom of depression", "o": ["TRUE", "FALSE"], "a": 1, "r": "b", "pg": 16, "lec": 1, "xe": "Elevated mood is mania, not depression.", "xa": "الـ elevated mood دي mania، مش depression."},
+{"n": 44, "t": "Psychotherapy  can be used in treatment  of depression", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 19, "lec": 1, "xe": "Psychotherapy is used in mild to moderate depression, alone or with drugs.", "xa": "الـ psychotherapy بتستخدم في الـ mild to moderate depression، لوحدها أو مع الأدوية."},
+{"n": 45, "t": "Age is one of dementia risk factors", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 59, "lec": 4, "xe": "Age is the strongest risk factor for dementia.", "xa": "السن أهم risk factor للـ dementia."},
+{"n": 46, "t": "Antipsychotics can be used in treatment of bipolar disorder", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 20, "lec": 1, "xe": "Antipsychotics are used in acute mania and in bipolar episodes.", "xa": "الـ antipsychotics بتستخدم في الـ acute mania وفي نوبات الـ bipolar."},
+{"n": 47, "t": "Delirium is chronic syndrome", "o": ["TRUE", "FALSE"], "a": 1, "r": "b", "pg": 60, "lec": 4, "xe": "Delirium is acute, not chronic.", "xa": "الـ delirium حاد مش مزمن."},
+{"n": 48, "t": "choline esterase inhibitor used to treat cognitive impairment in Dementia", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 58, "lec": 4, "xe": "Acetylcholinesterase inhibitors are listed among the treatments of dementia in the book's dementia chart.", "xa": "مثبطات الـ acetylcholinesterase زي الـ donepezil من علاجات الـ dementia في الكتاب، بتحسّن الـ cognitive impairment."},
+{"n": 49, "t": "Females die by suicide more frequently than males.", "o": ["TRUE", "FALSE"], "a": 1, "r": "b", "pg": 122, "lec": 8, "xe": "Males die by suicide more often than females, so the statement is false.", "xa": "الرجالة بيموتوا بالانتحار أكتر من الستات، فالعبارة غلط."},
+{"n": 51, "t": "Suicide runs in families. It is a hereditary condition that cannot be prevented.", "o": ["TRUE", "FALSE"], "a": 1, "r": "b", "pg": 125, "lec": 8, "xe": "Suicide runs in families but it can be prevented with treatment and follow-up.", "xa": "الانتحار بيجري في العيلات بس ممكن نمنعه بالعلاج والمتابعة."},
+{"n": 52, "t": "Suicide usually occurs out of the blue - without any warning.", "o": ["TRUE", "FALSE"], "a": 1, "r": "b", "pg": 125, "lec": 8, "xe": "Most suicides are preceded by warning signs, so out of the blue is false.", "xa": "أغلب حالات الانتحار قبلها علامات تحذير، فكونه من غير إنذار غلط."},
+{"n": 53, "t": "Hypnagogic hallucinations and hypnopompic hallucinations are considered normal phenomena", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 5, "lec": 0, "xe": "Hypnagogic (falling asleep) and hypnopompic (waking) hallucinations are normal phenomena.", "xa": "الـ hypnagogic (قبل النوم) والـ hypnopompic (وقت الصحيان) hallucinations ظواهر طبيعية."},
+{"n": 54, "t": "in psychosis personality is not affected", "o": ["TRUE", "FALSE"], "a": 1, "r": "b", "pg": 13, "lec": 0, "xe": "In psychosis the personality is affected: behaviour and functioning change.", "xa": "في الـ psychosis الـ personality بتتأثر، والسلوك والوظايف بتتغير."},
+{"n": 55, "t": "In conversion disorder, painful memories or thoughts are repressed and converted into more acceptable and bearable physical symptoms.", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 100, "lec": 6, "xe": "In conversion the painful memory is repressed and converted into a physical symptom.", "xa": "في الـ conversion الذكرى المؤلمة بتتكبت وتتحول لعرض جسدي."},
+{"n": 56, "t": "ECT can be used to treat psychiatric disorders in pregnancy", "o": ["TRUE", "FALSE"], "a": 0, "r": "s", "pg": 3, "lec": 9, "xe": "The indications table lists pregnancy and frailty: ECT is used when drugs carry teratogenic or severe side-effect risk.", "xa": "جدول الـ indications فيه pregnancy و frailty: الـ ECT بيتستخدم لما الأدوية عليها خطر teratogenic أو آثار جانبية شديدة."},
+{"n": 58, "t": "Somatization disorder is characterized by multiple physical symptoms with no physical explanation; patients persistently refuse to accept the advice of doctors that he is well", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 98, "lec": 6, "xe": "Somatization disorder is many physical symptoms without a physical explanation, and the patient rejects reassurance.", "xa": "الـ somatization disorder أعراض جسدية كتير من غير تفسير طبي والمريض بيرفض الطمأنة."},
+{"n": 59, "t": "Side-effects of ECT include cognitive impairment and amnesia", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 127, "lec": 9, "xe": "Cognitive impairment and amnesia are recognised side effects of ECT.", "xa": "ضعف الإدراك والـ amnesia من الآثار الجانبية المعروفة للـ ECT."},
+{"n": 60, "t": "Hypochondriasis is a preoccupation with serious illness such as cancer that is regarded as excessive by an observer. The ideas may be exaggerated in degree or importance", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 99, "lec": 6, "xe": "Hypochondriasis is preoccupation with a serious illness such as cancer despite reassurance.", "xa": "الـ hypochondriasis انشغال بمرض خطير زي السرطان رغم الطمأنة الطبية (الكتاب ص 99) — العبارة صح."},
+{"n": 61, "t": "Somatization disorder is characterized by multiple physical symptoms with no physical explanation; patients persistently refuse to accept the advice of doctors that he is well .", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 98, "lec": 6, "xe": "Somatization disorder is many physical symptoms without a physical explanation, and the patient rejects reassurance.", "xa": "الـ somatization disorder أعراض جسدية كتير من غير تفسير طبي والمريض بيرفض الطمأنة."},
+{"n": 62, "t": "Dysmorphophobia is an excessive preoccupation with imagined or barely noticeable defects in physical appearance like the size of their nose although normal one", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 99, "lec": 6, "xe": "Dysmorphophobia is preoccupation with an imagined or barely noticeable defect in appearance.", "xa": "الـ dysmorphophobia انشغال بعيب متخيل أو بسيط في الشكل."},
+{"n": 63, "t": "Extrapyramidal movement disorders seen with patients treated with typical antipsychotic", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 80, "lec": 5, "xe": "Typical antipsychotics cause extrapyramidal movement disorders.", "xa": "الـ typical antipsychotics بتعمل extrapyramidal side effects."},
+{"n": 64, "t": "Electroconvulsive therapy: is treatment, usually for severe depression, that involves provoking seizures using controlled doses of electrical current applied through electrodes attached to the head", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 126, "lec": 9, "xe": "ECT is used mainly for severe depression and it is effective.", "xa": "الـ ECT بيستخدم أساساً في الـ severe depression وفعّال."},
+{"n": 65, "t": "Placement of electrodes in ECT can be unilateral or bilateral .", "o": ["TRUE", "FALSE"], "a": 0, "r": "b", "pg": 126, "lec": 9, "xe": "ECT electrodes can be placed bilaterally (bifrontotemporal) or unilaterally over the non-dominant frontotemporal area.", "xa": "الـ electrodes في الـ ECT ممكن تتحط bilateral (bifrontotemporal) أو unilateral على الناحية الـ non-dominant."},
+{"n": 66, "t": "Common personality disorders associated with somatoform disorders", "o": ["paranoid", "Schizoid", "histrionic", "all of the above"], "a": 2, "r": "b", "pg": 133, "lec": 6, "xe": "Histrionic personality is the one commonly associated with somatoform disorders.", "xa": "الـ histrionic personality هي الأكتر ارتباطاً بالـ somatoform disorders."},
+{"n": 67, "t": "ECT be used for the treatment of the following except", "o": ["severe depressive illness", "severe episode of mania", "catatonic schizophrenia", "phobia"], "a": 3, "r": "b", "pg": 126, "lec": 9, "xe": "Phobia is not an indication for ECT.", "xa": "الـ phobia مش indication للـ ECT."},
+{"n": 68, "t": "Which of the following is a subtype of Dramatic/Emotional Personality Disorders?", "o": ["Paranoid Personality Disorder", "Schizotypical Personality Disorder", "Histrionic Personality Disorder", "Schizoid Personality Disorder"], "a": 2, "r": "b", "pg": 129, "lec": 11, "xe": "Histrionic personality disorder is a dramatic and emotional, Cluster B, subtype.", "xa": "الـ histrionic personality disorder من الـ dramatic/emotional يعني Cluster B."},
+{"n": 69, "t": "The term 'sociopath' or 'psychopath' is sometimes used to describe which type of personality disorder?", "o": ["Histrionic Personality Disorder", "Antisocial Personality Disorder", "Paranoid Personality Disorder", "Schizotypal Personality Disorder"], "a": 1, "r": "b", "pg": 135, "lec": 11, "xe": "Sociopath and psychopath describe antisocial personality disorder.", "xa": "مصطلح sociopath أو psychopath بيوصف الـ antisocial personality disorder (الكتاب ص 135)."}
+];
+
+const LECTURES = [
+{"en": "Neurosis and psychosis"},
+{"en": "Mood disorders"},
+{"en": "Anxiety disorder"},
+{"en": "OCD and related disorders"},
+{"en": "Dementia and delirium"},
+{"en": "Schizophrenia"},
+{"en": "Somatic symptoms disorder"},
+{"en": "Psychopharmacology"},
+{"en": "Suicide"},
+{"en": "ECT"},
+{"en": "Restraint and seclusion / homicidal and hospitalization"},
+{"en": "Personality disorder"}
+];
+
+
+/* ============ ENGINE ============ */
+let questions, i, correct, wrong, answers, wrongSet, answered;
+let totalTime = 120*60, timeLeft, timerInterval;
+let currentPool = [];
+const LETTERS = ['A','B','C','D','E','F'];
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function randomizeQuestions() {
+  if (!QUESTIONS.length) return;
+  if (!confirm('🔀 هل تريد بدء الامتحان من جديد بترتيب أسئلة عشوائي؟')) return;
+  init(currentPool.length ? currentPool : QUESTIONS, true);
+}
+
+/* COMING SOON */
+function showSoon() {
+  clearInterval(timerInterval);
+  document.getElementById('statsRow').style.display = 'none';
+  document.getElementById('progStrip').style.display = 'none';
+  document.getElementById('totalBadge').textContent = '343 سؤال';
+  document.getElementById('app').innerHTML = `
+    <div class="soon-card">
+      <div class="soon-icon">⏳</div>
+      <div class="soon-title">قريبًا بإذن الله</div>
+      <div class="soon-count"><i class="fa-solid fa-list-ol"></i> 343 سؤال</div>
+      <div class="soon-text">
+        الأسئلة هتتضاف كلها قريبًا، وعددها 343 سؤال.<br>
+        براجعهم على المنهج والسلايدات، وبإذن الله أشوف اللي علينا واللي مش علينا.
+      </div>
+      <div class="soon-wait">إنتظر قريب جدًا علي نفس الللينك بإذن الله 🤍</div>
+    </div>`;
+}
+
+function init(pool, doShuffle) {
+  if (!pool || !pool.length) { showSoon(); return; }
+  currentPool = pool;
+  document.getElementById('statsRow').style.display = '';
+  document.getElementById('progStrip').style.display = '';
+  questions = doShuffle ? shuffle([...pool]) : [...pool];
+  i = 0; correct = 0; wrong = 0;
+  answers = new Array(questions.length).fill(null);
+  wrongSet = []; answered = 0;
+  timeLeft = totalTime;
+  document.getElementById('totalBadge').textContent = questions.length + ' سؤال';
+  startTimer();
+  render();
+}
+
+/* TIMER */
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const m = Math.floor(timeLeft / 60), s = timeLeft % 60;
+    document.getElementById('timerTxt').textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
+    const badge = document.getElementById('timerBadge');
+    if (timeLeft <= 120) { badge.className = 'timer-badge danger'; }
+    else if (timeLeft <= 300) { badge.className = 'timer-badge warn'; }
+    if (timeLeft <= 0) { clearInterval(timerInterval); finish(); }
+  }, 1000);
+}
+
+/* TOP UI */
+function updateTop() {
+  const total = questions.length;
+  document.getElementById('sCorrect').textContent = correct;
+  document.getElementById('sWrong').textContent = wrong;
+  document.getElementById('sRemain').textContent = Math.round(((total - answered) / total) * 100) + '%';
+  document.getElementById('progLabel').textContent = 'سؤال ' + (i + 1) + ' / ' + total;
+  document.getElementById('progFill').style.width = ((i + 1) / total * 100) + '%';
+  document.getElementById('prog-bar').style.width = ((i + 1) / total * 100) + '%';
+}
+
+/* RENDER QUESTION */
+function render() {
+  updateTop();
+  const q = questions[i];
+  // Randomize answer choices while keeping the original correct-answer index
+  const order = q.o.map((_, idx) => idx);
+  q._displayOrder = order;
+  document.getElementById('app').innerHTML = `
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-num">سؤال ${i + 1} / ${questions.length}${q.n ? ' · رقم الامتحان ' + q.n : ''}</div>
+      </div>
+      <div class="q-text">${q.t}</div>
+      <div id="ghaithSlot"></div>
+      <div class="options">
+        ${order.map((originalIdx, displayIdx) => `
+          <div class="opt" id="opt${originalIdx}" onclick="choose(${originalIdx})">
+            <div class="opt-letter">${LETTERS[displayIdx] || displayIdx + 1}</div>
+            <div class="opt-text">${q.o[originalIdx]}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="nav-btns">
+        <button class="btn btn-skip" onclick="skip()"><i class="fa-solid fa-forward"></i> تخطي</button>
+      </div>
+    </div>`;
+}
+
+/* CHOOSE */
+function choose(v) {
+  if (answers[i] !== null) return;
+  answers[i] = v;
+  answered++;
+  const q = questions[i];
+  const ok = v === q.a;
+  ok ? correct++ : wrong++;
+  updateTop();
+
+  q.o.forEach((_, idx) => {
+    const el = document.getElementById('opt' + idx);
+    el.classList.add('disabled');
+    if (idx === q.a) el.classList.add('correct');
+    else if (idx === v) el.classList.add('wrong');
+  });
+
+  const fb = document.createElement('div');
+  fb.className = 'feedback-bar ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = ok
+    ? `<span class="feedback-icon">🥳</span> <span>ما شاء الله عليك 🎉</span>`
+    : `<span class="feedback-icon">😢</span> <span>ركز ونحاول فيها تاني</span>`;
+
+  const card = document.querySelector('.q-card');
+  card.querySelector('.options').after(fb);
+  if (q.exp) {
+    const exp = document.createElement('div');
+    exp.className = 'explanation';
+    exp.style.display = 'block';
+    exp.innerHTML = '<b>💬 شرح:</b> ' + q.exp;
+    fb.after(exp);
+  }
+
+  const ab = document.createElement('div');
+  ab.className = 'ans-bar';
+  let where;
+  if (q.r === 'b') where = 'الإجابة في صفحة ' + q.pg + ' من الكتاب';
+  else if (q.r === 's') where = 'الإجابة في سلايد ' + q.pg;
+  else where = 'الإجابة الصحيحة: ' + q.o[q.a];
+  ab.innerHTML = '<div class="gh-t">🎯 ركز مع غيث: ' + where + '</div>' +
+                 '<div class="gh-ar">' + q.xa + '</div>' +
+                 '<div class="gh-en">' + q.xe + '</div>';
+  document.getElementById('ghaithSlot').appendChild(ab);
+
+  const navBtns = card.querySelector('.nav-btns');
+  navBtns.innerHTML = `<button class="btn btn-next" onclick="next()">
+    ${i < questions.length - 1 ? '<i class="fa-solid fa-arrow-left"></i> السؤال التالي' : '<i class="fa-solid fa-flag-checkered"></i> إنهاء الامتحان'}
+  </button>`;
+}
+
+/* SKIP */
+function skip() {
+  if (answers[i] === null) { answers[i] = -1; answered++; wrongSet.push(questions[i]); wrong++; updateTop(); }
+  next();
+}
+
+/* NEXT */
+function next() {
+  if (i < questions.length - 1) { i++; render(); window.scrollTo({top: 0, behavior: 'smooth'}); }
+  else finish();
+}
+
+/* FINISH */
+function finish() {
+  clearInterval(timerInterval);
+  const total = questions.length;
+  const score = Math.round((correct / total) * 100);
+
+  questions.forEach((q, idx) => {
+    if (answers[idx] !== q.a) wrongSet.push({...q, myAns: answers[idx]});
+  });
+  wrongSet = [...new Map(wrongSet.map(q => [q.t, q])).values()];
+
+  let grade, gradeColor;
+  if (score >= 90) { grade = '🥇 ممتاز'; gradeColor = 'var(--success)'; }
+  else if (score >= 75) { grade = '🥈 جيد جداً'; gradeColor = 'var(--accent)'; }
+  else if (score >= 60) { grade = '🥉 جيد'; gradeColor = 'var(--warn)'; }
+  else { grade = '📚 راجع تاني'; gradeColor = 'var(--danger)'; }
+
+  const circ = 2 * Math.PI * 45;
+  const offset = circ - (score / 100) * circ;
+
+  const reportHTML = questions.map((q, idx) => {
+    const ok = answers[idx] === q.a;
+    return `<div class="report-item ${ok ? 'ok' : 'no'}">
+      <div class="ri-q">${ok ? '✅' : '❌'} ${q.t}</div>
+      ${!ok ? `
+        <div class="ri-row"><span class="ri-badge ri-yours">إجابتك</span> ${answers[idx] >= 0 ? q.o[answers[idx]] : 'تم التخطي'}</div>
+        <div class="ri-row"><span class="ri-badge ri-right">الصحيح</span> ${q.o[q.a]}</div>
+      ` : ''}
+    </div>`;
+  }).join('');
+
+  document.getElementById('prog-bar').style.width = '100%';
+  document.getElementById('app').innerHTML = `
+    <div class="result-hero">
+      <div class="score-ring">
+        <svg viewBox="0 0 110 110">
+          <circle class="ring-bg" cx="55" cy="55" r="45" stroke-dasharray="${circ}" stroke-dashoffset="0"/>
+          <circle class="ring-fill" cx="55" cy="55" r="45" stroke-dasharray="${circ}" stroke-dashoffset="${circ}"
+            style="stroke:${gradeColor}" id="ringFill"/>
+        </svg>
+        <div class="score-num">${score}</div>
+        <div class="score-pct">%</div>
+      </div>
+      <div class="result-grade" style="color:${gradeColor}">${grade}</div>
+      <div class="result-sub">أجبت على ${answered} من ${total} سؤال</div>
+      <div class="result-stats">
+        <div class="rs"><div class="n" style="color:var(--success)">${correct}</div><div class="l">صحيح</div></div>
+        <div class="rs"><div class="n" style="color:var(--danger)">${wrong}</div><div class="l">خطأ</div></div>
+        <div class="rs"><div class="n" style="color:var(--accent)">${total - answered < 0 ? 0 : total - answered}</div><div class="l">تخطي</div></div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      ${wrongSet.length ? `<button class="btn btn-retry" onclick="retryWrong()"><i class="fa-solid fa-rotate-right"></i> إعادة الخطأ (${wrongSet.length})
+
+</button>` : ''}
+      <button class="btn btn-home" onclick="init(currentPool)"><i class="fa-solid fa-shuffle"></i> امتحان جديد عشوائي 🔀</button>
+      <button class="btn btn-home" onclick="showMenu()"><i class="fa-solid fa-list"></i> اختيار محاضرة تانية</button>
+      <a href="https://gaith-team.github.io/exam/psychiatric/index.html" class="btn btn-home" style="text-decoration:none;"><i class="fa-solid fa-house"></i> 
+
+رجوع للمادة</a>
+    </div>
+
+    <div style="margin-top:28px">
+      <div style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--text2)">📋 تقرير مفصّل</div>
+      ${reportHTML}
+    </div>`;
+
+  setTimeout(() => { document.getElementById('ringFill').style.strokeDashoffset = offset; }, 100);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* RETRY WRONG */
+function retryWrong() {
+  const pool = [...wrongSet];
+  questions = shuffle(pool); i = 0; correct = 0; wrong = 0;
+  answers = new Array(questions.length).fill(null);
+  wrongSet = []; answered = 0; timeLeft = totalTime;
+  startTimer(); render();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* ============ MENU: اختيار المحاضرة ============ */
+function startPool(pool, label) {
+  if (!pool || !pool.length) return;
+  const tb = document.getElementById('topicBadge');
+  tb.style.display = '';
+  tb.innerHTML = '<i class="fa-solid fa-book"></i> <span>' + label + '</span>';
+  init(pool);
+}
+function startLecture(li) { startPool(QUESTIONS.filter(q => q.lec === li), LECTURES[li].en); }
+function startNotBook() { startPool(QUESTIONS.filter(q => q.nb === 0), 'بره المنهج'); }
+function bookPool() { return QUESTIONS.filter(q => q.lec !== undefined); }
+
+function showMenu() {
+  clearInterval(timerInterval);
+  document.getElementById('statsRow').style.display = 'none';
+  document.getElementById('progStrip').style.display = 'none';
+  document.getElementById('prog-bar').style.width = '0';
+  const inBook = bookPool().length;
+  const cnt = i => QUESTIONS.filter(q => q.lec === i).length;
+  const nbTotal = QUESTIONS.filter(q => q.nb === 0).length;
+  document.getElementById('totalBadge').textContent = inBook + ' سؤال';
+  document.getElementById('topicBadge').style.display = 'none';
+  document.getElementById('app').innerHTML =
+    '<div class="tp-all" onclick="startPool(bookPool(), \'كل الأسئلة\')"><span>🎯 كل الأسئلة (عشوائي)</span></div>' +
+    '<div class="tp-ch">📚 المحاضرات</div>' +
+    LECTURES.map((L, li) =>
+      '<div class="tp-card" onclick="startLecture(' + li + ')"><div class="tp-name">' + L.en +
+      '</div></div>').join('') +
+    '<div style="margin-top:22px;font-size:13px;color:var(--text2);text-align:center;line-height:1.9">ادعيلي كتير والله يعلم ربنا كم التعب فيه وهتتصدق عني وعنك بـ ٣٠ جنية</div>';
+  window.scrollTo({top: 0});
+}
+
+/* THEME */
+const themeBtn = document.getElementById('themeBtn');
+let theme = localStorage.getItem('theme') || 'light';
+function applyTheme(t) {
+  theme = t;
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : '');
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', t);
+}
+applyTheme(theme);
+themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+
+/* START */
+showMenu();
+</script>
+</body>
+</html>
