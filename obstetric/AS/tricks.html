@@ -36,6 +36,7 @@ html.dark body{background:linear-gradient(180deg,#0b1220,#0e1a2b)}
 
 /* ===== HEADER ===== */
 header{
+  position:relative;z-index:2;
   background:linear-gradient(90deg,var(--primary),var(--secondary));
   color:#fff;padding:16px 14px 18px;text-align:center;position:relative;overflow:hidden;
 }
@@ -56,7 +57,7 @@ header{
 }
 .back:hover{background:rgba(255,255,255,.3)}
 
-.container{max-width:860px;margin:auto;padding:16px 14px 60px}
+.container{max-width:860px;margin:auto;padding:16px 14px 60px;position:relative;z-index:2}
 
 /* ===== TOP BAR ===== */
 .top-bar{display:flex;gap:10px;margin:0 0 18px;padding:0}
@@ -149,8 +150,8 @@ html.dark .option.wrong{background:#3a1418}
 .qpart:first-child{padding-top:0;border-top:0;margin-top:0}
 
 /* balloons + overlay */
-#balloons{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
-.balloon{position:absolute;width:26px;height:34px;border-radius:50% 50% 45% 45%;opacity:.9;
+#balloons{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.balloon{position:absolute;width:22px;height:29px;border-radius:50% 50% 45% 45%;opacity:.7;
   animation:rise 1.9s ease-out forwards}
 @keyframes rise{0%{transform:translateY(0) scale(.7);opacity:0}
   15%{opacity:1}100%{transform:translateY(-70vh) scale(1.05);opacity:0}}
@@ -163,14 +164,13 @@ html.dark .option.wrong{background:#3a1418}
   box-shadow:0 20px 50px rgba(0,0,0,.25)}
 html.dark #overlay span{background:rgba(18,28,44,.96);color:#e8eef7}
 
-footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13px}
+footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13px;position:relative;z-index:2}
 footer .fb-brand{font-weight:900;letter-spacing:.12em;color:var(--primary);font-size:15px}
 footer a{color:var(--primary);text-decoration:none;font-weight:800}
 </style>
 </head>
 <body>
 <div id="balloons"></div>
-<div id="overlay"><span></span></div>
 
 <header>
   <a class="back" href="https://gaith-team.github.io/exam/obstetric/index.html">→ رجوع</a>
@@ -1274,7 +1274,7 @@ function updateTop(){
 function balloons(){
   const box = document.getElementById('balloons');
   const colors = ['#0284c7','#0ea5e9','#16a34a','#f59e0b','#e11d48','#7c3aed'];
-  for(let k=0;k<14;k++){
+  for(let k=0;k<10;k++){
     const b=document.createElement('div');
     b.className='balloon';
     b.style.left=(Math.random()*92+3)+'%';
@@ -1284,13 +1284,6 @@ function balloons(){
     box.appendChild(b);
     setTimeout(()=>b.remove(),2300);
   }
-}
-function overlay(msg){
-  const o=document.getElementById('overlay');
-  o.querySelector('span').textContent=msg;
-  o.classList.add('on');
-  clearTimeout(o._t);
-  o._t=setTimeout(()=>o.classList.remove('on'),1500);
 }
 
 function pick(el){
@@ -1308,8 +1301,8 @@ function pick(el){
   fb.classList.add('on', oi===q.a?'ok':'no');
   fb.innerHTML = fbHTML(oi===q.a);
   part.querySelector('.exp').classList.add('on');
-  if(oi===q.a){ balloons(); overlay('شطورة أوي يا سوسو 😍❤️'); }
-  else { if(navigator.vibrate) navigator.vibrate([80,50,80]); overlay('ركزي يا أشطر سمسمة 😘💗'); }
+  if(oi===q.a){ balloons(); }
+  else { if(navigator.vibrate) navigator.vibrate([80,50,80]); }
   updateTop();
 }
 
@@ -1321,7 +1314,6 @@ document.addEventListener('click', e=>{
 document.getElementById('shuffleBtn').onclick = ()=>{
   SECTIONS.forEach(s=>{ shuffleArr(order[s.id]); });
   render();
-  overlay('اتخلطوا');
   window.scrollTo({top:0,behavior:'smooth'});
 };
 document.getElementById('themeBtn').onclick = ()=>{
