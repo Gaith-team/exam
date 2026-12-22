@@ -139,6 +139,7 @@ html.dark .option.wrong{background:#3a1418}
 
 .exp .en{display:block;color:var(--muted);font-size:12.5px;margin-top:10px;direction:ltr;text-align:left;border-top:1px dashed var(--soft);padding-top:8px}
 .fb{margin-top:14px;font-weight:900;font-size:15px;text-align:center;display:none;direction:rtl}
+.fb small{display:block;font-size:13px;font-weight:800;margin-top:3px;opacity:.95}
 .fb.on{display:block;animation:pop .4s}
 .fb.ok{color:var(--success)} .fb.no{color:var(--danger)}
 @keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
@@ -1192,6 +1193,12 @@ const state = {};            // "<sec>-<card>-<q>" -> chosen index
 let order = {};
 let TOTAL_Q = 0, TRICK_COUNT = 0;
 
+function fbHTML(ok){
+  return ok
+    ? '<span>شطورة أوي يا سوسو 😍❤️</span><small>كملي يا سكر 🫵</small>'
+    : '<span>ركزي يا أشطر سمسمة 😘💗</span>';
+}
+
 function shuffleArr(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function qsOf(sid,k,c){ return [c.q].concat((typeof EXTRA!=='undefined' && EXTRA[sid+'-'+k]) || []); }
 function findQ(key){
@@ -1214,7 +1221,7 @@ function qHTML(sid,k,qi,q){
   const key = sid+'-'+k+'-'+qi, ch = state[key], answered = ch !== undefined;
   return `<div class="qpart">
     <div class="question-title">${q.t}</div>
-    <div class="fb ${answered?(ch===q.a?'ok on':'no on'):''}">${answered?(ch===q.a?'ما شاء الله عليك 🎉':'ركز نحاول فيها تاني'):''}</div>
+    <div class="fb ${answered?(ch===q.a?'ok on':'no on'):''}">${answered?fbHTML(ch===q.a):''}</div>
     <div class="exp ${answered?'on':''}">
       <div class="exp-head"><span class="gt">ركز مع غيث</span><span class="pg">ص ${q.p||''}</span></div>
       <div class="exp-ans">الصح: ${q.o[q.a]}</div>
@@ -1300,10 +1307,10 @@ function pick(el){
   });
   const fb = part.querySelector('.fb');
   fb.classList.add('on', oi===q.a?'ok':'no');
-  fb.textContent = oi===q.a ? 'ما شاء الله عليك 🎉' : 'ركز نحاول فيها تاني';
+  fb.innerHTML = fbHTML(oi===q.a);
   part.querySelector('.exp').classList.add('on');
-  if(oi===q.a){ balloons(); overlay('ما شاء الله عليك 🎉'); }
-  else { if(navigator.vibrate) navigator.vibrate([80,50,80]); overlay('ركز نحاول فيها تاني'); }
+  if(oi===q.a){ balloons(); overlay('شطورة أوي يا سوسو 😍❤️'); }
+  else { if(navigator.vibrate) navigator.vibrate([80,50,80]); overlay('ركزي يا أشطر سمسمة 😘💗'); }
   updateTop();
 }
 
