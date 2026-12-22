@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHAITH TEAM — Medical Surgical Nursing II — Exam 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+html { scroll-behavior: auto; overflow-anchor: none; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --accent:#0ea5e9; --accent-light:#38bdf8; --accent-dark:#0369a1;
+  --accent-glow:rgba(14,165,233,.25);
+  --bg:#0d1117; --bg2:#161b22; --card:#1c2333; --text:#e6edf3; --text2:#b1bac4; --text3:#7d8590;
+  --bc:rgba(255,255,255,.09); --success:#22c55e; --danger:#ef4444; --warn:#f59e0b; --r:16px;
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="light"] { --bg:#f8fafc; --bg2:#eef2f7; --card:#fff; --text:#1a2332; --text2:#4a5568; --text3:#718096; --bc:rgba(0,0,0,.08); }
+body { font-family:'Outfit',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; transition:background .4s,color .4s; }
+#prog-bar { position:fixed; top:0; left:0; height:3px; z-index:999; background:linear-gradient(90deg,var(--accent),var(--accent-light)); transition:width .2s; }
+nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 22px; height:62px; background:rgba(13,17,23,.94); backdrop-filter:blur(16px); border-bottom:1px solid var(--bc); }
+[data-theme="light"] nav { background:rgba(248,250,252,.94); }
+.nav-back { display:flex; align-items:center; gap:7px; color:var(--text2); text-decoration:none; font-size:13px; font-weight:700; padding:7px 13px; border-radius:8px; border:1px solid var(--bc); background:var(--card); transition:var(--tr); }
+.nav-back:hover { color:var(--accent); border-color:var(--accent-glow); transform:translateX(3px); }
+.nav-brand { display:flex; align-items:center; gap:9px; font-size:15px; font-weight:900; }
+.nav-logo-icon { width:34px; height:34px; border-radius:8px; background:linear-gradient(135deg,var(--accent),var(--accent-light)); display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:900; }
+.theme-btn { width:38px; height:38px; border-radius:50%; border:1px solid var(--bc); background:var(--card); cursor:pointer; font-size:15px; }
+.hero-band { margin-top:62px; background:linear-gradient(135deg,var(--accent-dark),var(--accent),var(--accent-light)); padding:34px 22px 30px; text-align:center; position:relative; overflow:hidden; }
+.hero-band::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 600px 200px at 50% 100%, rgba(255,255,255,.14) 0%, transparent 70%); }
+.hero-band-icon { width:64px; height:64px; border-radius:20px; background:rgba(255,255,255,.2); display:flex; align-items:center; justify-content:center; font-size:28px; margin:0 auto 12px; border:1.5px solid rgba(255,255,255,.35); }
+.hero-band h1 { font-size:clamp(19px,4vw,28px); font-weight:900; color:#fff; margin-bottom:6px; }
+.hero-band p { font-size:13px; color:rgba(255,255,255,.85); }
+.hero-band-meta { display:flex; justify-content:center; gap:14px; margin-top:18px; flex-wrap:wrap; }
+.meta-pill { background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3); border-radius:50px; padding:6px 15px; font-size:12px; font-weight:700; color:#fff; display:flex; align-items:center; gap:6px; }
+.shell { max-width:580px; margin:0 auto; padding:20px 16px 80px; }
+.exam-picker { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+.exam-picker a { flex:1; min-width:64px; text-align:center; text-decoration:none; padding:10px 6px; border-radius:12px; border:1px solid var(--bc); background:var(--card); color:var(--text2); font-size:13px; font-weight:800; transition:var(--tr); }
+.exam-picker a:hover { border-color:var(--accent); color:var(--accent); }
+.exam-picker a.active { background:linear-gradient(135deg,var(--accent-dark),var(--accent)); color:#fff; border-color:transparent; }
+.stats-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:14px; }
+.stat-box { background:var(--card); border:1px solid var(--bc); border-radius:var(--r); padding:11px 8px; text-align:center; }
+.stat-box .val { font-size:19px; font-weight:900; }
+.stat-box .lbl { font-size:11px; color:var(--text3); margin-top:2px; }
+.stat-correct { color:var(--success); } .stat-wrong { color:var(--danger); } .stat-remain { color:var(--accent); }
+.prog-strip { background:var(--card); border:1px solid var(--bc); border-radius:var(--r); padding:13px 15px; margin-bottom:14px; display:flex; align-items:center; gap:12px; }
+.prog-label { font-size:12px; font-weight:700; color:var(--text2); white-space:nowrap; }
+.prog-track { flex:1; height:8px; background:var(--bg2); border-radius:8px; overflow:hidden; }
+.prog-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent-light)); border-radius:8px; transition:width .4s; }
+.timer { font-size:12px; font-weight:800; color:var(--accent); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.q-card { background:var(--card); border:1px solid var(--bc); border-radius:20px; overflow:hidden; box-shadow:0 4px 22px rgba(0,0,0,.25); }
+.q-header { background:linear-gradient(135deg,var(--accent-dark),var(--accent)); padding:8px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.q-sec { background:rgba(255,255,255,.22); border-radius:8px; padding:3px 11px; font-size:11px; font-weight:800; color:#fff; }
+.q-topic { font-size:11px; font-weight:700; color:rgba(255,255,255,.85); direction:ltr; }
+.case-stem { margin:16px 16px 0; padding:13px 15px; background:var(--bg2); border-radius:12px; border-right:3px solid var(--warn); font-size:13px; line-height:1.75; color:var(--text2); }
+.q-text { padding:18px 16px 14px; font-size:15px; font-weight:700; line-height:1.65; border-bottom:1px solid var(--bc); text-align:left; direction:ltr; }
+.ghaith { margin:12px 16px 0; padding:9px 13px; background:rgba(14,165,233,.1); border:1px dashed var(--accent); border-radius:10px; font-size:12px; font-weight:800; color:var(--accent); display:flex; align-items:center; gap:7px; direction:rtl; }
+.options { padding:12px 16px 16px; display:flex; flex-direction:column; gap:10px; }
+.opt { display:flex; align-items:center; gap:12px; padding:13px 15px; border-radius:12px; border:1.5px solid var(--bc); background:var(--bg2); cursor:pointer; font-size:14px; font-weight:600; color:var(--text); transition:var(--tr); user-select:none; direction:ltr; text-align:left; }
+.opt:hover:not(.disabled) { border-color:var(--accent); background:var(--accent-glow); transform:translateX(3px); }
+.opt-letter { width:28px; height:28px; border-radius:8px; flex-shrink:0; background:var(--bg); border:1px solid var(--bc); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:900; color:var(--text3); }
+.opt.correct { border-color:var(--success); background:rgba(34,197,94,.12); }
+.opt.correct .opt-letter { background:var(--success); color:#fff; border-color:var(--success); }
+.opt.wrong { border-color:var(--danger); background:rgba(239,68,68,.1); }
+.opt.wrong .opt-letter { background:var(--danger); color:#fff; border-color:var(--danger); }
+.opt.disabled { pointer-events:none; }
+.feedback-bar { margin:14px 16px; padding:12px 16px; border-radius:12px; display:flex; align-items:center; gap:10px; font-size:15px; font-weight:800; animation:popIn .4s cubic-bezier(.34,1.56,.64,1); direction:rtl; }
+@keyframes popIn { from{transform:scale(.85);opacity:0} to{transform:scale(1);opacity:1} }
+.feedback-bar.ok { background:rgba(34,197,94,.13); color:var(--success); border:1px solid rgba(34,197,94,.3); }
+.feedback-bar.no { background:rgba(239,68,68,.11); color:var(--danger); border:1px solid rgba(239,68,68,.28); }
+.feedback-icon { font-size:20px; }
+.explanation { margin:0 16px 14px; padding:12px 14px; background:var(--bg2); border-radius:10px; border-right:3px solid var(--accent); font-size:13px; color:var(--text2); line-height:1.8; direction:rtl; }
+.explanation b { color:var(--accent); }
+.nav-btns { padding:4px 16px 16px; display:flex; gap:10px; }
+.btn { flex:1; padding:13px; border:none; border-radius:12px; font-size:14px; font-weight:900; cursor:pointer; font-family:'Outfit',sans-serif; transition:var(--tr); display:flex; align-items:center; justify-content:center; gap:7px; }
+.btn-next { background:linear-gradient(135deg,var(--accent-dark),var(--accent)); color:#fff; box-shadow:0 4px 14px var(--accent-glow); }
+.btn-next:hover { transform:translateY(-2px); }
+.btn-skip { background:var(--bg2); color:var(--text2); border:1px solid var(--bc); flex:0 0 auto; padding:13px 18px; }
+.result-hero { text-align:center; padding:34px 20px 26px; background:var(--card); border-radius:20px; border:1px solid var(--bc); margin-bottom:18px; }
+.score-ring { width:110px; height:110px; border-radius:50%; margin:0 auto 16px; display:flex; align-items:center; justify-content:center; flex-direction:column; border:5px solid var(--bg2); position:relative; }
+.score-ring svg { position:absolute; inset:-5px; width:calc(100% + 10px); height:calc(100% + 10px); transform:rotate(-90deg); }
+.score-ring circle { fill:none; stroke-width:5; stroke-linecap:round; }
+.ring-bg { stroke:var(--bg2); }
+.ring-fill { stroke:var(--accent); transition:stroke-dashoffset 1s ease; }
+.score-num { font-size:28px; font-weight:900; }
+.score-pct { font-size:12px; color:var(--text3); }
+.result-grade { font-size:22px; font-weight:900; margin-bottom:6px; }
+.result-sub { font-size:14px; color:var(--text2); }
+.result-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:18px; }
+.rs { background:var(--bg2); border-radius:10px; padding:11px 8px; text-align:center; }
+.rs .n { font-size:19px; font-weight:900; } .rs .l { font-size:11px; color:var(--text3); }
+.report-item { background:var(--card); border:1px solid var(--bc); border-radius:14px; padding:15px; margin-bottom:10px; border-right:4px solid var(--bc); }
+.report-item.ok { border-right-color:var(--success); }
+.report-item.no { border-right-color:var(--danger); }
+.report-item .ri-q { font-size:13px; font-weight:700; margin-bottom:8px; direction:ltr; text-align:left; }
+.report-item .ri-row { display:flex; align-items:center; gap:8px; font-size:12px; margin-top:5px; color:var(--text2); }
+.ri-badge { padding:2px 8px; border-radius:6px; font-weight:700; font-size:11px; flex-shrink:0; }
+.ri-yours { background:rgba(239,68,68,.14); color:var(--danger); }
+.ri-right { background:rgba(34,197,94,.14); color:var(--success); }
+.ri-pg { font-size:11px; color:var(--accent); font-weight:800; }
+.result-actions { display:flex; flex-direction:column; gap:10px; margin-top:18px; }
+.btn-retry { background:linear-gradient(135deg,var(--accent-dark),var(--accent)); color:#fff; }
+.btn-home { background:var(--bg2); color:var(--text); border:1px solid var(--bc); }
+footer { background:var(--bg2); border-top:1px solid var(--bc); padding:20px 22px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.footer-brand { font-size:14px; font-weight:700; } .footer-brand span { color:var(--accent); }
+.footer-tg { display:flex; align-items:center; gap:5px; text-decoration:none; color:#229ED9; font-size:12px; font-weight:600; }
+.balloon { position:fixed; bottom:-60px; font-size:34px; z-index:1200; pointer-events:none; animation:fly 2.6s ease-in forwards; }
+@keyframes fly { 0%{transform:translateY(0) rotate(-6deg);opacity:1} 100%{transform:translateY(-105vh) rotate(10deg);opacity:0} }
+@media (max-width:480px){ nav{padding:0 12px} .shell{padding:14px 12px 60px} .nav-brand span{display:none} }
+</style>
+</head>
+<body>
+<div id="prog-bar" style="width:0%"></div>
+<nav>
+  <a href="index.html" class="nav-back"><i class="fa-solid fa-arrow-right"></i> رجوع</a>
+  <div class="nav-brand"><div class="nav-logo-icon">GT</div><span>GHAITH TEAM</span></div>
+  <button class="theme-btn" id="themeBtn">☀️</button>
+</nav>
+
+<div class="hero-band">
+  <div class="hero-band-icon">🩺</div>
+  <h1>Medical Surgical Nursing II — امتحان 5</h1>
+  <p>NUR 222 · شامل المنهج كله · أسئلة متوقعة وتفاصيل وأرقام من الكتاب</p>
+  <div class="hero-band-meta">
+    <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">--</span></div>
+    <div class="meta-pill"><i class="fa-solid fa-shuffle"></i> Shuffled</div>
+    <div class="meta-pill"><i class="fa-solid fa-book"></i> 223 صفحة</div>
+  </div>
+</div>
+
+<div class="shell">
+  <div class="exam-picker" id="picker"></div>
+  <div class="stats-row">
+    <div class="stat-box"><div class="val stat-correct" id="sCorrect">0</div><div class="lbl">✔ صحيح</div></div>
+    <div class="stat-box"><div class="val stat-wrong" id="sWrong">0</div><div class="lbl">✖ خطأ</div></div>
+    <div class="stat-box"><div class="val stat-remain" id="sRemain">--%</div><div class="lbl">⏳ متبقي</div></div>
+  </div>
+  <div class="prog-strip">
+    <div class="prog-label" id="progLabel">سؤال ١</div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="timer" id="timer">00:00</div>
+  </div>
+  <div id="app"></div>
+</div>
+
+<footer>
+  <div class="footer-brand">GHAITH <span>TEAM</span></div>
+  <a href="https://t.me/nursing2bu" target="_blank" class="footer-tg"><i class="fa-brands fa-telegram"></i> @nursing2bu</a>
+</footer>
+
+<script>
+const EXAM_N = 5;
+const QUESTIONS = [{"sec": "mcq", "topic": "Pain", "t": "Chronic pain is defined as pain that persists at least:", "o": ["3 days beyond the expected course", "3 weeks beyond the expected course", "3 months beyond the expected course of an acute injury or illness", "12 months with no cause"], "a": 2, "p": 23, "e": "الـ chronic pain: ألم مستمر لمدة 3 شهور على الأقل بعد المدة المتوقعة للشفاء، وممكن يعطل الـ ADLs والـ sleep، ومفيش له protective purpose."}, {"sec": "mcq", "topic": "Pain", "t": "TENS (transcutaneous electrical nerve stimulation) works by:", "o": ["Applying low-voltage electrical stimulation over the painful area or the nerves supplying it", "Injecting local anesthetic into the painful site", "Applying cold packs over the painful area", "Using hypnosis to alter consciousness"], "a": 0, "p": 34, "e": "الـ TENS هو تطبيق تيار كهربي منخفض الجهد (low-voltage) على منطقة الألم أو على الأعصاب المغذية لها، وهو من طرق الـ non-pharmacologic pain management."}, {"sec": "mcq", "topic": "Pain", "t": "Which of the following is NOT one of the four processes of nociception?", "o": ["Transduction", "Transmission", "Perception", "Suppression"], "a": 3, "p": 21, "e": "الأربع عمليات هم: transduction (تحويل الطاقة لإشارة كهربية)، transmission (نقل الإشارة للحبل الشوكي والمخ)، perception (إدراك المخ للألم)، modulation (تعديل الإشارة في الحبل الشوكي). مفيش حاجة اسمها suppression."}, {"sec": "mcq", "topic": "Pain", "t": "According to the WHO analgesic ladder, mild pain rated 1 to 3 is treated with:", "o": ["Strong opioid titrated in ATC doses", "Non-opioid analgesics with or without co-analgesics", "Opioid combined with non-opioid only", "Nerve block"], "a": 1, "p": 35, "e": "سلّم الـ WHO (1986) ثلاث درجات: mild 1-3 → non-opioid ± co-analgesic؛ moderate 4-6 → opioid أو opioid + non-opioid ± co-analgesic؛ severe 7-10 → opioid يتظبط بالـ ATC لحد ما الألم يخف."}, {"sec": "mcq", "topic": "Pain", "t": "Why is pain described as a subjective experience that cannot be quantified?", "o": ["Because it is always caused by tissue damage", "Because it differs from person to person and has affective as well as sensory components", "Because it is measured only by laboratory tests", "Because it only happens after surgery"], "a": 1, "p": 19, "e": "الألم subjective؛ الـ pain tolerance بتختلف من شخص لشخص، وبيعتمد على الـ affective والـ sensory components مع بعض، فمش ينفع نقيّمه برقم ثابت لكل الناس."}, {"sec": "mcq", "topic": "Pain", "t": "Which set of signs represents the sympathetic response to moderate and superficial pain?", "o": ["Nausea, fainting, decreased blood pressure", "Increased blood pressure, increased pulse and respiration, dilated pupils", "Decreased pulse, pallor, vomiting", "Bradycardia, hypotension, hypothermia"], "a": 1, "p": 27, "e": "الألم السطحي المتوسط بيعمل sympathetic response: ضغط ونبض وتنفس يزيدوا، حدقة العين تتوسع، توتر عضلي، شحوب، وزيادة الجلوكوز. أما الغثيان والإغماء وانخفاض الضغط فدي parasympathetic response للألم الشديد والعميق."}, {"sec": "mcq", "topic": "Pain", "t": "Hypnosis is described as:", "o": ["A surgical procedure for pain relief", "An altered state of consciousness in which the patient's concentration is focused", "A form of electrical stimulation", "A type of opioid adjuvant"], "a": 1, "p": 33, "e": "الـ hypnosis حالة وعي متغيرة (altered state of consciousness) فيها تركيز المريض بيتوجه، وبتستخدم كطريقة non-pharmacologic للتعامل مع الألم."}, {"sec": "mcq", "topic": "Self-care & Coping", "t": "The first step when building a self-care plan is to:", "o": ["Schedule time to focus on your needs", "Assess your needs by listing the parts of your life and daily activities", "Take small steps", "Devise self-care strategies"], "a": 1, "p": 44, "e": "خطوات خطة الـ self-care بالترتيب: Assess your needs → Consider your stressors → Devise self-care strategies → Plan for challenges → Take small steps → Schedule time to focus on your needs."}, {"sec": "mcq", "topic": "Self-care & Coping", "t": "Which of the following is an example of maladaptive coping?", "o": ["Planning a solution", "Seeking support from friends", "Substance abuse", "Reframing the meaning of the situation"], "a": 2, "p": 46, "e": "الـ maladaptive coping بيدي راحة مؤقتة وضرر أكبر بعدين: avoidance، substance abuse، denial، rumination، impulsive behaviors، social withdrawal."}, {"sec": "mcq", "topic": "Self-care & Coping", "t": "Decluttering the living space, rearranging the workspace and exploring new places belong to:", "o": ["Environmental self-care", "Social self-care", "Mental self-care", "Physical self-care"], "a": 0, "p": 44, "e": "الـ environmental self-care هو الاهتمام بالمكان اللي حواليك: ترتيب مساحة العمل، التخلص من الزحمة، الخروج في الطبيعة، وإرضاء الحواس الخمسة."}, {"sec": "mcq", "topic": "Self-care & Coping", "t": "How many hours of sleep are recommended as part of physical self-care?", "o": ["4 to 5 hours", "5 to 6 hours", "7 to 9 hours", "10 to 12 hours"], "a": 2, "p": 43, "e": "الـ physical self-care بيشمل النوم الكافي من 7 لـ 9 ساعات. الرقم ده بيسألوا عليه كتير."}, {"sec": "mcq", "topic": "Clinical Pathway", "t": "Clinical pathway programs are used for patients who have:", "o": ["Any emergency condition", "A specific pathology with a predictable clinical course", "Only surgical conditions", "Only chronic diseases"], "a": 1, "p": 54, "e": "برامج الـ clinical pathway بتستخدم مع مرضى عندهم pathology محددة ومسار سريري متوقع (predictable clinical course)."}, {"sec": "mcq", "topic": "Clinical Pathway", "t": "In clinical pathway terminology, 'milestones' refer to:", "o": ["Expected patient goals and recovery targets", "The exact timing of care by hours and days", "Coordinated tasks for the team", "Deviations from the plan"], "a": 0, "p": 50, "e": "Milestones = أهداف الشفاء المتوقعة. الـ timeline = التوقيت الدقيق بالساعات والأيام، والـ interventions = المهام المنسقة للفريق."}, {"sec": "mcq", "topic": "Clinical Pathway", "t": "Which criterion is used when choosing a clinical condition for a pathway?", "o": ["High-volume admissions, variations in practice and average length of stay", "The personal preference of the head nurse", "The cheapest condition", "Conditions with unpredictable course"], "a": 0, "p": 60, "e": "اختيار الحالة بيتم بناءً على: high-volume admissions، الاختلافات في الممارسة، ومتوسط مدة الإقامة، لأن دي الحالات اللي الـ pathway بيعمل فيها فرق."}, {"sec": "mcq", "topic": "Clinical Pathway", "t": "Why is engaging the team emphasized before implementing a clinical pathway?", "o": ["Because resistance to cooperate causes implementation problems and negative results", "Because the team must approve the budget", "Because the pathway is written by one person", "Because patients require it"], "a": 0, "p": 61, "e": "دراسات كتير طلعت نتائج سلبية ومشاكل تنفيذ بسبب مقاومة التعاون، فالفريق لازم يتدرب على محتوى الـ pathway ويشوف بيانات النتائج."}, {"sec": "mcq", "topic": "Standards of Practice", "t": "Standards of Professional Performance describe:", "o": ["How nurses conduct themselves professionally, ensuring accountability, safety and high-quality care", "The steps of the nursing process", "Only the technical skills", "Only the hospital policies"], "a": 0, "p": 69, "e": "Standards of Professional Performance بتوصف سلوك الممرض المهني: المساءلة والسلامة وجودة الرعاية، وتبدأ من Standard 7."}, {"sec": "mcq", "topic": "Standards of Practice", "t": "The standard formerly called evidence-based practice (EBP) is now called:", "o": ["Scholarly inquiry", "Quality of practice", "Education", "Professional practice evaluation"], "a": 0, "p": 70, "e": "الكتاب بيقول: Scholarly inquiry, formerly evidence-based practice (EBP)، وبيعني دمج المعرفة والأدلة ونتائج البحث في الممارسة."}, {"sec": "mcq", "topic": "Standards of Practice", "t": "The standards are generally divided into which two main categories?", "o": ["Standards of Practice and Standards of Professional Performance", "Clinical standards and financial standards", "Ethical standards and legal standards", "Basic standards and advanced standards"], "a": 0, "p": 64, "e": "حسب الـ ANA بينقسموا لـ Standards of Practice (بتوصف مستوى الرعاية عبر الـ nursing process) وStandards of Professional Performance (بتوصف سلوك الممرض المهني)."}, {"sec": "mcq", "topic": "Standards of Practice", "t": "Expected outcomes are defined as:", "o": ["End results that are measurable, desirable and observable and translate into observable behaviors", "The nurse's personal opinion about the patient", "The doctor's diagnosis", "The list of medications given"], "a": 0, "p": 65, "e": "الـ expected outcomes: نتائج نهائية measurable وdesirable وobservable، وبتتحول لسلوكيات يمكن ملاحظتها."}, {"sec": "mcq", "topic": "Renal & Stones", "t": "Surgical removal of kidney stones is performed in only:", "o": ["1% to 2% of patients", "10% to 20% of patients", "25% of patients", "50% of patients"], "a": 0, "p": 85, "e": "الجراحة بتحصل في 1-2% بس من المرضى؛ الحجم والمكان هما اللي بيحددوا العلاج، والحصوات الصغيرة ممكن تعدي بدون تدخل."}, {"sec": "mcq", "topic": "Renal & Stones", "t": "Which nephron structure creates the osmotic gradient needed to concentrate urine?", "o": ["Bowman's capsule", "Loop of Henle", "Distal tubule", "Glomerulus"], "a": 1, "p": 75, "e": "الـ loop of Henle بيعمل التدرج الأسموزي اللازم لتركيز البول. الـ collecting duct بيكمل تنظيم الماء النهائي تحت تأثير الـ ADH."}, {"sec": "mcq", "topic": "Renal & Stones", "t": "Which imaging study determines obstructive changes and stone location without the risk of contrast medium?", "o": ["Ultrasound of the kidney", "Intravenous pyelogram", "CT with contrast", "Cystoureteroscopy"], "a": 0, "p": 81, "e": "الـ ultrasound بيحدد التغيرات الانسدادية ومكان الحصوة من غير مخاطر مادة الصبغة (contrast)."}, {"sec": "mcq", "topic": "Renal & Stones", "t": "How long might a kidney stone take to pass?", "o": ["One to four weeks", "One to two days", "Six months", "One year"], "a": 0, "p": 95, "e": "الحصوة ممكن تاخد من أسبوع لأربع أسابيع لحد ما تعدي، والمدة بتعتمد على حجمها ومكانها."}, {"sec": "mcq", "topic": "Renal & Stones", "t": "Which medication is used to help a kidney stone pass by relaxing the ureter?", "o": ["Alpha-blocker such as tamsulosin", "Thiazide diuretic", "Allopurinol", "Acetohydroxamic acid"], "a": 0, "p": 85, "e": "الـ alpha-blockers زي tamsulosin بترخي عضلات الحالب فبتساعد مرور الحصوة، ومع مسكن زي ibuprofen بتحسن المرور وتقلل الحاجة للجراحة."}, {"sec": "mcq", "topic": "Renal & Stones", "t": "Which percussion finding suggests infection or renal inflammation?", "o": ["Costovertebral-angle tenderness", "Tympanic abdomen", "Shifting dullness", "Rebound tenderness in the right lower quadrant"], "a": 0, "p": 76, "e": "الـ costovertebral-angle tenderness (CVA) بندق على منطقة الزاوية الضلعية الفقرية، ووجود ألم بيوحي بعدوى أو التهاب كلوي."}, {"sec": "mcq", "topic": "Renal & Stones", "t": "Normal adult urine is usually:", "o": ["Pale yellow to amber and relatively clear", "Dark brown and cloudy", "Colorless with foam", "Bright red"], "a": 0, "p": 76, "e": "البول الطبيعي أصفر فاتح لـ amber وشاف نسبياً. العكارة ممكن تكون خلايا أو كريستالات أو عدوى، والرغوة المستمرة ممكن تدل على زيادة البروتين."}, {"sec": "mcq", "topic": "Glomerulonephritis", "t": "Until which signs subside should the patient with acute glomerulonephritis practice complete bed rest?", "o": ["Signs of acute inflammation, gross hematuria, hypertension and edema", "Fever only", "Proteinuria only", "Until the appetite returns"], "a": 0, "p": 102, "e": "الكتاب بيقول: limit physical activity وcomplete bed rest لحد ما علامات الالتهاب الحاد والـ gross hematuria والضغط العالي والودمة تهدأ."}, {"sec": "mcq", "topic": "Glomerulonephritis", "t": "Which diagnostic test uses a needle to remove a piece of kidney tissue for laboratory analysis?", "o": ["Kidney biopsy", "Intravenous pyelogram", "CT scan", "Ultrasound"], "a": 0, "p": 101, "e": "الـ kidney biopsy بتاخد جزء من نسيج الكلى بإبرة ويتبعت للمعمل للتحليل، وده سؤال موجود بنفسه في نهاية المحاضرة صفحة 103."}, {"sec": "mcq", "topic": "Glomerulonephritis", "t": "Plasmapheresis is used in glomerulonephritis to:", "o": ["Separate liquid plasma from blood cells to remove harmful antibodies, toxins or abnormal proteins", "Filter urine directly", "Increase blood pressure", "Replace the glomeruli"], "a": 0, "p": 101, "e": "الـ plasmapheresis بيفصل البلازما عن خلايا الدم عشان يشيل الأجسام المضادة الضارة والسموم والبروتينات غير الطبيعية من الدم."}, {"sec": "mcq", "topic": "UTI", "t": "Urinary tract infection is defined as:", "o": ["An infection found anywhere throughout the urinary system, caused most commonly by bacteria but also viruses or fungi", "Inflammation of the glomeruli only", "Presence of stones in the kidney", "Failure of the kidney to filter blood"], "a": 0, "p": 104, "e": "الـ UTI عدوى في أي مكان في الجهاز البولي، وأكثر مسبب ليها البكتيريا، وممكن كمان فيروسات أو فطريات."}, {"sec": "mcq", "topic": "UTI", "t": "Which nursing instruction helps a patient with urinary tract infection?", "o": ["Empty the bladder frequently and never hold urine, because holding urine lets bacteria multiply", "Restrict fluids to reduce urination", "Avoid rest and keep working", "Stop antibiotics once symptoms improve"], "a": 0, "p": 108, "e": "من التعليم: شرب مياه كفاية، تفريغ المثانة بانتظام وعدم حبس البول، أكل متوازن وتجنب الكافيين والكحول والحار، وراحة كافية، والالتزام بالأدوية."}, {"sec": "mcq", "topic": "UTI", "t": "Diabetes mellitus increases the risk of urinary tract infection because:", "o": ["Glucose in the urine promotes bacterial growth", "It causes a long urethra", "It reduces urine volume", "It increases estrogen"], "a": 0, "p": 106, "e": "الجلوكوز في البول بيشجع نمو البكتيريا، وده سبب مباشر لزيادة العدوى في مرضى السكر."}, {"sec": "mcq", "topic": "UTI", "t": "Why does menopause increase the risk of urinary tract infection?", "o": ["Reduced estrogen production allows significant bacterial colonization of the vagina", "Increased urine output", "Thickening of the urethra", "Increased bladder tone"], "a": 0, "p": 105, "e": "انخفاض الإستروجين في سن اليأس بيسمح باستيطان بكتيري كبير في المهبل، فبيزود خطر الـ UTI. وبيستخدم vaginal estrogen cream للوقاية."}, {"sec": "mcq", "topic": "Musculoskeletal Assessment", "t": "Generalized morning stiffness lasting more than 30 minutes is considered an expression of:", "o": ["Inflammatory arthritis", "Osteoarthritis only", "Muscle atrophy", "Normal aging"], "a": 0, "p": 113, "e": "الـ morning stiffness العام اللي بيستمر أكتر من 30 دقيقة بيعتبر تعبير عن inflammatory arthritis. رقم الـ 30 دقيقة بيتسأل عليه."}, {"sec": "mcq", "topic": "Musculoskeletal Assessment", "t": "Which homeostatic function does the skeletal system perform besides stability and mobility?", "o": ["Storage of minerals such as calcium and hematopoiesis", "Production of insulin", "Storage of bile", "Secretion of thyroxine"], "a": 0, "p": 111, "e": "العظام بتخزن معادن زي الكالسيوم وبتعمل hematopoiesis (تكوين الدم)، أما الجهاز العضلي فبيخزن أغلب كربوهيدرات الجسم في صورة glycogen."}, {"sec": "mcq", "topic": "Fractures", "t": "Which study visualizes fractures, bleeding and soft-tissue damage and differentiates stress fractures from bone neoplasms?", "o": ["CT and MRI scans", "Plain X-ray", "Arteriogram", "CBC"], "a": 0, "p": 118, "e": "الـ CT/MRI بيفرقوا بين كسور الإجهاد وكسور الرضح وأورام العظام، وبيشوفوا النزيف وتلف الأنسجة الرخوة."}, {"sec": "mcq", "topic": "Fractures", "t": "Which is included in the discharge teaching for a patient with a fracture?", "o": ["Methods to reduce swelling and pain, care of the immobilization device and use of mobility aids safely", "Resume full weight bearing immediately", "Remove the cast at home", "Stop all exercises"], "a": 0, "p": 122, "e": "تعليمات الخروج: التحكم في التورم والألم، العناية بجهاز التثبيت أو الجرح، نظام غذائي يساعد التئام العظم، الاستخدام الآمن للوسائل المساعدة، وتجنب الاستخدام الزائد واحترام حدود تحمل الوزن."}, {"sec": "mcq", "topic": "Fractures", "t": "A comminuted fracture is one that:", "o": ["Produces several bone fragments", "Breaks only one side and bends the other", "Does not break the skin", "Occurs straight across the bone"], "a": 0, "p": 116, "e": "الـ comminuted بيعمل كذا فتات عظمي (several fragments). الـ greenstick بيكسر ناحية ويثني الناحية التانية."}, {"sec": "mcq", "topic": "Fractures", "t": "Muscle-setting exercises after a fracture are done to:", "o": ["Minimize disuse atrophy and promote circulation", "Increase the fracture gap", "Replace pain medication", "Prevent infection"], "a": 0, "p": 119, "e": "تمارين الـ muscle-setting بتقلل الـ disuse atrophy وبتنشط الدورة الدموية من غير ما تحرك الكسر."}, {"sec": "mcq", "topic": "Casts & Traction", "t": "Why is skeletal traction preferred when greater force is needed?", "o": ["Because the force is applied directly to the bone with less risk of damaging soft tissues", "Because it uses less weight", "Because it is less invasive", "Because it heals faster"], "a": 0, "p": 131, "e": "القوة بتتطبق مباشرة على العظم، فممكن نزود الأوزان مع خطر أقل على الأنسجة الرخوة المحيطة."}, {"sec": "mcq", "topic": "Casts & Traction", "t": "What may 'hot spots' along the cast indicate?", "o": ["Infection under the cast", "Normal drying", "A healed fracture", "Poor padding"], "a": 0, "p": 130, "e": "الـ hot spots (مناطق سخنة) على طول الـ cast ممكن تدل على عدوى تحت الجلد، ولازم تبلغ الطبيب فوراً."}, {"sec": "mcq", "topic": "Casts & Traction", "t": "Which nursing diagnosis is specific to a client in traction?", "o": ["Risk for peripheral neurovascular dysfunction related to compression effect of the cast", "Risk for impaired liver function", "Disturbed body image only", "Risk for hyperthermia"], "a": 0, "p": 129, "e": "من تشخيصات التمريض: risk for peripheral neurovascular dysfunction، impaired physical mobility، self-care deficit، impaired skin integrity، وacute pain."}, {"sec": "mcq", "topic": "Casts & Traction", "t": "Which is a purpose of traction?", "o": ["Decreasing muscle spasms, immobilizing fractures, correcting deformity and increasing space between joint surfaces", "Increasing muscle spasms", "Preventing joint movement permanently", "Reducing blood flow"], "a": 0, "p": 132, "e": "أغراض الـ traction: تقليل التقلص العضلي، تثبيت الكسور اللي مش ينفع معاها cast (زي كسر الفخذ)، تصحيح أو منع التشوه، وزيادة المسافة بين أسطح المفصل."}, {"sec": "mcq", "topic": "Casts & Traction", "t": "Cast syndrome should be suspected in a client immobilized in:", "o": ["A large cast such as a body or hip spica cast", "A short arm cast", "A finger splint", "A cervical collar"], "a": 0, "p": 130, "e": "الـ cast syndrome بيحصل مع الـ casts الكبيرة زي body أو hip spica، وعلاماته: ألم وانتفاخ بالبطن، غثيان وقيء، ارتفاع ضغط، تسرع قلب وتنفس."}, {"sec": "mcq", "topic": "Neuro & Meningitis", "t": "A PET scan in neurological assessment uses a radioactive substance that is inhaled or injected to:", "o": ["Provide images of brain function, assessing blood flow, tissue composition and brain metabolism", "Show bone fractures only", "Measure cerebrospinal fluid pressure", "Detect skin lesions"], "a": 0, "p": 140, "e": "الـ PET بيستخدم مادة مشعة تتشنق أو تتحقن، وبيصوّر وظائف المخ: تدفق الدم، تركيب الأنسجة، وأيض المخ، فبيقيس وظيفة المخ بشكل غير مباشر."}, {"sec": "mcq", "topic": "Neuro & Meningitis", "t": "An evoked potential test measures:", "o": ["The time it takes for nerves to respond to stimulation and the size of the response", "The pressure of cerebrospinal fluid", "The size of the brain tumor", "The level of consciousness"], "a": 0, "p": 140, "e": "الـ evoked potentials بتقيس وقت استجابة الأعصاب للتنبيه وحجم الاستجابة، بأقطاب على فروة الرأس وتحفيز للمستقبلات الحسية الطرفية."}, {"sec": "mcq", "topic": "Neuro & Meningitis", "t": "Which is a risk factor for meningitis?", "o": ["Otitis media, mastoiditis, head trauma and neurosurgical procedures", "Only poor diet", "Only smoking", "Only lack of exercise"], "a": 0, "p": 141, "e": "عوامل الخطر: عدوى بكتيرية أو فيروسية، عدوى تنفسية، otitis media، mastoiditis، نقص المناعة، بعض السرطانات زي lymphoma/leukemia، sepsis، رضح الرأس أو جراحات الأعصاب، المخالطة اللصيقة، ونقص التطعيم."}, {"sec": "mcq", "topic": "Neuro & Meningitis", "t": "Which nursing action is appropriate for a patient with meningitis and photophobia?", "o": ["Reduce excessive light and noise and provide a quiet environment", "Keep the room brightly lit", "Encourage watching TV", "Increase visitors"], "a": 0, "p": 144, "e": "في تشخيص acute pain بسبب تهيج السحايا، من التدخلات: بيئة هادية، تقليل الضوء والضجيج (خصوصاً مع photophobia)، راحة، ومسكنات، وإعادة تقييم الألم بعد التدخل."}, {"sec": "mcq", "topic": "Neuro & Meningitis", "t": "Which finding may indicate neurological deterioration in a patient with meningitis?", "o": ["Worsening headache, vomiting or change in consciousness", "Improved appetite", "Stable vital signs", "Decreased photophobia"], "a": 0, "p": 144, "e": "زيادة الصداع أو القيء أو تغير في مستوى الوعي من علامات التدهور العصبي ولازم تبلّغ فوراً."}, {"sec": "mcq", "topic": "Brain Tumor", "t": "How much should the head of the bed be elevated after the patient becomes conscious following intracranial surgery?", "o": ["30.5 cm (12 in)", "5 cm", "50 cm", "Flat, no elevation"], "a": 0, "p": 157, "e": "بنرفع رأس السرير 30.5 سم (12 بوصة) بعد ما المريض يبقى واعي، لتحسين التصريف الوريدي للمخ."}, {"sec": "mcq", "topic": "Brain Tumor", "t": "Secondary (metastatic) brain tumors are:", "o": ["Always cancerous and commonly arise from lung, breast, kidney and skin", "Always benign", "Originating in the meninges", "Only from the gastrointestinal tract"], "a": 0, "p": 149, "e": "الأورام الثانوية (metastatic) دايماً خبيثة، وبتيجي غالباً من الرئة والثدي والجهاز الهضمي السفلي والبنكرياس والكلى والجلد. ومصادر تانية: الغدة الدرقية والقولون."}, {"sec": "mcq", "topic": "Brain Tumor", "t": "When preparing an aphasic patient for intracranial surgery, the nurse may:", "o": ["Supply writing materials or picture and word cards showing frequently used items", "Avoid all communication", "Speak loudly only", "Restrict family visits completely"], "a": 0, "p": 155, "e": "لو المريض aphasic بنوفر مواد كتابة أو كروت صور وكلمات (bedpan، كوب مياه، بطانية) لتحسين التواصل، وده من التحضير قبل الجراحة."}, {"sec": "mcq", "topic": "Brain Tumor", "t": "Benign brain tumors:", "o": ["Grow slowly and are less likely to return after treatment", "Grow rapidly and always return", "Always spread to other organs", "Are always metastatic"], "a": 0, "p": 148, "e": "الحميد بينمو ببطء واحتمال رجوعه بعد العلاج أقل. الخبيث بينمو بسرعة واحتمال رجوعه أعلى."}, {"sec": "mcq", "topic": "Brain Tumor", "t": "A biopsy of a brain tumor is done when:", "o": ["MRI and other tests cannot definitively identify the type of tumor or whether it is cancerous", "The patient refuses surgery", "The tumor is benign and small", "The patient has a headache only"], "a": 0, "p": 151, "e": "الـ biopsy (أخذ عينة للفحص تحت الميكروسكوب) بيتعمل لما الأشعة مش تحدد نوع الورم وهل خبيث ولا لأ، وممكن يتعمل أثناء الجراحة."}, {"sec": "mcq", "topic": "Eye & Vision", "t": "The aim of all glaucoma treatment is:", "o": ["Prevention of optic nerve damage by maintaining IOP in a range unlikely to cause further damage", "Restoring lost vision", "Removing the lens", "Curing the disease permanently"], "a": 0, "p": 170, "e": "هدف العلاج هو منع تلف العصب البصري عن طريق الحفاظ على ضغط العين في مدى مش بيعمل تلف إضافي، بالأدوية أو الليزر أو الجراحة."}, {"sec": "mcq", "topic": "Eye & Vision", "t": "Which is the most common refractive error?", "o": ["Myopia", "Hyperopia", "Presbyopia", "Astigmatism"], "a": 0, "p": 164, "e": "الـ myopia (قصر النظر) هو أشهر خلل انكسار، والـ refractive errors عموماً هي أشهر مشاكل الرؤية."}, {"sec": "mcq", "topic": "Eye & Vision", "t": "Congenital cataracts may result from:", "o": ["Maternal rubella infection during the first trimester", "Rubella in the third trimester only", "Vitamin C excess", "Trauma at age 40"], "a": 0, "p": 175, "e": "الـ congenital cataracts بتحصل في حديثي الولادة بسبب أخطاء أيض وراثية أو عدوى الحصبة الألمانية للأم في الثلث الأول من الحمل، أو عيوب خلقية أو أسباب جينية."}, {"sec": "mcq", "topic": "Eye & Vision", "t": "Which change in the aging lens leads to cataract formation?", "o": ["Clumping of lens protein, yellow-brown pigment accumulation and decreased oxygen uptake", "Increased vitamin C and glutathione", "Decreased sodium and calcium", "Increased lens elasticity"], "a": 0, "p": 173, "e": "مع تقدم العمر: فقدان شفافية العدسة، تجمع بروتين العدسة (clumping) اللي بيشتت الضوء، تراكم صبغة أصفر-بني، قلة الأكسجين، زيادة الصوديوم والكالسيوم، ونقص فيتامين C والبروتين والجلوتاثيون."}, {"sec": "mcq", "topic": "Eye & Vision", "t": "The fluid between the cornea and lens that maintains pressure and nourishes the eye is:", "o": ["Aqueous humor", "Vitreous body", "Tears", "Plasma"], "a": 0, "p": 161, "e": "الـ aqueous humor بين القرنية والعدسة، بيحافظ على الضغط وبيغذي العين. الـ vitreous مادة جيلاتينية وراء العدسة بتحفظ شكل العين."}, {"sec": "mcq", "topic": "Eye & Vision", "t": "Glaucoma is called the 'silent thief' of vision because:", "o": ["The patient is unaware until significant vision loss occurs, with peripheral vision loss, halos and difficulty focusing", "It is always painful from the start", "It causes sudden blindness in one hour", "It always presents with red eye"], "a": 0, "p": 170, "e": "في الـ open-angle glaucoma المريض مش حاسس لحد ما يحصل فقدان كبير للرؤية، مع فقدان الرؤية المحيطية وهالات وصعوبة تركيز وصعوبة التكيف مع الإضاءة المنخفضة."}, {"sec": "mcq", "topic": "Eye & Vision", "t": "Which is a risk factor for glaucoma?", "o": ["Thin cornea, family history, African American race and prolonged corticosteroid use", "Obesity only", "Young age only", "High water intake"], "a": 0, "p": 169, "e": "عوامل الخطر: تاريخ عائلي، قرنية رقيقة، العرق الأفريقي الأمريكي، تقدم العمر، السكر، أمراض القلب والأوعية، قصر النظر، إصابة العين، والاستخدام المطول للكورتيزون الموضعي أو الجهازي."}, {"sec": "mcq", "topic": "Eye & Vision", "t": "Patients older than what age should have an annual tonometric examination for glaucoma screening?", "o": ["35 years", "20 years", "50 years", "65 years"], "a": 0, "p": 173, "e": "الكتاب بيقول كل الناس فوق 35 سنة، خصوصاً اللي عندهم تاريخ عائلي، لازم يعملوا فحص ضغط عين سنوي للكشف المبكر."}, {"sec": "mcq", "topic": "Ear & Hearing", "t": "Why must the patient complete the full antibiotic course for otitis media?", "o": ["Stopping early may cause recurrence and contributes to antibiotic resistance", "Because the drug is expensive", "To prevent allergy", "To improve hearing immediately"], "a": 0, "p": 185, "e": "الوقف المبكر بعد اختفاء الأعراض ممكن يرجّع العدوى ويساهم في مقاومة المضادات الحيوية."}, {"sec": "mcq", "topic": "Ear & Hearing", "t": "A myringotomy is:", "o": ["A surgical opening of the pars tensa of the eardrum that drains middle ear fluid and immediately relieves pain", "Removal of the ossicles", "Insertion of a cochlear implant", "Removal of the mastoid"], "a": 0, "p": 186, "e": "الـ myringotomy فتح جراحي في الـ pars tensa للطبلة، بيصرف سائل الأذن الوسطى وبيريح الألم فوراً، وبيتعمل غالباً بدون تخدير."}, {"sec": "mcq", "topic": "Ear & Hearing", "t": "On otoscopic examination in early otitis media, the eardrum is:", "o": ["Retracted, allowing the landmarks to be seen clearly", "Red, bulging and without landmarks", "Perforated with pus drainage", "Completely normal and mobile"], "a": 0, "p": 183, "e": "في البداية الطبلة بتبقى مسحوبة (retracted) والعلامات التشريحية باينة، ومع التقدم الأوعية بتتوسع والطبلة تبقى حمرا وسميكة ومنتفخة وفاقدة للمعالم وحركتها تقل، وممكن يبان صديد وراها."}, {"sec": "mcq", "topic": "Ear & Hearing", "t": "Acute otitis media has a sudden onset and lasts:", "o": ["3 weeks or less", "3 months or less", "6 months or less", "1 year"], "a": 0, "p": 182, "e": "الـ acute بيبدأ فجأة وبيستمر 3 أسابيع أو أقل. الـ chronic بيجي بعد نوبات حادة متكررة، ومدته أطول وأضراره أكبر."}, {"sec": "mcq", "topic": "Ear & Hearing", "t": "Obstruction of the external auditory canal may be caused by:", "o": ["Cerumen", "Uremia", "Hematoma", "Bleeding"], "a": 0, "p": 188, "e": "انسداد القناة السمعية الخارجية ممكن يكون بسبب شمع الأذن (cerumen)، وده سؤال في نهاية المحاضرة."}, {"sec": "mcq", "topic": "Integumentary", "t": "Maintenance of body temperature by the skin is called:", "o": ["Thermoregulation", "Hematopoiesis", "Osmosis", "Keratinization"], "a": 0, "p": 192, "e": "تنظيم درجة حرارة الجسم اسمه thermoregulation، ومن وظائف الجلد كمان إنتاج فيتامين D والحماية من الأشعة فوق البنفسجية وإخراج الفضلات بالعرق ومنع فقدان الماء."}, {"sec": "mcq", "topic": "Integumentary", "t": "Why does sebum have a protective role against infection?", "o": ["Because it is acidic and not an environment where germs thrive", "Because it is alkaline", "Because it contains antibiotics", "Because it dries the skin"], "a": 0, "p": 195, "e": "الـ sebum حمضي، والبيئة دي مش مناسبة لنمو الجراثيم، فبيدي حماية ضد العدوى، وكمان بيرطب الجلد وليه دور بسيط في تنظيم الحرارة."}, {"sec": "mcq", "topic": "Integumentary", "t": "Which nutrients are described as essential for healthy resilient skin tissue?", "o": ["Protein, vitamin C and zinc", "Only carbohydrates", "Only fats", "Only iron"], "a": 0, "p": 208, "e": "البروتين وفيتامين C والزنك أساسيين لصحة الجلد ومقاومته، مع شرب مياه كافية وأكل متوازن."}, {"sec": "mcq", "topic": "Integumentary", "t": "Which complication is associated with untreated skin ulcers?", "o": ["Cellulitis, septicemia, bone and joint infection and gangrene", "Hypertension", "Hyperthyroidism", "Kidney stones"], "a": 0, "p": 208, "e": "مضاعفات القرح المهملة: cellulitis، septicemia (تسمم الدم)، عدوى في عظام ومفاصل، وgangrene (موت الأنسجة بسبب نقص الدم)."}, {"sec": "mcq", "topic": "Integumentary", "t": "Which acne lesion is a small, tender, red bump without pus?", "o": ["Papule", "Pustule", "Nodule", "Cyst"], "a": 0, "p": 211, "e": "الـ papule حبة صغيرة حمرا مؤلمة بدون صديد. الـ pustule فيها صديد أبيض أو أصفر، والـ nodule كتلة صلبة عميقة مؤلمة، والـ cyst كيس عميق فيه سائل أو صديد وأعلى خطر للتليف."}, {"sec": "mcq", "topic": "Integumentary", "t": "Blackheads (open comedones) appear dark because of:", "o": ["Oxidation of sebum when exposed to air, not from dirt", "Accumulated dirt", "Melanin excess", "Blood under the skin"], "a": 0, "p": 211, "e": "السواد في الـ blackheads سببه أكسدة الـ sebum مع الهواء، مش الأوساخ، وده سؤال بيتكرر في الامتحان."}, {"sec": "mcq", "topic": "Integumentary", "t": "A SMART outcome for a patient with a wound is:", "o": ["The wound will decrease in size and have increased granulation tissue within two weeks", "The wound will heal someday", "The patient will feel better", "The nurse will change the dressing"], "a": 0, "p": 218, "e": "المثال في الكتاب: الجرح هيقل حجمه وتزيد حبيبات الأنسجة (granulation tissue) خلال أسبوعين، وده outcome محدد وقابل للقياس ومحدد بوقت."}, {"sec": "mcq", "topic": "Integumentary", "t": "Apocrine sweat glands are located in the:", "o": ["Axillae, anal region, scrotum and labia majora", "Palms and soles only", "Face and scalp only", "Lower limbs only"], "a": 0, "p": 195, "e": "الـ apocrine glands أكبر، وإفرازها بيحتوي على أجزاء من الخلايا الإفرازية، وموجودة في الإبط والمنطقة الشرجية وكيس الصفن والشفرين الكبيرين، وقنواتها بتفتح على بصيلات الشعر."}, {"sec": "tf", "topic": "Neuro & Meningitis", "t": "Prompt appropriate IV antibiotics are important in the treatment of bacterial meningitis.", "o": ["True", "False"], "a": 0, "p": 143, "e": "صح. المضادات الحيوية الوريدية السريعة هي حجر الأساس في علاج الـ bacterial meningitis."}, {"sec": "tf", "topic": "Renal & Stones", "t": "The kidney is a retroperitoneal organ.", "o": ["True", "False"], "a": 0, "p": 73, "e": "صح. الكلى أعضاء retroperitoneal، بتنتج البول وليها وظائف endocrine وmetabolic."}, {"sec": "tf", "topic": "Brain Tumor", "t": "A defective immune system and head injury are listed as possible causes of brain tumor.", "o": ["True", "False"], "a": 0, "p": 148, "e": "صح. الكتاب بيذكر ضعف المناعة وإصابة الرأس والتعرض لجرعات عالية جداً من الإشعاع كأسباب محتملة، مع إن سبب الورم نفسه غير معروف."}, {"sec": "tf", "topic": "Brain Tumor", "t": "Chemotherapy may be recommended after surgery to kill remaining cancer cells.", "o": ["True", "False"], "a": 0, "p": 153, "e": "صح. الكيميائي ممكن يتعطى بعد الجراحة لقتل الخلايا المتبقية أو منع نموها، عن طريق حقن في الوريد أو أقراص."}, {"sec": "tf", "topic": "Eye & Vision", "t": "Obesity is a listed risk factor for glaucoma.", "o": ["True", "False"], "a": 1, "p": 169, "e": "غلط. عوامل الخطر المذكورة: تاريخ عائلي، قرنية رقيقة، العرق، تقدم العمر، السكر، أمراض القلب، قصر النظر، إصابة العين، والكورتيزون. السمنة مش منهم."}, {"sec": "tf", "topic": "Integumentary", "t": "Open comedones (blackheads) derive their dark color from dirt accumulation inside the clogged pore.", "o": ["True", "False"], "a": 1, "p": 211, "e": "غلط. اللون الغامق سببه أكسدة الـ sebum عند التعرض للهواء، مش الأوساخ."}, {"sec": "tf", "topic": "Eye & Vision", "t": "The Snellen chart is a method used for visual acuity assessment.", "o": ["True", "False"], "a": 0, "p": 163, "e": "صح. وبننسجل كل عين لوحدها، و20/20 معناها قراءة سطر 20 من مسافة 20 قدم."}, {"sec": "tf", "topic": "Mixed Review", "t": "In primary open-angle glaucoma the patient may be unaware of the disease until significant vision loss occurs.", "o": ["True", "False"], "a": 0, "p": 170, "e": "صح. عشان كده اسمه silent thief of vision؛ فقدان الرؤية المحيطية والهالات وصعوبة التركيز بتيجي بدون ألم."}, {"sec": "tf", "topic": "Self-care & Coping", "t": "Self-care means taking an active role in maintaining and promoting one's health.", "o": ["True", "False"], "a": 0, "p": 47, "e": "صح. الشخص في الـ self-care بيتصرف كـ active agent في رعاية نفسه، مع أو بدون دعم من الـ healthcare worker."}, {"sec": "tf", "topic": "Mixed Review", "t": "The Glasgow Coma Scale has three categories and a lowest possible score of 0.", "o": ["True", "False"], "a": 1, "p": 139, "e": "غلط. الـ GCS تلات محاور (eye, motor, verbal)، وأعلى درجة 15 وأقل درجة 3، والدرجة أقل من 8 معناها coma."}, {"sec": "tf", "topic": "Eye & Vision", "t": "Hyperopia is an inability to accommodate for objects at a distance.", "o": ["True", "False"], "a": 1, "p": 164, "e": "غلط. عدم القدرة على رؤية البعيد دي الـ myopia، أما الـ hyperopia فعدم قدرة على رؤية القريب."}, {"sec": "tf", "topic": "UTI", "t": "Urethral narrowing can be a complication of urinary tract infection.", "o": ["True", "False"], "a": 0, "p": 106, "e": "صح. الـ urethral stricture من المضاعفات، ومعاها urosepsis وتلف كلوي وفشل كلوي."}, {"sec": "tf", "topic": "Clinical Pathway", "t": "Variances are the unexpected events during patient care that differ from what the clinical pathway predicts.", "o": ["True", "False"], "a": 0, "p": 58, "e": "صح. الـ variance هي أحداث غير متوقعة تحدث في الرعاية وتختلف عن المتوقع في الـ clinical pathway، وبتتسجل وبتتحلل."}, {"sec": "tf", "topic": "Pain", "t": "Administering analgesia before painful procedures such as wound care reduces the pain afterwards.", "o": ["True", "False"], "a": 0, "p": 36, "e": "صح. ده اسمه preemptive analgesia، بيقلل الألم ويقلل احتياج المريض لجرعات أكبر بعدين."}, {"sec": "tf", "topic": "Casts & Traction", "t": "Skin traction is more invasive than skeletal traction.", "o": ["True", "False"], "a": 1, "p": 131, "e": "غلط. الـ skin traction أقل تدخلاً، والـ skeletal هي اللي بتحط pin أو wire في العظم."}, {"sec": "tf", "topic": "Clinical Pathway", "t": "Establishing outcomes indicators is part of defining the target outcomes when designing a pathway.", "o": ["True", "False"], "a": 0, "p": 61, "e": "صح. بعد ما تحدد الـ target outcomes، بتحدد مؤشرات النتائج اللي هتقيس بيها التقدم والنجاح."}, {"sec": "tf", "topic": "Glomerulonephritis", "t": "Pulmonary edema and congestive heart failure are possible complications of glomerulonephritis.", "o": ["True", "False"], "a": 0, "p": 100, "e": "صح. من المضاعفات: pulmonary edema، CHF، جلطات، اختلال أملاح، CKD وفشل كلوي."}, {"sec": "tf", "topic": "Brain Tumor", "t": "Head injuries are a proven cause of brain tumors.", "o": ["True", "False"], "a": 1, "p": 148, "e": "غلط. البحث بيقول إصابات الرأس مش بتسبب أورام المخ، وده من المفاهيم الخاطئة الشائعة."}, {"sec": "tf", "topic": "Integumentary", "t": "Neuropathic ulcers (diabetic foot) are characteristically painless due to peripheral nerve damage, which makes them go unnoticed until severe infection occurs.", "o": ["True", "False"], "a": 0, "p": 205, "e": "صح. فقدان الإحساس في الاعتلال العصبي بيخلي المريض مش واخد باله من الجروح، والقرحة بتتطور لعدوى شديدة."}, {"sec": "tf", "topic": "Musculoskeletal Assessment", "t": "The musculoskeletal history is best obtained in a chronological manner.", "o": ["True", "False"], "a": 0, "p": 112, "e": "صح. الأفضل ناخد التاريخ بترتيب زمني، ولو المريض بدأ بالحاضر نسيبه وبعدين نرجعه لنقطة البداية."}, {"sec": "tf", "topic": "Ear & Hearing", "t": "The middle ear contains the eardrum and the three ossicles.", "o": ["True", "False"], "a": 0, "p": 181, "e": "صح. الأذن الوسطى: الطبلة (tympanic membrane) والعظيمات (incus, malleus, stapes)."}, {"sec": "tf", "topic": "Glomerulonephritis", "t": "Most patients with glomerulonephritis feel direct pain in the kidney area.", "o": ["True", "False"], "a": 1, "p": 100, "e": "غلط. أغلب المرضى مش بيحسوا بألم مباشر في منطقة الكلى، لكن ممكن يحسوا بألم مفاصل أو بطن مرتبط."}, {"sec": "tf", "topic": "Renal & Stones", "t": "Excessive vitamin C supplementation may produce more oxalate in the body.", "o": ["True", "False"], "a": 0, "p": 84, "e": "صح. الجرعات 1000 مجم/يوم أو أكثر ممكن تزود الأوكسالات، والموصى 60 مجم/يوم."}, {"sec": "tf", "topic": "Renal & Stones", "t": "Obesity and metabolic disorders are listed as risk factors for renal stones.", "o": ["True", "False"], "a": 0, "p": 78, "e": "صح. السمنة والـ metabolic syndrome والـ diabetes من عوامل الخطر، خصوصاً في النساء."}, {"sec": "tf", "topic": "Mixed Review", "t": "Hair is present on the palms and soles but not on the scalp.", "o": ["True", "False"], "a": 1, "p": 194, "e": "غلط. العكس: الشعر موجود في كل الجسم ما عدا راحتي اليدين وأخمص القدمين."}, {"sec": "case", "topic": "Case Scenario", "s": "A 6-year-old boy has ear pain that increases when the external ear is moved, fever, vomiting and reduced hearing. Otoscopy shows a red, thickened, bulging eardrum with loss of landmarks.", "t": "Which condition is most likely?", "o": ["Acute otitis media", "Chronic otitis media", "Serous otitis media with no infection", "External otitis only"], "a": 0, "p": 183, "e": "ألم مع حركة الأذن + حمى + قيء + نقص سمع + طبلة حمرا منتفخة فاقدة المعالم = acute otitis media."}, {"sec": "case", "topic": "Case Scenario", "s": "A 6-year-old boy has ear pain that increases when the external ear is moved, fever, vomiting and reduced hearing. Otoscopy shows a red, thickened, bulging eardrum with loss of landmarks.", "t": "Which treatment is appropriate?", "o": ["Systemic antibiotic therapy with analgesics and follow-up", "Topical antibiotics only", "No treatment, wait for perforation", "Immediate cochlear implant"], "a": 0, "p": 185, "e": "العلاج: مضاد حيوي جهازي (مش موضعي) بيقلل الالتهاب والألم، مع مسكنات، ومضادات هيستامين/مزيلات احتقال لو محتاج، وإكمال الكورس كامل."}, {"sec": "case", "topic": "Case Scenario", "s": "A 6-year-old boy has ear pain that increases when the external ear is moved, fever, vomiting and reduced hearing. Otoscopy shows a red, thickened, bulging eardrum with loss of landmarks.", "t": "Which nursing instruction is essential?", "o": ["Complete the full antibiotic course even after symptoms disappear", "Stop the antibiotic when the pain stops", "Give only analgesics", "Keep the child in a noisy environment"], "a": 0, "p": 185, "e": "الوقف المبكر بعد اختفاء الأعراض بيسبب رجوع العدوى ويساهم في مقاومة المضادات، فلازم يكمل الكورس زي ما اتوصف."}, {"sec": "case", "topic": "Case Scenario", "s": "A 38-year-old man presents with severe, sharp left flank pain in waves radiating to the groin, dysuria, nausea and brown urine. He is afebrile. A non-contrast CT confirms a 4 mm ureteral stone.", "t": "What is the priority nursing diagnosis?", "o": ["Acute pain related to kidney stone, spasm and obstruction", "Risk for infection only", "Imbalanced nutrition", "Disturbed body image"], "a": 0, "p": 88, "e": "في الـ urolithiasis السيطرة على الألم أولوية تمريضية، والتشخيص: acute pain related to kidney stones، spasms، inflammation، obstruction."}, {"sec": "case", "topic": "Case Scenario", "s": "A 38-year-old man presents with severe, sharp left flank pain in waves radiating to the groin, dysuria, nausea and brown urine. He is afebrile. A non-contrast CT confirms a 4 mm ureteral stone.", "t": "Which pain rating pattern is typical in kidney stones?", "o": ["Moderate to severe (4-10) on a numeric rating scale", "Always 1-2 out of 10", "No pain at all", "Pain only at night"], "a": 0, "p": 89, "e": "معظم مرضى الحصوات عندهم ألم moderate to severe من 4 لـ 10 على مقياس 0-10، والـ renal colic بيجي في موجات."}, {"sec": "case", "topic": "Case Scenario", "s": "A 38-year-old man presents with severe, sharp left flank pain in waves radiating to the groin, dysuria, nausea and brown urine. He is afebrile. A non-contrast CT confirms a 4 mm ureteral stone.", "t": "Which teaching is most important for preventing another stone?", "o": ["Drink enough fluid to produce at least 2.5 L of urine daily and strain the urine for analysis", "Restrict all fluids", "Increase salt and protein intake", "Avoid all dairy products forever"], "a": 0, "p": 86, "e": "أهم تدخل للوقاية هو السوائل لحد بول 2.5 لتر/يوم، مع تحليل الحصوة عشان نعرف نوعها ونظبط النظام الغذائي."}, {"sec": "case", "topic": "Case Scenario", "s": "A 65-year-old man with chronic kidney disease has a fasting potassium of 6.2 mmol/L, blood pressure 165/95 mmHg and pitting edema of both ankles. He has been eating a lot of bananas and oranges.", "t": "Which diet modification is appropriate for him?", "o": ["Low sodium, low potassium and low phosphorus diet with controlled protein and fluid", "High potassium and high sodium diet", "High protein with no restrictions", "Only fluid restriction"], "a": 0, "p": 102, "e": "في مرض الكلى المزمن والـ glomerulonephritis بنقلل الصوديوم والبوتاسيوم والفوسفور ونظبط البروتين والسوائل، عشان نمنع فرط البوتاسيوم وتفاقم الودمة والضغط."}, {"sec": "case", "topic": "Case Scenario", "s": "A 65-year-old man with chronic kidney disease has a fasting potassium of 6.2 mmol/L, blood pressure 165/95 mmHg and pitting edema of both ankles. He has been eating a lot of bananas and oranges.", "t": "Which nursing measure best monitors his fluid status?", "o": ["Daily weight with intake and output monitoring", "Weekly abdominal girth", "Counting his pulse once daily", "Asking about appetite"], "a": 0, "p": 101, "e": "الوزن اليومي مع الـ intake and output هو أدق مؤشر على احتباس السوائل، ومعاه تقييم الودمة في الكاحل والرجل وحول العين."}, {"sec": "case", "topic": "Case Scenario", "s": "A 65-year-old man with chronic kidney disease has a fasting potassium of 6.2 mmol/L, blood pressure 165/95 mmHg and pitting edema of both ankles. He has been eating a lot of bananas and oranges.", "t": "He develops puffy eyelids and foamy urine. Which finding explains the foam?", "o": ["Proteinuria", "Hematuria", "Glycosuria", "Pyuria"], "a": 0, "p": 99, "e": "البول الرغوي المستمر معناه زيادة البروتين في البول (proteinuria)، وهو من أعراض الـ glomerulonephritis، والودمة حول العين من أعراضه كمان."}, {"sec": "case", "topic": "Case Scenario", "s": "A hospital wants to build a clinical pathway for patients with myocardial infarction. The team starts by reviewing current practice, then selects the condition, defines the guidelines, maps care by days (day 1 in CCU, day 2 telemetry) and defines outcomes.", "t": "Which element of the pathway does the day-by-day plan represent?", "o": ["The timeline", "The variance report", "The stakeholder list", "The competency framework"], "a": 0, "p": 50, "e": "التقسيم بالأيام والساعات ده هو الـ timeline اللي بيحدد التوقيت الدقيق للرعاية."}, {"sec": "case", "topic": "Case Scenario", "s": "A hospital wants to build a clinical pathway for patients with myocardial infarction. The team starts by reviewing current practice, then selects the condition, defines the guidelines, maps care by days (day 1 in CCU, day 2 telemetry) and defines outcomes.", "t": "On day 1 in the CCU, which assessment frequency does the pathway example show?", "o": ["Vital signs every 1 to 2 hours", "Vital signs once daily", "Vital signs weekly", "No vital signs needed"], "a": 0, "p": 62, "e": "في مثال الـ MI: يوم 1 في الـ CCU بيقيس الـ VS كل 1-2 ساعة، ويوم 2 كل 4 ساعات لو مستقر، بعد كده q8h."}, {"sec": "case", "topic": "Case Scenario", "s": "A hospital wants to build a clinical pathway for patients with myocardial infarction. The team starts by reviewing current practice, then selects the condition, defines the guidelines, maps care by days (day 1 in CCU, day 2 telemetry) and defines outcomes.", "t": "What should the team do if a patient's recovery does not follow the mapped days?", "o": ["Record and evaluate it as a variance", "Ignore it", "Change the patient's diagnosis", "Cancel the pathway"], "a": 0, "p": 58, "e": "أي انحراف عن المخطط بيتسجل ويتقيّم كـ variance، وده اللي بيسمح بتحسين الممارسة."}, {"sec": "case", "topic": "Case Scenario", "s": "A 45-year-old man is 6 hours after open reduction of a femur fracture. He describes severe, deep, boring pain and is nauseated, sweating and feels faint. His blood pressure is 95/60 mmHg and pulse 52/min.", "t": "Which type of pain response is he showing?", "o": ["Sympathetic response to moderate superficial pain", "Parasympathetic response to severe deep pain", "A pure behavioral response", "A referred pain response"], "a": 1, "p": 27, "e": "انخفاض الضغط والنبض مع الغثيان والإغماء = parasympathetic response، ودي بتحصل مع الألم الشديد والعميق زي ما الكتاب بيقول في صفحة 27."}, {"sec": "case", "topic": "Case Scenario", "s": "A 45-year-old man is 6 hours after open reduction of a femur fracture. He describes severe, deep, boring pain and is nauseated, sweating and feels faint. His blood pressure is 95/60 mmHg and pulse 52/min.", "t": "Which WHO analgesic ladder step fits his pain rating of 9/10?", "o": ["Step 1: non-opioid only", "Step 2: opioid with or without non-opioid", "Step 3: opioid titrated in ATC scheduled doses", "No analgesia, only TENS"], "a": 2, "p": 35, "e": "الألم 7-10 = severe = الدرجة الثالثة في سلّم الـ WHO: opioid يتظبط بجرعات ATC لحد ما يرتاح."}, {"sec": "case", "topic": "Case Scenario", "s": "A 45-year-old man is 6 hours after open reduction of a femur fracture. He describes severe, deep, boring pain and is nauseated, sweating and feels faint. His blood pressure is 95/60 mmHg and pulse 52/min.", "t": "Which nursing action best reflects the ABCDE principle D?", "o": ["Deliver interventions in a coordinated and timely fashion", "Document pain only at the end of the shift", "Delay analgesia until the doctor rounds", "Distract the patient and leave"], "a": 0, "p": 30, "e": "حرف D في ABCDE معناه Deliver interventions in a coordinated and timely fashion، يعني التنفيذ يكون منظم وفي وقته."}];
+const LETTERS = ['A','B','C','D','E','F'];
+const SEC_AR = {mcq:'اختيار من متعدد', tf:'صح / خطأ', case:'حالة عملية'};
+let questions, i, correct, wrong, answers, wrongSet, answered, t0, tick;
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function buildPool(){
+  const mcq = QUESTIONS.filter(q=>q.sec==='mcq');
+  const tf  = QUESTIONS.filter(q=>q.sec==='tf');
+  const cs  = QUESTIONS.filter(q=>q.sec==='case');
+  // keep case questions in their original order (grouped), shuffle the cases as blocks
+  const blocks = [];
+  let cur = null;
+  cs.forEach(q=>{ if(!cur || cur.stem !== q.s){ cur = {stem:q.s, items:[]}; blocks.push(cur); } cur.items.push(q); });
+  shuffle(blocks);
+  const caseQ = [];
+  blocks.forEach(b=>b.items.forEach(q=>caseQ.push(q)));
+  return [...shuffle(mcq), ...shuffle(tf), ...caseQ];
+}
+
+function init(){
+  questions = buildPool();
+  i = 0; correct = 0; wrong = 0; answered = 0; wrongSet = [];
+  answers = new Array(questions.length).fill(null);
+  document.getElementById('totalBadge').textContent = questions.length + ' سؤال';
+  t0 = Date.now();
+  clearInterval(tick);
+  tick = setInterval(()=>{
+    const s = Math.floor((Date.now()-t0)/1000);
+    document.getElementById('timer').textContent =
+      String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+  }, 1000);
+  document.getElementById('timer').textContent = '00:00';
+  document.getElementById('app').innerHTML = '';
+  document.getElementById('app').style.minHeight = '';
+  render();
+}
+
+function updateTop(){
+  const total = questions.length;
+  document.getElementById('sCorrect').textContent = correct;
+  document.getElementById('sWrong').textContent = wrong;
+  document.getElementById('sRemain').textContent = Math.round(((total-answered)/total)*100) + '%';
+  document.getElementById('progLabel').textContent = 'سؤال ' + (i+1) + ' / ' + total;
+  document.getElementById('progFill').style.width = ((i+1)/total*100) + '%';
+  document.getElementById('prog-bar').style.width = ((i+1)/total*100) + '%';
+}
+
+function render(){
+  updateTop();
+  const q = questions[i];
+  const app = document.getElementById('app');
+  const y = window.scrollY;
+  if (app.offsetHeight) app.style.minHeight = app.offsetHeight + 'px';
+  app.innerHTML = `
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-sec">${SEC_AR[q.sec]}</div>
+        <div class="q-topic">${q.topic}</div>
+      </div>
+      ${q.s ? `<div class="case-stem">${q.s}</div>` : ''}
+      <div class="q-text">${q.t}</div>
+      <div class="ghaith"><i class="fa-solid fa-crosshairs"></i> ركز مع غيث — صفحة ${q.p} من الكتاب</div>
+      <div class="options">
+        ${q.o.map((o,idx)=>`<div class="opt" id="opt${idx}" onclick="choose(${idx})"><div class="opt-letter">${LETTERS[idx]||idx+1}</div>${o}</div>`).join('')}
+      </div>
+      <div class="nav-btns"><button class="btn btn-skip" onclick="skip()"><i class="fa-solid fa-forward"></i> تخطي</button></div>
+    </div>`;
+  window.scrollTo(0, y);
+}
+
+function balloons(){
+  const icons = ['🎈','🎈','🎉','🎈','✨','🎈'];
+  for(let n=0;n<9;n++){
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.textContent = icons[n % icons.length];
+    b.style.left = (6 + Math.random()*86) + 'vw';
+    b.style.animationDelay = (Math.random()*0.5) + 's';
+    b.style.fontSize = (24 + Math.random()*20) + 'px';
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(), 3400);
+  }
+}
+
+function buzz(pattern){ if(navigator.vibrate){ try{ navigator.vibrate(pattern); }catch(e){} } }
+
+function choose(v){
+  if (answers[i] !== null) return;
+  answers[i] = v; answered++;
+  const q = questions[i];
+  const ok = v === q.a;
+  ok ? correct++ : wrong++;
+  updateTop();
+  q.o.forEach((_,idx)=>{
+    const el = document.getElementById('opt'+idx);
+    el.classList.add('disabled');
+    if (idx === q.a) el.classList.add('correct');
+    else if (idx === v) el.classList.add('wrong');
+  });
+  const fb = document.createElement('div');
+  fb.className = 'feedback-bar ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = ok ? '<span class="feedback-icon">🎉</span> <span>ما شاء الله عليك 🎉</span>'
+                    : '<span class="feedback-icon">😔</span> <span>ركز نحاول فيها تاني</span>';
+  const card = document.querySelector('.q-card');
+  card.querySelector('.options').after(fb);
+  if (ok) { balloons(); buzz(60); } else { buzz([120,70,120]); }
+  if (q.e) {
+    const ex = document.createElement('div');
+    ex.className = 'explanation';
+    ex.innerHTML = '<b>💬 ركز مع غيث (صفحة ' + q.p + '):</b> ' + q.e;
+    fb.after(ex);
+  }
+  card.querySelector('.nav-btns').innerHTML =
+    `<button class="btn btn-next" onclick="next()">${i < questions.length-1 ? '<i class="fa-solid fa-arrow-left"></i> السؤال التالي' : '<i class="fa-solid fa-flag-checkered"></i> إنهاء الامتحان'}</button>`;
+}
+
+function skip(){
+  if (answers[i] === null){ answers[i] = -1; answered++; wrongSet.push(questions[i]); wrong++; updateTop(); }
+  next();
+}
+
+function next(){ if (i < questions.length-1){ i++; render(); } else finish(); }
+
+function finish(){
+  clearInterval(tick);
+  const total = questions.length;
+  const score = Math.round((correct/total)*100);
+  questions.forEach((q,idx)=>{ if (answers[idx] !== q.a) wrongSet.push({...q, myAns:answers[idx]}); });
+  wrongSet = [...new Map(wrongSet.map(q=>[q.t,q])).values()];
+  let grade, gc;
+  if (score>=90){ grade='🥇 ممتاز'; gc='var(--success)'; }
+  else if (score>=75){ grade='🥈 جيد جداً'; gc='var(--accent)'; }
+  else if (score>=60){ grade='🥉 جيد'; gc='var(--warn)'; }
+  else { grade='📚 راجع تاني'; gc='var(--danger)'; }
+  const circ = 2*Math.PI*45;
+  const offset = circ - (score/100)*circ;
+  const report = questions.map((q,idx)=>{
+    const ok = answers[idx] === q.a;
+    return `<div class="report-item ${ok?'ok':'no'}">
+      <div class="ri-q">${ok?'✅':'❌'} ${q.t}</div>
+      ${!ok?`<div class="ri-row"><span class="ri-badge ri-yours">إجابتك</span> ${answers[idx]>=0 ? q.o[answers[idx]] : 'تم التخطي'}</div>
+      <div class="ri-row"><span class="ri-badge ri-right">الصحيح</span> ${q.o[q.a]}</div>
+      <div class="ri-row"><span class="ri-pg">📖 صفحة ${q.p}</span> ${q.e||''}</div>`:''}
+    </div>`;
+  }).join('');
+  document.getElementById('prog-bar').style.width = '100%';
+  document.getElementById('app').style.minHeight = '';
+  document.getElementById('app').innerHTML = `
+    <div class="result-hero">
+      <div class="score-ring">
+        <svg viewBox="0 0 110 110">
+          <circle class="ring-bg" cx="55" cy="55" r="45" stroke-dasharray="${circ}" stroke-dashoffset="0"/>
+          <circle class="ring-fill" cx="55" cy="55" r="45" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" style="stroke:${gc}" id="ringFill"/>
+        </svg>
+        <div class="score-num">${score}</div><div class="score-pct">%</div>
+      </div>
+      <div class="result-grade" style="color:${gc}">${grade}</div>
+      <div class="result-sub">أجبت على ${answered} من ${total} سؤال · ${document.getElementById('timer').textContent}</div>
+      <div class="result-stats">
+        <div class="rs"><div class="n" style="color:var(--success)">${correct}</div><div class="l">صحيح</div></div>
+        <div class="rs"><div class="n" style="color:var(--danger)">${wrong}</div><div class="l">خطأ</div></div>
+        <div class="rs"><div class="n" style="color:var(--accent)">${Math.max(0,total-answered)}</div><div class="l">تخطي</div></div>
+      </div>
+    </div>
+    <div class="result-actions">
+      ${wrongSet.length?`<button class="btn btn-retry" onclick="retryWrong()"><i class="fa-solid fa-rotate-right"></i> إعادة الخطأ (${wrongSet.length})</button>`:''}
+      <button class="btn btn-home" onclick="init()"><i class="fa-solid fa-shuffle"></i> امتحان جديد عشوائي</button>
+      <a href="index.html" class="btn btn-home" style="text-decoration:none"><i class="fa-solid fa-house"></i> كل الامتحانات</a>
+    </div>
+    <div style="margin-top:26px"><div style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--text2)">📋 تقرير مفصّل</div>${report}</div>`;
+  setTimeout(()=>{ const r=document.getElementById('ringFill'); if(r) r.style.strokeDashoffset = offset; }, 100);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function retryWrong(){
+  questions = shuffle([...wrongSet]); i=0; correct=0; wrong=0; answered=0; wrongSet=[];
+  answers = new Array(questions.length).fill(null);
+  t0 = Date.now(); clearInterval(tick);
+  tick = setInterval(()=>{
+    const s = Math.floor((Date.now()-t0)/1000);
+    document.getElementById('timer').textContent = String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  },1000);
+  document.getElementById('app').innerHTML=''; document.getElementById('app').style.minHeight='';
+  render();
+}
+
+/* picker */
+(function(){
+  const p = document.getElementById('picker');
+  let h = '';
+  for (let n=1;n<=5;n++){
+    h += `<a href="exam${n}.html" class="${n===EXAM_N?'active':''}">امتحان ${n}</a>`;
+  }
+  p.innerHTML = h;
+})();
+
+/* theme */
+const themeBtn = document.getElementById('themeBtn');
+let theme = localStorage.getItem('m2theme') || 'dark';
+function applyTheme(t){
+  theme = t;
+  document.documentElement.setAttribute('data-theme', t==='light' ? 'light' : '');
+  themeBtn.textContent = t==='light' ? '🌙' : '☀️';
+  localStorage.setItem('m2theme', t);
+}
+applyTheme(theme);
+themeBtn.addEventListener('click', ()=> applyTheme(theme==='light'?'dark':'light'));
+
+init();
+</script>
+</body>
+</html>
