@@ -428,6 +428,14 @@ footer {
   .nav-brand span { display: none; }
   .hero-band { padding: 30px 16px 28px; }
 }
+
+.pick-title{direction:rtl;text-align:right;font-size:15px;font-weight:900;color:var(--text2);margin:6px 4px 14px}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pick-card{background:var(--card);border:1px solid var(--bc);border-radius:16px;padding:16px;cursor:pointer;transition:.2s;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.pick-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pick-ic{font-size:24px;margin-bottom:8px}
+.pick-name{font-size:14.5px;font-weight:900;color:var(--text);line-height:1.4}
+.pick-cnt{margin-top:8px;display:inline-block;background:rgba(124,58,237,.12);color:var(--accent);border-radius:20px;padding:3px 10px;font-size:11.5px;font-weight:800}
 </style>
 </head>
 <body>
@@ -443,6 +451,7 @@ footer {
     <span>GHAITH TEAM</span>
   </div>
   <div class="nav-right">
+    <button class="shuffle-btn" onclick="picker()">📚 المحاضرات</button>
     <button class="shuffle-btn" onclick="randomizeQuestions()" title="ترتيب الأسئلة عشوائياً">🔀 عشوائي</button>
     <button class="theme-btn" id="themeBtn">🌙</button>
   </div>
@@ -451,7 +460,7 @@ footer {
 <div class="hero-band">
   <div class="hero-band-icon">🧠</div>
   <h1>سلايدات</h1>
-  <p>Psychiatric medicine — من السلايدات</p>
+  <p>Psychiatric medicine — أسئلة من السلايدات</p>
   <div class="hero-band-meta">
     <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">-- سؤال</span></div>
     <div class="meta-pill"><i class="fa-solid fa-clock"></i> 30 Min</div>
@@ -495,309 +504,10 @@ footer {
 </footer>
 
 <script>
-const QUESTIONS = [
-{
-"t": "Which group of psychiatric disorders is the most common?",
-"o": [
-"Mood disorders",
-"Psychotic disorders",
-"Anxiety disorders",
-"Personality disorders"
-],
-"a": 2
-},
-{
-"t": "Low levels of which neurotransmitter contribute to anxiety?",
-"o": [
-"Dopamine",
-"GABA",
-"Glutamate",
-"Acetylcholine"
-],
-"a": 1
-},
-{
-"t": "Which brain structure may show remodelling in response to early stress in anxiety disorders?",
-"o": [
-"Amygdala",
-"Cerebellum",
-"Medulla",
-"Thalamus"
-],
-"a": 0
-},
-{
-"t": "Which drugs reduce both the number and the intensity of panic attacks?",
-"o": [
-"Beta blockers",
-"SSRIs only",
-"Benzodiazepines",
-"Antipsychotics"
-],
-"a": 2
-},
-{
-"t": "The mainstay of treatment of phobias is:",
-"o": [
-"ECT",
-"Graded exposure (CBT)",
-"Antipsychotics",
-"Psychoanalysis"
-],
-"a": 1
-},
-{
-"t": "Obsessions are best described as:",
-"o": [
-"Pleasant voluntary thoughts",
-"Fixed false beliefs",
-"Repetitive behaviours",
-"Unwelcome intrusive thoughts the patient tries to suppress"
-],
-"a": 3
-},
-{
-"t": "Compulsions are carried out:",
-"o": [
-"With reluctance in response to an obsession",
-"With pleasure and completely voluntarily",
-"Only during delirium",
-"Only in depression"
-],
-"a": 0
-},
-{
-"t": "Trichotillomania is:",
-"o": [
-"Skin picking",
-"Hoarding",
-"Repetitive hair pulling",
-"Body dysmorphic disorder"
-],
-"a": 2
-},
-{
-"t": "Excoriation disorder is characterized by:",
-"o": [
-"Repetitive skin picking",
-"Hair pulling",
-"Hand washing",
-"Counting rituals"
-],
-"a": 0
-},
-{
-"t": "Body dysmorphic disorder is best described as:",
-"o": [
-"A delusional belief about the body",
-"An imagined belief (not of delusional proportions) that a body part is defective",
-"A form of hoarding",
-"A conversion symptom"
-],
-"a": 1
-},
-{
-"t": "Which is the most common cause of dementia?",
-"o": [
-"Alzheimer's disease",
-"Vascular dementia",
-"Lewy body dementia",
-"Frontotemporal dementia"
-],
-"a": 0
-},
-{
-"t": "Delirium is characterized by:",
-"o": [
-"Slow onset with stable consciousness",
-"Progressive memory loss with clear consciousness",
-"Acute onset with fluctuating attention and awareness",
-"Onset only in adolescence"
-],
-"a": 2
-},
-{
-"t": "Lewy body dementia is characterized by:",
-"o": [
-"Amyloid plaques",
-"Alpha-synuclein deposits with visual hallucinations",
-"Frontal lobe atrophy only",
-"Prion protein deposits"
-],
-"a": 1
-},
-{
-"t": "Which feature best distinguishes neurosis from psychosis?",
-"o": [
-"Age of onset",
-"Presence of anxiety",
-"Response to ECT",
-"Preserved contact with reality"
-],
-"a": 3
-},
-{
-"t": "Flight of ideas is a disorder of:",
-"o": [
-"Content of thinking",
-"Control of thinking",
-"Stream (tempo) of thinking",
-"Form of thinking"
-],
-"a": 2
-},
-{
-"t": "Thought broadcasting is classified as a disorder of:",
-"o": [
-"Content",
-"Stream",
-"Control",
-"Form"
-],
-"a": 2
-},
-{
-"t": "Negative symptoms of schizophrenia include:",
-"o": [
-"Delusions",
-"Hallucinations",
-"Affective blunting and social withdrawal",
-"Disorganized speech"
-],
-"a": 2
-},
-{
-"t": "Which antipsychotic requires regular white blood cell monitoring?",
-"o": [
-"Haloperidol",
-"Risperidone",
-"Olanzapine",
-"Clozapine"
-],
-"a": 3
-},
-{
-"t": "Neuroleptic malignant syndrome presents with:",
-"o": [
-"Fever, rigidity and autonomic instability",
-"Mild sedation only",
-"Dry mouth and constipation",
-"Weight loss and insomnia"
-],
-"a": 0
-},
-{
-"t": "Lithium toxicity is most likely to be precipitated by:",
-"o": [
-"High salt intake",
-"Regular exercise",
-"Dehydration",
-"Smoking cessation"
-],
-"a": 2
-},
-{
-"t": "Right unilateral ECT compared with bilateral placement:",
-"o": [
-"Is less effective but causes fewer memory problems",
-"Is more effective but causes more memory problems",
-"Has an identical effect",
-"Is contraindicated in depression"
-],
-"a": 0
-},
-{
-"t": "Which personality disorder belongs to Cluster B?",
-"o": [
-"Schizoid",
-"Avoidant",
-"Borderline",
-"Obsessive-compulsive"
-],
-"a": 2
-},
-{
-"t": "Restraint should be used:",
-"o": [
-"As a first-line measure for any agitated patient",
-"As a last resort after de-escalation",
-"Only together with antipsychotics",
-"Without a medical order"
-],
-"a": 1
-},
-{
-"t": "In bipolar disorder, antidepressants can precipitate a manic episode.",
-"o": [
-"True",
-"False"
-],
-"a": 0
-},
-{
-"t": "Hypomania includes mood-congruent psychotic features.",
-"o": [
-"True",
-"False"
-],
-"a": 1
-},
-{
-"t": "Dementia usually has an acute onset with a fluctuating course.",
-"o": [
-"True",
-"False"
-],
-"a": 1
-},
-{
-"t": "Conversion symptoms are deliberately produced to gain attention.",
-"o": [
-"True",
-"False"
-],
-"a": 1
-},
-{
-"t": "Asking a patient directly about suicide increases the risk of suicide.",
-"o": [
-"True",
-"False"
-],
-"a": 1
-},
-{
-"t": "Homicidal ideation means thoughts about killing someone.",
-"o": [
-"True",
-"False"
-],
-"a": 0
-},
-{
-"t": "A restrained patient should be monitored regularly.",
-"o": [
-"True",
-"False"
-],
-"a": 0
-}
-];
+const LECSETS = [{"name": "Anxiety disorders", "icon": "😰", "q": [{"t": "Anxiety is best described as:", "o": ["An unpleasant emotional state with subjective fear and bodily symptoms", "A delusional belief about harm", "A disorder of thought control", "A personality trait only"], "a": 0}, {"t": "Which of the following is classified as an anxiety disorder?", "o": ["Schizophrenia", "Bipolar disorder", "Delirium", "Generalised anxiety disorder"], "a": 3}, {"t": "Anxiety disorders make up:", "o": ["A rare group of disorders", "Only childhood disorders", "The most common group of psychiatric disorders", "Only psychotic disorders"], "a": 2}, {"t": "Low levels of which neurotransmitter contribute to anxiety?", "o": ["Dopamine", "GABA", "Glutamate", "Acetylcholine"], "a": 1}, {"t": "Which brain structure may be remodelled in response to early stress in anxiety disorders?", "o": ["Amygdala", "Cerebellum", "Medulla", "Thalamus"], "a": 0}, {"t": "Which of the following is a neurologic cause of anxiety?", "o": ["Pheochromocytoma", "Hypoglycaemia", "Alcohol withdrawal", "Epilepsy"], "a": 3}, {"t": "Which endocrine cause of anxiety is listed in the slides?", "o": ["Diabetes insipidus", "Hyperparathyroidism only", "Pituitary dysfunction", "Ovarian failure"], "a": 2}, {"t": "Panic attacks are characterised by being:", "o": ["Predictable and restricted to one situation", "Unpredictable and not restricted to a particular situation", "Always triggered by social exposure", "Always lasting hours"], "a": 1}, {"t": "Panic attacks typically last:", "o": ["A few minutes", "Several hours", "Several days", "Several weeks"], "a": 0}, {"t": "Anticipatory fear in panic disorder commonly leads to:", "o": ["Increased social activity", "Improved sleep", "Loss of insight", "Reluctance to be alone or away from help"], "a": 3}, {"t": "Generalised anxiety disorder is characterised by:", "o": ["Fear of one specific object", "Episodic panic attacks only", "Persistent excessive worry about a number of events", "Fixed false beliefs"], "a": 2}, {"t": "Agoraphobia is most often comorbid with:", "o": ["Obsessive compulsive disorder", "Panic disorder", "Schizophrenia", "Dementia"], "a": 1}, {"t": "Social phobia is characterised by fear of:", "o": ["Social situations with exposure to unfamiliar people", "Flying and heights", "Contamination", "Leaving home alone only"], "a": 0}, {"t": "Which of the following is given in the slides as a specific phobia?", "o": ["Crowds only", "Public speaking only", "Being alone", "Blood"], "a": 3}, {"t": "Treatment of anxiety disorders includes:", "o": ["Pharmacotherapy only", "Psychotherapy only", "Both pharmacotherapy and psychotherapy", "ECT as first line"], "a": 2}, {"t": "Which SSRI is named in the anxiety slides?", "o": ["Fluoxetine", "Sertraline", "Clomipramine", "Amitriptyline"], "a": 1}, {"t": "In panic disorder, benzodiazepines reduce:", "o": ["Both the number and the intensity of attacks", "Only the depression", "Only insomnia", "Only social avoidance"], "a": 0}, {"t": "Benzodiazepines are described in the slides as:", "o": ["Ineffective in anxiety", "Useful only in psychosis", "Useful only in dementia", "Effective in reducing anxiety generally"], "a": 3}, {"t": "CBT in phobias mainly involves:", "o": ["Free association", "ECT sessions", "Graded exposure to avoided situations", "Antipsychotic treatment"], "a": 2}, {"t": "Frequent worry that interferes with daily life describes:", "o": ["Panic disorder", "Generalised anxiety disorder", "Specific phobia", "Obsessive compulsive disorder"], "a": 1}, {"t": "Fixation on the fear of having the next attack describes:", "o": ["Panic disorder", "Social phobia", "Agoraphobia", "GAD"], "a": 0}, {"t": "Irrational fear of a specific object or situation describes:", "o": ["Psychosis", "Delirium", "Mania", "Phobia"], "a": 3}, {"t": "Which systemic condition is listed among the medical causes of anxiety?", "o": ["Hypercalcaemia only", "Iron overload", "Hypoxia", "Hyperkalaemia"], "a": 2}, {"t": "Anxiety disorders are the most common group of psychiatric disorders.", "o": ["True", "False"], "a": 0}, {"t": "Panic attacks are restricted to particular situations.", "o": ["True", "False"], "a": 1}, {"t": "Agoraphobia is often comorbid with panic disorder.", "o": ["True", "False"], "a": 0}, {"t": "Social phobia is mainly a fear of blood and heights.", "o": ["True", "False"], "a": 1}, {"t": "CBT for phobias includes graded exposure.", "o": ["True", "False"], "a": 0}, {"t": "Low GABA levels contribute to anxiety.", "o": ["True", "False"], "a": 0}, {"t": "Benzodiazepines are the mainstay of long-term treatment of phobias.", "o": ["True", "False"], "a": 1}]}, {"name": "OCD & related disorders", "icon": "🔁", "q": [{"t": "Obsessions are best described as:", "o": ["Pleasant voluntary thoughts", "Unwelcome, persistent, intrusive and senseless thoughts", "Fixed false beliefs", "Repetitive motor acts"], "a": 1}, {"t": "Compulsions are performed:", "o": ["With reluctance in response to an obsession", "With pleasure and completely voluntarily", "Only during delirium", "Only in mania"], "a": 0}, {"t": "Which of the following is an example of a compulsion?", "o": ["Delusions of guilt", "Flight of ideas", "Thought broadcasting", "Hand washing and checking"], "a": 3}, {"t": "If a patient tries to resist the compulsion:", "o": ["Anxiety decreases immediately", "Nothing changes", "Anxiety increases until the compulsion is performed", "The obsession disappears"], "a": 2}, {"t": "In the OCD cycle, the compulsion is performed mainly to:", "o": ["Produce pleasure", "Reduce the anxiety caused by the obsession", "Impress others", "Avoid sleep"], "a": 1}, {"t": "A family history of OCD is reported in about:", "o": ["50% of cases", "5% of cases", "90% of cases", "No cases"], "a": 0}, {"t": "Which neurotransmitter dysfunction is implicated in OCD in the slides?", "o": ["Dopamine", "Acetylcholine", "GABA", "Serotonin"], "a": 3}, {"t": "The lifetime prevalence of major depressive disorder in people with OCD is about:", "o": ["7%", "27%", "67%", "97%"], "a": 2}, {"t": "Treatment of OCD includes:", "o": ["Pharmacotherapy only", "Pharmacotherapy and psychotherapy", "Surgery", "ECT as first line"], "a": 1}, {"t": "Which drug is named as the TCA used in OCD?", "o": ["Clomipramine", "Amitriptyline", "Nortriptyline", "Imipramine"], "a": 0}, {"t": "The psychotherapy used in OCD is:", "o": ["Psychoanalysis", "Hypnosis", "Supportive therapy only", "CBT with exposure and response prevention"], "a": 3}, {"t": "Body dysmorphic disorder is described as:", "o": ["A delusional belief about the body", "A form of hoarding", "An imagined belief, not of delusional proportions, that a body part is defective", "A conversion symptom"], "a": 2}, {"t": "Hoarding disorder is characterised by:", "o": ["Pulling out hair", "Acquiring and not discarding things of little or no value", "Picking the skin", "Fear of contamination only"], "a": 1}, {"t": "Trichotillomania is:", "o": ["Repetitive hair pulling", "Skin picking", "Hoarding", "Hand washing"], "a": 0}, {"t": "Excoriation disorder is characterised by:", "o": ["Hair pulling", "Counting rituals", "Checking rituals", "Repetitive skin picking"], "a": 3}, {"t": "Which of the following is a DSM-5 obsessive-compulsive related disorder?", "o": ["Schizoid personality disorder", "Somatisation disorder", "Trichotillomania", "Hypomania"], "a": 2}, {"t": "People with OCD commonly have comorbidity with:", "o": ["Dementia", "Major depressive disorder", "Delirium", "Catatonia"], "a": 1}, {"t": "Which SSRI is named in the OCD slides?", "o": ["Fluoxetine", "Sertraline", "Paroxetine", "Citalopram"], "a": 0}, {"t": "The OCD cycle starts with:", "o": ["A compulsion", "Relief", "Avoidance", "An obsession"], "a": 3}, {"t": "Compulsions include:", "o": ["Delusions of reference", "Thought insertion", "Counting and checking", "Pressured speech"], "a": 2}, {"t": "Skin picking disorder can lead to:", "o": ["Hair loss only", "Severe tissue damage", "Weight gain", "Seizures"], "a": 1}, {"t": "In OCD, the patient usually:", "o": ["Recognises the thoughts as senseless and tries to resist them", "Lacks insight into the symptoms", "Has fixed delusions", "Has no anxiety at all"], "a": 0}, {"t": "Which of the following is true about hoarding in the slides?", "o": ["Items are highly valuable", "It only occurs in psychosis", "It resolves spontaneously", "Items are of little or no value to others"], "a": 3}, {"t": "Obsessions are experienced as senseless and uncomfortable by the patient.", "o": ["True", "False"], "a": 0}, {"t": "Compulsions are performed with pleasure.", "o": ["True", "False"], "a": 1}, {"t": "Serotonin dysfunction is implicated in OCD.", "o": ["True", "False"], "a": 0}, {"t": "Body dysmorphic disorder beliefs are always of delusional proportions.", "o": ["True", "False"], "a": 1}, {"t": "Hoarding disorder is an obsessive-compulsive related disorder.", "o": ["True", "False"], "a": 0}, {"t": "Clomipramine is a TCA used in OCD.", "o": ["True", "False"], "a": 0}, {"t": "CBT for OCD avoids exposure to feared situations.", "o": ["True", "False"], "a": 1}]}];
+const QUESTIONS = LECSETS[0].q;
 
-const LECTURES = [
-{"en": "Neurosis and psychosis"},
-{"en": "Mood disorders"},
-{"en": "Anxiety disorder"},
-{"en": "OCD and related disorders"},
-{"en": "Dementia and delirium"},
-{"en": "Schizophrenia"},
-{"en": "Somatic symptoms disorder"},
-{"en": "Psychopharmacology"},
-{"en": "Suicide"},
-{"en": "ECT"},
-{"en": "Restraint and seclusion / homicidal and hospitalization"},
-{"en": "Personality disorder"}
-];
+
 
 
 /* ============ ENGINE ============ */
@@ -1124,7 +834,26 @@ applyTheme(theme);
 themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
 
 /* START */
-init(QUESTIONS);
+function picker() {
+  clearInterval(timerInterval);
+  document.getElementById('statsRow').style.display = 'none';
+  document.getElementById('progStrip').style.display = 'none';
+  document.getElementById('totalBadge').textContent = LECSETS.length + ' محاضرة';
+  const cards = LECSETS.map((L, k) =>
+    `<div class="pick-card" onclick="startSet(${k})">
+       <div class="pick-ic">${L.icon || '📘'}</div>
+       <div class="pick-name">${L.name}</div>
+       <div class="pick-cnt">${L.q.length} سؤال</div>
+     </div>`).join('');
+  document.getElementById('app').innerHTML =
+    '<div class="pick-title">اختار المحاضرة</div><div class="pick-grid">' + cards + '</div>';
+  window.scrollTo({ top: 0 });
+}
+function startSet(k) {
+  init(LECSETS[k].q);
+  document.getElementById('totalBadge').textContent = LECSETS[k].q.length + ' سؤال';
+}
+picker();
 </script>
 </body>
 </html>
