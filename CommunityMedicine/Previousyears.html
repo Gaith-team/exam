@@ -75,14 +75,24 @@ nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-i
 .gh-t { font-size:12.5px; font-weight:900; color:var(--c2); margin-bottom:6px; display:flex; align-items:center; gap:6px; }
 .gh-ar { font-size:13.5px; font-weight:600; color:var(--text); line-height:1.75; }
 .pick-head { font-size:13px; font-weight:800; color:var(--text2); margin:0 0 10px; direction:rtl; }
-.chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; direction:rtl; }
-.chip { display:inline-flex; align-items:center; gap:7px; padding:9px 14px; border-radius:999px; border:1.5px solid var(--bc);
-        background:var(--card); color:var(--text2); font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; transition:var(--tr); }
-.chip:hover { border-color:var(--c2); color:var(--c2); transform:translateY(-1px); }
-.chip .cnt { font-size:11px; font-weight:800; padding:1px 7px; border-radius:999px; background:var(--bg2); border:1px solid var(--bc); color:var(--text3); }
-.chip.on { background:var(--grad-soft); border-color:transparent; color:#fff; box-shadow:0 6px 16px var(--accent-glow); }
-.chip.on .cnt { background:rgba(255,255,255,.22); border-color:transparent; color:#fff; }
-.chip.rand { border-style:dashed; }
+.pick-list { display:flex; flex-direction:column; gap:9px; margin-bottom:18px; direction:rtl; }
+.pl-all { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; width:100%;
+          background:var(--grad-soft); color:#fff; border:none; border-radius:14px; padding:16px 18px;
+          font-family:inherit; font-size:15px; font-weight:900; cursor:pointer; transition:var(--tr);
+          box-shadow:0 8px 22px var(--accent-glow); }
+.pl-all:hover { transform:translateY(-2px); }
+.pl-all .cnt { background:rgba(255,255,255,.22); border-radius:999px; padding:3px 12px; font-size:12px; font-weight:900; }
+.pl-ch { font-size:13px; font-weight:900; color:var(--accent); margin:16px 0 2px; text-align:center; }
+.pl-card { position:relative; display:flex; align-items:center; justify-content:center; width:100%;
+           background:var(--card); border:1px solid var(--bc); border-radius:14px; padding:15px 58px;
+           font-family:inherit; cursor:pointer; transition:var(--tr); box-shadow:0 2px 10px rgba(15,70,70,.05); }
+.pl-card:hover { border-color:var(--accent); transform:translateX(-3px); box-shadow:0 6px 18px var(--accent-glow); }
+.pl-card .pl-name { font-size:14px; font-weight:800; color:var(--text); line-height:1.45; direction:ltr; }
+.pl-card .cnt { position:absolute; left:14px; top:50%; transform:translateY(-50%); background:var(--bg2);
+                color:var(--text3); border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; }
+.pl-card.on { border-color:var(--accent); box-shadow:0 6px 18px var(--accent-glow); }
+.pl-card.on .cnt { background:var(--accent-glow); color:var(--accent); }
+.pl-card.on::before { content:''; position:absolute; right:0; top:13px; bottom:13px; width:3px; border-radius:3px; background:var(--accent); }
 .fb-title { font-weight:900; }
 .fb-right { font-weight:700; color:var(--text); background:rgba(21,128,61,.12); padding:3px 10px; border-radius:8px; }
 .fb-msg { font-weight:600; color:var(--text3); font-size:12.5px; }
@@ -153,8 +163,8 @@ footer { background:var(--bg2); border-top:1px solid var(--bc); padding:22px 24p
 .hero-band-meta { gap:8px; }
 .meta-pill { backdrop-filter:blur(6px); background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); color:#fff; }
 .verse-card { border-radius:20px; box-shadow:0 10px 30px rgba(15,70,70,.07); border:1px solid var(--bc); }
-.chips { gap:9px; }
-.chip { padding:10px 15px; box-shadow:0 2px 8px rgba(15,70,70,.06); }
+.pick-list { gap:10px; }
+.pl-card { box-shadow:0 4px 14px rgba(15,70,70,.06); }
 .stats-row { gap:10px; }
 .stat-box { border-radius:16px; box-shadow:0 6px 18px rgba(15,70,70,.06); border:1px solid var(--bc); background:var(--card); padding:12px 6px; }
 .stat-box .val { font-size:22px; font-weight:900; }
@@ -211,7 +221,7 @@ footer { background:var(--bg2); border-top:1px solid var(--bc); padding:22px 24p
     <div class="verse-tip" id="verseTip"></div>
   </div>
   <div class="pick-head"><i class="fa-solid fa-filter"></i> إختار المحاضرة اللي تحلّها لوحدها، أو اسأل عشوائي:</div>
-  <div class="chips" id="chips"></div>
+  <div class="pick-list" id="chips"></div>
   <div class="stats-row">
     <div class="stat-box"><div class="val stat-correct" id="sCorrect">0</div><div class="lbl">✔ صحيح</div></div>
     <div class="stat-box"><div class="val stat-wrong" id="sWrong">0</div><div class="lbl">✖ خطأ</div></div>
@@ -420,14 +430,16 @@ let activeTopic = 'ALL';
 function buildChips() {
   const wrap = document.getElementById('chips');
   wrap.innerHTML =
-    `<button class="chip rand${activeTopic === 'ALL' ? ' on' : ''}" data-t="ALL"><i class="fa-solid fa-shuffle"></i> عشوائي — كل المحاضرات <span class="cnt">${QUESTIONS.length}</span></button>` +
-    topics.map(t => `<button class="chip${activeTopic === t ? ' on' : ''}" data-t="${t.replace(/"/g,'&quot;')}">${TOPIC_ICON[t] || '📌'} ${t} <span class="cnt">${QUESTIONS.filter(q => q.s === t).length}</span></button>`).join('');
+    `<button class="pl-all" data-t="ALL"><span>🎯 عشوائي — كل المحاضرات</span><span class="cnt">${QUESTIONS.length} سؤال</span></button>` +
+    `<div class="pl-ch">📚 المحاضرات</div>` +
+    topics.map(t => `<button class="pl-card${activeTopic === t ? ' on' : ''}" data-t="${t.replace(/"/g,'&quot;')}"><span class="pl-name">${t}</span><span class="cnt">${QUESTIONS.filter(q => q.s === t).length}</span></button>`).join('')
 }
 document.getElementById('chips').addEventListener('click', e => {
-  const b = e.target.closest('.chip'); if (!b) return;
+  const b = e.target.closest('[data-t]'); if (!b) return;
   activeTopic = b.dataset.t;
   buildChips();
   init(activeTopic === 'ALL' ? QUESTIONS : QUESTIONS.filter(q => q.s === activeTopic));
+  goToQuestion();
 });
 buildChips();
 document.getElementById('topicsBadge').textContent = topics.length + ' محاضرة';
@@ -560,8 +572,16 @@ function skip() {
   if (answers[i] === null) { answers[i] = -1; answered++; wrong++; updateTop(); }
   next();
 }
+function goToQuestion() {
+  setTimeout(() => {
+    const qc = document.querySelector('.q-card');
+    if (!qc) return;
+    const y = qc.getBoundingClientRect().top + window.scrollY - 78;
+    window.scrollTo({top: y, behavior: 'smooth'});
+  }, 60);
+}
 function next() {
-  if (i < questions.length - 1) { i++; render(); window.scrollTo({top: 0, behavior: 'smooth'}); }
+  if (i < questions.length - 1) { i++; render(); goToQuestion(); }
   else finish();
 }
 function finish() {
@@ -624,7 +644,7 @@ function retryWrong() {
   wrongSet = []; answered = 0;
   document.getElementById('totalBadge').textContent = questions.length + ' سؤال';
   showVerse(); render();
-  window.scrollTo({top: 0, behavior: 'smooth'});
+  goToQuestion();
 }
 const themeBtn = document.getElementById('themeBtn');
 let theme = 'light';
