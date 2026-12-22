@@ -146,6 +146,37 @@ footer { background:var(--bg2); border-top:1px solid var(--bc); padding:22px 24p
 .footer-brand { font-size:14px; font-weight:700; } .footer-brand span { color:var(--accent); }
 .footer-tg { display:flex; align-items:center; gap:5px; text-decoration:none; color:#229ED9; font-size:12px; font-weight:600; }
 @media (max-width:480px) { nav{padding:0 14px;} .shell{padding:16px 14px 60px;} .nav-brand span{display:none;} .hero-band{padding:30px 16px 40px;} }
+
+/* ---- polish pass ---- */
+.hero-band { padding-bottom:34px !important; }
+.hero-band h1 { letter-spacing:.4px; }
+.hero-band-meta { gap:8px; }
+.meta-pill { backdrop-filter:blur(6px); background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); color:#fff; }
+.verse-card { border-radius:20px; box-shadow:0 10px 30px rgba(15,70,70,.07); border:1px solid var(--bc); }
+.chips { gap:9px; }
+.chip { padding:10px 15px; box-shadow:0 2px 8px rgba(15,70,70,.06); }
+.stats-row { gap:10px; }
+.stat-box { border-radius:16px; box-shadow:0 6px 18px rgba(15,70,70,.06); border:1px solid var(--bc); background:var(--card); padding:12px 6px; }
+.stat-box .val { font-size:22px; font-weight:900; }
+.prog-strip { border-radius:14px; }
+.q-card { border-radius:24px; box-shadow:0 18px 44px rgba(15,70,70,.10); border:1px solid var(--bc); position:relative; overflow:hidden; }
+.q-card::before { content:''; position:absolute; inset:0 0 auto 0; height:5px; background:var(--grad-soft); }
+.q-header { padding-top:16px; }
+.q-num { font-weight:900; letter-spacing:.2px; }
+.q-topic { font-weight:800; }
+.q-text { font-size:16px; padding:24px 20px 16px; }
+.opt { padding:15px 17px; border-radius:14px; font-size:14.5px; }
+.opt-letter { width:30px; height:30px; border-radius:10px; font-weight:900; }
+.feedback-bar { border-radius:14px; font-size:14px; }
+.btn { border-radius:12px; box-shadow:0 6px 16px rgba(15,70,70,.12); }
+/* party layer */
+#party { position:fixed; inset:0; pointer-events:none; z-index:9999; overflow:hidden; }
+#party .bl { position:absolute; bottom:-60px; font-size:34px; animation:rise 2.1s cubic-bezier(.2,.6,.3,1) forwards; }
+@keyframes rise { 0%{transform:translateY(0) scale(.6); opacity:0} 12%{opacity:1} 100%{transform:translateY(-92vh) scale(1.05) rotate(12deg); opacity:0} }
+#party .toast { position:fixed; left:50%; top:26%; transform:translate(-50%,-50%) scale(.85); background:linear-gradient(135deg,#15803d,#22c55e);
+  color:#fff; font-weight:900; font-size:19px; padding:16px 26px; border-radius:999px; box-shadow:0 18px 40px rgba(21,128,61,.35); opacity:0; }
+#party .toast.show { animation:toastIn .55s cubic-bezier(.34,1.56,.64,1) forwards; }
+@keyframes toastIn { to { opacity:1; transform:translate(-50%,-50%) scale(1); } }
 </style>
 </head>
 <body>
@@ -414,7 +445,7 @@ function updateTop() {
   document.getElementById('sCorrect').textContent = correct;
   document.getElementById('sWrong').textContent = wrong;
   document.getElementById('sRemain').textContent = Math.round(((total - answered) / total) * 100) + '%';
-  document.getElementById('progLabel').textContent = 'سؤال ' + (i + 1) + ' / ' + total;
+  document.getElementById('progLabel').textContent = '';
   document.getElementById('progFill').style.width = ((i + 1) / total * 100) + '%';
   document.getElementById('prog-bar').style.width = ((i + 1) / total * 100) + '%';
 }
@@ -441,7 +472,7 @@ function render() {
   const q = questions[i];
   document.getElementById('app').innerHTML = `
     <div class="q-card">
-      <div class="q-header"><div class="q-num">سؤال ${i + 1} / ${questions.length}</div><div class="q-topic">${TOPIC_ICON[q.s] || '📌'} ${q.s}</div></div>
+      <div class="q-header"><div class="q-topic">${TOPIC_ICON[q.s] || '📌'} ${q.s}</div></div>
       <div class="q-text">${q.t}</div>
       <div class="gh" id="ghSlot"></div>
       <div class="options">
@@ -454,6 +485,28 @@ function render() {
       <div class="nav-btns"><button class="btn btn-skip" onclick="skip()"><i class="fa-solid fa-forward"></i> تخطي</button></div>
     </div>`;
 }
+
+function celebrate() {
+  let layer = document.getElementById('party');
+  if (!layer) { layer = document.createElement('div'); layer.id = 'party'; document.body.appendChild(layer); }
+  layer.innerHTML = '';
+  const icons = ['🎈','🎈','🎉','🎊','✨','🎈','⭐'];
+  for (let k = 0; k < 14; k++) {
+    const b = document.createElement('span');
+    b.className = 'bl';
+    b.textContent = icons[k % icons.length];
+    b.style.left = (4 + Math.random() * 92) + '%';
+    b.style.animationDelay = (Math.random() * .45) + 's';
+    b.style.fontSize = (24 + Math.random() * 22) + 'px';
+    layer.appendChild(b);
+  }
+  const t = document.createElement('div');
+  t.className = 'toast show';
+  t.textContent = 'ما شاء الله عليك 🎉';
+  layer.appendChild(t);
+  setTimeout(() => { layer.innerHTML = ''; }, 2300);
+}
+function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 function showGhaith(q) {
   const slot = document.getElementById('ghSlot');
   if (!slot || !q.e) return;
@@ -486,13 +539,22 @@ function choose(v) {
   const fb = document.createElement('div');
   fb.className = 'feedback-bar ' + (ok ? 'ok' : 'no');
   fb.innerHTML = ok
-    ? `<span class="fb-title">✔ إجابة صحيحة</span> <span class="fb-msg">${pick(OK_MSG)}</span>`
-    : `<span class="fb-title">✖ إجابة غلط</span> <span class="fb-right">الصح: ${q.o[q.a]}</span> <span class="fb-msg">${pick(NO_MSG)}</span>`;
+    ? `<span class="fb-title">✔ إجابة صحيحة</span> <span class="fb-msg">ما شاء الله عليك 🎉</span>`
+    : `<span class="fb-title">✖ إجابة غلط</span> <span class="fb-right">الصح: ${q.o[q.a]}</span> <span class="fb-msg">ركز نحاول فيها تاني 💪</span>`;
   const card = document.querySelector('.q-card');
   card.querySelector('.options').after(fb);
-  card.querySelector('.nav-btns').innerHTML = `<button class="btn btn-next" onclick="next()">
-    ${i < questions.length - 1 ? '<i class="fa-solid fa-arrow-left"></i> السؤال التالي' : '<i class="fa-solid fa-flag-checkered"></i> إنهاء'}
-  </button>`;
+  if (ok) {
+    celebrate();
+    card.querySelector('.nav-btns').innerHTML = `<button class="btn btn-next" onclick="next()">
+      ${i < questions.length - 1 ? '<i class="fa-solid fa-arrow-left"></i> السؤال التالي' : '<i class="fa-solid fa-flag-checkered"></i> إنهاء'}
+    </button>`;
+    setTimeout(() => { if (answers[i] === q.a) next(); }, 1400);
+  } else {
+    buzz(180);
+    card.querySelector('.nav-btns').innerHTML = `<button class="btn btn-next" onclick="next()">
+      ${i < questions.length - 1 ? '<i class="fa-solid fa-arrow-left"></i> السؤال التالي' : '<i class="fa-solid fa-flag-checkered"></i> إنهاء'}
+    </button>`;
+  }
 }
 function skip() {
   if (answers[i] === null) { answers[i] = -1; answered++; wrong++; updateTop(); }
