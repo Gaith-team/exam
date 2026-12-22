@@ -678,7 +678,12 @@ function skip() {
 
 /* NEXT */
 function next() {
-  if (i < questions.length - 1) { i++; render(); window.scrollTo({top: 0, behavior: 'smooth'}); }
+  if (i < questions.length - 1) {
+    const y = window.scrollY;
+    i++; render();
+    // keep the page exactly where it was: no jump to the top
+    if (window.scrollY !== y) window.scrollTo({top: y, behavior: 'instant'});
+  }
   else finish();
 }
 
