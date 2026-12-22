@@ -520,12 +520,12 @@ function showOverlay(kind) {
   if (!el) return;
   el.className = 'answer-overlay ' + kind;
   el.innerHTML = kind === 'ok'
-    ? '<div class="ao-icon">🎉</div><div class="ao-title">ما شاء الله عليك</div><div class="ao-sub">إجابة صح — السؤال اللي بعده جاي</div>'
+    ? '<div class="ao-icon">🎉</div><div class="ao-title">ما شاء الله عليك</div><div class="ao-sub">اضغط «السؤال التالي» لما تكون جاهز</div>'
     : '<div class="ao-icon">📳</div><div class="ao-title">ركز نحاول فيها تاني</div><div class="ao-sub">اضغط «السؤال التالي» لما تكون جاهز</div>';
   void el.offsetWidth;
   el.classList.add('show');
   clearTimeout(overlayTimer);
-  overlayTimer = setTimeout(function () { el.classList.remove('show'); }, kind === 'ok' ? 1500 : 2600);
+  overlayTimer = setTimeout(function () { el.classList.remove('show'); }, kind === 'ok' ? 2600 : 2600);
 }
 
 function balloons() {
@@ -653,8 +653,6 @@ function choose(v) {
   if (ok) {
     balloons();
     showOverlay('ok');
-    clearTimeout(autoNextTimer);
-    autoNextTimer = setTimeout(function () { next(); }, 1650);
   } else {
     if (navigator.vibrate) { try { navigator.vibrate([45, 60, 45]); } catch (e) {} }
     showOverlay('no');
