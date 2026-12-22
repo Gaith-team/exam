@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> GHAITH TEAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --accent:       #0d9488;
+  --accent-light: #14b8a6;
+  --accent-dark:  #0f766e;
+  --accent-glow:  rgba(13,148,136,0.2);
+  --bg:      #f8fafc;
+  --bg2:     #eef2f7;
+  --card:    #ffffff;
+  --text:    #1a2332;
+  --text2:   #4a5568;
+  --text3:   #718096;
+  --bc:      rgba(0,0,0,0.07);
+  --success: #16a34a;
+  --danger:  #dc2626;
+  --warn:    #0f766e;
+  --r:       16px;
+  --tr:      all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"] {
+  --bg:   #0d1117; --bg2: #161b22; --card: #1c2333;
+  --text: #e6edf3; --text2: #b1bac4; --text3: #7d8590;
+  --bc:   rgba(255,255,255,0.08);
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; overflow-x: hidden;
+  transition: background .4s, color .4s;
+}
+
+/* PROGRESS TOP */
+#prog-bar {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 999;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  transition: width .2s;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px; height: 64px;
+  background: rgba(248,250,252,.93); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--bc); transition: var(--tr);
+}
+[data-theme="dark"] nav { background: rgba(13,17,23,.95); }
+
+.nav-back {
+  display: flex; align-items: center; gap: 7px;
+  color: var(--text2); text-decoration: none; font-size: 13px; font-weight: 700;
+  padding: 7px 13px; border-radius: 8px; border: 1px solid var(--bc);
+  background: var(--card); transition: var(--tr);
+}
+.nav-back:hover { color: var(--accent); border-color: var(--accent-glow); transform: translateX(3px); }
+.nav-brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 900; color: var(--text); }
+.nav-logo-icon {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 12px; font-weight: 900;
+}
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.theme-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--bc);
+  background: var(--card); cursor: pointer; font-size: 15px;
+  display: flex; align-items: center; justify-content: center; transition: var(--tr);
+}
+.theme-btn:hover { border-color: var(--accent); transform: rotate(20deg); }
+
+/* HERO BAND */
+.hero-band {
+  margin-top: 64px;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent), var(--accent-light));
+  padding: 40px 24px 36px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero-band::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 600px 200px at 50% 100%, rgba(255,255,255,.12) 0%, transparent 70%);
+}
+.hero-band-icon {
+  width: 68px; height: 68px; border-radius: 20px;
+  background: rgba(255,255,255,.2); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; margin: 0 auto 14px; border: 1.5px solid rgba(255,255,255,.35);
+}
+.hero-band h1 { font-size: clamp(20px,4vw,30px); font-weight: 900; color: #fff; margin-bottom: 6px; }
+.hero-band p { font-size: 13px; color: rgba(255,255,255,.8); }
+.hero-band-meta {
+  display: flex; justify-content: center; gap: 24px; margin-top: 20px;
+  flex-wrap: wrap;
+}
+.meta-pill {
+  background: rgba(255,255,255,.18); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.3); border-radius: 50px;
+  padding: 6px 16px; font-size: 12px; font-weight: 700; color: #fff;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* EXAM SHELL */
+.shell { max-width: 560px; margin: 0 auto; padding: 24px 20px 80px; }
+
+/* STATS ROW */
+.stats-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px;
+}
+.stat-box {
+  background: var(--card); border: 1px solid var(--bc); border-radius: var(--r);
+  padding: 12px 10px; text-align: center;
+}
+.stat-box .val { font-size: 20px; font-weight: 900; }
+.stat-box .lbl { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.stat-correct { color: var(--success); }
+.stat-wrong   { color: var(--danger); }
+.stat-remain  { color: var(--accent); }
+
+/* PROGRESS STRIP */
+.prog-strip {
+  background: var(--card); border: 1px solid var(--bc); border-radius: var(--r);
+  padding: 14px 16px; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 14px;
+}
+.prog-label { font-size: 13px; font-weight: 700; color: var(--text2); white-space: nowrap; }
+.prog-track { flex: 1; height: 8px; background: var(--bg2); border-radius: 8px; overflow: hidden; }
+.prog-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  border-radius: 8px; transition: width .4s;
+}
+.timer-badge {
+  min-width: 64px; height: 36px; border-radius: 18px;
+  background: var(--bg2); border: 1px solid var(--bc);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 900; color: var(--text);
+  gap: 5px; padding: 0 12px; flex-shrink: 0;
+}
+.timer-badge.warn { color: var(--warn); border-color: rgba(217,119,6,.3); background: rgba(217,119,6,.08); }
+.timer-badge.danger { color: var(--danger); border-color: rgba(220,38,38,.3); background: rgba(220,38,38,.08); animation: pulse .8s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.6} }
+
+/* QUESTION CARD */
+.q-card {
+  background: var(--card); border: 1px solid var(--bc);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+  transition: box-shadow .3s;
+}
+.q-header {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  padding: 4px 18px 4px;
+  display: flex; align-items: center; gap: 8px;
+}
+.q-num {
+  background: rgba(255,255,255,.2); border-radius: 8px;
+  padding: 3px 10px; font-size: 11px; font-weight: 700; color: #fff;
+}
+.q-text {
+  padding: 22px 18px 14px; font-size: 15px; font-weight: 700; color: var(--text);
+  line-height: 1.65; border-bottom: 1px solid var(--bc);
+  text-align: left; direction: ltr;
+}
+.options { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
+
+/* OPTION */
+.opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; border-radius: 12px;
+  border: 1.5px solid var(--bc); background: var(--bg);
+  cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text);
+  transition: var(--tr); user-select: none;
+  direction: ltr; text-align: left;
+}
+.opt:hover:not(.disabled) {
+  border-color: var(--accent); background: var(--accent-glow);
+  transform: translateX(3px);
+}
+.opt-letter {
+  width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+  background: var(--bg2); border: 1px solid var(--bc);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 900; color: var(--text3);
+  transition: var(--tr);
+}
+.opt.correct {
+  border-color: var(--success); background: rgba(22,163,74,.08);
+}
+.opt.correct .opt-letter {
+  background: var(--success); color: #fff; border-color: var(--success);
+}
+.opt.wrong {
+  border-color: var(--danger); background: rgba(220,38,38,.07);
+}
+.opt.wrong .opt-letter {
+  background: var(--danger); color: #fff; border-color: var(--danger);
+}
+.opt.disabled { pointer-events: none; }
+
+/* FEEDBACK */
+.feedback-bar {
+  margin: 14px 18px; padding: 12px 16px; border-radius: 12px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 700;
+  animation: popIn .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn { from{transform:scale(.8);opacity:0} to{transform:scale(1);opacity:1} }
+.feedback-bar.ok { background: rgba(22,163,74,.1); color: var(--success); border: 1px solid rgba(22,163,74,.25); }
+.feedback-bar.no { background: rgba(220,38,38,.08); color: var(--danger); border: 1px solid rgba(220,38,38,.2); }
+.feedback-icon { font-size: 20px; }
+
+/* EXPLANATION */
+.explanation {
+  margin: 0 18px 14px; padding: 12px 14px;
+  background: rgba(var(--accent-rgb),.06);
+  border-radius: 10px; border-right: 3px solid var(--accent);
+  font-size: 13px; color: var(--text2); line-height: 1.6;
+  display: none;
+}
+
+/* NAV BTNS */
+.nav-btns { padding: 4px 18px 18px; display: flex; gap: 10px; }
+.btn {
+  flex: 1; padding: 13px; border: none; border-radius: 12px;
+  font-size: 14px; font-weight: 900; cursor: pointer;
+  font-family: 'Outfit', sans-serif; transition: var(--tr);
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+}
+.btn-next {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  color: #fff; box-shadow: 0 4px 14px var(--accent-glow);
+}
+.btn-next:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--accent-glow); }
+.btn-skip {
+  background: var(--bg2); color: var(--text2); border: 1px solid var(--bc); flex: 0 0 auto; padding: 13px 18px;
+}
+.btn-skip:hover { border-color: var(--warn); color: var(--warn); }
+
+/* ===== RESULTS ===== */
+.result-hero {
+  text-align: center; padding: 36px 20px 28px;
+  background: var(--card); border-radius: 20px;
+  border: 1px solid var(--bc); margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+}
+.score-ring {
+  width: 110px; height: 110px; border-radius: 50%; margin: 0 auto 18px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; border: 5px solid var(--bg2);
+  position: relative;
+}
+.score-ring svg { position: absolute; inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px); transform: rotate(-90deg); }
+.score-ring circle { fill: none; stroke-width: 5; stroke-linecap: round; }
+.ring-bg { stroke: var(--bg2); }
+.ring-fill { stroke: var(--accent); transition: stroke-dashoffset 1s ease; }
+.score-num { font-size: 28px; font-weight: 900; color: var(--text); }
+.score-pct { font-size: 12px; color: var(--text3); }
+.result-grade { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+.result-sub { font-size: 14px; color: var(--text2); }
+.result-stats {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 20px;
+}
+.rs { background: var(--bg2); border-radius: 10px; padding: 12px 8px; text-align: center; }
+.rs .n { font-size: 20px; font-weight: 900; }
+.rs .l { font-size: 11px; color: var(--text3); }
+
+/* REPORT ITEMS */
+.report-item {
+  background: var(--card); border: 1px solid var(--bc); border-radius: 14px;
+  padding: 16px; margin-bottom: 10px; border-right: 4px solid var(--bc);
+}
+.report-item.ok { border-right-color: var(--success); }
+.report-item.no { border-right-color: var(--danger); }
+.report-item .ri-q { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.report-item .ri-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; margin-top: 5px; color: var(--text2);
+}
+.ri-badge {
+  padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; flex-shrink: 0;
+}
+.ri-yours { background: rgba(220,38,38,.1); color: var(--danger); }
+.ri-right { background: rgba(22,163,74,.1); color: var(--success); }
+
+.result-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.btn-retry { background: linear-gradient(135deg, var(--accent-dark), var(--accent)); color: #fff; }
+.btn-retry:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--accent-glow); }
+.btn-home { background: var(--bg2); color: var(--text); border: 1px solid var(--bc); }
+.btn-home:hover { border-color: var(--accent); color: var(--accent); }
+
+/* FOOTER */
+footer {
+  background: var(--bg2); border-top: 1px solid var(--bc);
+  padding: 22px 24px; display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.footer-brand { font-size: 14px; font-weight: 700; }
+.footer-brand span { color: var(--accent); }
+.footer-tg { display: flex; align-items: center; gap: 5px; text-decoration: none; color: #229ED9; font-size: 12px; font-weight: 600; }
+
+@media (max-width: 480px) {
+  nav { padding: 0 14px; }
+  .shell { padding: 16px 14px 60px; }
+  .nav-brand span { display: none; }
+  .hero-band { padding: 30px 16px 28px; }
+}
+</style>
+<style>
+/* ===== UNIT CARDS ===== */
+.opt-text{flex:1;line-height:1.55}
+.sec-label{font-size:12.5px;font-weight:800;color:var(--text3);letter-spacing:.4px;margin:2px 0 10px;display:flex;align-items:center;gap:7px}
+.unit-list{display:flex;flex-direction:column;gap:10px}
+.unit-card{display:flex;align-items:center;justify-content:center;position:relative;width:100%;
+  background:var(--card);border:1.5px solid var(--bc);border-radius:14px;padding:15px 46px;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:14.5px;font-weight:700;color:var(--text);text-align:center;
+  transition:var(--tr);box-shadow:0 2px 10px rgba(13,148,136,.05);line-height:1.35}
+.unit-card:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 6px 18px rgba(13,148,136,.14)}
+.unit-card .ucnt{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-family:'Outfit',sans-serif;
+  font-size:10.5px;font-weight:800;color:var(--text3);background:var(--bg2);border:1px solid var(--bc);
+  border-radius:999px;padding:1px 8px}
+.unit-card .uarrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:12px;opacity:.6}
+.unit-card.random{background:linear-gradient(135deg,var(--accent-dark),var(--accent));color:#fff;border-color:transparent;
+  box-shadow:0 8px 22px var(--accent-glow);font-size:15px}
+.unit-card.random .ucnt{background:rgba(255,255,255,.22);border-color:transparent;color:#fff}
+.unit-card.random .uarrow{color:#fff;opacity:.9}
+.back-units{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;background:var(--card);
+  border:1px solid var(--bc);border-radius:50px;padding:6px 13px;font-family:'Outfit',sans-serif;font-size:11.5px;
+  font-weight:700;color:var(--text2);cursor:pointer;transition:var(--tr)}
+.back-units:hover{color:var(--accent);border-color:var(--accent)}
+.q-topic{display:inline-flex;align-items:center;gap:6px;font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;
+  color:var(--accent);background:rgba(13,148,136,.08);border:1px solid rgba(13,148,136,.22);border-radius:50px;padding:3px 11px}
+[data-theme="dark"] .q-topic{background:rgba(20,184,166,.12);border-color:rgba(20,184,166,.3)}
+.gh-box{margin:12px 0 4px;background:rgba(13,148,136,.06);border:1px solid rgba(13,148,136,.18);
+  border-right:3px solid var(--accent);border-radius:12px;padding:11px 13px}
+[data-theme="dark"] .gh-box{background:rgba(20,184,166,.08);border-color:rgba(20,184,166,.22);border-right-color:var(--accent-light)}
+.gh-t{font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:800;color:var(--accent);margin-bottom:5px}
+.gh-ar{font-size:13.5px;line-height:1.9;color:var(--text2);direction:rtl;text-align:right}
+.gh-src{display:inline-block;margin-top:6px;font-family:'Outfit',sans-serif;font-size:10.5px;font-weight:700;
+  color:var(--text3);background:var(--bg2);border:1px solid var(--bc);border-radius:999px;padding:1px 9px}
+/* ===== OVERLAY ===== */
+.answer-overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:900;background:rgba(248,250,252,.0)}
+[data-theme="dark"] .answer-overlay{background:rgba(6,12,18,0)}
+.answer-overlay.show{opacity:1}
+.answer-overlay .ao-card{background:var(--card);border:1px solid var(--bc);border-radius:22px;
+  padding:26px 34px;text-align:center;box-shadow:0 18px 50px rgba(13,148,136,.22);transform:scale(.94);
+  transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.answer-overlay.show .ao-card{transform:scale(1)}
+.answer-overlay .ao-icon{font-size:40px;line-height:1.1}
+.answer-overlay .ao-title{font-family:'Outfit',sans-serif;font-size:19px;font-weight:900;color:var(--text);margin-top:4px;direction:rtl}
+.answer-overlay.no .ao-title{color:var(--danger)}
+.answer-overlay.ok .ao-title{color:var(--accent)}
+.answer-overlay .ao-sub{font-size:12px;color:var(--text3);margin-top:5px;direction:rtl}
+#balloons{position:fixed;inset:0;pointer-events:none;z-index:950;overflow:hidden}
+.balloon{position:absolute;bottom:-70px;border-radius:50% 50% 48% 48%;opacity:.95;
+  animation:rise 1.8s ease-out forwards}
+.balloon::after{content:"";position:absolute;left:50%;bottom:-26px;width:1px;height:26px;background:rgba(0,0,0,.18)}
+@keyframes rise{0%{transform:translateY(0) scale(.85);opacity:0}
+  12%{opacity:.95}100%{transform:translateY(-108vh) scale(1);opacity:0}}
+@media (max-width:420px){.unit-card{font-size:13px;padding:13px 40px}}
+</style>
+</head>
+<body>
+
+<div id="balloons"></div>
+<div id="answerOverlay" class="answer-overlay"><div class="ao-card"><div class="ao-icon"></div><div class="ao-title"></div><div class="ao-sub"></div></div></div>
+<div id="prog-bar" style="width:0%"></div>
+
+<nav>
+  <a href="https://gaith-team.github.io/exam/pediatric/index.html" class="nav-back"><i class="fa-solid fa-arrow-right"></i> رجوع</a>
+  <div class="nav-brand">
+    <div class="nav-logo-icon">GT</div>
+    <span>GHAITH TEAM</span>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn">🌙</button>
+  </div>
+</nav>
+
+<div class="hero-band">
+  <div class="hero-band-icon">🍼</div>
+  <h1>شامل</h1>
+  <p>Pediatric Nursing</p>
+  <div class="hero-band-meta">
+    <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">-- سؤال</span></div>
+    <div class="meta-pill"><i class="fa-solid fa-clock"></i> <span id="minBadge">--</span> Min</div>
+    <div class="meta-pill"><i class="fa-solid fa-book"></i> 15 papers</div>
+  </div>
+</div>
+
+<div class="shell">
+  <div id="picker">
+    <div class="sec-label"><i class="fa-solid fa-book-open"></i> الوحدات</div>
+    <div class="unit-list" id="unitCards"></div>
+  </div>
+
+  <div id="exam" style="display:none">
+    <button class="back-units" onclick="showPicker()"><i class="fa-solid fa-layer-group"></i> الوحدات</button>
+    <div class="stats-row">
+      <div class="stat-box"><div class="val stat-correct" id="sCorrect">0</div><div class="lbl">✔ صحيح</div></div>
+      <div class="stat-box"><div class="val stat-wrong" id="sWrong">0</div><div class="lbl">✖ خطأ</div></div>
+      <div class="stat-box"><div class="val stat-remain" id="sRemain">--%</div><div class="lbl">⏳ متبقي</div></div>
+    </div>
+    <div class="prog-strip">
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="timer-badge" id="timerBadge"><i class="fa-regular fa-clock"></i> <span id="timerTxt">--:--</span></div>
+    </div>
+    <div id="app"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand">GHAITH <span>TEAM</span></div>
+  <a href="https://t.me/nursing2bu" target="_blank" class="footer-tg">
+    <i class="fa-brands fa-telegram"></i> @nursing2bu
+  </a>
+</footer>
+
+<script>
+const QUESTIONS = [{"t": "Which of the following is the normal average pulse rate for an infant?", "o": ["Less than 100 beats/min", "100-130 beats/min", "110-150 beats/min", "More than 150 beats/min"], "a": 2, "s": "Growth and Development", "pg": 10, "xa": "الـ infant نبضه أسرع من الكبير، المتوسط من 110 لـ 150 في الدقيقة، ولو النبض أقل من 100 أو أكتر من 160 يبقى محتاج تقييم."}, {"t": "The nurse expects an infant to sit alone at which age?", "o": ["4 months", "6 months", "8 months", "10 months"], "a": 2, "s": "Growth and Development", "pg": 35, "xa": "الطفل يقعد لوحده من غير سند عند 8 شهور. قبل كده بيقعد بس بسند، وبعد كده بيقف ويمشي."}, {"t": "Which type of development is problem solving?", "o": ["Emotional development", "Social development", "Motor development", "Intellectual development"], "a": 3, "s": "Growth and Development", "pg": 2, "xa": "حل المشكلة مهارة عقلية مش حركية، فبندرجها تحت الـ intellectual (cognitive) development."}, {"t": "The child triples his birth length by which age?", "o": ["7 years", "13 years", "15 years", "16 years"], "a": 1, "s": "Growth and Development", "pg": 30, "xa": "طول المولود حوالي 50 سم، وبيتضاعف عند 4 سنين، وبيبقى 3 أضعافه (حوالي 150 سم) عند 13 سنة."}, {"t": "An infant weighs 3 kg at birth. The expected weight by 1 year should be:", "o": ["6 Kg", "7 Kg", "9 Kg", "12 Kg"], "a": 2, "s": "Growth and Development", "pg": 30, "xa": "الوزن بيتضاعف عند 5 شهور وبيبقى 3 أضعاف وزن الولادة عند سنة، فـ 3 كجم تبقى 9 كجم."}, {"t": "Which of the following examples represents parallel play?", "o": ["Mona and Ahmed share their toys", "Mona plays with her car beside Ahmed who is playing with his doll", "Mona plays a game with Ahmed and Shady", "Huda plays with a hand-held game while sitting in her mother's lap"], "a": 1, "s": "Growth and Development", "pg": 68, "xa": "الـ parallel play إن الطفلين يلعبوا جنب بعض بنفس اللعبة أو زيها من غير اشتراك فعلي، وده بيحصل في الـ toddler."}, {"t": "A 6-year-old primary pupil is seen at the school clinic for growth and development monitoring. Which of the following characterizes the rate of growth during this period?", "o": ["Most rapid period of growth", "Growth spurt", "Gradual growth", "Sharp decline in growth rate"], "a": 2, "s": "Growth and Development", "pg": 12, "xa": "مرحلة الـ school age أبطأ وأثبت من الطفولة المبكرة والمراهقة، النمو فيها gradual: حوالي 2-3 كجم و5-6 سم في السنة."}, {"t": "In assessing growth and development, the nurse is guided by principles of growth and development. Which is NOT included?", "o": ["All individuals have the same rate of growth and development", "All individuals follow cephalo-caudal and proximo-distal direction", "Growth and development occur in an orderly sequence", "All areas of growth and development are interrelated"], "a": 0, "s": "Growth and Development", "pg": 1, "xa": "من مبادئ النمو إن كل طفل ليه معدل خاص، مفيش طفلين بنفس السرعة، فجملة «كل الأطفال نفس المعدل» غلط."}, {"t": "According to Erikson's theory, what sense should a 6-year-old school child develop?", "o": ["Industry vs. inferiority", "Autonomy vs. shame or doubt", "Identity vs. role confusion", "Initiative vs. guilt"], "a": 0, "s": "Growth and Development", "pg": 55, "xa": "من 6 لـ 12 سنة الأزمة الـ industry vs inferiority: الطفل عايز ينجح ويعمل حاجة بنفسه، ولو اتقارن بالسلب بيحس بالنقص."}, {"t": "According to Piaget's theory, what is the stage of cognitive development of a 6-year-old child?", "o": ["Sensory motor stage", "Preoperational stage", "Concrete operational stage", "Formal operational stage"], "a": 2, "s": "Growth and Development", "pg": 70, "xa": "من 7 لـ 11 سنة (وبيبدأ عند 6-7) الـ concrete operational: بيفهم السبب والنتيجة والتصنيف، لكن لسه على الأشياء الملموسة."}, {"t": "A three-year-old girl admitted to the hospital became restless and cried a great deal for a long time. Which stage of separation anxiety did she have?", "o": ["Protest", "Despair", "Denial", "Detachment"], "a": 0, "s": "Growth and Development", "pg": 46, "xa": "الـ protest أول مرحلة: عياط وصريخ ورفض للغريب. بعدها despair (سكون وحزن) وبعدها detachment."}, {"t": "A preschool child is in which stage of psychosocial development?", "o": ["Initiative vs. guilt", "Trust vs. mistrust", "Autonomy vs. shame or doubt", "Identity vs. inferiority"], "a": 0, "s": "Growth and Development", "pg": 55, "xa": "الـ preschool (3-6) أزمته initiative vs guilt: بيبدأ ياخد خطوة ويعمل حاجات لوحده، ولو اتلوم على كل محاولة بيحس بالذنب."}, {"t": "An infant sits with light support at which age?", "o": ["4 months", "5 months", "6-7 months", "8 months"], "a": 2, "s": "Growth and Development", "pg": 15, "xa": "القعدة بسند بتبدأ حوالي 6 شهور، والقعدة لوحده بتكتمل عند 8 شهور."}, {"t": "The anterior fontanel closes at:", "o": ["9 months", "12 to 18 months", "4 to 6 weeks", "After 2 years"], "a": 1, "s": "Growth and Development", "pg": 13, "xa": "الـ anterior fontanel بتقفل من 12 لـ 18 شهر، والـ posterior بتقفل من 6 لـ 8 أسابيع. قفلها بدري أو متأخر علامة محتاجة تقييم."}, {"t": "Which of the following is true about preparation of weaning food?", "o": ["It should be bulky", "It should be clean", "It should be difficult to digest", "It should be hard in texture"], "a": 1, "s": "Nutritional Disorders", "pg": 206, "xa": "أهم شرط في أكل الفطام إنه يكون نظيف وآمن (clean)، سهل الهضم، ومش bulky عشان الطفل ياخد سعرات في حجم صغير."}, {"t": "Low Apgar score indicates the need for which of the following?", "o": ["IV hydration", "Feeding", "Resuscitation and special care", "No treatment"], "a": 2, "s": "High Risk Neonates", "pg": 88, "xa": "الـ Apgar بيقيس حالة المولود بعد الولادة؛ درجة قليلة معناها إنه محتاج إنعاش ومتابعة في special care."}, {"t": "Which of the following best describes vernix caseosa?", "o": ["Black coloration on the lower back or buttocks", "Peeling of the skin", "Small white spots common on the nose and forehead of newborn", "Yellowish creamy substance covering the newborn's skin"], "a": 3, "s": "Growth and Development", "pg": 11, "xa": "الـ vernix caseosa مادة دهنية كريمي مصفرة بتغطي جلد المولود، بتحميه في الرحم وبتقل كل ما الحمل يقرب من التمام."}, {"t": "A newborn baby with hyperbilirubinemia is at risk for:", "o": ["Hypoxia", "Septicemia", "Kernicterus", "Leukemia"], "a": 2, "s": "High Risk Neonates", "pg": 96, "xa": "لو الـ bilirubin غير المباشر عليا جداً وعدّى الـ blood brain barrier بيترسب في الـ basal ganglia ويعمل kernicterus (تلف مخي دائم)."}, {"t": "Which of the following statements best describes pathological jaundice time of disappearance?", "o": ["It disappears by the end of 7 days in term newborns", "It disappears after 9-10 days in premature newborns", "It disappears after a longer period of time than that in a and b", "It disappears after a shorter period of time than that in a and b"], "a": 2, "s": "High Risk Neonates", "pg": 106, "xa": "الـ physiological jaundice بتخلص في 7 أيام في التمام و10-14 في الـ preterm؛ الـ pathological بتطول أكتر من كده أو بترجع تاني."}, {"t": "Characteristics of postmaturity include:", "o": ["Abundant lanugo hair", "Absent scalp hair", "Short nails", "Decrease or absent vernix caseosa"], "a": 3, "s": "High Risk Neonates", "pg": 88, "xa": "المولود بعد 42 أسبوع بيفقد الـ vernix والـ lanugo، جلده ناشف ومتقشر وأظافره طويلة، وممكن يعمل meconium aspiration."}, {"t": "The nurse is assigned to care for an infant with physiologic jaundice. Which action by the nurse would facilitate elimination of bilirubin?", "o": ["Increasing the infant's fluid intake", "Maintaining the infant's body temperature at 37 C", "Minimizing tactile stimulation", "Decreasing caloric intake"], "a": 0, "s": "High Risk Neonates", "pg": 105, "xa": "زيادة السوائل والرضاعة بتزود عدد مرات التبول والتبرز، وده بيطلع الـ bilirubin في البراز، فالـ fluid intake هو اللي بيساعد الإخراج."}, {"t": "A newborn's failure to pass meconium within 24 hours after birth may indicate which of the following?", "o": ["Aganglionic megacolon", "Intussusception", "Inguinal hernia", "Umbilical hernia"], "a": 0, "s": "Congenital Anomalies", "pg": 299, "xa": "عدم نزول العقي في أول 24-48 ساعة من علامات الـ Hirschsprung (aganglionic megacolon): انسداد بسبب غياب الخلايا العضلية العصبية."}, {"t": "A newborn infant whose birth weight is less than 1500 gm is:", "o": ["Very very low birth weight", "Moderately low birth weight", "Low birth weight", "Very low birth weight"], "a": 3, "s": "High Risk Neonates", "pg": 88, "xa": "أقل من 2500 جم low birth weight، وأقل من 1500 جم very low birth weight، وأقل من 1000 جم extremely low birth weight."}, {"t": "Which of the following is true about caput succedaneum?", "o": ["It appears several hours after birth", "It has a marked well defined border", "It is a diffuse edematous swelling of the scalp that crosses suture lines", "It never crosses suture lines"], "a": 2, "s": "Growth and Development", "pg": 13, "xa": "الـ caput succedaneum ورم مصلي منتشر فوق العظم بيعدي خطوط الـ sutures وبيختفي في أيام، عكس الـ cephalohematoma اللي محدد ومش بيعديها."}, {"t": "Which of the following is true about swollen breasts in the newborn?", "o": ["It should be expressed", "It occurs in female newborns only", "It gradually disappears with no treatment", "It appears on the 7th day"], "a": 2, "s": "Growth and Development", "pg": 15, "xa": "تضخم الثديين في المولود سببه هرمونات الأم، بيحصل في الولاد والبنات، وممنوع تعصره، وبيختفي لوحده."}, {"t": "A neonate who is born before 38 weeks gestation is:", "o": ["Small for gestational age", "Preterm", "Low birth weight", "Term neonate"], "a": 1, "s": "High Risk Neonates", "pg": 87, "xa": "التصنيف بالعمر الحملي: أقل من 38 أسبوع preterm، ومن 38 لـ 42 term، وأكتر من 42 post-term."}, {"t": "Which of the following is a possible indicator for tetanus neonatorum?", "o": ["Erythematous papules on the skin", "Stiffness of the neck and painful muscular contractions", "Fever and anorexia", "Hypothermia and decreased activity level"], "a": 1, "s": "Infectious Disorders", "pg": 148, "xa": "الـ tetanus neonatorum بيظهر بتصلب في الرقبة وتقلصات عضلية مؤلمة (lockjaw) ورفض الرضاعة، بعد عدوى السرة."}, {"t": "The most effective treatment for tetanus neonatorum is:", "o": ["Antibiotic", "Anti-fungal", "Anti-parasitic", "Antitoxin"], "a": 3, "s": "Infectious Disorders", "pg": 149, "xa": "العلاج الأساسي هو الـ human tetanus antitoxin (neutralizing) مع penicillin والتحكم في التشنجات ورعاية السرة."}, {"t": "Which of the following is a possible side effect of phototherapy?", "o": ["Dehydration", "Constipation", "Excess bilirubin", "Muscle rigidity"], "a": 0, "s": "High Risk Neonates", "pg": 99, "xa": "الـ phototherapy بتزود الفقد غير المحسوس للسوائل (insensible water loss) فبتعمل dehydration، وكمان rash وإسهال، وبتغطي عين الطفل."}, {"t": "What is the most serious side effect of phototherapy?", "o": ["Skin rash", "Erythema", "Retinal damage", "Diarrhea"], "a": 2, "s": "High Risk Neonates", "pg": 107, "xa": "أخطر مضاعفة هي تلف الشبكية من الضوء، وعشان كده لازم تغطية العينين طول الجلسة."}, {"t": "Which of the following is NOT a sign of hypoglycemia in the newborn?", "o": ["Hyperthermia", "Cyanosis", "Weak cry", "Bradycardia"], "a": 0, "s": "High Risk Neonates", "pg": 87, "xa": "هبوط السكر بيعمل رعشة، ضعف بكاء، cyanosis، bradycardia، وhypothermia (مش hyperthermia)، وممكن convulsions."}, {"t": "Which of the following symptoms appear in an infant of a diabetic mother?", "o": ["Puffy face", "Hyperglycemia", "Coma", "Diarrhea"], "a": 0, "s": "High Risk Neonates", "pg": 87, "xa": "جنين أم السكري بيعاني من macrosomia وpuffy (cushingoid) face وhypoglycemia بعد الولادة، مش hyperglycemia."}, {"t": "A neonate has been diagnosed with caput succedaneum. Which statement is correct regarding this condition?", "o": ["It usually resolves in 6-3 weeks", "It doesn't cross the cranial suture line", "It is a collection of blood between the skull and the periosteum", "It involves swelling of tissue over the presenting part of the head"], "a": 3, "s": "Growth and Development", "pg": 13, "xa": "الـ caput عبارة عن تورم في الأنسجة فوق الجزء اللي بيقدم في الولادة، ومش تجمع دم تحت السمسمية (ده الـ cephalohematoma)."}, {"t": "Which one of the following is not true regarding thermoregulation in the newborn infant?", "o": ["The normal newborn has a core temperature of about 36.5-37.5 C", "Preterm babies have little subcutaneous fat but can autoregulate temperature well using brown fat thermogenesis", "Babies should be placed in a thermoneutral environment", "Babies placed naked against the mother's chest will lose heat by radiation and conduction"], "a": 1, "s": "High Risk Neonates", "pg": 89, "xa": "الـ preterm عنده دهون بنية أقل ومساحة سطح أكبر نسبة للوزن، فمش قادر ينظم حرارته كفاية وده سبب الـ hypothermia."}, {"t": "Which one of the following is correct regarding symptoms of hyperthyroidism?", "o": ["Weight gain", "Increased metabolic rate", "Bradycardia", "Decreased heat production"], "a": 1, "s": "Endocrine and Metabolic Disorders", "pg": 124, "xa": "زيادة هرمون الغدة الدرقية بترفع الـ metabolic rate: فقد وزن، تسرع قلب، حرارة، عرق، وnervousness."}, {"t": "Which of the following is a complication of diabetic ketoacidosis in children?", "o": ["Cerebral edema", "Hypercalcemia", "Hypoglycemia", "Polycythemia"], "a": 0, "s": "Endocrine and Metabolic Disorders", "pg": 127, "xa": "أخطر مضاعفة للـ DKA في الأطفال هي الـ cerebral edema، وعلشان كده بنعالج السوائل ببطء ونراقب الوعي."}, {"t": "The infant who has erythematous papules that lead to pustules which rupture and crusts may develop, caused by staphylococci or streptococci, is diagnosed as:", "o": ["Ophthalmia neonatorum or conjunctivitis", "Oral moniliasis or oral thrush", "Impetigo", "Umbilical infection"], "a": 2, "s": "Infectious Disorders", "pg": 147, "xa": "الـ impetigo عدوى جلدية بكتيرية (staph/strep) حبوب بتتحول صديد وبتتقشر، معدية وبتنتقل باللمس."}, {"t": "Peak incidence of rheumatic fever is between which of the following periods?", "o": ["7-10 years", "5-15 years", "5-7 years", "3-5 months"], "a": 1, "s": "Cardiovascular Disorders", "pg": 154, "xa": "الـ rheumatic fever بيصيب الأطفال من 5 لـ 15 سنة، بعد عدوى streptococcal للزور بفترة."}, {"t": "The commonest sign of rheumatic fever is:", "o": ["Carditis", "Chorea", "Polyarthritis", "Subcutaneous nodules"], "a": 2, "s": "Cardiovascular Disorders", "pg": 171, "xa": "الـ polyarthritis هو أكتر الـ major manifestations شيوعاً (مفاصل كبيرة متعددة، بتتنقل وبتستجيب للأسبرين)."}, {"t": "Which of the following is a minor sign of rheumatic fever?", "o": ["Arthralgia", "Carditis", "Polyarthritis", "Chorea"], "a": 0, "s": "Cardiovascular Disorders", "pg": 171, "xa": "الـ arthralgia وfever و↑ESR و↑CRP وPR prolongation هي الـ minor؛ carditis وpolyarthritis وchorea وerythema marginatum nodules هي الـ major."}, {"t": "Which one of the following is a congenital heart disease with shunt and cyanosis?", "o": ["Patent ductus arteriosus", "Coarctation of the aorta", "Pulmonary stenosis", "Fallot's tetralogy"], "a": 3, "s": "Cardiovascular Disorders", "pg": 154, "xa": "الـ tetralogy of Fallot هو اللي بيعمل right-to-left shunt وcyanosis؛ الباقي acyanotic أو obstructive."}, {"t": "Signs and symptoms of a joint affected by polyarthritis of rheumatic fever include:", "o": ["Warm", "Tender", "Limited in movement", "All of the above"], "a": 3, "s": "Cardiovascular Disorders", "pg": 171, "xa": "المفصل في الـ RF بيبقى سخن ومؤلم ومحدود الحركة ومتورّم، وعلامات الالتهاب دي كلها مع بعض."}, {"t": "Which anatomical feature significantly predisposes to otitis media in the infant?", "o": ["Eustachian tubes", "Nasopharynx", "Tympanic membrane", "External ear canal"], "a": 0, "s": "ENT and Respiratory Problems", "pg": 175, "xa": "قناة استاكيوس في الطفل قصيرة وأفقية وواسعة، فالميكروب بيطلع من البلعوم للأذن الوسطى بسهولة وده سبب كثرة الـ otitis media."}, {"t": "A five-year-old child is admitted to the unit following tonsillectomy. Which of the following nursing care is essential for him?", "o": ["Encourage the child to cough to remove secretions", "Give the child citrus juice and brown or red fluids", "Encourage the child to take popsicles and ice chips", "Place the child in a supine position"], "a": 2, "s": "ENT and Respiratory Problems", "pg": 175, "xa": "بعد استئصال اللوزتين بنمنع الكحة والعصاير الحامية والأكل الخشن واللبن الأحمر، وبنشجع السوائل الباردة زي ice chips، ووضعية جانبية."}, {"t": "The 10-year-old is being treated for asthma. Which important health education should be given to the child?", "o": ["Exercising in cold or dry air", "Covering the child with a wool blanket", "Avoiding crowded places", "Avoiding triggers such as tobacco smoke"], "a": 3, "s": "ENT and Respiratory Problems", "pg": 175, "xa": "التعليم الأساسي للـ asthma هو تجنب الـ triggers: دخان التبغ، الغبار، الروائح، والهوا البارد الجاف."}, {"t": "RDS is characterized by which of the following?", "o": ["Good nutrition", "Higher blood sugar", "Impaired gas exchange", "Good ventilation"], "a": 2, "s": "High Risk Neonates", "pg": 87, "xa": "نقص الـ surfactant بيعمل alveolar collapse وimpaired gas exchange، وده جوهر الـ RDS في الـ preterm."}, {"t": "Which intervention is NOT a treatment for RDS?", "o": ["Thermoregulation", "Oxygen administration", "Monitoring blood sugar", "Surfactant administration"], "a": 2, "s": "High Risk Neonates", "pg": 99, "xa": "علاج الـ RDS: surfactant وO2 وCPAP/ventilation وتنظيم الحرارة والسوائل. متابعة السكر إجراء روتيني مش علاج للـ RDS."}, {"t": "Prevention of RDS includes:", "o": ["Dexamethasone given to the mother before preterm delivery", "Artificial surfactant after birth", "Oxygen therapy", "Diarrhea control"], "a": 0, "s": "High Risk Neonates", "pg": 99, "xa": "إعطاء الستيرويد للأم (dexamethasone) قبل الولادة المبكرة بيسرّع نضج الرئة ويقلل حدوث الـ RDS، وده وقاية حقيقية."}, {"t": "Which of the following signs and symptoms are characteristic of otitis media?", "o": ["Crying and fussing", "Pharyngeal erythema", "Pulling the ear and fever", "Abdominal colic"], "a": 2, "s": "ENT and Respiratory Problems", "pg": 175, "xa": "الطفل بيشد ودانه ويعيط وبيقف يأكل مع حرارة، وأحياناً إفراز من الأذن لو الغشاء اتثقب."}, {"t": "Marasmus is characterized by which of the following?", "o": ["Mental and skin changes and edema", "Wasted muscles and loss of subcutaneous fat", "Hair changes", "Dermatosis"], "a": 1, "s": "Nutritional Disorders", "pg": 196, "xa": "الـ marasmus نقص طاقة وسعرات عام: ضمور عضلات وفقد الدهن تحت الجلد مع وزن قليل جداً، من غير edema."}, {"t": "Why does a kwashiorkor child have pitting edema?", "o": ["Hypoalbuminemia", "Low immunity", "Skin changes", "Hair changes"], "a": 0, "s": "Nutritional Disorders", "pg": 218, "xa": "نقص البروتين بيعمل hypoalbuminemia، فالضغط الأسمزي للبلازما بيقل والسوائل تطلع للأنسجة = pitting edema."}, {"t": "A marasmic child complains of deficiency of:", "o": ["Protein", "Fat", "Carbohydrates", "All nutrients"], "a": 3, "s": "Nutritional Disorders", "pg": 206, "xa": "الـ marasmus نقص كل العناصر (طاقة وبروتين وكل حاجة) بسبب الحرمان الكلي، عكس الـ kwashiorkor اللي نقص بروتين أساساً."}, {"t": "Occasional manifestations of kwashiorkor include which of the following?", "o": ["Hair changes", "Gastrointestinal manifestations as anorexia and vomiting", "Skin changes", "Edema"], "a": 1, "s": "Nutritional Disorders", "pg": 196, "xa": "العلامات الأساسية للـ kwashiorkor: edema وتغير الشعر والجلد ونقص النمو، وممكن anorexia وvomiting كأعراض هضمية."}, {"t": "Bilateral depression at the sites where the diaphragm is attached to the ribs is which of the following?", "o": ["Rachitic rosary", "Harrison's groove", "Craniotabes", "Hypochromotrichia"], "a": 1, "s": "Nutritional Disorders", "pg": 198, "xa": "الـ Harrison's groove أخدود جانبي في الصدر عند ارتباط الحجاب الحاجز، بسبب ليونة عظام الـ rickets."}, {"t": "Mid arm circumference in a child from 6 to 59 months normally is:", "o": ["13.5 cm", "10 cm", "15.5 cm", "8 cm"], "a": 0, "s": "Nutritional Disorders", "pg": 205, "xa": "الـ MUAC الطبيعي من 6 لـ 59 شهر حوالي 13.5 سم، وأقل من 12.5 سم يبقى سوء تغذية حاد."}, {"t": "A body mass index of 30 means:", "o": ["Normal weight", "Overweight", "Obesity", "Underweight"], "a": 2, "s": "Growth and Development", "pg": 50, "xa": "الـ BMI 30 أو أكتر معناه obesity؛ من 25 لـ 30 overweight، ومن 18.5 لـ 25 طبيعي."}, {"t": "A parent asks the nurse to tell her what cerebral palsy is. Which of the following would be the best response of the nurse?", "o": ["Motor disability caused by a non-progressive disturbance in brain development", "Disorder of the brain that results in mental retardation", "Complication of the birth process that causes brain damage", "Brain disorder that involves seizures"], "a": 0, "s": "Neurologic Disorders", "pg": 219, "xa": "الـ CP خلل حركي (postural/motor) سببه إصابة غير متقدمة في المخ، ومش لازم يكون معاه تخلف عقلي أو تشنجات."}, {"t": "When designing a care plan for a child with mental retardation, the nurse should consider:", "o": ["The chronological age rather than the mental age", "The mental age rather than the chronological age", "Only the physical needs", "Only the parents' wishes"], "a": 1, "s": "Neurologic Disorders", "pg": 242, "xa": "في التخلف العقلي بنبني الخطة على العمر العقلي للطفل مش الزمني، عشان نتوقع منه اللي يقدر عليه فعلاً."}, {"t": "The most common chromosomal abnormality causing Down syndrome is:", "o": ["Trisomy 21", "Trisomy 18", "Monosomy X", "Trisomy 13"], "a": 0, "s": "Neurologic Disorders", "pg": 231, "xa": "الـ Down syndrome سببه وجود كروموسوم 21 زيادة (trisomy 21) في 95% من الحالات، وبيزيد مع تقدم عمر الأم."}, {"t": "Which of the following is the commonest type of diarrhea?", "o": ["Persistent diarrhea", "Acute diarrhea", "Dysentery diarrhea", "a and c"], "a": 1, "s": "Gastrointestinal Disorders", "pg": 246, "xa": "الـ acute diarrhea (أقل من 14 يوم) هي الأكثر شيوعاً، والـ persistent هي اللي بتكمل 14 يوم أو أكتر."}, {"t": "Which type of dehydration occurs when the deficit of sodium equals the deficit of water?", "o": ["Hypertonic dehydration", "Isotonic dehydration", "Hypotonic dehydration", "Hypernatremic dehydration"], "a": 1, "s": "Gastrointestinal Disorders", "pg": 268, "xa": "لو فقد الصوديوم = فقد الماية، يبقى isotonic (isonatremic) وده أشيع نوع، وserum Na بيبقى طبيعي 135-145."}, {"t": "In case of replacement for hypotonic dehydration, which sentence is more appropriate?", "o": ["Give more water", "Give more Na", "Give isotonic solution", "All of them"], "a": 1, "s": "Gastrointestinal Disorders", "pg": 268, "xa": "في الـ hypotonic dehydration الصوديوم أقل من الطبيعي، فبنتعامل بمحلول فيه صوديوم أعلى (hypertonic saline في الحالات الشديدة)."}, {"t": "A 9-month-old infant, weight 6 kg, admitted with diarrhea and vomiting. He is lethargic, his skin goes back slowly, and he drinks very poorly. What is the degree of dehydration?", "o": ["No dehydration", "Mild dehydration", "Moderate dehydration", "Severe dehydration"], "a": 3, "s": "Gastrointestinal Disorders", "pg": 247, "xa": "Lethargy + skin turgor بطيء + شرب ضعيف = severe dehydration (أكتر من 10%)، وده بيحتاج محلول بالوريد فوراً."}, {"t": "A 9-month-old infant, weight 6 kg, admitted with diarrhea and vomiting. He is lethargic, his skin goes back slowly, and he drinks very poorly. What is the plan of care for this infant?", "o": ["Giving ORS", "Providing more fluids", "Giving IV fluids", "Giving ORS by a nasogastric tube"], "a": 2, "s": "Gastrointestinal Disorders", "pg": 269, "xa": "في الـ severe dehydration الخطة C: محلول Ringer's بالوريد 100 مل/كجم على 3 ساعات للطفل أقل من سنة، لأن الـ ORS مش كفاية مع الـ lethargy."}, {"t": "The most appropriate fluid for oral rehydration of a child with acute diarrhea is:", "o": ["ORS low osmolarity", "Fruit juice", "Soft drinks", "Plain water"], "a": 0, "s": "Gastrointestinal Disorders", "pg": 249, "xa": "الـ ORS منخفض الأسمولية (245 mOsm/L) هو الاختيار، لأنه بيعوّض الماء والأملاح بنسبة صح، والعصاير والغازية بتزود الإسهال."}, {"t": "Diarrhea in a child is defined as:", "o": ["Three or more loose or watery stools in 24 hours", "One soft stool per day", "Two formed stools per day", "Any change in stool color"], "a": 0, "s": "Gastrointestinal Disorders", "pg": 256, "xa": "الـ diarrhea: 3 مرات أو أكتر براز سائل/رخو في 24 ساعة، أو تغير في القوام عن المعتاد للطفل."}, {"t": "The most common presenting sign of Wilms' tumor is:", "o": ["Abdominal mass", "Hematuria", "Hypertension", "Weight loss"], "a": 0, "s": "Malignant Neoplasm", "pg": 273, "xa": "أشهر علامة للـ Wilms' tumor كتلة بطنية غير مؤلمة يكتشفها الأهل أثناء الحمام، وبنمنع لمس البطن المتكرر لخوف rupture."}, {"t": "Bone marrow transplantation is curative in which of the following?", "o": ["Leukemia", "Sickle cell anemia", "Thalassemia", "All of them"], "a": 3, "s": "Malignant Neoplasm", "pg": 275, "xa": "الـ bone marrow transplantation ممكن يكون علاج شافي في leukemia وthalassemia major وsickle cell disease الشديدة."}, {"t": "Incomplete fusion of the palatal shelves is which of the following?", "o": ["Cleft lip", "Cleft palate", "Choanal atresia", "Esophageal atresia"], "a": 1, "s": "Congenital Anomalies", "pg": 287, "xa": "الـ cleft palate عدم التحام الحرفين الحنكيين في الخط الوسط، والـ cleft lip عدم التحام النتوءات الأنفية والفكية."}, {"t": "A full-term male has hypospadias. Which statement describes hypospadias?", "o": ["The urethral opening is absent", "The urethra opens on the dorsal side of the penis", "The penis is shorter than usual", "The urethra opens on the ventral side of the penis"], "a": 3, "s": "Congenital Anomalies", "pg": 306, "xa": "الـ hypospadias فتحة البول في الوجه الأمامي (ventral) للقضيب؛ عكسه epispadias في الوجه الظهري، وممنوع الختان قبل التصحيح."}, {"t": "A newborn with esophageal atresia typically presents with:", "o": ["Excessive frothy oral secretions and choking with the first feed", "Bright red blood per rectum", "Projectile vomiting at 3 weeks", "A scrotal swelling"], "a": 0, "s": "Congenital Anomalies", "pg": 296, "xa": "الـ esophageal atresia: رغاوي كتير من الفم، كحة واختناق مع أول رضعة، ولو اتعطى حليب بيرجع فوراً."}, {"t": "Which of the following is the priority nursing care for a newborn with an open myelomeningocele?", "o": ["Place the infant prone and cover the sac with sterile moist dressing", "Place the infant supine and apply a tight binder", "Bathe the sac with alcohol daily", "Delay surgery for 6 months"], "a": 0, "s": "Congenital Anomalies", "pg": 289, "xa": "الطفل بينام على بطنه، الكيس بيتغطى بشاش معقم مبلول، ونمنع أي ضغط أو تلوث لحد الجراحة."}, {"t": "Which of the following is true about glomerulonephritis?", "o": ["It is an immune complex disease caused by antigen-antibody reaction", "More common in girls than boys", "Occurs most commonly under 3 years of age", "It is the least common form of nephritis in children"], "a": 0, "s": "Urinary System Disorders", "pg": 316, "xa": "الـ acute glomerulonephritis مرض مناعي: immune complexes بتترسب في الكبيبات بعد عدوى streptococcal، وبيحصل في سن المدرسة وأكتر في الأولاد."}, {"t": "Which of the following clinical manifestations is correct regarding acute glomerulonephritis?", "o": ["Chills and flank pain", "Oliguria and weight loss", "Hematuria and proteinuria", "Dysuria and hypotension"], "a": 2, "s": "Urinary System Disorders", "pg": 317, "xa": "الـ AGN بيظهر بـ hematuria (بول بلون الشاي) وproteinuria وedema وhypertension مع oliguria، ووزن بيزيد مش بيقل."}, {"t": "Which of the following is a complication of nephrotic syndrome in children?", "o": ["Ketoacidosis", "Arterial and venous thrombosis", "Decreased blood pressure", "Increased heat production"], "a": 1, "s": "Urinary System Disorders", "pg": 310, "xa": "الـ nephrotic syndrome بيفقد البروتين في البول وبيزود التجلط (thrombosis) بسبب فقد مضادات التجلط وزيادة عوامل التخثر."}, {"t": "A pediatric patient in the oliguria phase of renal failure has a 24-hour urine output less than:", "o": ["322 ml", "400 ml", "220 ml", "2000 ml"], "a": 1, "s": "Urinary System Disorders", "pg": 317, "xa": "الـ oliguria معناها إدرار بول أقل من 400 مل/24 ساعة (أو أقل من 1 مل/كجم/ساعة في الطفل الصغير)."}, {"t": "Which one of the following can cause prerenal failure?", "o": ["Kidney obstruction from an anatomic or functional barrier", "Blood loss", "Scarlet fever", "Streptococcal skin infection"], "a": 1, "s": "Urinary System Disorders", "pg": 322, "xa": "الفشل الكلوي قبل الكلوي سببه نقص التروية: نزيف، جفاف، صدمة. الانسداد = postrenal، والالتهابات = renal."}, {"t": "Which nursing action is a priority as the plan of care is developed for a child hospitalized for acute glomerulonephritis?", "o": ["Monitor blood pressure and daily weight", "Encourage a high-protein diet", "Restrict all fluids completely", "Encourage ambulation"], "a": 0, "s": "Urinary System Disorders", "pg": 312, "xa": "في الـ AGN الأولوية لمتابعة الضغط والوزن اليومي والبول، لأن hypertension وedema هما الخطر الأساسي."}, {"t": "One of the commonest causes of anemia in Egypt after the neonatal period is which of the following?", "o": ["Twins or multiple birth", "Fetal blood loss at or before delivery", "Chronic hemolytic anemia (particularly beta thalassemia)", "Prematurity"], "a": 2, "s": "Hematological Disorders", "pg": 335, "xa": "بعد فترة الولادة أشهر أسباب الأنيميا في مصر هي الأنيميا الانحلالية المزمنة وخصوصاً beta thalassemia مع نقص الحديد."}, {"t": "Why should we give iron chelation therapy for thalassemia?", "o": ["To increase RBC number", "For iron overload", "To decrease RBC destruction", "To increase hemoglobin concentration"], "a": 1, "s": "Hematological Disorders", "pg": 338, "xa": "الطفل المثلاثيمي بياخد نقل دم متكرر فالحديد بيتراكم في القلب والكبد، والـ chelation (desferal) بتطلع الحديد الزائد."}, {"t": "Iron therapy should be continued for how long after normalization of hemoglobin level?", "o": ["1 month", "2 months", "3 months", "No need"], "a": 1, "s": "Hematological Disorders", "pg": 361, "xa": "لازم نكمل الحديد 2-3 شهور بعد ما الهيموجلوبين يرجع طبيعي عشان نعبي مخزون الحديد (ferritin) ونمنع الانتكاس."}, {"t": "Which of the following is true about nursing care of iron deficiency anemia?", "o": ["Iron pills or drops should be given between meals", "Iron does not change the color of the stool", "Iron pills should be given when hydrochloric acid is least", "Children with iron deficiency anemia should be fed quickly"], "a": 0, "s": "Hematological Disorders", "pg": 340, "xa": "الحديد بيتاخد بين الوجبات مع فيتامين C لامتصاص أفضل (واللبن والشاي بيمنعوه)، وبيغيّر لون البراز للأسود وده طبيعي."}, {"t": "Which type of thalassemia is common in Egypt?", "o": ["Thalassemia alpha", "Thalassemia carrier", "Thalassemia beta major", "All of them"], "a": 2, "s": "Hematological Disorders", "pg": 335, "xa": "الأشيع في مصر هو beta thalassemia major، بيظهر بعد 6 شهور من العمر بأنيميا شديدة وhepatosplenomegaly."}, {"t": "Which of the following is the most important test to diagnose thalassemia and sickle cell anemia?", "o": ["Hemoglobin level", "CBC", "Hb electrophoresis", "All of them"], "a": 2, "s": "Hematological Disorders", "pg": 343, "xa": "الـ Hb electrophoresis بيفرق بين أنواع الهيموجلوبين (HbA, HbA2, HbF, HbS) وبيأكد التشخيص."}, {"t": "A child with hemophilia has a very swollen knee after falling from a bicycle. Which of the following is the first nursing action?", "o": ["Apply heat to the joint", "Rest the joint, apply cold and elevate it", "Encourage exercise of the knee", "Massage the knee"], "a": 1, "s": "Hematological Disorders", "pg": 353, "xa": "في نزيف المفصل (hemarthrosis): راحة وثلج ورفع وضغط، مع إعطاء factor VIII. ممنوع التدليك والحرارة."}, {"t": "In sickle cell disease, a vaso-occlusive crisis means:", "o": ["Pooling of blood in the spleen", "Severe hemolysis", "Formation of infarctions in vital organs", "None of the above"], "a": 2, "s": "Hematological Disorders", "pg": 343, "xa": "في الـ vaso-occlusive crisis الكريات المنجلية بتتكدس وتسد الشعيرات فبتعمل infarctions ونقص تروية وألم شديد."}, {"t": "Sickle cell disease is an example of which type of heredity pattern?", "o": ["Autosomal dominant", "Autosomal recessive", "X-linked dominant", "X-linked recessive"], "a": 1, "s": "Hematological Disorders", "pg": 342, "xa": "الـ sickle cell anemia وراثة autosomal recessive: لازم الجين من الأب والأم، والحامل عنده sickle cell trait."}, {"t": "During blood transfusion to a child, he complained of a reaction. What should you do?", "o": ["Stop the transfusion and call the blood bank", "Stop the transfusion and run IV fluid, then recontinue", "Slow the rate and observe the child", "Stop the transfusion, run IV fluid and give hydrocortisone"], "a": 3, "s": "Hematological Disorders", "pg": 275, "xa": "أول خطوة: وقف الدم فوراً، محلول وريدي، hydrocortisone، وتبليغ بنك الدم وإرجاع الكيس مع عينة. مش بنكمل الدم تاني."}, {"t": "Pica is a sign of:", "o": ["Anemia", "Iron deficiency anemia", "Thalassemia", "Sickle cell anemia"], "a": 1, "s": "Hematological Disorders", "pg": 338, "xa": "الـ pica (أكل الطين والجير) من علامات نقص الحديد، وبتتحسن بعد العلاج بالحديد."}, {"t": "Children's rights in Egypt are protected mainly by:", "o": ["The child's family only", "The Child Law (children's rights law)", "The school administration", "The ministry of health only"], "a": 1, "s": "Child Rights and Protection", "pg": 365, "xa": "حماية حقوق الطفل في مصر منظمة بقانون الطفل اللي بيحدد الحق في الحياة والرعاية الصحية والتعليم والحماية من الإساءة."}, {"t": "Which of the following is one of the child's basic rights according to the child rights law?", "o": ["Right to work before 12 years", "Right to free obligatory education", "Right to be punished physically", "Right to be separated from parents for no reason"], "a": 1, "s": "Child Rights and Protection", "pg": 368, "xa": "من حقوق الطفل: التعليم المجاني الإلزامي، الرعاية الصحية، الحماية من الإساءة والعمل المبكر، والحياة الكريمة."}, {"t": "The nurse's role in child protection includes:", "o": ["Reporting suspected abuse and neglect", "Keeping abuse secret to protect the family", "Punishing the child", "Ignoring signs of neglect"], "a": 0, "s": "Child Rights and Protection", "pg": 367, "xa": "دور التمريض في حماية الطفل: اكتشاف علامات الإساءة والإهمال والإبلاغ عنها وتوثيقها، مش السكوت أو العقاب."}];
+const UNITS = ["Growth and Development", "High Risk Neonates", "Endocrine and Metabolic Disorders", "Infectious Disorders", "Cardiovascular Disorders", "ENT and Respiratory Problems", "Nutritional Disorders", "Neurologic Disorders", "Gastrointestinal Disorders", "Malignant Neoplasm", "Congenital Anomalies", "Urinary System Disorders", "Hematological Disorders", "Child Rights and Protection"];
+const LETTERS = ['A','B','C','D','E','F'];
+let questions = [], i = 0, correct = 0, wrong = 0, answers = [], wrongSet = [], answered = 0;
+let timeLeft = 0, timerInterval = null, currentPool = [], currentName = '';
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- PICKER ---------- */
+function buildPicker(){
+  const wrap = document.getElementById('unitCards');
+  wrap.innerHTML = '';
+  const all = document.createElement('button');
+  all.className = 'unit-card random';
+  all.innerHTML = '<span class="ucnt">' + QUESTIONS.length + '</span>🎯 شامل — كل الأسئلة<span class="uarrow"><i class="fa-solid fa-chevron-left"></i></span>';
+  all.onclick = () => init(QUESTIONS, 'شامل');
+  wrap.appendChild(all);
+  UNITS.forEach(u => {
+    const n = QUESTIONS.filter(q => q.s === u).length;
+    const b = document.createElement('button');
+    b.className = 'unit-card';
+    b.innerHTML = '<span class="ucnt">' + n + '</span>' + u + '<span class="uarrow"><i class="fa-solid fa-chevron-left"></i></span>';
+    b.onclick = () => init(QUESTIONS.filter(q => q.s === u), u);
+    wrap.appendChild(b);
+  });
+  document.getElementById('totalBadge').textContent = QUESTIONS.length + ' سؤال';
+}
+function showPicker(){
+  clearInterval(timerInterval);
+  document.getElementById('exam').style.display = 'none';
+  document.getElementById('picker').style.display = '';
+  document.getElementById('prog-bar').style.width = '0%';
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+/* ---------- INIT ---------- */
+function init(pool, name){
+  if(!pool || !pool.length) return;
+  currentPool = pool; currentName = name;
+  document.getElementById('picker').style.display = 'none';
+  document.getElementById('exam').style.display = '';
+  questions = shuffle([...pool]);
+  i = 0; correct = 0; wrong = 0; answered = 0; wrongSet = [];
+  answers = new Array(questions.length).fill(null);
+  timeLeft = questions.length * 60;
+  document.getElementById('minBadge').textContent = Math.round(timeLeft/60);
+  document.getElementById('timerTxt').textContent = Math.round(timeLeft/60) + ':00';
+  document.getElementById('totalBadge').textContent = questions.length + ' سؤال';
+  startTimer(); render();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const m = Math.floor(timeLeft/60), s = timeLeft%60;
+    document.getElementById('timerTxt').textContent = m + ':' + (s<10?'0':'') + s;
+    const badge = document.getElementById('timerBadge');
+    if(timeLeft <= 120) badge.className = 'timer-badge danger';
+    else if(timeLeft <= 300) badge.className = 'timer-badge warn';
+    if(timeLeft <= 0){ clearInterval(timerInterval); finish(); }
+  }, 1000);
+}
+
+function updateTop(){
+  const total = questions.length;
+  document.getElementById('sCorrect').textContent = correct;
+  document.getElementById('sWrong').textContent = wrong;
+  document.getElementById('sRemain').textContent = Math.round(((total-answered)/total)*100) + '%';
+  document.getElementById('progFill').style.width = ((i+1)/total*100) + '%';
+  document.getElementById('prog-bar').style.width = ((i+1)/total*100) + '%';
+}
+
+/* ---------- RENDER ---------- */
+function render(){
+  updateTop();
+  const q = questions[i];
+  const order = shuffle(q.o.map((_, idx) => idx));
+  document.getElementById('app').innerHTML = `
+    <div class="q-card">
+      <div class="q-header"><div class="q-topic"><i class="fa-solid fa-book"></i> ${q.s}</div></div>
+      <div class="q-text">${q.t}</div>
+      <div id="ghaithSlot"></div>
+      <div class="options">
+        ${order.map((oi, di) => `<div class="opt" id="opt${oi}" onclick="choose(${oi})">
+            <div class="opt-letter">${LETTERS[di]}</div><div class="opt-text">${q.o[oi]}</div></div>`).join('')}
+      </div>
+      <div class="nav-btns"><button class="btn btn-skip" onclick="skip()"><i class="fa-solid fa-forward"></i> تخطي</button></div>
+    </div>`;
+}
+
+/* ---------- OVERLAY / BALLOONS ---------- */
+let overlayTimer = null;
+function showOverlay(kind){
+  const el = document.getElementById('answerOverlay');
+  el.className = 'answer-overlay ' + kind;
+  el.querySelector('.ao-icon').textContent = kind === 'ok' ? '🎉' : '📳';
+  el.querySelector('.ao-title').textContent = kind === 'ok' ? 'ما شاء الله عليك' : 'ركز نحاول فيها تاني';
+  el.querySelector('.ao-sub').textContent = 'اضغط «السؤال التالي» لما تكون جاهز';
+  void el.offsetWidth; el.classList.add('show');
+  clearTimeout(overlayTimer);
+  overlayTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+function balloons(){
+  const box = document.getElementById('balloons');
+  const colors = ['#0d9488','#14b8a6','#0f766e','#22d3ee','#f59e0b','#ef4444'];
+  for(let k=0;k<14;k++){
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.style.left = (6 + Math.random()*88) + '%';
+    b.style.background = colors[k % colors.length];
+    b.style.animationDelay = (Math.random()*0.25) + 's';
+    b.style.width = (26 + Math.random()*16) + 'px';
+    b.style.height = (34 + Math.random()*20) + 'px';
+    box.appendChild(b);
+    setTimeout(() => b.remove(), 2000);
+  }
+}
+
+/* ---------- ANSWER ---------- */
+function choose(v){
+  if(answers[i] !== null) return;
+  answers[i] = v; answered++;
+  const q = questions[i];
+  const ok = v === q.a;
+  ok ? correct++ : wrong++;
+  updateTop();
+  q.o.forEach((_, idx) => {
+    const el = document.getElementById('opt' + idx);
+    el.classList.add('disabled');
+    if(idx === q.a) el.classList.add('correct');
+    else if(idx === v) el.classList.add('wrong');
+  });
+  if(ok){ balloons(); showOverlay('ok'); }
+  else { if(navigator.vibrate){ try{ navigator.vibrate([45,60,45]); }catch(e){} } showOverlay('no'); }
+
+  const slot = document.getElementById('ghaithSlot');
+  slot.innerHTML = '<div class="gh-box"><div class="gh-t">🎯 ركز مع غيث</div>' +
+                   '<div class="gh-ar">' + q.xa + '</div>' +
+                   '<div class="gh-src"><i class="fa-solid fa-book"></i> كتاب تمريض الأطفال — صفحة ' + q.pg + '</div></div>';
+
+  const card = document.querySelector('.q-card');
+  card.querySelector('.nav-btns').innerHTML = `<button class="btn btn-next" onclick="next()">` +
+    (i < questions.length-1 ? '<i class="fa-solid fa-arrow-left"></i> السؤال التالي' : '<i class="fa-solid fa-flag-checkered"></i> إنهاء الامتحان') + '</button>';
+}
+
+function skip(){
+  if(answers[i] === null){ answers[i] = -1; answered++; wrongSet.push(questions[i]); wrong++; updateTop(); }
+  next();
+}
+
+function next(){
+  if(i < questions.length-1){
+    const y = window.scrollY;
+    i++; render();
+    if(window.scrollY !== y) window.scrollTo({top:y, behavior:'instant'});
+  } else finish();
+}
+
+/* ---------- FINISH ---------- */
+function finish(){
+  clearInterval(timerInterval);
+  const total = questions.length;
+  const score = Math.round((correct/total)*100);
+  questions.forEach((q, idx) => { if(answers[idx] !== q.a) wrongSet.push({...q, myAns: answers[idx]}); });
+  wrongSet = [...new Map(wrongSet.map(q => [q.t, q])).values()];
+  let grade, gradeColor;
+  if(score >= 90){ grade = '🥇 ممتاز'; gradeColor = 'var(--success)'; }
+  else if(score >= 75){ grade = '🥈 جيد جداً'; gradeColor = 'var(--accent)'; }
+  else if(score >= 60){ grade = '🥉 جيد'; gradeColor = 'var(--warn)'; }
+  else { grade = '📚 راجع تاني'; gradeColor = 'var(--danger)'; }
+  const circ = 2*Math.PI*45;
+  const offset = circ - (score/100)*circ;
+  const reportHTML = questions.map((q, idx) => {
+    const ok = answers[idx] === q.a;
+    return `<div class="report-item ${ok?'ok':'no'}">
+      <div class="ri-q">${ok?'✅':'❌'} ${q.t}</div>
+      ${!ok ? `<div class="ri-row"><span class="ri-badge ri-yours">إجابتك</span> ${answers[idx]>=0?q.o[answers[idx]]:'تم التخطي'}</div>
+      <div class="ri-row"><span class="ri-badge ri-right">الصحيح</span> ${q.o[q.a]}</div>
+      <div class="gh-ar" style="margin-top:6px;font-size:12.5px">${q.xa}</div>` : ''}
+    </div>`;
+  }).join('');
+  document.getElementById('prog-bar').style.width = '100%';
+  document.getElementById('app').innerHTML = `
+    <div class="result-hero">
+      <div class="score-ring">
+        <svg viewBox="0 0 110 110">
+          <circle class="ring-bg" cx="55" cy="55" r="45" stroke-dasharray="${circ}" stroke-dashoffset="0"/>
+          <circle class="ring-fill" cx="55" cy="55" r="45" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" style="stroke:${gradeColor}" id="ringFill"/>
+        </svg>
+        <div class="score-num">${score}</div><div class="score-pct">%</div>
+      </div>
+      <div class="result-grade" style="color:${gradeColor}">${grade}</div>
+      <div class="result-sub">أجبت على ${answered} من ${total} سؤال — ${currentName}</div>
+      <div class="result-stats">
+        <div class="rs"><div class="n" style="color:var(--success)">${correct}</div><div class="l">صحيح</div></div>
+        <div class="rs"><div class="n" style="color:var(--danger)">${wrong}</div><div class="l">خطأ</div></div>
+        <div class="rs"><div class="n" style="color:var(--accent)">${Math.max(0,total-answered)}</div><div class="l">تخطي</div></div>
+      </div>
+    </div>
+    <div class="result-actions">
+      ${wrongSet.length ? `<button class="btn btn-retry" onclick="retryWrong()"><i class="fa-solid fa-rotate-right"></i> إعادة الخطأ (${wrongSet.length})</button>` : ''}
+      <button class="btn btn-home" onclick="init(currentPool, currentName)"><i class="fa-solid fa-shuffle"></i> امتحان جديد</button>
+      <button class="btn btn-home" onclick="showPicker()"><i class="fa-solid fa-layer-group"></i> الوحدات</button>
+    </div>
+    <div style="margin-top:26px">
+      <div style="font-size:13.5px;font-weight:700;margin-bottom:12px;color:var(--text2)">📋 تقرير مفصّل</div>
+      ${reportHTML}
+    </div>`;
+  setTimeout(() => { const r = document.getElementById('ringFill'); if(r) r.style.strokeDashoffset = offset; }, 100);
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function retryWrong(){
+  const pool = [...wrongSet];
+  questions = shuffle(pool); i = 0; correct = 0; wrong = 0;
+  answers = new Array(questions.length).fill(null); wrongSet = []; answered = 0;
+  timeLeft = questions.length*60; startTimer(); render();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+/* ---------- THEME ---------- */
+const themeBtn = document.getElementById('themeBtn');
+let theme = localStorage.getItem('theme') || 'light';
+function applyTheme(t){
+  theme = t;
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : '');
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', t);
+}
+applyTheme(theme);
+themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+
+buildPicker();
+</script>
+</body>
+</html>
