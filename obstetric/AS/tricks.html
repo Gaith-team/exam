@@ -143,6 +143,10 @@ html.dark .option.wrong{background:#3a1418}
 .fb.ok{color:var(--success)} .fb.no{color:var(--danger)}
 @keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
 
+
+.qpart + .qpart{margin-top:24px;padding-top:22px;border-top:1px dashed var(--soft)}
+.qpart:first-child{padding-top:0;border-top:0;margin-top:0}
+
 /* balloons + overlay */
 #balloons{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .balloon{position:absolute;width:26px;height:34px;border-radius:50% 50% 45% 45%;opacity:.9;
@@ -782,15 +786,419 @@ cards:[
    xa:"Causes: genetics, autoimmune disease, cancer treatment, oophorectomy and smoking."}}
 ]}
 ];
+const EXTRA = {
+"anat-0":[
+ {t:"The midwife records an obstetric conjugate of 10 cm. What exactly does this diameter measure?",o:["Tip of the sacral promontory to the most bulging point on the back of the symphysis","Tip of the promontory to the upper border of the symphysis","Tip of the promontory to the lower border of the symphysis","The depression below L5 to the upper margin of the symphysis"],a:0,x:"الـ obstetric conjugate من الـ promontory لأبرز نقطة في ضهر الـ symphysis (10 سم). الـ true للحد العلوي، والـ diagonal للحد السفلي.",xa:"Obstetric conjugate runs from the promontory to the most bulging point of the symphysis."},
+ {t:"Which pair of inlet measurements is correct?",o:["True conjugate 11 cm — obstetric conjugate 12.5 cm","True conjugate 11 cm — obstetric conjugate 10 cm","Diagonal conjugate 10 cm — external conjugate 12.5 cm","External conjugate 11 cm — diagonal conjugate 20 cm"],a:1,x:"true 11 و obstetric 10. أي رقم غير كده في السؤال يبقى غلط.",xa:"True conjugate 11 cm, obstetric conjugate 10 cm."}],
+"anat-1":[
+ {t:"A student says the widest diameter of the pelvis is the obstetric transverse. Your correction is:",o:["It is the anatomical transverse, 13 cm","It is the obstetric transverse, 12.5 cm","It is the oblique diameter, 12 cm","It is the sacro-cotyloid, 9.5 cm"],a:0,x:"الأوسع هو الـ anatomical transverse 13 سم، والـ obstetric transverse أقل شوية 12.5.",xa:"Anatomical transverse 13 cm is the largest; obstetric transverse is 12.5 cm."},
+ {t:"Which pelvic diameter measures 12 cm and starts at the sacroiliac joint?",o:["Anatomical transverse","Obstetric transverse","Oblique diameter","Sacro-cotyloid diameter"],a:2,x:"الـ oblique = 12 سم من الـ sacroiliac joint. الـ sacro-cotyloid 9–9.5.",xa:"Oblique diameter = 12 cm from the sacroiliac joint."}],
+"anat-2":[
+ {t:"Which is the largest diameter of the pelvic outlet?",o:["The antero-posterior diameter, 9.5–12.5 cm","The transverse diameter, 12.5 cm","The oblique diameter, 12 cm","The sacro-cotyloid, 9 cm"],a:0,x:"أكبر قطر في الـ outlet هو الـ AP من 9.5 لـ 12.5 سم.",xa:"The outlet AP diameter (9.5–12.5 cm) is the largest outlet diameter."},
+ {t:"All the diameters of the plane of greatest pelvic dimensions measure 13 cm.",o:["True","False"],a:1,x:"لأ، كلهم 12.5 سم. الـ 13 دي للـ anatomical transverse في الـ inlet.",xa:"False: they are 12.5 cm; 13 cm belongs to the anatomical transverse at the inlet."}],
+"anat-3":[
+ {t:"A woman has a heart-shaped pelvic brim with a narrow pubic arch. Which type is this?",o:["Gynecoid","Android","Anthropoid","Platypelloid"],a:1,x:"الـ android قلب-shaped وضيق الـ arch، وأكتر في البيض (1/3) وأقل في غير البيض (1/6).",xa:"Android = heart-shaped brim, narrow pubic arch."},
+ {t:"Which pelvic type is found in about 50% of women?",o:["Gynecoid","Android","Anthropoid","Platypelloid"],a:0,x:"الـ gynecoid 50% وهو الحوض الأنثوي النموذجي المستدير.",xa:"Gynecoid, the typical female pelvis, is found in 50%."}],
+"anat-4":[
+ {t:"Which fontanel is diamond-shaped and lies between the coronal and sagittal sutures?",o:["Anterior fontanel","Posterior fontanel","Mastoid fontanel","Sphenoid fontanel"],a:0,x:"الـ anterior fontanel معين بين coronal و sagittal، والـ posterior مثلث بين sagittal و lambdoid.",xa:"Anterior fontanel = diamond between coronal and sagittal sutures."},
+ {t:"Moulding of the fetal head during labour is possible because:",o:["The bones of the base are not fused","The face bones are soft","The vault bones are not joined to each other","The sutures close before labour"],a:2,x:"عظام الـ vault مش ملتحمة، فبتتراكب وقت الولادة. الـ base والـ face ملتحمة وثقيلة.",xa:"The vault bones are not joined, so they can overlap (moulding)."}],
+"anat-5":[
+ {t:"Which part of the uterus enlarges in pregnancy to form the lower uterine segment?",o:["Fundus","Isthmus","Cornu","Internal os"],a:1,x:"الـ isthmus (7 مم) هو اللي بيكبر ويعمل الـ lower uterine segment.",xa:"The 7 mm isthmus expands into the lower uterine segment."},
+ {t:"The cervix forms which part of the uterus?",o:["The upper two thirds","The middle third","The lower third","The cavity"],a:2,x:"الـ cervix التلت السفلي، والـ body التلتين العلويين.",xa:"Cervix = lower third; body = upper two thirds."}],
+"anat-6":[
+ {t:"A student says the broad ligament holds the uterus up. The correct answer is:",o:["It is a peritoneal fold and does not support the uterus","It is the main support of the uterus","It supports the cervix only","It is the same as the cardinal ligament"],a:0,x:"الـ broad ligament ثنية peritoneum مش رباط ومش بيسند. الدعم من الـ cardinal والـ uterosacral والـ pubocervical.",xa:"The broad ligament is a peritoneal fold with no supporting role."},
+ {t:"Which group of ligaments supports the cervix?",o:["Broad and round ligaments","Ovarian and broad ligaments","Pubocervical, cardinal (transverse cervical) and uterosacral","Round and ovarian ligaments"],a:2,x:"دعم عنق الرحم: pubocervical + cardinal + uterosacral.",xa:"Pubocervical, cardinal and uterosacral ligaments support the cervix."}],
+"anat-7":[
+ {t:"The normal pH of the vagina is:",o:["7.4","4.5","6.0","8.0"],a:1,x:"pH 4.5 حمضي، وده اللي بيحمي من العدوى الصاعدة.",xa:"Vaginal pH is 4.5 (acidic)."},
+ {t:"The acidity of the vagina is produced by:",o:["Glycogen converted to lactic acid by Doderlein's lactobacillus","Bicarbonate secreted by the cervix","Lactic acid from the ovaries","Mucus from Bartholin's glands"],a:0,x:"Doderlein's lactobacillus بيحول الـ glycogen لـ lactic acid = الحمضية.",xa:"Doderlein's lactobacillus converts glycogen to lactic acid."}],
+"anat-8":[
+ {t:"Which part of the fallopian tube is 1 cm long with a 1 mm lumen?",o:["Interstitial portion","Isthmus","Ampulla","Infundibulum"],a:0,x:"الـ interstitial 1 سم وlumen 1 مم، والـ isthmus 2 سم، والـ ampulla 5 سم.",xa:"Interstitial part: 1 cm long, 1 mm lumen."},
+ {t:"The total length of the fallopian tube is:",o:["4 cm","7 cm","10 cm","15 cm"],a:2,x:"الأنبوبة 10 سم: 1 + 2 + 5 + 2.",xa:"The tube is 10 cm long (1 + 2 + 5 + 2)."}],
+"menses-0":[
+ {t:"The normal range of the menstrual cycle is:",o:["14–21 days","21–35 days","28–40 days","35–45 days"],a:1,x:"من 21 لـ 35 يوم، والمتوسط 28.",xa:"Normal cycle range is 21–35 days."},
+ {t:"Which finding is ABNORMAL for menstruation?",o:["Duration 4 days","Loss 60 cc","Cycle every 28 days","Loss of 150 cc"],a:3,x:"أكتر من 100 cc = menorrhagia. الباقي كله طبيعي.",xa:"Loss over 100 cc is abnormal (menorrhagia)."}],
+"menses-1":[
+ {t:"Bleeding that lasts 8 days with a normal cycle length is:",o:["Menorrhagia","Metrorrhagia","Polymenorrhea","Hypomenorrhea"],a:0,x:"المدة أكتر من 5 أيام = menorrhagia.",xa:"Duration over 5 days = menorrhagia."},
+ {t:"A cycle that comes every 40 days is:",o:["Polymenorrhea","Menorrhagia","Oligomenorrhea","Metrorrhagia"],a:2,x:"أكتر من 3 أسابيع = oligomenorrhea.",xa:"A cycle longer than 3 weeks = oligomenorrhea."}],
+"menses-2":[
+ {t:"Polymenorrhea combined with menorrhagia is called:",o:["Menometrorrhagia","Polymenorrhagia","Oligomenorrhea","Hypomenorrhea"],a:1,x:"polymenorrhea + menorrhagia = polymenorrhagia.",xa:"Polymenorrhea + menorrhagia = polymenorrhagia."},
+ {t:"Menometrorrhagia means:",o:["Metrorrhagia plus menorrhagia","Polymenorrhea plus hypomenorrhea","Oligomenorrhea plus menorrhagia","Metrorrhagia alone"],a:0,x:"metrorrhagia + menorrhagia = menometrorrhagia.",xa:"Metrorrhagia + menorrhagia = menometrorrhagia."}],
+"menses-3":[
+ {t:"Which ovarian phase is under the influence of FSH?",o:["Luteal phase","Follicular phase","Ovulation","Ischemic phase"],a:1,x:"الـ FSH للـ follicular phase، والـ LH peak للـ ovulation.",xa:"FSH drives the follicular phase."},
+ {t:"The luteal phase normally lasts about:",o:["5 days","10 days","14 days","21 days"],a:2,x:"الـ luteal 14 يوم (13–15)، من يوم 15 لـ 28.",xa:"The luteal phase lasts about 14 days."}],
+"menses-4":[
+ {t:"Endometrial thickness in the proliferative phase is about:",o:["4 mm","8 mm","12 mm","15 mm"],a:0,x:"الـ proliferative 4 مم، والـ secretory 6–8 مم.",xa:"Proliferative endometrium is about 4 mm; secretory 6–8 mm."},
+ {t:"The ischemic phase of the endometrium begins on day:",o:["14","18","22","26"],a:3,x:"بيبدأ يوم 26 لما الـ corpus luteum يبدأ يضمر.",xa:"The ischemic phase starts on day 26."}],
+"menses-5":[
+ {t:"When the corpus luteum degenerates, which hormones fall?",o:["FSH only","LH only","Both estrogen and progesterone","hCG only"],a:2,x:"الـ corpus albicans مابيفرزش، فالاستروجين والبروجستيرون بيقعوا والـ endometrium بيتساقط.",xa:"Both estrogen and progesterone fall when the corpus luteum degenerates."},
+ {t:"Prostaglandins control the amount of menstrual bleeding by:",o:["Vasoconstriction and myometrial contraction","Vasodilatation only","Increasing estrogen","Blocking progesterone"],a:0,x:"الـ prostaglandins بتعمل vasoconstriction وتقلص للعضلة = بتقلل النزيف.",xa:"Prostaglandins cause vasoconstriction and myometrial contraction."}],
+"menses-6":[
+ {t:"Thick, non-stretchy cervical mucus suggests:",o:["The proliferative phase","The secretory phase","Ovulation","Menopause"],a:1,x:"البروجستيرون بيخلي الميوسين تخين ومش مطاطي = secretory.",xa:"Progesterone makes mucus thick and non-stretchy (secretory phase)."},
+ {t:"The spinnbarkeit test is performed with:",o:["A speculum only","A swab","Artery forceps","A catheter"],a:2,x:"الكتاب بيقول artery forceps، والميوسين بيتمط 5–10 سم في الـ proliferative.",xa:"The book describes the spinnbarkeit test with artery forceps."}],
+"menses-7":[
+ {t:"A used sanitary pad should be:",o:["Flushed down the toilet","Kept in the bag for reuse","Buried","Placed in the bin"],a:3,x:"في الزبالة، ومش في التواليت أبداً.",xa:"Put the used pad in the bin, never the toilet."},
+ {t:"During menstruation, showering is:",o:["Continued daily to avoid infection","Stopped completely","Allowed only twice a week","Replaced by perfume"],a:0,x:"الاستحمام اليومي مستمر، وممنوع غسيل داخلي.",xa:"Continue daily showering during menses to avoid infection."}],
+"fertil-0":[
+ {t:"The zygote contains how many chromosomes?",o:["23","46","69","92"],a:1,x:"sperm 23 + ovum 23 = zygote 46.",xa:"Zygote = 46 chromosomes (23 + 23)."},
+ {t:"Fertilization begins with and ends with:",o:["Ovulation — implantation","Sperm–egg collision — formation of the zygote","Capacitation — blastocyst","Morula — blastocyst"],a:1,x:"من تصادم الحيوان المنوي بالبيضة لحد تكوين الـ zygote.",xa:"It runs from sperm–egg collision to zygote formation."}],
+"fertil-1":[
+ {t:"The ovum leaves the ovary as:",o:["A secondary oocyte with 23 chromosomes","A mature ovum with 46 chromosomes","A primary oocyte with 46 chromosomes","A zygote"],a:0,x:"بتطلع secondary oocyte (23)، والـ meiosis II بتكمل لما الحيوان المنوي يدخل.",xa:"The ovum is released as a secondary oocyte with 23 chromosomes."},
+ {t:"Meiosis II of the ovum is completed:",o:["Before ovulation","At the time of implantation","During capacitation","When the spermatozoon enters the ovum"],a:3,x:"دخول الحيوان المنوي هو اللي بيكمل الـ meiosis II.",xa:"Meiosis II completes only on sperm entry."}],
+"fertil-2":[
+ {t:"The acrosome of the sperm contains:",o:["Mitochondria","Hyaluronidase","Centrioles","Axial filaments"],a:1,x:"الـ acrosome فيه hyaluronidase اللي بيفكك الـ corona radiata والـ cumulus.",xa:"The acrosome carries hyaluronidase."},
+ {t:"The neck of the sperm contains:",o:["The nucleus","Mitochondria","Centrioles","The acrosome"],a:2,x:"الرقبة فيها centrioles، والـ middle piece فيه mitochondria.",xa:"The neck contains centrioles; mitochondria are in the middle piece."}],
+"fertil-3":[
+ {t:"A sperm carrying 23,Y fertilizes the ovum. The result is:",o:["A male","A female","A mole","A twin pregnancy"],a:0,x:"Y = ولد، X = بنت، والبيضة دايماً X.",xa:"Y sperm gives a male; X gives a female."},
+ {t:"The ovum always carries which sex chromosome?",o:["Y","X","Either X or Y","Neither"],a:1,x:"البيضة X دايماً، فالأب هو اللي بيحدد النوع.",xa:"The ovum always carries X."}],
+"fertil-4":[
+ {t:"The morula is formed of:",o:["4 blastomeres","8 blastomeres","16 blastomeres","32 blastomeres"],a:2,x:"الـ morula = 16 blastomere، وبتوصل الرحم بعد 4 أيام.",xa:"The morula has 16 blastomeres."},
+ {t:"The normal site of implantation is:",o:["The decidua of the upper uterine segment","The lower uterine segment","The cervix","The fallopian tube"],a:0,x:"upper uterine segment، وأي مكان تاني = abnormal implantation.",xa:"Implantation occurs in the decidua of the upper uterine segment."}],
+"fertil-5":[
+ {t:"The weight of the placenta at term is:",o:["200–300 g","500–600 g","800–900 g","1000 g"],a:1,x:"500–600 جم، وقطرها 15–20 سم، وسمكها 2.5–3 سم في النص.",xa:"Placental weight at term is 500–600 g."},
+ {t:"The placenta is implanted on the posterior wall in:",o:["20% of cases","40% of cases","50% of cases","60% of cases"],a:3,x:"60% خلفي و40% أمامي، ودايماً في الـ upper segment.",xa:"Posterior wall in 60%, anterior in 40%."}],
+"fertil-6":[
+ {t:"The length of the umbilical cord at term is:",o:["50 cm","30 cm","70 cm","100 cm"],a:0,x:"50 سم وقطرها 1–2 سم، ومغطاة بـ Wharton's jelly.",xa:"Cord length at term is 50 cm."},
+ {t:"Wharton's jelly is found in:",o:["The placenta","The amniotic fluid","The umbilical cord","The decidua"],a:2,x:"الـ Wharton's jelly جوه الحبل السري حوالين الأوعية.",xa:"Wharton's jelly surrounds the vessels of the umbilical cord."}],
+"fertil-7":[
+ {t:"The pH of amniotic fluid is:",o:["4.5","7.0–7.25","7.4","8.0"],a:1,x:"7.0–7.25 (neutral – alkaline)، والـ vagina 4.5.",xa:"Liquor pH is 7.0–7.25."},
+ {t:"The main source of amniotic fluid is:",o:["Maternal plasma only","The placenta","The decidua","The fetus"],a:3,x:"الجنين هو المصدر الأساسي (بول الجنين بعد 20 أسبوع وtransudation).",xa:"The fetus is the main source of amniotic fluid."}],
+"fertil-8":[
+ {t:"Green amniotic fluid in a non-breech presentation indicates:",o:["Meconium and fetal distress","Haemolytic disease","Infection","Post-term pregnancy"],a:0,x:"أخضر = meconium = fetal distress (لو مش breech).",xa:"Green liquor = meconium and fetal distress."},
+ {t:"Grey amniotic fluid suggests:",o:["Fetal distress","Haemolytic disease","Infection","Normal fluid"],a:2,x:"رمادي = infection، وذهبي = haemolytic disease.",xa:"Grey liquor suggests infection."}],
+"physio-0":[
+ {t:"The capacity of the uterus at term is about:",o:["400 ml","1000 ml","2000 ml","4000 ml"],a:3,x:"من 4 مل لـ 4000 مل، والوزن من 50 لـ 1000 جم.",xa:"Uterine capacity rises from 4 ml to 4000 ml."},
+ {t:"At 16 weeks the pregnant uterus regains which shape?",o:["Globular","Pyriform","Spherical","Cylindrical"],a:1,x:"globular لحد 12 أسبوع، وبعد 16 أسبوع يرجع pyriform.",xa:"The uterus becomes pyriform again at 16 weeks."}],
+"physio-1":[
+ {t:"Which hormone maintains pregnancy in the first 8–10 weeks?",o:["Progesterone from the corpus luteum","hPL from the placenta","Oxytocin","Prolactin"],a:0,x:"الـ corpus luteum هو المصدر الأول للبروجستيرون في الأول.",xa:"Corpus luteum progesterone maintains early pregnancy."},
+ {t:"The placenta takes over hormone production at about:",o:["4 weeks","6 weeks","8 weeks","9–10 weeks"],a:3,x:"بعد 9–10 أسابيع المشيمة تاخد المكان.",xa:"The placenta takes over at 9–10 weeks."}],
+"physio-2":[
+ {t:"Colostrum can be expressed from the nipples as early as:",o:["8 weeks","16 weeks","24 weeks","32 weeks"],a:1,x:"من 16 أسبوع. والثدي بيزيد 500–800 جم.",xa:"Colostrum may be expressed from 16 weeks."},
+ {t:"Morning sickness occurs in about what proportion of pregnant women?",o:["10%","25%","50%","90%"],a:2,x:"حوالي 50%، من الأسبوع 6 لـ 12.",xa:"Morning sickness affects about 50% of pregnant women."}],
+"physio-3":[
+ {t:"Weight gain during the first 20 weeks of pregnancy is about:",o:["2.5 kg","5 kg","8 kg","10 kg"],a:0,x:"2.5 كجم بس في أول 20 أسبوع، وبعدها 10 كجم.",xa:"About 2.5 kg is gained in the first 20 weeks."},
+ {t:"In the second half of pregnancy the weekly weight gain is about:",o:["0.1 kg","0.5 kg","1 kg","2 kg"],a:1,x:"0.5 كجم في الأسبوع من 20 لـ 40.",xa:"About 0.5 kg per week from 20 to 40 weeks."}],
+"physio-4":[
+ {t:"During pregnancy both kidneys enlarge by:",o:["0.5 cm","1–1.5 cm","3 cm","5 cm"],a:1,x:"1–1.5 سم، والـ GFR بيزيد 50%.",xa:"Kidneys enlarge 1–1.5 cm."},
+ {t:"Renal plasma flow in pregnancy increases by:",o:["5%","10%","25–50%","100%"],a:2,x:"25–50%، والـ GFR 50%.",xa:"Renal plasma flow rises 25–50%."}],
+"physio-5":[
+ {t:"The blood (plasma) volume reaches its maximum at:",o:["20 weeks","24 weeks","28 weeks","32 weeks"],a:3,x:"البلازما بتوصل قمتها عند 32 أسبوع، لكن الـ cardiac output عند 20–24.",xa:"Plasma volume peaks at 32 weeks."},
+ {t:"Red blood cell mass in pregnancy increases by about:",o:["33%","50%","10%","80%"],a:0,x:"الـ RBC +33% والبلازما +45–50% = haemodilution.",xa:"Red cell mass rises about 33%."}],
+"physio-6":[
+ {t:"By 37 weeks the subcostal angle widens to:",o:["69°","85°","103°","120°"],a:2,x:"من 69 لـ 103 درجة، والحجاب بيتحرك لفوق 4–5 سم.",xa:"The subcostal angle widens to 103° by 37 weeks."},
+ {t:"The diaphragm rises during pregnancy by:",o:["1 cm","2 cm","4–5 cm","8 cm"],a:2,x:"4–5 سم لفوق، وعشان كده الـ lung capacity بتقل 4–5%.",xa:"The diaphragm rises 4–5 cm."}],
+"physio-7":[
+ {t:"The basal metabolic rate in pregnancy increases by about:",o:["20%","5%","50%","70%"],a:0,x:"+20% فوق الطبيعي.",xa:"BMR rises about 20%."},
+ {t:"The average daily calcium requirement in pregnancy is:",o:["0.5 g","1–1.5 g","3 g","4 g"],a:1,x:"1–1.5 جم يومياً.",xa:"Daily calcium need is 1–1.5 g."}],
+"diagnosis-0":[
+ {t:"A urine pregnancy test becomes positive:",o:["3 days after fertilization","7 days after fertilization","14 days after fertilization","21 days after fertilization"],a:2,x:"الـ urine 14 يوم، والـ serum 7–10 أيام.",xa:"Urine hCG turns positive 14 days after fertilization."},
+ {t:"The gestational sac can be seen on ultrasound at:",o:["6 weeks","8 weeks","10 weeks","12 weeks"],a:0,x:"الـ sac عند 6 أسابيع، ونبض الجنين عند 8.",xa:"The gestational sac is visible at 6 weeks."}],
+"diagnosis-1":[
+ {t:"A multipara feels quickening at:",o:["12–14 weeks","16–18 weeks","18–20 weeks","22 weeks"],a:1,x:"المتعددة 16–18، والبكرية 18–20.",xa:"Multipara feels quickening at 16–18 weeks."},
+ {t:"Quickening means:",o:["The first uterine contraction","Rupture of the membranes","Engagement of the head","The first fetal movement felt by the mother"],a:3,x:"أول إحساس الأم بحركة الجنين.",xa:"Quickening = the mother's first sensation of fetal movement."}],
+"diagnosis-2":[
+ {t:"External ballottement can be elicited at:",o:["20 weeks","12 weeks","16 weeks","28 weeks"],a:0,x:"الـ external عند 20، والـ internal عند 16.",xa:"External ballottement at 20 weeks."},
+ {t:"Fetal parts can be palpated abdominally at:",o:["12 weeks","16 weeks","20 weeks","28 weeks"],a:2,x:"من 20 أسبوع.",xa:"Fetal parts are palpable at 20 weeks."}],
+"diagnosis-3":[
+ {t:"The fetal heart sound can be detected by sonicaid at:",o:["6–8 weeks","10–12 weeks","16 weeks","24 weeks"],a:1,x:"الـ sonicaid 10–12، والـ Pinard 24.",xa:"Sonicaid detects FHS at 10–12 weeks."},
+ {t:"X-ray shows the fetal skeleton starting from:",o:["10 weeks","12 weeks","14 weeks","16 weeks"],a:3,x:"من 16 أسبوع، وبيتجنبوا قبل 10 أسابيع للـ teratogenic effect.",xa:"X-ray shows the fetal skeleton from 16 weeks."}],
+"diagnosis-4":[
+ {t:"Morning sickness usually disappears after the:",o:["12th week","6th week","20th week","28th week"],a:0,x:"بيبدأ 6 ويختفي بعد 12.",xa:"It disappears after the 12th week."},
+ {t:"Bleeding at the expected time of menstruation in early pregnancy:",o:["Excludes pregnancy","Means inevitable abortion","Can occur in the first 12 weeks of pregnancy","Means an ectopic pregnancy"],a:2,x:"الكتاب بيقول ممكن ينزل دم في ميعاد الدورة أول 12 أسبوع ومش معناها مش حامل.",xa:"Bleeding at the expected date can occur in the first 12 weeks."}]
+};
+
+Object.assign(EXTRA, {
+"anc-0":[
+ {t:"A woman with an uncomplicated pregnancy is now 30 weeks. Her next visits should be:",o:["Every month","Every 2 weeks","Every week","Only if she has a complaint"],a:1,x:"من 28 لـ 36 كل أسبوعين، وبعد كده كل أسبوع.",xa:"From 28 to 36 weeks visits are every 2 weeks."},
+ {t:"Up to 28 weeks the routine antenatal visits are:",o:["Every month","Every 2 weeks","Every week","Every 3 months"],a:0,x:"كل شهر لحد 28 أسبوع.",xa:"Visits are monthly up to 28 weeks."}],
+"anc-1":[
+ {t:"A woman's last menstrual period began on 1 March. Her expected date of delivery is:",o:["8 December","1 December","8 November","15 December"],a:0,x:"+7 أيام −3 شهور: 8 ديسمبر.",xa:"LMP 1 March + 7 days − 3 months = 8 December."},
+ {t:"Naegele's rule is calculated from:",o:["The last day of menstruation","The date of conception","The first day of the last menstrual period","The quickening date"],a:2,x:"من أول يوم في آخر دورة.",xa:"Naegele's rule uses the first day of the LMP."}],
+"anc-2":[
+ {t:"Hb% and urine analysis are repeated during pregnancy at:",o:["16 and 24 weeks","28 and 36 weeks","20 and 30 weeks","Only at booking"],a:1,x:"28 و36 أسبوع.",xa:"Hb and urine are repeated at 28 and 36 weeks."},
+ {t:"Why is supplementary iron given to all pregnant women from 20 weeks?",o:["To treat existing anaemia only","To replace the iron lost in menstruation","Because the fetus and the increased blood volume raise the demand","To prevent pre-eclampsia"],a:2,x:"الطلب بيزيد مع الجنين وزيادة حجم الدم، فالحديد لكل الحوامل من 20 أسبوع.",xa:"Iron is needed by the fetus and the expanded blood volume, so it is given to all from 20 weeks."}],
+"anc-3":[
+ {t:"Coitus in the last month of pregnancy is avoided mainly because of the risk of:",o:["Abortion","Preterm labour and infection","Gestational diabetes","Anaemia"],a:1,x:"الشهر الأخير خطر infection وpreterm، والأول خطر abortion.",xa:"In the last month coitus risks infection and preterm labour."},
+ {t:"The book recommends sleep during pregnancy of:",o:["8 hours at night plus a 2-hour nap","6 hours at night","10 hours at night only","4 hours at night plus 4 in the day"],a:0,x:"8 ساعات ليل + قيلولة ساعتين.",xa:"8 hours at night plus a 2-hour nap."}],
+"anc-4":[
+ {t:"Heartburn in pregnancy usually occurs in which trimesters?",o:["First only","Second and third","Third only","All three"],a:1,x:"الحرقان ووجع الظهر وتقلصات الساق في التاني والتالت.",xa:"Heartburn occurs in the second and third trimesters."},
+ {t:"Frequency of micturition is typical of which trimesters?",o:["First only","Second only","First and third","Second and third"],a:2,x:"الأول (ضغط الرحم) والتالت (نزول الرأس).",xa:"Urinary frequency occurs in the first and third trimesters."}],
+"labor-0":[
+ {t:"A woman's labour lasts 26 hours. This is:",o:["Prolonged labour","Precipitate labour","Normal labour","Premature labour"],a:0,x:"أكتر من 24 ساعة = prolonged.",xa:"More than 24 hours = prolonged labour."},
+ {t:"Fetal viability according to the book is reached at the end of:",o:["20 weeks","24 weeks","28 weeks","32 weeks"],a:2,x:"نهاية 28 أسبوع، ونفس الرقم هو حد الـ abortion.",xa:"Viability is at the end of 28 weeks."}],
+"labor-1":[
+ {t:"Which finding belongs to FALSE labour?",o:["Progressive cervical dilatation","Contractions relieved by sedatives","Bulging of the membranes","Pain in the abdomen and lower back"],a:1,x:"الـ false بتخف بالمسكنات ومفيش تغير في الـ cervix.",xa:"False labour is relieved by sedatives and causes no cervical change."},
+ {t:"Bulging of the membranes during a contraction indicates:",o:["True labour","False labour","Ruptured membranes","Cephalopelvic disproportion"],a:0,x:"الـ bulging من علامات الولادة الحقيقية في جدول الكتاب.",xa:"Bulging membranes are a sign of true labour."}],
+"labor-2":[
+ {t:"The second stage of labour in a primigravida normally lasts:",o:["10–15 hours","15–60 minutes","1–2 hours","10–20 minutes"],a:2,x:"التانية 1–2 ساعة للبكرية، و15–60 دقيقة للمتعددة.",xa:"Second stage: 1–2 hours in a primigravida."},
+ {t:"The fourth stage of labour lasts:",o:["10 minutes","30 minutes","1 hour","2 hours"],a:3,x:"ساعتين مراقبة بعد الولادة.",xa:"The fourth stage is 2 hours of recovery."}],
+"labor-3":[
+ {t:"In the latent phase of the first stage, dilatation is:",o:["1–3 cm","4–7 cm","8–10 cm","10 cm"],a:0,x:"الـ latent 1–3 سم و30% effacement.",xa:"Latent phase: 1–3 cm dilatation."},
+ {t:"At 4–7 cm dilatation, the expected effacement is:",o:["30%","50%","80%","100%"],a:1,x:"4–7 سم = 50%، و8–10 سم = 100%.",xa:"4–7 cm corresponds to 50% effacement."}],
+"labor-4":[
+ {t:"Schulte's mechanism of placental separation occurs in:",o:["20%","50%","80%","100%"],a:2,x:"Schulte 80% وDuncan 20%.",xa:"Schulte's mechanism occurs in 80%."},
+ {t:"Which mechanism delivers the placenta with the fetal surface first?",o:["Schulte's","Duncan's","Manual removal","Both equally"],a:0,x:"Schulte بيبدأ من النص وبينزل بالـ fetal surface زي الشمسية المقلوبة.",xa:"Schulte's delivers the fetal surface first."}],
+"labor-5":[
+ {t:"Lengthening of the umbilical cord after delivery of the baby indicates:",o:["Cord prolapse","Placental separation","Uterine rupture","Retained placenta"],a:1,x:"من علامات الانفصال: elongation of the cord + gush of blood.",xa:"Cord lengthening is a sign of placental separation."},
+ {t:"Which is NOT a sign of placental separation?",o:["A gush of blood from the vagina","The uterus becomes globular and mobile","A suprapubic bulge appears","The uterus becomes soft and enlarges"],a:3,x:"الرحم بيبقى أصغر وأجمد وأكثر حركة، مش بيكبر ويلين.",xa:"The uterus becomes smaller, harder and mobile, not soft and enlarged."}],
+"labor-6":[
+ {t:"After lightening, the woman usually notices:",o:["Frequency of micturition","Less vaginal discharge","Increase in abdominal distension","Stopping of Braxton Hicks contractions"],a:0,x:"نزول الرأس بيضغط على المثانة = تبول متكرر.",xa:"Lightening is followed by urinary frequency."},
+ {t:"Lightening means the fetal head:",o:["Is born","Is engaged in the outlet","Descends into the pelvic inlet","Becomes palpable abdominally"],a:2,x:"نزول الرأس في الـ inlet مع خفة البطن.",xa:"The head descends into the pelvic inlet."}],
+"puerperium-0":[
+ {t:"The remote puerperium ends at:",o:["24 hours","6 weeks","1 week","3 months"],a:1,x:"الـ remote لحد 6 أسابيع (اكتمال الـ involution).",xa:"The remote puerperium ends at 6 weeks."},
+ {t:"The early puerperium covers:",o:["The first week","The first 24 hours","The first 2 weeks","The first 6 weeks"],a:0,x:"الـ immediate أول 24 ساعة، والـ early أول أسبوع.",xa:"Early puerperium = the first week."}],
+"puerperium-1":[
+ {t:"At the end of the first week the uterus weighs about:",o:["1000 g","750 g","500 g","50 g"],a:2,x:"1000 → 500 (أسبوع) → 50 جم (6 أسابيع).",xa:"The uterus weighs 500 g at one week."},
+ {t:"The uterus returns to lie within the true pelvis after:",o:["24 hours","3 days","1 week","2 weeks"],a:3,x:"خلال أسبوعين من الولادة.",xa:"The uterus is in the true pelvis within 2 weeks."}],
+"puerperium-2":[
+ {t:"A uterus that stays large with prolonged lochia suggests:",o:["Subinvolution","Normal involution","Uterine rupture","Ectopic pregnancy"],a:0,x:"الرحم مش راجع لحجمه = subinvolution، وأشهر أسبابه بقايا مشيمة أو infection.",xa:"A large uterus with prolonged lochia suggests subinvolution."},
+ {t:"Retained placental fragments most commonly cause:",o:["Subinvolution","Uterine fibroid","Endometrial cancer","Cervical stenosis"],a:0,x:"من أشهر أسباب الـ subinvolution مع الـ infection.",xa:"Retained fragments are a commonest cause of subinvolution."}],
+"puerperium-3":[
+ {t:"Lochia alba is expelled on days:",o:["1–5","6–10","11–15","20–30"],a:2,x:"alba من 11 لـ 15 وممكن تكمل لـ 6 أسابيع.",xa:"Lochia alba appears on days 11–15."},
+ {t:"Lochia rubra lasts:",o:["The first 5 days","Days 6–10","Days 11–15","6 weeks"],a:0,x:"rubra أول 5 أيام، وبعدها serosa.",xa:"Lochia rubra lasts the first 5 days."}],
+"puerperium-4":[
+ {t:"After-pains are caused by:",o:["Uterine contractions during involution","Retained placenta","Bladder distension","Infection"],a:0,x:"تقلصات الرحم لاستعادة حجمه ومكانه.",xa:"After-pains come from uterine contractions during involution."},
+ {t:"Which hormone released during breastfeeding helps uterine contraction?",o:["Prolactin","Progesterone","Estrogen","Oxytocin from the posterior pituitary"],a:3,x:"الـ oxytocin من الفص الخلفي للغدة النخامية مع الرضاعة.",xa:"Oxytocin from the posterior pituitary aids contraction during feeding."}],
+"puerperium-5":[
+ {t:"The vagina returns to its non-pregnant state by:",o:["The third week","The first week","6 weeks","3 months"],a:0,x:"المهبل 3 أسابيع، والـ external os أسبوع.",xa:"The vagina returns to normal by the third week."},
+ {t:"A well-repaired episiotomy usually heals within:",o:["3 days","1 week","2–3 weeks","6 weeks"],a:2,x:"2–3 أسابيع، والبواسير بتصغر خلال 6 أسابيع.",xa:"Episiotomy heals in 2–3 weeks."}],
+"puerperium-6":[
+ {t:"Total blood volume after delivery declines by about:",o:["5%","16%","30%","50%"],a:1,x:"−16% من قيمة ما قبل الولادة، والبلازما بتنقص 1000 مل.",xa:"Blood volume falls about 16% after delivery."},
+ {t:"Plasma volume falls just after delivery by about:",o:["200 ml","500 ml","750 ml","1000 ml"],a:3,x:"حوالي 1000 مل.",xa:"Plasma volume falls about 1000 ml."}],
+"early-0":[
+ {t:"Most miscarriages occur in which months?",o:["The second or third month","The fourth or fifth month","The sixth month","After 20 weeks"],a:0,x:"أغلبها في الشهر التاني أو التالت.",xa:"Most miscarriages occur in the second or third month."},
+ {t:"Abortion complicates about what proportion of clinical pregnancies?",o:["1–2%","5%","10–20%","40%"],a:2,x:"10–20% من حالات الحمل الكلينيكي.",xa:"Abortion occurs in 10–20% of clinical pregnancies."}],
+"early-1":[
+ {t:"A dilated cervix with severe bleeding and some retained products is:",o:["Threatened abortion","Incomplete abortion","Missed abortion","Complete abortion"],a:1,x:"incomplete: cervix مفتوح، نزيف شديد، وبقايا جوه.",xa:"Incomplete abortion: dilated cervix, severe bleeding, retained tissue."},
+ {t:"Which type of abortion has a closed cervix and brown discharge?",o:["Threatened","Inevitable","Incomplete","Missed"],a:3,x:"الـ missed: الجنين ميت والـ cervix مقفول والإفرازات بنية.",xa:"Missed abortion: closed cervix with brown discharge."}],
+"early-2":[
+ {t:"Habitual abortion means:",o:["Three or more successive spontaneous abortions","Two abortions at any time","One abortion after 20 weeks","Any abortion with fever"],a:0,x:"3 مرات متتالية أو أكتر.",xa:"Habitual abortion = three or more successive losses."},
+ {t:"The commonest treatable cause of habitual abortion is:",o:["Uterine fibroids","Diabetes","Incompetent internal cervical os","Hypertension"],a:2,x:"incompetent internal os هو السبب القابل للعلاج الأشهر.",xa:"An incompetent internal cervical os is the commonest treatable cause."}],
+"early-3":[
+ {t:"The commonest site of ectopic pregnancy is:",o:["The ovary","The fallopian tube","The cervix","The abdominal cavity"],a:1,x:"أكتر من 95% tubal.",xa:"Over 95% of ectopics are tubal."},
+ {t:"Which is NOT a described site of ectopic implantation in the book?",o:["The ovary","The abdomen","The cervix","The liver"],a:3,x:"الكتاب ذكر tube و ovary و abdomen و cervix.",xa:"The book lists tube, ovary, abdomen and cervix — not the liver."}],
+"early-4":[
+ {t:"A partial vesicular mole has how many chromosomes?",o:["23","46","69","92"],a:2,x:"partial = 69 (حيوانين منويين لبيضة)، complete = 46.",xa:"Partial mole = 69 chromosomes."},
+ {t:"Two sperms fertilizing one ovum is described in:",o:["Partial mole","Complete mole","Ectopic pregnancy","Missed abortion"],a:0,x:"الـ partial mole: حيوانين منويين لبيضة واحدة = 69 كروموسوم.",xa:"Two sperms fertilizing one ovum describes a partial mole."}],
+"early-5":[
+ {t:"Oxytocic agents in a vesicular mole are used:",o:["Before evacuation to soften the uterus","Only after evacuation with significant haemorrhage","Instead of evacuation","Never"],a:1,x:"بعد الإخلاء بس، ولو في نزيف شديد.",xa:"Oxytocics only after evacuation, with significant bleeding."},
+ {t:"Abdominal hysterectomy in vesicular mole is indicated in:",o:["All complete moles","Young women wanting fertility","Partial moles only","Invasive mole or women over 40 wanting sterilization"],a:3,x:"invasive mole أو فوق 40 وأكملت أسرتها.",xa:"Hysterectomy for invasive mole or women over 40 who desire sterilization."}],
+"early-6":[
+ {t:"Which age carries a higher risk of vesicular mole?",o:["Under 17 years","25–30 years","30–35 years","40–45 only if diabetic"],a:0,x:"أقل من 17 أو أكبر من 35.",xa:"Women under 17 or over 35 are at higher risk."},
+ {t:"A previous molar pregnancy:",o:["Has no effect on risk","Protects against recurrence","Increases the risk of another mole","Causes infertility"],a:2,x:"من عوامل الخطر: mole سابقة وabortions سابقة.",xa:"A previous molar pregnancy increases the risk."}],
+"aph-0":[
+ {t:"Placenta previa marginalis accounts for:",o:["10%","30%","60%","90%"],a:1,x:"lateralis 10، marginalis 30، centralis 60.",xa:"Marginalis accounts for 30%."},
+ {t:"Which degree of previa covers the internal os?",o:["Lateralis","Marginalis","Posterior marginalis","Centralis"],a:3,x:"centralis بتوصل وتغطي الـ os = 60% وهي الأخطر.",xa:"Centralis reaches and covers the internal os."}],
+"aph-1":[
+ {t:"Vaginal examination in a woman with placenta previa is:",o:["Contraindicated","Routine","Needed to assess dilatation","Safe after 37 weeks"],a:0,x:"ممنوعة، والتشخيص بالـ ultrasound.",xa:"Vaginal examination is contraindicated in previa."},
+ {t:"The uterus in placenta previa is:",o:["Rigid and tender","Larger than dates","Soft and not tender","Contracted and hard"],a:2,x:"previa: رحم لين غير مؤلم وFHS مسموع. الـ rigid للـ abruption.",xa:"In previa the uterus is soft and not tender."}],
+"aph-2":[
+ {t:"Placental abruption occurs in what percentage of pregnancies?",o:["0.1%","1–2%","5–10%","20%"],a:1,x:"1–2% من كل حالات الحمل.",xa:"Abruption occurs in 1–2% of pregnancies."},
+ {t:"The second most common cause of placental abruption is:",o:["Trauma and tumour","Hypertension","Smoking","Short cord"],a:0,x:"الأول hypertension والتاني trauma & tumour.",xa:"Trauma and tumour are the second cause; hypertension is first."}],
+"aph-3":[
+ {t:"Revealed abruption typically presents with:",o:["Concealed clot and shock","Painless bright bleeding","Dark bleeding with slight pain","No bleeding at all"],a:2,x:"الـ revealed: دم غامق ووجع خفيف، والدم بيخرج من الـ cervix.",xa:"Revealed abruption: dark bleeding with slight pain."},
+ {t:"Mixed abruption means:",o:["Only concealed blood","Only revealed blood","No bleeding","Some blood retained and some expelled"],a:3,x:"جزء محبوس وجزء خارج = mixed، وأعراضه أخف من الاتنين.",xa:"Mixed abruption: some blood retained, some expelled."}],
+"aph-4":[
+ {t:"The fetal heart sound in concealed abruption is:",o:["Inaudible","Normal and loud","Best heard below the umbilicus","Always present"],a:0,x:"concealed: FHS مش مسموع + fetal parts مش بتتحس بسهولة.",xa:"In concealed abruption the FHS is inaudible."},
+ {t:"The fundal height in concealed abruption is:",o:["Equal to the period of amenorrhoea","Larger than the period of amenorrhoea","Smaller than dates","Not measurable"],a:1,x:"الرحم بيكبر بالدم المحبوس = أكبر من المدة (عكس الـ previa).",xa:"The fundus is larger than dates in concealed abruption."}],
+"aph-5":[
+ {t:"Which is NOT listed as an indication for caesarean section in placenta previa?",o:["Centralis","Posterior marginalis","Fetal distress","Lateralis"],a:3,x:"lateralis مش من دواعي الـ CS في قائمة الكتاب.",xa:"Lateralis is not a listed CS indication."},
+ {t:"Oxytocin in placenta previa is:",o:["Contraindicated","The first choice","Used routinely in the second stage","Safe if the head is engaged"],a:0,x:"من دواعي الـ CS في الكتاب: oxytocin contraindicated.",xa:"Oxytocin is contraindicated in previa."}],
+"aph-6":[
+ {t:"Conservative management of previa includes:",o:["Immediate caesarean section","Admission, bed rest, no pelvic exam and CS at 37 weeks","Oxytocin induction at 34 weeks","Vaginal examination every shift"],a:1,x:"تأجيل الولادة لـ 37 أسبوع مع منع الفحص المهبلي.",xa:"Conservative care: admission, bed rest, no pelvic exam, CS at 37 weeks."},
+ {t:"In conservative care of previa, delivery is planned at:",o:["34 weeks","36 weeks","37 weeks","40 weeks"],a:2,x:"الـ CS عند 37 أسبوع.",xa:"Delivery is planned at 37 weeks."}]
+});
+
+Object.assign(EXTRA, {
+"pih-0":[
+ {t:"PIH is diagnosed at a blood pressure of:",o:["140/90 mmHg or more","120/70 mmHg","150/100 mmHg only","160/110 mmHg only"],a:0,x:"الحد 140/90 بعد 20 أسبوع في واحدة ضغطها كان طبيعي.",xa:"PIH is BP ≥140/90 after 20 weeks."},
+ {t:"Oedema in PIH is present in about 50% of cases and:",o:["Confirms the diagnosis","Predicts eclampsia","Has no diagnostic or prognostic value now","Must be generalized to count"],a:2,x:"الكتاب بيقول الـ oedema مالهاش قيمة تشخيصية أو تنبؤية دلوقتي.",xa:"Oedema has no diagnostic or prognostic value now."}],
+"pih-1":[
+ {t:"Which of the three cardinal signs of pre-eclampsia appears FIRST?",o:["Proteinuria","Hypertension","Oedema","Hyperreflexia"],a:1,x:"الضغط أول علامة، بعده الـ oedema، والبروتين آخر واحد.",xa:"Hypertension appears first; proteinuria is last."},
+ {t:"Proteinuria in pre-eclampsia results from:",o:["Raised capillary permeability","Salt and water retention","Vasospasm of skin vessels","Glomerular ischaemia and damage"],a:3,x:"البروتين نتيجة vasoconstriction وglomerular ischaemia وتلف الكلية.",xa:"Proteinuria comes from glomerular ischaemia and damage."}],
+"pih-2":[
+ {t:"Severe pre-eclampsia is diagnosed when the diastolic pressure is:",o:["90 mmHg or more","110 mmHg or more","100 mmHg or more","80 mmHg or more"],a:1,x:"الشديد ≥110 diastolic و≥160 systolic.",xa:"Severe pre-eclampsia: diastolic ≥110 mmHg."},
+ {t:"In severe pre-eclampsia the 24-hour urine output is:",o:["500 ml or less","More than 1000 ml","Normal","More than 500 ml"],a:0,x:"≤500 مل في 24 ساعة = severe.",xa:"Severe disease: urine output ≤500 ml/24 h."}],
+"pih-3":[
+ {t:"Postpartum eclampsia occurs within:",o:["24 hours","3 days","10 days postpartum","6 weeks"],a:2,x:"خلال 10 أيام، وبعد كده مش eclampsia.",xa:"Postpartum eclampsia occurs within 10 days."},
+ {t:"Intrapartum eclampsia accounts for:",o:["65%","20%","15%","5%"],a:1,x:"antepartum 65، intrapartum 20، postpartum 15.",xa:"Intrapartum eclampsia is 20%."}],
+"pih-4":[
+ {t:"Which is one of Eden's criteria of severe eclampsia?",o:["Temperature 38°C","Pulse 100/min","Two convulsions","Coma for 6 hours or more"],a:3,x:"غيبوبة 6 ساعات أو أكتر، وأكتر من 6 تشنجات، حرارة >39.",xa:"Coma for 6 hours or more is an Eden criterion."},
+ {t:"Dry eclampsia means:",o:["Absence of oedema","Absence of convulsions","Absence of proteinuria","Absence of hypertension"],a:0,x:"dry eclampsia = من غير oedema، وهي من معايير الشدة.",xa:"Dry eclampsia = absence of oedema."}],
+"pih-5":[
+ {t:"The maximum dose of magnesium sulphate in 24 hours is:",o:["6 g","12 g","24 g","48 g"],a:2,x:"الحد الأقصى 24 جم في 24 ساعة.",xa:"Maximum MgSO4 is 24 g in 24 hours."},
+ {t:"The maintenance dose of magnesium sulphate is:",o:["4 g IV every 8 hours","4 g IV drip every 4 hours","1 g IM daily","10 g IV once"],a:1,x:"4 جم بالتنقيط كل 4 ساعات، والأولى 4–6 جم في 4–6 دقايق.",xa:"Maintenance is 4 g IV drip every 4 hours."}],
+"pih-6":[
+ {t:"Before each dose of magnesium sulphate the urine output must be at least:",o:["30 ml/hour","10 ml/hour","100 ml/hour","500 ml/hour"],a:0,x:"لازم >30 مل/ساعة مع knee jerk موجود وتنفس >16.",xa:"Urine output must be at least 30 ml/hour."},
+ {t:"Before magnesium sulphate the respiration must be more than:",o:["8/minute","10/minute","12/minute","16/minute"],a:3,x:"أكتر من 16 في الدقيقة.",xa:"Respiration must exceed 16/minute."}],
+"pih-7":[
+ {t:"The best position for a woman with PIH is:",o:["Supine","Left lateral","Right lateral","Sitting upright"],a:1,x:"على الشمال عشان الرحم ما يضغطش على الـ IVC.",xa:"Left lateral avoids compression of the IVC."},
+ {t:"Salt intake allowed in PIH is:",o:["Salt free only","1–2 g/day","3–4 g/day","10 g/day"],a:2,x:"3–4 جم يومياً أو من غير ملح خالص.",xa:"Salt is limited to 3–4 g/day."}],
+"heart-0":[
+ {t:"Mitral stenosis is affected in what percentage of rheumatic heart disease?",o:["85%","50%","20%","10%"],a:0,x:"RHD 80% من أمراض القلب، والـ mitral stenosis في 85% منهم.",xa:"Mitral stenosis affects 85% of rheumatic heart disease."},
+ {t:"Congenital heart disease accounts for what percentage of heart disease in pregnancy?",o:["5%","80%","15%","50%"],a:2,x:"congenital 15%، والـ RHD 80%، والباقي 5%.",xa:"Congenital heart disease accounts for 15%."}],
+"heart-1":[
+ {t:"A cardiac patient with symptoms on ordinary activity is grade:",o:["I","II","III","IV"],a:1,x:"الدرجة التانية: أعراض مع المجهود العادي.",xa:"Grade II: symptoms with ordinary activity."},
+ {t:"A cardiac patient with symptoms on less than ordinary activity is grade:",o:["I","II","III","IV"],a:2,x:"التالتة: أعراض مع مجهود أقل من العادي.",xa:"Grade III: symptoms with less than ordinary activity."}],
+"heart-2":[
+ {t:"Cardiac changes in pregnancy begin at:",o:["6 weeks","12 weeks","20 weeks","30 weeks"],a:0,x:"من 6 أسابيع، وأقصاها حوالي 30 أسبوع.",xa:"Cardiac changes start at 6 weeks."},
+ {t:"After which weeks is there no further increase in blood volume?",o:["20 weeks","24 weeks","32–34 weeks","40 weeks"],a:2,x:"بعد 32–34 أسبوع مفيش زيادة في الـ blood volume.",xa:"No further increase in blood volume after 32–34 weeks."}],
+"heart-3":[
+ {t:"Dietary salt restriction for the cardiac pregnant woman is:",o:["No salt at all","4–6 g/day","10 g/day","No restriction"],a:1,x:"4–6 جم يومياً.",xa:"Salt restriction is 4–6 g/day."},
+ {t:"A grade III cardiac patient is admitted:",o:["At 20 weeks","At 28 weeks","In labour only","2 weeks before the expected date of delivery"],a:3,x:"التالتة بتتنوم أسبوعين قبل الـ EDD، والرابعة مابتخرجش لحد بعد الولادة.",xa:"Grade III is admitted 2 weeks before the EDD."}],
+"heart-4":[
+ {t:"Half of the patients with peripartum cardiomyopathy have a good prognosis within:",o:["6 months","2 weeks","5 years","1 month"],a:0,x:"نص الحالات prognosis كويس خلال 6 شهور، لكن الوفيات 25–50%.",xa:"Half have a good prognosis within 6 months."},
+ {t:"Death in peripartum cardiomyopathy is usually due to:",o:["Infection","Haemorrhage","Heart failure, arrhythmia or thromboembolism","Pre-eclampsia"],a:2,x:"الوفاة غالباً من heart failure أو arrhythmia أو thromboembolism.",xa:"Death is usually from heart failure, arrhythmia or thromboembolism."}],
+"gdm-0":[
+ {t:"Insulin sensitivity during pregnancy:",o:["Increases","Decreases","Stays the same","Doubles"],a:1,x:"بتقل بسبب الـ hPL، فالسكر بيطلع.",xa:"Insulin sensitivity decreases in pregnancy."},
+ {t:"Which hormone is mainly responsible for the diabetogenic effect of pregnancy?",o:["Human placental lactogen","Progesterone","Prolactin","Oxytocin"],a:0,x:"الـ hPL هو المسؤول الأساسي.",xa:"Human placental lactogen drives the diabetogenic effect."}],
+"gdm-1":[
+ {t:"Which maternal age carries a higher risk of gestational diabetes?",o:["20–30 years","30–35 years","35–40 years","Over 45 years"],a:3,x:"أكبر من 45 أو أصغر من 20.",xa:"Risk is higher over 45 or under 20."},
+ {t:"Macrosomia in GDM means a birth weight of:",o:["3.5 kg or more","4.5 kg","4 kg","5.5 kg"],a:1,x:"4.5 كجم = macrosomia.",xa:"Macrosomia = 4.5 kg."}],
+"gdm-2":[
+ {t:"A 50 g glucose challenge test of 150 mg/dl means:",o:["Negative, no further testing","Diagnostic of GDM","Positive — do a 3-hour 100 g GTT","Repeat the test in 4 weeks"],a:2,x:"من 140 لـ 184 = اعمل GTT 100 جم.",xa:"140–184 mg/dl requires a 100 g GTT."},
+ {t:"A 50 g glucose challenge test of 130 mg/dl means:",o:["Negative — no further testing","Diagnostic of GDM","Repeat in one week","Admit the patient"],a:0,x:"139 أو أقل = سلبي.",xa:"139 mg/dl or less is negative."}],
+"gdm-3":[
+ {t:"The oral glucose tolerance test in pregnancy uses:",o:["50 g glucose","100 g glucose","75 g glucose","25 g glucose"],a:1,x:"الـ GTT بيستخدم 100 جم على 4 عينات.",xa:"The GTT uses 100 g of glucose."},
+ {t:"How many blood samples are taken in the 100 g GTT?",o:["One","Two","Three","Four"],a:3,x:"صايم + ساعة + ساعتين + 3 ساعات = 4 عينات.",xa:"Four samples: fasting, 1, 2 and 3 hours."}],
+"gdm-4":[
+ {t:"Protein provides what share of calories in the GDM diet?",o:["25%","45%","30%","10%"],a:0,x:"بروتين 25%، كاربوهيدرات 45%، دهون 30%.",xa:"Protein 25% of calories."},
+ {t:"The minimum daily calories in the GDM diet is:",o:["1200","1500","2000","3000"],a:2,x:"مش أقل من 2000 سعرة يومياً.",xa:"At least 2000 calories a day."}],
+"gdm-5":[
+ {t:"Vaginal delivery in a woman with GDM is:",o:["Never allowed","Practicable if there is no obstetric complication","Always by caesarean","Induced at 34 weeks"],a:1,x:"طبيعية لو مفيش مضاعفات obstetric.",xa:"Vaginal delivery is practicable without obstetric complications."},
+ {t:"In uncomplicated GDM, delivery is planned at:",o:["32–34 weeks","34–36 weeks","42 weeks","37–40 weeks"],a:3,x:"37–40 أسبوع.",xa:"Delivery is planned at 37–40 weeks."}],
+"anemia-0":[
+ {t:"Anaemia in the first trimester is Hb of:",o:["11 g/dl or less","10 g/dl or less","9 g/dl or less","12 g/dl or less"],a:0,x:"الأول والتالت 11، والتاني 10.5.",xa:"First trimester cut-off is 11 g/dl."},
+ {t:"Anaemia in the third trimester is Hb of:",o:["9 g/dl or less","10 g/dl or less","10.5 g/dl or less","11 g/dl or less"],a:3,x:"التالت 11 جم/دل.",xa:"Third trimester cut-off is 11 g/dl."}],
+"anemia-1":[
+ {t:"Moderate anaemia in pregnancy is Hb of:",o:["9–10.9 g/dl","7.8–9 g/dl","5–7 g/dl","Under 4 g/dl"],a:1,x:"moderate 7.8–9، mild 9–10.9.",xa:"Moderate anaemia: 7.8–9 g/dl."},
+ {t:"Very severe anaemia is Hb of:",o:["Under 9 g/dl","Under 7 g/dl","Under 5 g/dl","Under 4 g/dl"],a:3,x:"very severe أقل من 4 جم/دل.",xa:"Very severe anaemia is under 4 g/dl."}],
+"anemia-2":[
+ {t:"Iron deficiency affects what proportion of pregnancies?",o:["15–25%","1–2%","50–60%","80%"],a:0,x:"15–25% من كل حالات الحمل.",xa:"Iron deficiency affects 15–25% of pregnancies."},
+ {t:"The daily loss of iron from the body is about:",o:["0.1 mg","5 mg","1–1.5 mg","10 mg"],a:2,x:"1–1.5 مجم يومياً عن طريق العرق والبول.",xa:"Daily iron loss is about 1–1.5 mg."}],
+"anemia-3":[
+ {t:"The normal serum iron is:",o:["10–30 µg%","60–120 µg%","150–200 µg%","200–300 µg%"],a:1,x:"60–120 ميكروجرام%.",xa:"Normal serum iron is 60–120 µg%."},
+ {t:"Oral iron is best absorbed when taken:",o:["2 hours after a meal","With tea","With milk","On a full stomach with antacids"],a:0,x:"بعد الأكل بساعتين.",xa:"Take oral iron 2 hours after a meal."}],
+"anemia-4":[
+ {t:"Intravenous iron is contraindicated in:",o:["The second trimester","The third trimester","The first trimester","After delivery"],a:2,x:"ممنوع في التلت الأول.",xa:"IV iron is contraindicated in the first trimester."},
+ {t:"Intravenous iron is also contraindicated in:",o:["Obesity","Diabetes","Hypertension","Liver or renal disease"],a:3,x:"كذلك أمراض الكبد والكلى.",xa:"Also contraindicated in liver or renal disease."}],
+"anemia-5":[
+ {t:"Postpartum haemorrhage is blood loss of more than:",o:["500 ml","300 ml","1000 ml after vaginal birth","2000 ml"],a:0,x:"أكتر من 500 مل بعد الطبيعية.",xa:"PPH is more than 500 ml after vaginal birth."},
+ {t:"Anaemic women are advised to avoid pregnancy for 2 years mainly to:",o:["Prevent twins","Replenish iron stores","Avoid caesarean section","Prevent diabetes"],a:1,x:"عشان مخزون الحديد يرجع تاني.",xa:"Two years allows the iron stores to be replenished."}],
+"ablabour-0":[
+ {t:"Postmature labour means pregnancy prolonged:",o:["1 week beyond the EDD","10 days beyond the EDD","2 weeks or more beyond the calculated date","1 month beyond the EDD"],a:2,x:"أسبوعين أو أكتر بعد التاريخ المتوقع.",xa:"Postmature = 2 weeks or more past the calculated date."},
+ {t:"Dystocia is a deviation in how many essential factors of labour?",o:["Five — power, passage, passenger, placenta, psychological","Three","Four","Two"],a:0,x:"خمس عوامل: power و passage و passenger و placenta والحالة النفسية.",xa:"Five factors: power, passage, passenger, placenta, psychological state."}],
+"ablabour-1":[
+ {t:"Complete breech presentation occurs in:",o:["65%","10%","25%","50%"],a:1,x:"complete 10%، footling 25%، frank 65%.",xa:"Complete breech occurs in 10%."},
+ {t:"In a footling breech, the hip and knee joints are:",o:["Both flexed","Hip flexed, knee extended","Hip extended, knee flexed","Both extended"],a:3,x:"footling: الاتنين extended. complete: الاتنين flexed. frank: hip flexed و knee extended.",xa:"Footling breech: both hips and knees extended."}],
+"ablabour-2":[
+ {t:"Both twins presenting by the breech occurs in:",o:["10%","45%","35%","20%"],a:0,x:"الاتنين breech 10%، والاتنين cephalic 45%.",xa:"Both breech occurs in 10%."},
+ {t:"One twin cephalic and the other breech occurs in:",o:["10%","20%","35%","45%"],a:2,x:"35% واحد cephalic وواحد breech.",xa:"Cephalic plus breech occurs in 35%."}],
+"ablabour-3":[
+ {t:"Locked twins occur when:",o:["Both are breech","The after-coming head of the first breech locks with the head of the second cephalic","Both are transverse","The first twin is transverse"],a:1,x:"رأس الأول breech بيتقفل مع رأس التاني cephalic.",xa:"The first breech's after-coming head locks with the second cephalic head."},
+ {t:"If disimpaction of locked twins fails, the next step is:",o:["Oxytocin","Vacuum extraction","Wait for spontaneous delivery","Caesarean section"],a:3,x:"لو الـ disimpaction فشل، قيصرية.",xa:"If disimpaction fails, caesarean section follows."}],
+"ablabour-4":[
+ {t:"Cephalopelvic disproportion is more common at ages:",o:["20–39 years","Under 18 years","Over 45 years","Any age equally"],a:0,x:"أكتر بين 20 و39 سنة، وبتقل بعد كده.",xa:"CPD is more common between 20 and 39 years."},
+ {t:"Fertility drugs raise the incidence of multiple pregnancy to about:",o:["5%","10%","20%","50%"],a:2,x:"حوالي 20% بسبب تنشيط المبيض بأكتر من بيضة.",xa:"Fertility drugs raise multiple pregnancy to about 20%."}],
+"ablabour-5":[
+ {t:"A face presentation with a persistent chin posterior needs:",o:["Normal vaginal delivery","Further intervention (caesarean)","Vacuum only","Oxytocin augmentation"],a:1,x:"الـ mento-anterior بيسمح بولادة 80%، والـ chin posterior المستمر لأ.",xa:"Persistent chin posterior requires caesarean delivery."},
+ {t:"Fetal scalp electrodes in a face presentation are:",o:["Recommended","Safe","Used only in the second stage","Contraindicated"],a:3,x:"ممنوعة في face و brow لتجنب إصابة الجنين.",xa:"Scalp electrodes are contraindicated in face and brow presentations."}]
+});
+
+Object.assign(EXTRA, {
+"pph-0":[
+ {t:"Primary postpartum haemorrhage means bleeding:",o:["During the third stage or within the first 24 hours","Between 24 hours and 6 weeks","Only after 6 weeks","During pregnancy only"],a:0,x:"الـ primary في التالتة أو أول 24 ساعة.",xa:"Primary PPH: third stage or first 24 hours."},
+ {t:"Secondary postpartum haemorrhage may continue up to:",o:["24 hours","1 week","6 weeks","3 months"],a:2,x:"من بعد 24 ساعة لحد 6 أسابيع.",xa:"Secondary PPH extends to 6 weeks."}],
+"pph-1":[
+ {t:"Bladder distension causing PPH works through:",o:["Coagulation failure","Uterine atony","Cervical laceration","Retained placenta"],a:1,x:"المثانة الممتلئة بتعطل انقباض الرحم = atony.",xa:"A full bladder inhibits contraction, causing atony."},
+ {t:"Placenta accreta, increta and percreta are causes of PPH under which heading?",o:["Uterine atony","Obstetric laceration","Coagulation defects","Retained placental tissue"],a:3,x:"تحت بند retained placental tissue.",xa:"They belong to retained placental tissue."}],
+"pph-2":[
+ {t:"A lax uterus, larger than expected, with a gush of clotted blood on squeezing means:",o:["Atonic PPH","Traumatic PPH","Secondary PPH","Uterine rupture"],a:0,x:"الرحم اللين الأكبر من المتوقع = atonic.",xa:"A lax, enlarged uterus indicates atonic PPH."},
+ {t:"In traumatic PPH the bleeding starts:",o:["After a few minutes","After 24 hours","Immediately after delivery","Only on the second day"],a:2,x:"الـ traumatic بيبدأ فوراً وبيكون أحمر فاتح.",xa:"Traumatic PPH bleeds immediately and brightly."}],
+"pph-3":[
+ {t:"Placenta increta means the placenta is:",o:["Only adherent","Embedded in the uterine muscle wall","Through the uterus into the bladder","Retained after delivery"],a:1,x:"increta جوه العضلة، وpercreta بتخترق الرحم.",xa:"Increta is embedded in the myometrium."},
+ {t:"Which is the deepest invasion of the placenta?",o:["Accreta","Increta","Adherent","Percreta"],a:3,x:"percreta بتخترق الرحم وممكن توصل للمثانة.",xa:"Percreta is the deepest invasion."}],
+"pph-4":[
+ {t:"Secondary PPH occurs:",o:["After 24 hours up to the end of the puerperium","Within 24 hours","During labour","After 3 months"],a:0,x:"بعد 24 ساعة لحد نهاية النفاس.",xa:"Secondary PPH occurs after 24 h to the end of the puerperium."},
+ {t:"Secondary PPH most commonly occurs:",o:["On day 2","On day 5","10–14 days after delivery","At 6 weeks"],a:2,x:"غالباً 10–14 يوم بعد الولادة.",xa:"It usually occurs 10–14 days after delivery."}],
+"pph-5":[
+ {t:"Which practice is a common cause of puerperal sepsis?",o:["Early ambulation","Frequent vaginal examinations","Breastfeeding","Kegel exercises"],a:1,x:"الفحص المهبلي المتكرر من أسباب العدوى.",xa:"Frequent vaginal examinations are a common cause."},
+ {t:"The period at risk for puerperal sepsis starts:",o:["After delivery","After 24 hours","After one week","With the onset of labour"],a:3,x:"من بداية الولادة لحد 40 يوم بعدها.",xa:"The risk starts with the onset of labour."}],
+"fp-0":[
+ {t:"Lactational amenorrhoea works mainly through which hormone?",o:["Prolactin","Progesterone","Estrogen","FSH"],a:0,x:"الـ prolactin بيقلل الـ gonadotropins = amenorrhoea.",xa:"Prolactin suppresses gonadotropins, causing amenorrhoea."},
+ {t:"A midnight feeding is required for the lactation method to be effective.",o:["True","False"],a:0,x:"6–8 رضعات في اليوم، كل واحدة 10 دقايق، ومعاهم رضعة نص الليل.",xa:"True: a midnight feed is part of the effective method."}],
+"fp-1":[
+ {t:"In the safe period method, the fertile window to avoid is:",o:["Before day 8","Day 8 to day 18","After day 18","Days 1–3"],a:1,x:"الخطورة من يوم 8 لـ 18، والآمن قبل 8 وبعد 18.",xa:"The fertile window is day 8 to day 18."},
+ {t:"Coitus interruptus depends on:",o:["A barrier device","Hormonal suppression","Spermicidal cream","Withdrawal before ejaculation"],a:3,x:"سحب العضو قبل القذف والقذف خارجاً.",xa:"Coitus interruptus relies on withdrawal before ejaculation."}],
+"fp-2":[
+ {t:"Combined oral contraceptive pills contain:",o:["Estrogen and progesterone, 21 tablets","Progesterone only, 28 tablets","Estrogen only","Spermicide"],a:0,x:"مركبة من استروجين وبروجستيرون، 21 قرص.",xa:"Combined pills contain estrogen and progesterone, 21 tablets."},
+ {t:"Which is an indication for oral contraceptive pills in the book?",o:["Breast cancer","Thromboembolic disease","During lactation","Liver disease"],a:2,x:"الرضاعة من الـ indications، والسرطان والجلطات وأمراض الكبد من الممنوعات.",xa:"Lactation is an indication; breast cancer and thrombosis are contraindications."}],
+"fp-3":[
+ {t:"Depo-Provera injection is given:",o:["Every month","Every 3 months","Every 6 months","Once a year"],a:1,x:"كل 3 شهور، وبروجستيرون فقط.",xa:"Depo-Provera is given every 3 months."},
+ {t:"Norplant capsules are inserted:",o:["In the abdomen","In the thigh","Under the skin of the upper right arm","Under the skin of the upper left arm"],a:3,x:"الذراع الشمال العلوي، وتفضل 5 سنين.",xa:"Norplant goes under the skin of the upper left arm."}],
+"fp-4":[
+ {t:"In a copper IUD, silver is added to:",o:["Decrease copper fragmentation","Increase bleeding","Prevent infection","Lengthen the threads"],a:0,x:"النحاس بيزود الفاعلية، والفضة بتقلل تكسر النحاس.",xa:"Silver decreases copper fragmentation."},
+ {t:"The non-medicated IUD contains:",o:["Copper","Progesterone","Barium sulphate","Silver only"],a:2,x:"باريوم سلفات عشان يبان بالأشعة، ومش مستخدم دلوقتي.",xa:"Non-medicated IUDs contain barium sulphate and are no longer used."}],
+"fp-5":[
+ {t:"After using a cervical cap, douching is avoided for at least:",o:["1 hour","6 hours","24 hours","3 days"],a:1,x:"ممنوع غسيل مهبلي 6 ساعات بعد الجماع.",xa:"No douching for at least 6 hours."},
+ {t:"A cervical cap is:",o:["Rubber but not flexible","Silicone and flexible","Metal","Absorbable"],a:0,x:"مطاطي مش مرن، وبيتحط 10–15 دقيقة قبل الجماع.",xa:"The cap is rubber but not flexible."}],
+"prolapse-0":[
+ {t:"A cystocele is a prolapse of:",o:["The bladder","The rectum","The uterus","The urethra"],a:0,x:"cystocele = مثانة، rectocele = مستقيم.",xa:"Cystocele = bladder prolapse."},
+ {t:"A rectocele involves prolapse of:",o:["The bladder","The small bowel","The rectum","The cervix"],a:2,x:"rectocele = المستقيم.",xa:"Rectocele = rectal prolapse."}],
+"prolapse-1":[
+ {t:"Third-degree uterine prolapse means:",o:["The cervix descends but stays inside","The whole uterus prolapses outside the vulva","The cervix protrudes on straining","The bladder prolapses"],a:1,x:"التالتة: الرحم كله بره الـ vulva.",xa:"Third degree: the whole uterus is outside the vulva."},
+ {t:"First-degree prolapse means:",o:["The uterus is outside the vulva","The cervix protrudes on straining","The bladder descends","The cervix descends on straining but does not protrude"],a:3,x:"الأولى: بينزل وقت الشد لكن مابيطلعش بره.",xa:"First degree: the cervix descends but does not protrude."}],
+"prolapse-2":[
+ {t:"Which factor causes prolapse through raised intra-abdominal pressure?",o:["Chronic cough","Early menarche","Oral contraceptives","Nulliparity"],a:0,x:"الكحة المزمنة والإمساك ورفع الأثقال كلهم بيرفعوا الضغط الداخلي.",xa:"Chronic cough raises intra-abdominal pressure."},
+ {t:"Menopause contributes to prolapse through:",o:["Raised blood pressure","Weight loss","Low estrogen","Increased collagen"],a:2,x:"نقص الاستروجين بيضعف الأنسجة الداعمة.",xa:"Low estrogen weakens the supporting tissues."}],
+"prolapse-3":[
+ {t:"Which obstetric factor increases the risk of prolapse?",o:["A short second stage","A long second stage of labour","Elective caesarean","Early ambulation"],a:1,x:"طول الطور التاني + episiotomy + epidural من عوامل الخطر.",xa:"A long second stage increases the risk."},
+ {t:"Epidural analgesia in labour is listed as:",o:["Protective against prolapse","Irrelevant","A cause of prolapse","A treatment for prolapse"],a:2,x:"الكتاب بيذكر الـ epidural analgesia من عوامل الخطر.",xa:"Epidural analgesia is listed as a risk factor."}],
+"prolapse-4":[
+ {t:"A ring pessary is used for 2 months when prolapse is diagnosed within:",o:["6 weeks","6 months","1 year","2 years"],a:0,x:"لو التشخيص خلال 6 أسابيع، الـ ring pessary لمدة شهرين.",xa:"A ring pessary for 2 months if diagnosed within 6 weeks."},
+ {t:"A drawback of the pessary is:",o:["It cures prolapse permanently","It needs general anaesthesia","A foreign body that can cause infection","It prevents urination"],a:2,x:"جسم غريب في المهبل معرض للعدوى، والطريقة مؤقتة.",xa:"The foreign body can cause infection; the method is temporary."}],
+"infertility-0":[
+ {t:"Sterility differs from infertility in that sterility is due to:",o:["Curable causes","Incurable causes","Male factors only","Age"],a:1,x:"sterility = أسباب غير قابلة للعلاج زي غياب الرحم.",xa:"Sterility is due to incurable causes."},
+ {t:"For a woman younger than 35, infertility is diagnosed after:",o:["3 months","6 months","1 year","2 years"],a:2,x:"أقل من 35: سنة. 35 أو أكتر: 6 شهور.",xa:"Under 35: one year of unprotected intercourse."}],
+"infertility-1":[
+ {t:"The male factor accounts for what percentage of infertility?",o:["30%","50%","10%","5%"],a:0,x:"ذكر 30، أنثى 50، اضطراب جنسي 10، مجهول 10.",xa:"Male factor is 30%."},
+ {t:"Unexplained infertility accounts for:",o:["50%","30%","10%","1%"],a:2,x:"10% مجهول السبب.",xa:"Unexplained infertility is 10%."}],
+"infertility-2":[
+ {t:"A normal sperm count is:",o:["10–20 million/mm³","60–80 million/mm³","100–200 million/mm³","5 million/mm³"],a:1,x:"60–80 مليون في المليمتر المكعب.",xa:"Normal count is 60–80 million/mm³."},
+ {t:"Abnormal sperm forms should not exceed:",o:["5%","10%","50%","20%"],a:3,x:"مش أكتر من 20%.",xa:"Abnormal forms should not exceed 20%."}],
+"infertility-3":[
+ {t:"Oligospermia means a count of:",o:["Less than 20,000/mm³","Zero sperm","Normal count with poor motility","More than 100 million"],a:0,x:"oligospermia = نقص شديد أقل من 20.000/مم³.",xa:"Oligospermia = less than 20,000/mm³."},
+ {t:"Asthenospermia means:",o:["Absent sperm","Few sperm","Marked weakness of sperm motility","Abnormal forms"],a:2,x:"asthenospermia = ضعف شديد في الحركة.",xa:"Asthenospermia = marked weakness of motility."}],
+"infertility-4":[
+ {t:"Secondary infertility means the woman:",o:["Never conceived","Previously conceived but cannot now","Has a male factor","Is over 40"],a:1,x:"الـ secondary: سبق لها الحمل.",xa:"Secondary infertility: previously conceived."},
+ {t:"For a woman aged 35 or older, infertility is diagnosed after:",o:["3 months","1 year","18 months","6 months"],a:3,x:"35 أو أكتر: 6 شهور.",xa:"At 35 or older: six months."}],
+"menopause-0":[
+ {t:"The global average age of menopause is:",o:["51 years","45 years","55 years","60 years"],a:0,x:"المتوسط 51 سنة، والمدى 45–55.",xa:"The global average is 51 years."},
+ {t:"WHO defines menopause as amenorrhoea for:",o:["3 months","6 months","12 consecutive months","2 years"],a:2,x:"12 شهر متتالي بدون سبب مرضي.",xa:"WHO requires 12 consecutive months."}],
+"menopause-1":[
+ {t:"Early menopause occurs before the age of:",o:["40 years","45 years","50 years","55 years"],a:1,x:"early menopause قبل 45.",xa:"Early menopause is before 45 years."},
+ {t:"The usual age range of perimenopause is:",o:["30–40 years","35–45 years","45–55 years","40–51 years"],a:3,x:"من 40 لـ 51، وممكن تستمر 2–10 سنين.",xa:"Perimenopause usually spans 40–51 years."}],
+"menopause-2":[
+ {t:"The common fracture sites in postmenopausal osteoporosis are:",o:["Hip, wrist and spine","Skull, ribs and pelvis","Ankle and knee","Shoulder and elbow"],a:0,x:"hip و wrist و spine.",xa:"Hip, wrist and spine are the common fracture sites."},
+ {t:"Hot flushes in menopause are due to:",o:["Raised estrogen","Raised progesterone","Decreased estrogen","Raised FSH only"],a:2,x:"نقص الاستروجين هو السبب، والـ hot flushes أشهر عرض.",xa:"Hot flushes follow decreased estrogen."}],
+"menopause-3":[
+ {t:"Which is a cause of early menopause?",o:["Obesity","Autoimmune disease","Multiparity","Early menarche"],a:1,x:"الوراثة والأمراض المناعية وعلاج السرطان واستئصال المبيضين والتدخين.",xa:"Autoimmune disease is a cause of early menopause."},
+ {t:"Surgical removal of the ovaries causes:",o:["Delayed menopause","No change","Heavier periods","Early menopause"],a:3,x:"استئصال المبيضين = دخول مبكر لسن اليأس.",xa:"Oophorectomy causes early menopause."}]
+});
+
 
 /* ================= ENGINE ================= */
 const LETTERS = ['A','B','C','D','E'];
-const state = {};           // cardKey -> chosen index
-let order = [];             // per-section card order
-let TOTAL_Q = 0;
-let TRICK_COUNT = 0;
+const state = {};            // "<sec>-<card>-<q>" -> chosen index
+let order = {};
+let TOTAL_Q = 0, TRICK_COUNT = 0;
 
 function shuffleArr(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function qsOf(sid,k,c){ return [c.q].concat((typeof EXTRA!=='undefined' && EXTRA[sid+'-'+k]) || []); }
+function findQ(key){
+  const p = key.split('-'); const sec = SECTIONS.find(x=>x.id===p[0]);
+  const c = sec.cards[+p[1]]; const q = qsOf(p[0],+p[1],c)[+p[2]];
+  return {sec,c,q};
+}
 
 function buildChips(){
   const wrap = document.getElementById('chips');
@@ -802,6 +1210,25 @@ function buildChips(){
   };
 }
 
+function qHTML(sid,k,qi,q){
+  const key = sid+'-'+k+'-'+qi, ch = state[key], answered = ch !== undefined;
+  return `<div class="qpart">
+    <div class="question-title">${q.t}</div>
+    <div class="fb ${answered?(ch===q.a?'ok on':'no on'):''}">${answered?(ch===q.a?'ما شاء الله عليك 🎉':'ركز نحاول فيها تاني'):''}</div>
+    <div class="exp ${answered?'on':''}">
+      <div class="exp-head"><span class="gt">ركز مع غيث</span><span class="pg">ص ${q.p||''}</span></div>
+      <div class="exp-ans">الصح: ${q.o[q.a]}</div>
+      <div class="exp-x">${q.x||''}</div>
+      ${q.xa?`<span class="en">${q.xa}</span>`:''}
+    </div>
+    ${q.o.map((o,i)=>{
+      let cls='option';
+      if(answered){ cls+=' locked'; if(i===q.a) cls+=' correct'; else if(i===ch) cls+=' wrong'; }
+      return `<div class="${cls}" data-key="${key}" data-o="${i}"><span class="ltr">${LETTERS[i]}</span><span>${o}</span></div>`;
+    }).join('')}
+  </div>`;
+}
+
 function render(){
   const app = document.getElementById('app');
   app.innerHTML = SECTIONS.map(s=>{
@@ -811,25 +1238,11 @@ function render(){
         <div><div class="unit">${s.unit}</div><h2>${s.name}</h2></div></div>
       <p class="ar-sub">${s.ar}</p>
       ${cards.map(k=>{
-        const c = s.cards[k], key = s.id+'-'+k, ch = state[key];
-        const answered = ch !== undefined;
-        return `<div class="tcard" data-key="${key}">
+        const c = s.cards[k];
+        const qs = qsOf(s.id,k,c).map((q,qi)=>Object.assign({p:c.p},q));
+        return `<div class="tcard">
           <div class="trick"><span class="tag">TRICK</span>${c.k}<span class="pg">p. ${c.p}</span></div>
-          <div class="qblock">
-            <div class="question-title">${c.q.t}</div>
-            <div class="fb ${answered?(ch===c.q.a?'ok on':'no on'):''}">${answered?(ch===c.q.a?'ما شاء الله عليك 🎉':'ركز نحاول فيها تاني'):''}</div>
-            <div class="exp ${answered?'on':''}">
-              <div class="exp-head"><span class="gt">ركز مع غيث</span><span class="pg">ص ${c.p}</span></div>
-              <div class="exp-ans">الصح: ${c.q.o[c.q.a]}</div>
-              <div class="exp-x">${c.q.x}</div>
-              <span class="en">${c.q.xa}</span>
-            </div>
-            ${c.q.o.map((o,i)=>{
-              let cls='option';
-              if(answered){ cls+=' locked'; if(i===c.q.a) cls+=' correct'; else if(i===ch) cls+=' wrong'; }
-              return `<div class="${cls}" data-key="${key}" data-o="${i}"><span class="ltr">${LETTERS[i]}</span><span>${o}</span></div>`;
-            }).join('')}
-          </div>
+          <div class="qblock">${qs.map((q,qi)=>qHTML(s.id,k,qi,q)).join('')}</div>
         </div>`;
       }).join('')}
     </section>`;
@@ -838,18 +1251,15 @@ function render(){
 }
 
 function updateTop(){
-  const answered = Object.keys(state).length;
   let correct=0, wrong=0;
-  for(const k in state){
-    const [sid,kidx] = k.split('-');
-    const sec = SECTIONS.find(x=>x.id===sid);
-    const c = sec.cards[+kidx];
-    if(state[k]===c.q.a) correct++; else wrong++;
+  for(const key in state){
+    const {q} = findQ(key);
+    if(state[key]===q.a) correct++; else wrong++;
   }
+  const answered = Object.keys(state).length;
   document.getElementById('cOk').textContent = correct;
   document.getElementById('cNo').textContent = wrong;
-  const pct = TOTAL_Q? Math.round((TOTAL_Q-answered)/TOTAL_Q*100) : 0;
-  document.getElementById('pct').textContent = pct+'%';
+  document.getElementById('pct').textContent = (TOTAL_Q? Math.round((TOTAL_Q-answered)/TOTAL_Q*100):0)+'%';
   document.getElementById('bar').style.width = (TOTAL_Q? answered/TOTAL_Q*100:0)+'%';
   document.getElementById('progressText').innerHTML =
     `<span>${TRICK_COUNT} tricks · ${TOTAL_Q} questions</span>`;
@@ -880,22 +1290,19 @@ function overlay(msg){
 function pick(el){
   const key = el.dataset.key, oi = +el.dataset.o;
   if(state[key]!==undefined) return;
-  const [sid,kidx] = key.split('-');
-  const sec = SECTIONS.find(x=>x.id===sid);
-  const c = sec.cards[+kidx];
+  const {q} = findQ(key);
   state[key]=oi;
-  const card = el.closest('.tcard');
-  const opts = card.querySelectorAll('.option');
-  opts.forEach((o,i)=>{
+  const part = el.closest('.qpart');
+  part.querySelectorAll('.option').forEach((o,i)=>{
     o.classList.add('locked');
-    if(i===c.q.a) o.classList.add('correct');
+    if(i===q.a) o.classList.add('correct');
     else if(i===oi) o.classList.add('wrong');
   });
-  const fb = card.querySelector('.fb');
-  fb.classList.add('on', oi===c.q.a?'ok':'no');
-  fb.textContent = oi===c.q.a ? 'ما شاء الله عليك 🎉' : 'ركز نحاول فيها تاني';
-  card.querySelector('.exp').classList.add('on');
-  if(oi===c.q.a){ balloons(); overlay('ما شاء الله عليك 🎉'); }
+  const fb = part.querySelector('.fb');
+  fb.classList.add('on', oi===q.a?'ok':'no');
+  fb.textContent = oi===q.a ? 'ما شاء الله عليك 🎉' : 'ركز نحاول فيها تاني';
+  part.querySelector('.exp').classList.add('on');
+  if(oi===q.a){ balloons(); overlay('ما شاء الله عليك 🎉'); }
   else { if(navigator.vibrate) navigator.vibrate([80,50,80]); overlay('ركز نحاول فيها تاني'); }
   updateTop();
 }
@@ -919,9 +1326,12 @@ document.getElementById('themeBtn').onclick = ()=>{
 
 function init(){
   try{ if(localStorage.getItem('gt-theme')==='dark'){ document.documentElement.classList.add('dark'); document.getElementById('themeBtn').textContent='☀️'; } }catch(e){}
-  order = {}; let n=0;
-  SECTIONS.forEach(s=>{ order[s.id] = s.cards.map((_,i)=>i); n += s.cards.length; });
-  TOTAL_Q = n; TRICK_COUNT = n;
+  order = {}; let n=0, t=0;
+  SECTIONS.forEach(s=>{
+    order[s.id] = s.cards.map((_,i)=>i);
+    s.cards.forEach((c,i)=>{ n += qsOf(s.id,i,c).length; t++; });
+  });
+  TOTAL_Q = n; TRICK_COUNT = t;
   buildChips(); render();
 }
 init();
