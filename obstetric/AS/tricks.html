@@ -59,8 +59,7 @@ header{
 .container{max-width:860px;margin:auto;padding:16px 14px 60px}
 
 /* ===== TOP BAR ===== */
-.top-bar{display:flex;gap:10px;margin:0 0 14px;position:sticky;top:0;z-index:20;padding:6px 0;
-  background:linear-gradient(180deg,var(--bg) 70%,transparent)}
+.top-bar{display:flex;gap:10px;margin:0 0 18px;padding:0}
 .progress-box{flex:1;background:var(--card);padding:12px 14px;border-radius:18px;box-shadow:var(--shadow)}
 .progress-text{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:800;font-size:13.5px}
 .progress{height:8px;background:var(--soft);border-radius:10px;overflow:hidden;margin-top:8px}
@@ -82,7 +81,7 @@ header{
 .chip:hover{color:var(--primary);border-color:var(--primary)}
 
 /* ===== SECTION ===== */
-.sec{margin:26px 0 10px;scroll-margin-top:90px}
+.sec{margin:34px 0 10px;scroll-margin-top:16px}
 .sec-head{display:flex;align-items:center;gap:10px;margin:0 0 4px}
 .sec-ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;
   background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;flex:none}
@@ -91,7 +90,7 @@ header{
 .sec .unit{color:var(--primary);font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
 
 /* ===== TRICK CARD ===== */
-.tcard{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:16px;margin:0 0 16px}
+.tcard{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px;margin:0 0 22px}
 .trick{
   background:var(--trick);border:1.5px dashed var(--trickline);border-radius:16px;
   padding:12px 14px;font-weight:800;font-size:14.5px;color:var(--text);position:relative;
@@ -105,15 +104,15 @@ header{
   font-size:11.5px;font-weight:900;padding:1px 8px;border-radius:50px;white-space:nowrap;
 }
 html.dark .trick .pg{background:rgba(56,189,248,.16);color:#7dd3fc}
-.qblock{margin-top:14px}
+.qblock{margin-top:16px}
 .question-title{
   background:var(--question);padding:14px;border-radius:16px;font-weight:800;font-size:14.5px;
   border-left:4px solid var(--primary);
 }
 .option{
   background:var(--option);border:2px solid var(--soft);border-radius:16px;
-  padding:12px 14px;margin:10px 0;font-weight:700;font-size:14px;cursor:pointer;
-  display:flex;gap:10px;align-items:flex-start;transition:.15s;
+  padding:12px 14px;margin:12px 0;font-weight:700;font-size:14px;cursor:pointer;
+  display:flex;gap:10px;align-items:flex-start;transition:.15s;line-height:1.6;
 }
 .option:hover{border-color:var(--primary)}
 .option .ltr{
@@ -129,13 +128,17 @@ html.dark .option.wrong{background:#3a1418}
 .option.locked{pointer-events:none;opacity:.95}
 
 .exp{
-  display:none;margin-top:12px;background:var(--exp);border-left:4px solid var(--expline);
-  border-radius:14px;padding:12px 14px;font-size:13.5px;direction:rtl;text-align:right;
+  display:none;margin-top:14px;background:var(--exp);border-right:4px solid var(--expline);
+  border-radius:14px;padding:14px 16px;font-size:13.5px;direction:rtl;text-align:right;
 }
+.exp-head{display:flex;justify-content:flex-start;align-items:center;gap:8px;margin-bottom:8px}
+.exp-head .gt{font-weight:900;color:var(--expline);font-size:14px}
+.exp-ans{font-weight:800;font-size:13.5px;margin-bottom:8px;color:var(--text)}
+.exp-x{line-height:1.95}
 .exp.on{display:block;animation:pop .35s}
-.exp b{color:var(--expline)}
-.exp .en{display:block;color:var(--muted);font-size:12.5px;margin-top:6px;direction:ltr;text-align:left}
-.fb{margin-top:10px;font-weight:900;font-size:15px;text-align:center;display:none;direction:rtl}
+
+.exp .en{display:block;color:var(--muted);font-size:12.5px;margin-top:10px;direction:ltr;text-align:left;border-top:1px dashed var(--soft);padding-top:8px}
+.fb{margin-top:14px;font-weight:900;font-size:15px;text-align:center;display:none;direction:rtl}
 .fb.on{display:block;animation:pop .4s}
 .fb.ok{color:var(--success)} .fb.no{color:var(--danger)}
 @keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
@@ -814,13 +817,18 @@ function render(){
           <div class="trick"><span class="tag">TRICK</span>${c.k}<span class="pg">p. ${c.p}</span></div>
           <div class="qblock">
             <div class="question-title">${c.q.t}</div>
+            <div class="fb ${answered?(ch===c.q.a?'ok on':'no on'):''}">${answered?(ch===c.q.a?'ما شاء الله عليك 🎉':'ركز نحاول فيها تاني'):''}</div>
+            <div class="exp ${answered?'on':''}">
+              <div class="exp-head"><span class="gt">ركز مع غيث</span><span class="pg">ص ${c.p}</span></div>
+              <div class="exp-ans">الصح: ${c.q.o[c.q.a]}</div>
+              <div class="exp-x">${c.q.x}</div>
+              <span class="en">${c.q.xa}</span>
+            </div>
             ${c.q.o.map((o,i)=>{
               let cls='option';
               if(answered){ cls+=' locked'; if(i===c.q.a) cls+=' correct'; else if(i===ch) cls+=' wrong'; }
               return `<div class="${cls}" data-key="${key}" data-o="${i}"><span class="ltr">${LETTERS[i]}</span><span>${o}</span></div>`;
             }).join('')}
-            <div class="fb ${answered?(ch===c.q.a?'ok on':'no on'):''}">${answered?(ch===c.q.a?'ما شاء الله عليك 🎉':'ركز نحاول فيها تاني'):''}</div>
-            <div class="exp ${answered?'on':''}"><b>ركز مع غيث</b> — ${c.q.x} <span class="pg">ص ${c.p}</span><span class="en">${c.q.xa}</span></div>
           </div>
         </div>`;
       }).join('')}
