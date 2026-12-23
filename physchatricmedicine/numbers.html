@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طب نفسي · الأرقام والنقاط — GHAITH TEAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#0f766e;--accent-light:#14b8a6;--accent-dark:#134e4a;--accent-glow:rgba(15,118,110,.18);
+  --c2:#4338ca;--c3:#d97706;--c4:#e11d48;
+  --grad:linear-gradient(135deg,#134e4a 0%,#0f766e 35%,#4338ca 75%,#312e81 100%);
+  --bg:#f4f9f8;--bg2:#e6f1ef;--card:#fff;--text:#10262a;--text2:#41585b;--text3:#738b8e;
+  --bc:rgba(15,70,70,.12);--r:16px;--tr:all .25s ease;
+  --success:#16a34a;--danger:#dc2626;--warn:#d97706;
+  --shadow:0 3px 14px rgba(15,70,70,.06);--shadow-lg:0 10px 34px rgba(15,70,70,.16);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#08161a;--bg2:#0f2227;--card:#142a30;--text:#e8f5f3;--text2:#b5d0cd;--text3:#7f9c99;
+  --bc:rgba(255,255,255,.1);--accent:#2dd4bf;--accent-light:#5eead4;--accent-dark:#0f766e;
+  --accent-glow:rgba(45,212,191,.2);--c2:#818cf8;--c3:#fbbf24;--c4:#fb7185;
+  --shadow:0 3px 14px rgba(0,0,0,.35);--shadow-lg:0 12px 40px rgba(0,0,0,.5);
+}}
+:root[data-theme="dark"]{
+  --bg:#08161a;--bg2:#0f2227;--card:#142a30;--text:#e8f5f3;--text2:#b5d0cd;--text3:#7f9c99;
+  --bc:rgba(255,255,255,.1);--accent:#2dd4bf;--accent-light:#5eead4;--accent-dark:#0f766e;
+  --accent-glow:rgba(45,212,191,.2);--c2:#818cf8;--c3:#fbbf24;--c4:#fb7185;
+  --shadow:0 3px 14px rgba(0,0,0,.35);--shadow-lg:0 12px 40px rgba(0,0,0,.5);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo','Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.8;transition:background .3s,color .3s}
+
+nav{
+  position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:60px;background:var(--bg);border-bottom:1px solid var(--bc);backdrop-filter:blur(12px);
+}
+.nav-back{display:flex;align-items:center;gap:7px;text-decoration:none;font-size:12px;font-weight:700;color:var(--text2);background:var(--card);border:1px solid var(--bc);border-radius:50px;padding:6px 13px;transition:var(--tr)}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.nav-brand{display:flex;align-items:center;gap:9px;font-family:'Outfit',sans-serif;font-weight:900;font-size:15px}
+.nav-logo-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#0f766e,#4338ca);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bc);background:var(--card);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center}
+
+.hero-band{background:var(--grad);padding:38px 20px 42px;text-align:center;color:#fff}
+.hero-band-icon{width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px}
+.hero-band h1{font-family:'Outfit',sans-serif;font-size:clamp(24px,5vw,34px);font-weight:900}
+.hero-band p{font-family:'Outfit',sans-serif;font-size:13px;opacity:.9;margin-top:2px}
+
+.shell{max-width:760px;margin:0 auto;padding:20px 16px 70px}
+
+/* PICKER */
+.picker{display:flex;flex-direction:column;gap:10px}
+.lec-card{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+  background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:15px 16px;
+  box-shadow:var(--shadow);transition:var(--tr);font-family:inherit;color:var(--text);
+}
+.lec-card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-lg)}
+.lec-card .ic{width:44px;height:44px;border-radius:12px;background:var(--bg2);border:1px solid var(--bc);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 44px}
+.lec-card .tt{flex:1;font-family:'Outfit',sans-serif;font-weight:800;font-size:15.5px;line-height:1.4}
+.lec-card .cnt{font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:var(--text3);background:var(--bg2);border:1px solid var(--bc);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.lec-card .go{color:var(--text3);font-size:16px}
+.lec-card.all{border-color:transparent;background:linear-gradient(135deg,var(--accent),var(--c2));color:#fff;box-shadow:0 6px 18px var(--accent-glow)}
+.lec-card.all .ic{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3)}
+.lec-card.all .cnt{background:rgba(255,255,255,.22);border-color:transparent;color:#fff}
+.lec-card.all .go{color:#fff}
+
+/* SHEET */
+.sheet-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.back-chip{display:inline-flex;align-items:center;gap:7px;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;color:var(--text2);background:var(--card);border:1px solid var(--bc);border-radius:50px;padding:6px 13px;cursor:pointer;transition:var(--tr)}
+.back-chip:hover{color:var(--accent);border-color:var(--accent)}
+.sheet-title{font-family:'Outfit',sans-serif;font-size:13px;font-weight:900;color:var(--text3)}
+
+.sec-head{display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:14px;color:#fff;
+  font-family:'Outfit',sans-serif;font-weight:900;font-size:16px;background:linear-gradient(135deg,var(--accent),var(--c2));margin:22px 0 12px}
+.sec-head:first-child{margin-top:0}
+
+.essay-card{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px}
+.q-text{direction:ltr;text-align:left;font-family:'Outfit',sans-serif;font-weight:700;font-size:15.5px;line-height:1.65;padding:14px 16px;color:var(--text);background:rgba(15,118,110,.07);border-left:4px solid var(--accent)}
+.reveal{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 28px);margin:12px 14px;
+  font-family:'Cairo',sans-serif;font-size:13.5px;font-weight:800;border-radius:12px;padding:10px 16px;
+  border:1px solid var(--bc);background:var(--bg2);color:var(--text);cursor:pointer;transition:var(--tr);
+}
+.reveal:hover{border-color:var(--accent);color:var(--accent)}
+.reveal.open{background:linear-gradient(135deg,var(--accent),var(--c2));border-color:transparent;color:#fff}
+.ans{padding:0 16px 14px;display:none}
+.ans.show{display:block}
+.ans ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.ans li{position:relative;padding-left:22px;font-family:'Outfit',sans-serif;font-size:14.5px;line-height:1.6;color:var(--text)}
+.ans li::before{content:'';position:absolute;left:6px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.pgline{margin-top:12px;font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:700;color:var(--text3);border-top:1px dashed var(--bc);padding-top:9px}
+
+footer{background:var(--bg2);border-top:1px solid var(--bc);padding:20px;text-align:center;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700}
+.footer-brand span{color:var(--accent)}
+.footer-tg{display:block;margin-top:6px;font-size:12px;color:#229ED9;text-decoration:none}
+
+@media (max-width:480px){
+  nav{padding:0 12px}
+  .nav-brand span{display:none}
+  .shell{padding:16px 12px 60px}
+  .hero-band{padding:30px 16px 34px}
+  .lec-card{padding:13px 14px;gap:12px}
+  .lec-card .tt{font-size:14.5px}
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo','Outfit',sans-serif;background:var(--bg);color:var(--text);
+  min-height:100vh;overflow-x:hidden;line-height:1.8;transition:background .3s,color .3s;
+}
+
+/* PROGRESS TOP */
+#prog-bar{
+  position:fixed;top:0;right:0;height:3px;width:0;z-index:999;
+  background:linear-gradient(270deg,var(--accent),var(--c3),var(--c4),var(--c2));
+  transition:width .2s;
+}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:60px;background:var(--bg);border-bottom:1px solid var(--bc);
+  backdrop-filter:blur(12px);
+}
+.nav-back{
+  display:flex;align-items:center;gap:7px;text-decoration:none;font-size:12px;font-weight:700;
+  color:var(--text2);background:var(--card);border:1px solid var(--bc);border-radius:50px;
+  padding:6px 13px;transition:var(--tr);
+}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.nav-brand{display:flex;align-items:center;gap:9px;font-family:'Outfit',sans-serif;font-weight:900;font-size:15px;color:var(--text)}
+.nav-logo-icon{
+  width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#0f766e,#4338ca);
+  color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;
+}
+.nav-right{display:flex;align-items:center;gap:8px}
+.shuffle-btn{
+  font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;color:var(--text2);
+  background:var(--card);border:1px solid var(--bc);border-radius:50px;padding:6px 13px;
+  cursor:pointer;transition:var(--tr);
+}
+.shuffle-btn:hover{color:var(--c2);border-color:var(--c2)}
+.theme-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--bc);background:var(--card);
+  cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;
+}
+
+/* HERO */
+.hero-band{background:var(--grad);padding:38px 20px 42px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.hero-band-icon{
+  width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.18);
+  border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;
+  font-size:32px;margin:0 auto 12px;
+}
+.hero-band h1{font-family:'Outfit',sans-serif;font-size:clamp(24px,5vw,34px);font-weight:900}
+.hero-band p{font-family:'Outfit',sans-serif;font-size:13px;opacity:.9;margin-top:2px}
+.hero-band-meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.meta-pill{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:50px;
+  padding:5px 14px;font-size:12px;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px;
+}
+
+/* LECTURE CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+  border:1.5px solid var(--bc);background:var(--card);color:var(--text2);font-family:'Cairo',sans-serif;
+  font-size:11.5px;font-weight:700;cursor:pointer;transition:var(--tr);line-height:1.5}
+.chip:hover{border-color:var(--c2);color:var(--c2);transform:translateY(-1px)}
+.chip .cnt{font-family:'Outfit',sans-serif;font-size:10.5px;font-weight:800;padding:0 6px;border-radius:999px;
+  background:var(--bg2);border:1px solid var(--bc);color:var(--text3)}
+.chip.on{background:linear-gradient(135deg,var(--accent),var(--c2));border-color:transparent;color:#fff;box-shadow:0 6px 16px var(--accent-glow)}
+.chip.on .cnt{background:rgba(255,255,255,.22);border-color:transparent;color:#fff}
+.chip.rand{border-style:dashed}
+.q-topic{font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:800;color:var(--text2);
+  background:var(--card);border:1px solid var(--bc);border-radius:50px;padding:2px 10px}
+
+/* SHELL */
+.shell{max-width:760px;margin:0 auto;padding:22px 16px 70px}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-box{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat-box .val{font-family:'Outfit',sans-serif;font-size:22px;font-weight:900;line-height:1.3}
+.stat-box .lbl{font-size:11px;font-weight:700;color:var(--text3)}
+.stat-correct{color:var(--success)}
+.stat-wrong{color:var(--danger)}
+.stat-remain{color:var(--c2)}
+
+/* PROGRESS STRIP */
+.prog-strip{
+  display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bc);
+  border-radius:var(--r);padding:10px 14px;margin-bottom:16px;box-shadow:var(--shadow);
+}
+.prog-label{font-size:12px;font-weight:800;color:var(--text2);white-space:nowrap}
+.prog-track{flex:1;height:8px;border-radius:50px;background:var(--bg2);overflow:hidden}
+.prog-fill{height:100%;width:0;border-radius:50px;background:linear-gradient(90deg,var(--accent),var(--c2));transition:width .25s}
+.timer-badge{
+  display:flex;align-items:center;gap:6px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:900;
+  color:var(--text);background:var(--bg2);border:1px solid var(--bc);border-radius:50px;padding:4px 12px;white-space:nowrap;
+}
+.timer-badge.warn{color:#fff;background:var(--c3);border-color:var(--c3)}
+.timer-badge.danger{color:#fff;background:var(--c4);border-color:var(--c4)}
+
+/* QUESTION CARD */
+.q-card{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.q-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg2);border-bottom:1px solid var(--bc)}
+.q-num{font-family:'Outfit',sans-serif;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--accent),var(--c2));border-radius:50px;padding:3px 12px}
+.q-text{
+  direction:ltr;text-align:left;font-family:'Outfit',sans-serif;font-weight:700;font-size:15.5px;
+  line-height:1.65;padding:14px 16px;color:var(--text);background:rgba(15,118,110,.07);
+  border-bottom:1px solid var(--bc);border-left:4px solid var(--accent);
+}
+.options{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bc);
+  border-radius:12px;padding:11px 13px;cursor:pointer;transition:var(--tr);
+}
+.opt:hover{border-color:var(--accent);background:var(--bg2)}
+.opt.disabled{cursor:default}
+.opt.disabled:hover{border-color:var(--bc);background:var(--card)}
+.opt-letter{
+  flex:0 0 32px;height:32px;border-radius:50%;background:var(--bg2);border:1px solid var(--bc);
+  display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;
+  font-size:13px;font-weight:900;color:var(--text2);
+}
+.opt-text{direction:ltr;text-align:left;font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;color:var(--text);line-height:1.55}
+.opt.correct{border-color:var(--success);background:rgba(22,163,74,.1)}
+.opt.correct .opt-letter{background:var(--success);border-color:var(--success);color:#fff}
+.opt.wrong{border-color:var(--danger);background:rgba(220,38,38,.1)}
+.opt.wrong .opt-letter{background:var(--danger);border-color:var(--danger);color:#fff}
+
+/* ركز مع غيث */
+.ans-bar{
+  margin:12px 14px 2px;padding:12px 14px;border-radius:12px;
+  background:rgba(217,119,6,.09);border:1px solid rgba(217,119,6,.28);
+  direction:rtl;text-align:right;
+}
+.ans-bar .gh-t{font-family:'Outfit',sans-serif;font-size:13px;font-weight:900;color:var(--c3)}
+.ans-bar .gh-ar{margin-top:4px;font-size:14px;color:var(--text);line-height:1.9}
+
+/* BUTTONS */
+.nav-btns{display:flex;justify-content:flex-start;gap:10px;padding:4px 14px 16px}
+.btn{
+  font-family:'Cairo','Outfit',sans-serif;font-size:13.5px;font-weight:800;border-radius:12px;
+  padding:11px 18px;border:1px solid var(--bc);background:var(--card);color:var(--text);
+  cursor:pointer;transition:var(--tr);display:inline-flex;align-items:center;gap:8px;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-next{background:linear-gradient(135deg,var(--accent),var(--c2));border-color:transparent;color:#fff;box-shadow:0 6px 18px var(--accent-glow)}
+.btn-skip{color:var(--text2)}
+.btn-retry{background:rgba(217,119,6,.12);border-color:rgba(217,119,6,.35);color:var(--c3)}
+.btn-home{color:var(--text2)}
+
+/* OVERLAY */
+.answer-overlay{
+  position:fixed;left:50%;top:50%;z-index:1000;transform:translate(-50%,-50%) scale(.9);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  background:var(--card);border:1px solid var(--bc);border-radius:20px;box-shadow:var(--shadow-lg);
+  padding:24px 30px;text-align:center;min-width:250px;max-width:86vw;
+}
+.answer-overlay.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.answer-overlay .ao-icon{font-size:30px;line-height:1;margin-bottom:10px}
+.answer-overlay .ao-title{font-size:21px;font-weight:900;letter-spacing:.2px;line-height:1.4}
+.answer-overlay.ok .ao-title{color:var(--success)}
+.answer-overlay.no .ao-title{color:var(--danger)}
+.answer-overlay .ao-sub{margin-top:8px;font-size:12px;font-weight:600;color:var(--text3);line-height:1.7}
+
+/* BALLOONS */
+#balloons{position:fixed;inset:0;pointer-events:none;z-index:1001;overflow:hidden}
+.balloon{position:absolute;bottom:-70px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;animation:fly 1.9s ease-out forwards}
+.balloon::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:24px;background:rgba(0,0,0,.18)}
+@keyframes fly{to{transform:translateY(-120vh) rotate(8deg);opacity:0}}
+
+/* RESULT */
+.result-hero{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:26px 18px;text-align:center;box-shadow:var(--shadow)}
+.score-ring{position:relative;width:130px;height:130px;margin:0 auto}
+.score-ring svg{width:130px;height:130px;transform:rotate(-90deg)}
+.score-ring .ring-bg{fill:none;stroke:var(--bg2);stroke-width:9}
+.score-ring .ring-fill{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .9s ease}
+.score-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:36px;font-weight:900}
+.score-pct{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-family:'Outfit',sans-serif;font-size:12px;font-weight:800;color:var(--text3)}
+.result-grade{font-size:19px;font-weight:900;margin-top:12px}
+.result-sub{font-size:12.5px;color:var(--text3);margin-top:4px}
+.result-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.result-stats .rs{background:var(--bg2);border-radius:12px;padding:10px 6px}
+.result-stats .rs .n{font-family:'Outfit',sans-serif;font-size:19px;font-weight:900}
+.result-stats .rs .l{font-size:11px;color:var(--text3);font-weight:700}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.report-item{background:var(--card);border:1px solid var(--bc);border-radius:12px;padding:11px 13px;margin-bottom:9px}
+.report-item.ok{border-right:4px solid var(--success)}
+.report-item.no{border-right:4px solid var(--danger)}
+.ri-q{direction:ltr;text-align:left;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;line-height:1.6}
+.ri-row{direction:ltr;text-align:left;font-size:12.5px;color:var(--text2);margin-top:6px;font-family:'Outfit',sans-serif}
+.ri-badge{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:6px;font-family:'Cairo',sans-serif}
+.ri-yours{background:rgba(220,38,38,.14);color:var(--danger)}
+.ri-right{background:rgba(22,163,74,.14);color:var(--success)}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--bc);padding:20px;text-align:center;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700}
+.footer-brand{color:var(--text)}
+.footer-brand span{color:var(--accent)}
+.footer-tg{display:block;margin-top:6px;font-size:12px;color:#229ED9;text-decoration:none}
+
+@media (max-width:480px){
+  nav{padding:0 12px}
+  .nav-brand span{display:none}
+  .shell{padding:16px 12px 60px}
+  .hero-band{padding:30px 16px 34px}
+  .stat-box .val{font-size:19px}
+  .result-actions .btn{flex:1;justify-content:center}
+}
+
+
+/* FIGURE BLOCK */
+.fig{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+.fig-h{display:block;padding:13px 15px;background:rgba(15,118,110,.06);border-bottom:1px solid var(--bc)}
+.fig-t{direction:ltr;text-align:left;font-family:'Outfit',sans-serif;font-weight:800;font-size:15px;line-height:1.5;color:var(--text)}
+.fig-nums{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px;direction:rtl;justify-content:flex-start}
+.fig-nlab{font-family:'Cairo',sans-serif;font-size:10.5px;font-weight:800;color:var(--text3);direction:rtl}
+.fig-n{flex:0 1 auto;max-width:100%;font-family:'Outfit',sans-serif;font-weight:900;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--c2));border-radius:9px;padding:4px 11px;direction:ltr;text-align:left;line-height:1.45;overflow-wrap:anywhere}
+.q{padding:12px 15px;border-top:1px dashed var(--bc)}
+.q:first-of-type{border-top:none}
+.q-t{direction:ltr;text-align:left;font-family:'Outfit',sans-serif;font-weight:700;font-size:14.5px;line-height:1.6;color:var(--text)}
+.q-num{display:inline-block;font-family:'Outfit',sans-serif;font-size:10.5px;font-weight:900;color:#fff;background:var(--text3);border-radius:6px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.opt{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bc);border-radius:11px;padding:9px 11px;cursor:pointer;transition:var(--tr);direction:ltr;text-align:left}
+.opt:hover{border-color:var(--accent);background:var(--bg2)}
+.opt-letter{flex:0 0 24px;height:24px;border-radius:50%;background:var(--bg2);border:1px solid var(--bc);display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:900;color:var(--text2)}
+.opt-text{font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;color:var(--text);line-height:1.5}
+.opt.correct{border-color:var(--success);background:rgba(22,163,74,.10)}
+.opt.correct .opt-letter{background:var(--success);border-color:var(--success);color:#fff}
+.opt.wrong{border-color:var(--danger);background:rgba(220,38,38,.10)}
+.opt.wrong .opt-letter{background:var(--danger);border-color:var(--danger);color:#fff}
+.opt.dim{opacity:.55}
+.showbtn{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:800;border-radius:10px;padding:7px 14px;border:1px dashed var(--bc);background:var(--bg2);color:var(--text2);cursor:pointer;transition:var(--tr)}
+.showbtn:hover{border-color:var(--accent);color:var(--accent)}
+.ans{display:none;margin-top:10px;padding:10px 12px;border-radius:11px;background:var(--bg2);border:1px solid var(--bc);direction:ltr;text-align:left;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;color:var(--text);line-height:1.55}
+.ans.show{display:block}
+.ans.ok{border-color:rgba(22,163,74,.45);background:rgba(22,163,74,.10)}
+.ans.no{border-color:rgba(220,38,38,.45);background:rgba(220,38,38,.10)}
+.ans .lbl{display:block;font-family:'Cairo',sans-serif;font-size:10.5px;font-weight:800;color:var(--text3);margin-bottom:2px;direction:rtl;text-align:right}
+.grade{display:flex;gap:8px;margin-top:9px}
+.grade button{flex:1;font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:800;border-radius:10px;padding:8px 10px;cursor:pointer;border:1px solid var(--bc);background:var(--card);color:var(--text2);transition:var(--tr)}
+.grade button.yes:hover{border-color:var(--success);color:var(--success)}
+.grade button.no:hover{border-color:var(--danger);color:var(--danger)}
+.prog-strip{direction:rtl}
+.prog-track{direction:ltr}
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bc);border-radius:12px;overflow:hidden;margin:10px 0 4px;font-family:'Outfit',sans-serif}
+.tbl th{background:var(--bg2);text-align:left;font-size:11px;font-weight:900;letter-spacing:.4px;color:var(--text2);padding:8px 11px;border-bottom:1px solid var(--bc);direction:ltr}
+.tbl td{padding:9px 11px;border-bottom:1px solid var(--bc);font-size:13.5px;line-height:1.5;color:var(--text);direction:ltr;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.num{font-weight:800;color:var(--accent)}
+.lk{background:var(--card);border:1px solid var(--bc);border-radius:12px;padding:11px 13px;margin-bottom:9px;box-shadow:var(--shadow)}
+.lk-pair{font-family:'Outfit',sans-serif;font-size:15px;font-weight:900;color:var(--accent);direction:ltr;text-align:left;line-height:1.4}
+.lk-what{font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:700;color:var(--text3);margin-top:2px;direction:ltr;text-align:left}
+.lk-diff{font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:600;color:var(--text);margin-top:5px;direction:ltr;text-align:left;line-height:1.55}
+.hook{margin:10px 0 4px;padding:11px 13px;border-radius:12px;background:rgba(217,119,6,.09);border:1px solid rgba(217,119,6,.28);direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:13.5px;line-height:1.95;color:var(--text)}
+.hook b{font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:900;color:var(--c3);display:block;margin-bottom:3px;direction:rtl}
+.grp{margin:16px 0 8px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:900;color:var(--text2)}
+.part-h{display:flex;align-items:center;gap:9px;margin:26px 0 12px;font-family:'Outfit',sans-serif;font-size:17px;font-weight:900;color:var(--text)}
+.part-h .pn{font-size:11px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--accent),var(--c2));border-radius:8px;padding:3px 9px}
+.part-h:first-child{margin-top:0}
+.lec-card .tt{min-width:0}
+.lec-card .sub2{display:block;font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;color:var(--text3);margin-top:2px;line-height:1.4}
+.lec-card .ic{font-family:'Outfit',sans-serif;font-weight:900;font-size:15px;color:var(--accent)}
+.lec-line{display:flex;align-items:center;gap:9px;margin:22px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--accent);font-family:'Outfit',sans-serif;font-size:15.5px;font-weight:900;color:var(--text)}
+.lec-line .cnt{font-size:11px;font-weight:800;color:var(--text3);background:var(--bg2);border-radius:999px;padding:2px 9px}
+body.sheet-open .hero-band{display:none}
+@media (max-width:480px){
+  .fig-t{font-size:14px}
+  .fig-n{font-size:13px;padding:4px 10px}
+  .opt-text{font-size:13.5px}
+  .q-t{font-size:14px}
+  .tbl td{font-size:13px;padding:8px 9px}
+}
+
+
+.hero-band h1,.hero-band p{direction:rtl}
+.part-h{direction:rtl}
+.sheet-title{direction:rtl}
+.prog-label,.stat-box .lbl{direction:rtl}
+
+.feat{padding:12px 15px 4px;direction:rtl;text-align:right}
+.feat ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.feat li{position:relative;padding-right:16px;font-family:'Cairo','Outfit',sans-serif;font-size:13.5px;line-height:1.75;color:var(--text)}
+.feat li::before{content:'';position:absolute;right:4px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+</style>
+</head>
+
+<div id="prog-bar" style="width:0%"></div>
+
+<nav>
+  <a href="https://gaith-team.github.io/exam/psychiatric/index.html" class="nav-back">← رجوع</a>
+  <div class="nav-brand"><div class="nav-logo-icon">GT</div><span>GHAITH TEAM</span></div>
+  <button class="theme-btn" id="themeBtn">☾</button>
+</nav>
+
+<div class="hero-band">
+  <div class="hero-band-icon" style="font-family:Outfit,sans-serif;font-weight:900;font-size:26px">PS</div>
+  <h1>طب نفسي · الأرقام والنقاط</h1>
+  <p>Every Number and Every Key Point in the Module</p>
+  <div class="hero-band-meta" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+    <div class="meta-pill">116 رقم</div>
+    <div class="meta-pill">54 كارت</div>
+    <div class="meta-pill">170 سؤال</div>
+    <div class="meta-pill">جزءان</div>
+  </div>
+</div>
+
+<div class="shell">
+  <div class="stats-row">
+    <div class="stat-box"><div class="val stat-correct" id="sCorrect">0</div><div class="lbl">✔ صحيح</div></div>
+    <div class="stat-box"><div class="val stat-wrong" id="sWrong">0</div><div class="lbl">✖ خطأ</div></div>
+    <div class="stat-box"><div class="val stat-remain" id="sRemain">0%</div><div class="lbl">⏳ متبقي</div></div>
+  </div>
+  <div class="prog-strip">
+    <div class="prog-label">تقدّمك</div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="timer-badge" id="pctBadge">0%</div>
+  </div>
+
+  <div id="picker" class="picker"></div>
+  <div id="sheet" style="display:none">
+    <div class="sheet-top">
+      <button class="back-chip" id="backBtn">← كل الأجزاء</button>
+      <div class="sheet-title" id="sheetTitle"></div>
+    </div>
+    <div id="content"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand">GHAITH <span>TEAM</span></div>
+  <a href="https://t.me/nursing2bu" target="_blank" class="footer-tg">@nursing2bu</a>
+</footer>
+
+<script>
+const DATA = {"nq": 170, "sections": [{"id": "N02", "part": 1, "title": "Mood Disorders", "sub": "Lecture 02", "icon": "02", "blocks": [{"t": "Depression in the population", "nums": "3.8%", "nl": "النسبة", "q": [{"p": "What percentage of the population experiences depression?", "o": ["3.8%", "5%", "0.3%", "1%"], "a": 0}]}, {"t": "Depression among adults", "nums": ["5%"], "nl": "النسبة", "q": [{"p": "True or False: in the book, Depression among adults = 5%.", "o": ["True", "False"], "a": 0}]}, {"t": "Depression: women vs men", "nums": "50%", "nl": "النسبة", "q": [{"p": "Depression is about how much more common among women than men?", "o": ["50%", "25%", "100%", "5%"], "a": 0}]}, {"t": "Female to male ratio in depression", "nums": ["1:1"], "nl": "النسبة", "q": [{"p": "True or False: in the book, Female to male ratio in depression = 1:1.", "o": ["True", "False"], "a": 1}]}, {"t": "MDD: weight change", "nums": "5%", "nl": "النسبة", "q": [{"p": "MDD counts a weight change of more than what percentage of body weight in a month?", "o": ["5%", "10%", "2%", "3%"], "a": 0}]}, {"t": "MDD: duration", "nums": ["2 weeks"], "nl": "المدة", "q": [{"p": "True or False: in the book, MDD: duration = 2 weeks.", "o": ["True", "False"], "a": 0}]}, {"t": "MDD: number of symptoms", "nums": "5 of 9", "nl": "العدد", "q": [{"p": "How many of the nine symptoms are required for MDD?", "o": ["5", "4", "6", "9"], "a": 0}]}, {"t": "Mania: decreased need for sleep", "nums": ["5 hours"], "nl": "المدة", "q": [{"p": "True or False: in the book, Mania: decreased need for sleep = 5 hours.", "o": ["True", "False"], "a": 1}]}, {"t": "Bipolar 12-month prevalence", "nums": "0.3%", "nl": "النسبة", "q": [{"p": "The 12-month prevalence of bipolar disorder internationally is:", "o": ["0.3%", "3.8%", "1%", "5%"], "a": 0}]}, {"t": "Bipolar average age at onset", "nums": ["mid-20s"], "nl": "العمر", "q": [{"p": "True or False: in the book, Bipolar average age at onset = mid-20s.", "o": ["True", "False"], "a": 0}]}, {"t": "Bipolar female to male ratio", "nums": "1:1", "nl": "النسبة", "q": [{"p": "Female to male ratio in bipolar disorder:", "o": ["1:1", "2:1", "1:2", "3:1"], "a": 0}]}, {"t": "Bipolar I: manic duration", "nums": ["4 days"], "nl": "المدة", "q": [{"p": "True or False: in the book, Bipolar I: manic duration = 4 days.", "o": ["True", "False"], "a": 1}]}, {"t": "Bipolar II: hypomanic duration", "nums": "4 days", "nl": "المدة", "q": [{"p": "Bipolar II requires hypomanic symptoms for:", "o": ["4 days", "7 days", "2 weeks", "1 month"], "a": 0}]}]}, {"id": "N03", "part": 1, "title": "Anxiety Disorders", "sub": "Lecture 03", "icon": "03", "blocks": [{"t": "DSM-5 anxiety disorders", "nums": "11", "nl": "العدد", "q": [{"p": "How many diagnostic types of anxiety disorders are listed in DSM-5?", "o": ["11", "9", "10", "7"], "a": 0}]}, {"t": "Anxiety disorders frequency", "nums": ["1 in 4"], "nl": "النسبة", "q": [{"p": "True or False: in the book, Anxiety disorders frequency = 1 in 4.", "o": ["True", "False"], "a": 0}]}, {"t": "Panic and depression genetic overlap", "nums": "50%", "nl": "النسبة", "q": [{"p": "Genetic factors of panic attacks overlap with depression by about:", "o": ["50%", "25%", "10%", "80%"], "a": 0}]}, {"t": "Separation anxiety: symptom count", "nums": ["5"], "nl": "العدد", "q": [{"p": "True or False: in the book, Separation anxiety: symptom count = 5.", "o": ["True", "False"], "a": 1}]}, {"t": "Separation anxiety in children", "nums": "1 month", "nl": "المدة", "q": [{"p": "Under 18, separation anxiety lasts more than:", "o": ["1 month", "6 months", "2 weeks", "1 year"], "a": 0}]}, {"t": "Separation anxiety in adults", "nums": ["6 months"], "nl": "المدة", "q": [{"p": "True or False: in the book, Separation anxiety in adults = 6 months.", "o": ["True", "False"], "a": 0}]}, {"t": "Selective mutism duration", "nums": "1 month", "nl": "المدة", "q": [{"p": "Selective mutism lasts at least:", "o": ["1 month", "6 months", "2 weeks", "3 months"], "a": 0}]}, {"t": "GAD duration", "nums": ["1 month"], "nl": "المدة", "q": [{"p": "True or False: in the book, GAD duration = 1 month.", "o": ["True", "False"], "a": 1}]}, {"t": "SSRI full effect", "nums": "2-4 weeks", "nl": "المدة", "q": [{"p": "The full SSRI effect is felt usually within:", "o": ["2-4 weeks", "1-2 days", "6 months", "8 weeks"], "a": 0}]}, {"t": "Short half-life benzodiazepines", "nums": ["less than 12 hours"], "nl": "المدة", "q": [{"p": "True or False: in the book, Short half-life benzodiazepines = less than 12 hours.", "o": ["True", "False"], "a": 0}]}, {"t": "Propranolol dose in anxiety", "nums": "20-40 mg", "nl": "الجرعة", "q": [{"p": "Propranolol in anxiety is given as:", "o": ["20-40 mg three times a day", "10 mg once", "50-100 mg daily", "5 mg twice"], "a": 0}]}]}, {"id": "N04", "part": 1, "title": "Obsessive Compulsive Disorder", "sub": "Lecture 04", "icon": "04", "blocks": [{"t": "OCD lifetime prevalence", "nums": "1%-3%", "nl": "النسبة", "q": [{"p": "OCD affects what percentage of individuals throughout their lifetime?", "o": ["1%-3%", "3.8%", "0.3%", "10%-15%"], "a": 0}]}, {"t": "OCD in the WHO list", "nums": ["1 of 10"], "nl": "الترتيب", "q": [{"p": "True or False: in the book, OCD in the WHO list = 1 of 10.", "o": ["True", "False"], "a": 0}]}, {"t": "OCD heritability", "nums": "48%", "nl": "النسبة", "q": [{"p": "The estimated heritability quotient of OCD is:", "o": ["48%", "35%", "50%", "25%"], "a": 0}]}, {"t": "OCD heritability with maternal effects", "nums": ["48%"], "nl": "النسبة", "q": [{"p": "True or False: in the book, OCD heritability with maternal effects = 48%.", "o": ["True", "False"], "a": 1}]}, {"t": "DSM-5 TR year", "nums": "2022", "nl": "السنة", "q": [{"p": "DSM-5 TR was published in:", "o": ["2022", "2013", "2020", "2019"], "a": 0}]}, {"t": "ERP symptom log", "nums": ["24 hours"], "nl": "المدة", "q": [{"p": "True or False: in the book, ERP symptom log = 24 hours.", "o": ["True", "False"], "a": 0}]}, {"t": "ERP trigger scale", "nums": "0-100", "nl": "المقياس", "q": [{"p": "Symptom triggers are rated on a scale from:", "o": ["0 to 100", "0 to 10", "1 to 5", "0 to 50"], "a": 0}]}, {"t": "ERP daily practice", "nums": ["30 minutes"], "nl": "المدة", "q": [{"p": "True or False: in the book, ERP daily practice = 30 minutes.", "o": ["True", "False"], "a": 1}]}, {"t": "Low-frequency TMS", "nums": "1 Hz", "nl": "التردد", "q": [{"p": "Low-frequency TMS targets the pre-supplementary motor area at:", "o": ["1 Hz", "20 Hz", "10 Hz", "50 Hz"], "a": 0}]}, {"t": "High-frequency deep TMS", "nums": ["20 Hz"], "nl": "التردد", "q": [{"p": "True or False: in the book, High-frequency deep TMS = 20 Hz.", "o": ["True", "False"], "a": 0}]}]}, {"id": "N05", "part": 1, "title": "Organic Brain Disorder", "sub": "Lecture 05", "icon": "05", "blocks": [{"t": "Delirium postoperatively", "nums": "15%-53%", "nl": "النسبة", "q": [{"p": "Delirium occurs in what percentage of older individuals postoperatively?", "o": ["15%-53%", "70%-87%", "25%-45%", "5%-10%"], "a": 0}]}, {"t": "Delirium in intensive care", "nums": ["70%-87%"], "nl": "النسبة", "q": [{"p": "True or False: in the book, Delirium in intensive care = 70%-87%.", "o": ["True", "False"], "a": 0}]}, {"t": "Dementia: domains affected", "nums": "2 or more", "nl": "العدد", "q": [{"p": "Dementia impairs how many cognitive domains?", "o": ["2 or more", "1", "3 or more", "all"], "a": 0}]}, {"t": "Alzheimer early onset", "nums": ["after 65 years"], "nl": "العمر", "q": [{"p": "True or False: in the book, Alzheimer early onset = after 65 years.", "o": ["True", "False"], "a": 1}]}, {"t": "Alzheimer late onset", "nums": "after 65", "nl": "العمر", "q": [{"p": "Late onset Alzheimer (the most common) starts:", "o": ["after 65 years", "before 65 years", "after 40 years", "after 90 years"], "a": 0}]}, {"t": "Alzheimer share of dementia", "nums": ["60%-70%"], "nl": "النسبة", "q": [{"p": "True or False: in the book, Alzheimer share of dementia = 60%-70%.", "o": ["True", "False"], "a": 0}]}, {"t": "Vascular dementia share", "nums": "10-20%", "nl": "النسبة", "q": [{"p": "Vascular dementia accounts for:", "o": ["10%-20%", "60%-70%", "5%", "25%"], "a": 0}]}, {"t": "Frontotemporal dementia share", "nums": ["5%"], "nl": "النسبة", "q": [{"p": "True or False: in the book, Frontotemporal dementia share = 5%.", "o": ["True", "False"], "a": 1}]}, {"t": "Lewy body dementia share", "nums": "5%", "nl": "النسبة", "q": [{"p": "Lewy body dementia accounts for:", "o": ["5%", "10%", "20%", "1%"], "a": 0}]}]}, {"id": "N06", "part": 1, "title": "Schizophrenia and Other Psychotic Disorders", "sub": "Lecture 06", "icon": "06", "blocks": [{"t": "Schizophrenia lifetime prevalence", "nums": "1%", "nl": "النسبة", "q": [{"p": "Worldwide lifetime prevalence of schizophrenia:", "o": ["1%", "0.3%", "3.8%", "5%"], "a": 0}]}, {"t": "New cases each year", "nums": ["2 million"], "nl": "العدد", "q": [{"p": "True or False: in the book, New cases each year = 2 million.", "o": ["True", "False"], "a": 0}]}, {"t": "Schizophrenia incidence", "nums": "20 per 100,000", "nl": "النسبة", "q": [{"p": "Incidence of schizophrenia per year:", "o": ["20 per 100,000", "1 per 100,000", "200 per 100,000", "2 per 100,000"], "a": 0}]}, {"t": "Most common age range", "nums": ["25-45 years"], "nl": "العمر", "q": [{"p": "True or False: in the book, Most common age range = 25-45 years.", "o": ["True", "False"], "a": 1}]}, {"t": "Schizophrenia sex ratio", "nums": "1:1", "nl": "النسبة", "q": [{"p": "Sex ratio in schizophrenia:", "o": ["1:1", "2:1", "1:2", "3:1"], "a": 0}]}, {"t": "Median onset age in males", "nums": ["28 years"], "nl": "العمر", "q": [{"p": "True or False: in the book, Median onset age in males = 28 years.", "o": ["True", "False"], "a": 0}]}, {"t": "Median onset age in females", "nums": "32 years", "nl": "العمر", "q": [{"p": "Median age at onset in females:", "o": ["32 years", "28 years", "25 years", "40 years"], "a": 0}]}, {"t": "Morbid risk: child of one parent", "nums": ["46%"], "nl": "النسبة", "q": [{"p": "True or False: in the book, Morbid risk: child of one parent = 46%.", "o": ["True", "False"], "a": 1}]}, {"t": "Morbid risk: child of two parents", "nums": "46%", "nl": "النسبة", "q": [{"p": "Morbid risk for a child of two schizophrenic parents:", "o": ["46%", "14%", "10%", "50%"], "a": 0}]}, {"t": "Morbid risk: sibling", "nums": ["10%"], "nl": "النسبة", "q": [{"p": "True or False: in the book, Morbid risk: sibling = 10%.", "o": ["True", "False"], "a": 0}]}, {"t": "Morbid risk: parents", "nums": "5%", "nl": "النسبة", "q": [{"p": "Morbid risk for parents:", "o": ["5%", "10%", "14%", "1%"], "a": 0}]}, {"t": "High expressed emotion", "nums": ["15 hours"], "nl": "المدة", "q": [{"p": "True or False: in the book, High expressed emotion = 15 hours.", "o": ["True", "False"], "a": 1}]}, {"t": "D2 blockade effect", "nums": "6 weeks", "nl": "المدة", "q": [{"p": "The therapeutic effect of D2 blockade may take up to:", "o": ["6 weeks", "2 weeks", "6 months", "1 week"], "a": 0}]}, {"t": "Weight gain on atypicals", "nums": ["5% in the first 3 months"], "nl": "النسبة", "q": [{"p": "True or False: in the book, Weight gain on atypicals = 5% in the first 3 months.", "o": ["True", "False"], "a": 0}]}, {"t": "BMI rise on atypicals", "nums": "0.5", "nl": "العدد", "q": [{"p": "Weight gain is also defined as a rise in BMI of:", "o": ["0.5", "1", "2", "0.1"], "a": 0}]}, {"t": "Clozapine seizures in adolescents", "nums": ["1%"], "nl": "النسبة", "q": [{"p": "True or False: in the book, Clozapine seizures in adolescents = 1%.", "o": ["True", "False"], "a": 1}]}, {"t": "No remission as a bad sign", "nums": "3 years", "nl": "المدة", "q": [{"p": "No remission for how long is a bad prognostic factor?", "o": ["3 years", "1 year", "5 years", "6 months"], "a": 0}]}, {"t": "Delusional disorder duration", "nums": ["1 month"], "nl": "المدة", "q": [{"p": "True or False: in the book, Delusional disorder duration = 1 month.", "o": ["True", "False"], "a": 0}]}, {"t": "Clopixol depot dose", "nums": "200 mg/month", "nl": "الجرعة", "q": [{"p": "Clopixol depot for non-compliant patients:", "o": ["200 mg/month", "100 mg/week", "400 mg/month", "50 mg/month"], "a": 0}]}, {"t": "Postpartum psychosis frequency", "nums": ["1 in 100 births"], "nl": "النسبة", "q": [{"p": "True or False: in the book, Postpartum psychosis frequency = 1 in 100 births.", "o": ["True", "False"], "a": 1}]}, {"t": "Postpartum psychosis: affective form", "nums": "70%", "nl": "النسبة", "q": [{"p": "The most common form of postpartum psychosis is affective psychosis in:", "o": ["70%", "25%", "5%", "50%"], "a": 0}]}, {"t": "Postpartum psychosis onset", "nums": ["2-4 days after delivery"], "nl": "المدة", "q": [{"p": "True or False: in the book, Postpartum psychosis onset = 2-4 days after delivery.", "o": ["True", "False"], "a": 0}]}, {"t": "Schizophrenia-like postpartum psychosis", "nums": "25%", "nl": "النسبة", "q": [{"p": "Schizophrenia-like psychosis occurs in about:", "o": ["25%", "70%", "5%", "50%"], "a": 0}]}, {"t": "Delirium in postpartum psychosis", "nums": ["25%"], "nl": "النسبة", "q": [{"p": "True or False: in the book, Delirium in postpartum psychosis = 25%.", "o": ["True", "False"], "a": 1}]}, {"t": "Risperidone in postpartum psychosis", "nums": "4 mg", "nl": "الجرعة", "q": [{"p": "Risperidone dose used in postpartum psychosis:", "o": ["4 mg", "10 mg", "20 mg", "1 mg"], "a": 0}]}, {"t": "Benztropine for dystonia", "nums": ["1-2 mg slow IV"], "nl": "الجرعة", "q": [{"p": "True or False: in the book, Benztropine for dystonia = 1-2 mg slow IV.", "o": ["True", "False"], "a": 0}]}, {"t": "Response after benztropine", "nums": "5 minutes", "nl": "المدة", "q": [{"p": "Response to benztropine is likely after:", "o": ["5 minutes", "30 minutes", "1 hour", "15 minutes"], "a": 0}]}, {"t": "Free of dystonia by", "nums": ["30 minutes"], "nl": "المدة", "q": [{"p": "True or False: in the book, Free of dystonia by = 30 minutes.", "o": ["True", "False"], "a": 1}]}, {"t": "Repeat benztropine IV after", "nums": "10 minutes", "nl": "المدة", "q": [{"p": "Benztropine IV can be repeated after:", "o": ["10 minutes", "30 minutes", "1 hour", "5 minutes"], "a": 0}]}, {"t": "Benztropine in children", "nums": ["0.02 mg/kg to a maximum of 1 mg"], "nl": "الجرعة", "q": [{"p": "True or False: in the book, Benztropine in children = 0.02 mg/kg to a maximum of 1 mg.", "o": ["True", "False"], "a": 0}]}, {"t": "Repeat IM benztropine after", "nums": "30 minutes", "nl": "المدة", "q": [{"p": "How long to wait before repeating benztropine given IM?", "o": ["30 minutes", "10 minutes", "5 minutes", "1 hour"], "a": 0}]}]}, {"id": "N07", "part": 1, "title": "Psychosomatic and Somatoform Disorders", "sub": "Lecture 07", "icon": "07", "blocks": [{"t": "Psychiatric morbidity in inpatients", "nums": "25-45%", "nl": "النسبة", "q": [{"p": "Psychiatric morbidity is present in what percentage of inpatients?", "o": ["25%-45%", "15%-53%", "70%-87%", "5%-10%"], "a": 0}]}, {"t": "Cognitive deficits in medical patients", "nums": ["30%"], "nl": "النسبة", "q": [{"p": "True or False: in the book, Cognitive deficits in medical patients = 30%.", "o": ["True", "False"], "a": 0}]}, {"t": "Somatoform disorders in GP attendees", "nums": "a quarter", "nl": "النسبة", "q": [{"p": "How many GP attendees have somatoform disorders?", "o": ["a quarter", "half", "a third", "one in ten"], "a": 0}]}, {"t": "Somatization disorder duration", "nums": ["6 months"], "nl": "المدة", "q": [{"p": "True or False: in the book, Somatization disorder duration = 6 months.", "o": ["True", "False"], "a": 1}]}, {"t": "Somatization disorder onset", "nums": "before 30", "nl": "العمر", "q": [{"p": "Somatization disorder usually starts:", "o": ["before age 30", "after age 30", "before age 18", "after age 40"], "a": 0}]}, {"t": "Dissociative convulsions", "nums": ["9%-50%"], "nl": "النسبة", "q": [{"p": "True or False: in the book, Dissociative convulsions = 9%-50%.", "o": ["True", "False"], "a": 0}]}, {"t": "Dissociative disorders in neurology", "nums": "4%-30%", "nl": "النسبة", "q": [{"p": "Dissociative disorders affect what percentage of neurology outpatients?", "o": ["4%-30%", "9%-50%", "25%-45%", "1%-3%"], "a": 0}]}]}, {"id": "N08", "part": 1, "title": "Psychopharmacology", "sub": "Lecture 08", "icon": "08", "blocks": [{"t": "Chlorpromazine introduced", "nums": "1952", "nl": "السنة", "q": [{"p": "Chlorpromazine was introduced in:", "o": ["1952", "1942", "1962", "1972"], "a": 0}]}, {"t": "Lithium therapeutic level", "nums": ["0.6-1.2 mEq/L"], "nl": "المستوى", "q": [{"p": "True or False: in the book, Lithium therapeutic level = 0.6-1.2 mEq/L.", "o": ["True", "False"], "a": 0}]}, {"t": "Lithium prophylaxis level", "nums": "0.6-1 mEq/L", "nl": "المستوى", "q": [{"p": "Lithium prophylaxis level:", "o": ["0.6-1 mEq/L", "0.6-1.2 mEq/L", "more than 2 mEq/L", "1-2 mEq/L"], "a": 0}]}, {"t": "Lithium toxic level", "nums": ["more than 1 mEq/L"], "nl": "المستوى", "q": [{"p": "True or False: in the book, Lithium toxic level = more than 1 mEq/L.", "o": ["True", "False"], "a": 1}]}]}, {"id": "N09", "part": 1, "title": "Suicide and ECT", "sub": "Lecture 09", "icon": "09", "blocks": [{"t": "Suicide deaths each year", "nums": "800,000", "nl": "العدد", "q": [{"p": "Close to how many people die due to suicide every year?", "o": ["800,000", "100,000", "2 million", "500,000"], "a": 0}]}, {"t": "One death every", "nums": ["40 seconds"], "nl": "المدة", "q": [{"p": "True or False: in the book, One death every = 40 seconds.", "o": ["True", "False"], "a": 0}]}, {"t": "Men commit suicide", "nums": "3 times more", "nl": "العدد", "q": [{"p": "Men commit suicide how many times more often than women?", "o": ["three times", "four times", "two times", "ten times"], "a": 0}]}, {"t": "Women attempt suicide", "nums": ["three times"], "nl": "العدد", "q": [{"p": "True or False: in the book, Women attempt suicide = three times.", "o": ["True", "False"], "a": 1}]}, {"t": "Bilateral electrode position", "nums": "1 inch", "nl": "المسافة", "q": [{"p": "The centre of each bilateral electrode is about how far above the midpoint of the tragus to external canthus line?", "o": ["1 inch", "2 inches", "0.5 inch", "3 inches"], "a": 0}]}]}, {"id": "N10", "part": 1, "title": "Emergency Psychiatry", "sub": "Lecture 10", "icon": "10", "blocks": [{"t": "Activated charcoal", "nums": "50 g", "nl": "الجرعة", "q": [{"p": "Single dose of activated charcoal in overdose:", "o": ["50 g", "10 g", "100 g", "500 mg"], "a": 0}]}, {"t": "Paracetamol level timing", "nums": ["4 hours"], "nl": "المدة", "q": [{"p": "True or False: in the book, Paracetamol level timing = 4 hours.", "o": ["True", "False"], "a": 0}]}, {"t": "Oxygen in hanging", "nums": "100% O2", "nl": "النسبة", "q": [{"p": "Oxygen given in attempted hanging or asphyxiation:", "o": ["100%", "50%", "28%", "21%"], "a": 0}]}, {"t": "Timed checks", "nums": ["1 hour"], "nl": "المدة", "q": [{"p": "True or False: in the book, Timed checks = 1 hour.", "o": ["True", "False"], "a": 1}]}, {"t": "Closest observation", "nums": "24 hours/day", "nl": "المدة", "q": [{"p": "A staff member within arm's length of the patient for:", "o": ["24 hours a day", "12 hours a day", "8 hours a day", "6 hours a day"], "a": 0}]}, {"t": "Oral lorazepam", "nums": ["1-2 mg"], "nl": "الجرعة", "q": [{"p": "True or False: in the book, Oral lorazepam = 1-2 mg.", "o": ["True", "False"], "a": 0}]}, {"t": "Oral haloperidol", "nums": "10-20 mg", "nl": "الجرعة", "q": [{"p": "Oral haloperidol in a psychotic context:", "o": ["10-20 mg", "2-5 mg", "50 mg", "1-2 mg"], "a": 0}]}, {"t": "Oral chlorpromazine", "nums": ["10-20 mg"], "nl": "الجرعة", "q": [{"p": "True or False: in the book, Oral chlorpromazine = 10-20 mg.", "o": ["True", "False"], "a": 1}]}, {"t": "IM chlorpromazine", "nums": "25-100 mg", "nl": "الجرعة", "q": [{"p": "IM chlorpromazine dose:", "o": ["25-100 mg", "50-100 mg", "10-20 mg", "200 mg"], "a": 0}]}, {"t": "Zuclopenthixol acetate", "nums": ["50-150 mg"], "nl": "الجرعة", "q": [{"p": "True or False: in the book, Zuclopenthixol acetate = 50-150 mg.", "o": ["True", "False"], "a": 0}]}, {"t": "Zuclopenthixol maximum", "nums": "400 mg", "nl": "الجرعة", "q": [{"p": "Maximum total dose of zuclopenthixol acetate:", "o": ["400 mg", "200 mg", "150 mg", "600 mg"], "a": 0}]}, {"t": "Zuclopenthixol repeat", "nums": ["24 hours"], "nl": "المدة", "q": [{"p": "True or False: in the book, Zuclopenthixol repeat = 24 hours.", "o": ["True", "False"], "a": 1}]}, {"t": "IV diazepam", "nums": "10 mg", "nl": "الجرعة", "q": [{"p": "IV diazepam by slow bolus for immediate tranquillization:", "o": ["10 mg", "20 mg", "5 mg", "50 mg"], "a": 0}]}, {"t": "IV haloperidol", "nums": ["2-10 mg"], "nl": "الجرعة", "q": [{"p": "True or False: in the book, IV haloperidol = 2-10 mg.", "o": ["True", "False"], "a": 0}]}, {"t": "IV haloperidol maximum daily", "nums": "18 mg", "nl": "الجرعة", "q": [{"p": "Maximum daily dose of IV haloperidol:", "o": ["18 mg", "10 mg", "20 mg", "40 mg"], "a": 0}]}, {"t": "Gap after IM olanzapine", "nums": ["15 minutes"], "nl": "المدة", "q": [{"p": "True or False: in the book, Gap after IM olanzapine = 15 minutes.", "o": ["True", "False"], "a": 1}]}]}, {"id": "N11", "part": 1, "title": "Personality Disorders", "sub": "Lecture 11", "icon": "11", "blocks": [{"t": "Age for diagnosis", "nums": "> 18 years", "nl": "العمر", "q": [{"p": "Personality disorder is diagnosed at age:", "o": ["more than 18 years (21 years)", "more than 12 years", "more than 25 years", "any age"], "a": 0}]}, {"t": "BPD criteria", "nums": ["5"], "nl": "العدد", "q": [{"p": "True or False: in the book, BPD criteria = 5.", "o": ["True", "False"], "a": 0}]}, {"t": "BPD prevalence", "nums": "2%", "nl": "النسبة", "q": [{"p": "Prevalence of borderline personality disorder:", "o": ["2%", "1%", "5%", "0.3%"], "a": 0}]}, {"t": "BPD women to men", "nums": ["1:1"], "nl": "النسبة", "q": [{"p": "True or False: in the book, BPD women to men = 1:1.", "o": ["True", "False"], "a": 1}]}, {"t": "Antisocial diagnosis age", "nums": "18 years", "nl": "العمر", "q": [{"p": "Antisocial personality disorder is not diagnosed before age:", "o": ["18 years", "21 years", "16 years", "25 years"], "a": 0}]}, {"t": "Dependent criteria", "nums": ["5"], "nl": "العدد", "q": [{"p": "True or False: in the book, Dependent criteria = 5.", "o": ["True", "False"], "a": 0}]}, {"t": "Avoidant criteria", "nums": "4", "nl": "العدد", "q": [{"p": "Avoidant personality disorder requires how many criteria?", "o": ["4", "5", "8", "3"], "a": 0}]}, {"t": "OCPD criteria", "nums": ["5"], "nl": "العدد", "q": [{"p": "True or False: in the book, OCPD criteria = 5.", "o": ["True", "False"], "a": 1}]}]}, {"id": "N12", "part": 1, "title": "Restraints and Seclusions", "sub": "Lecture 12", "icon": "12", "blocks": [{"t": "Observation of restrained patient", "nums": "every 15 minutes", "nl": "المدة", "q": [{"p": "A restrained patient should be observed every:", "o": ["15 minutes", "30 minutes", "1 hour", "5 minutes"], "a": 0}]}, {"t": "Four-point restraint release", "nums": ["15 minutes"], "nl": "المدة", "q": [{"p": "True or False: in the book, Four-point restraint release = 15 minutes.", "o": ["True", "False"], "a": 0}]}]}, {"id": "K01", "part": 2, "title": "الشخصيات · Personality disorders", "sub": "10 شخصيات", "icon": "PD", "blocks": [{"t": "Paranoid personality disorder", "feat": ["Excessive mistrust & suspiciousness من دوافع الآخرين حتى الأصدقاء بدون أساس كافٍ", "Bearing grudges مستمر (insults، slights، injuries)", "Guarded & protective of autonomy مع arrogant belief in superiority", "Concern: exploitation & betrayal"], "q": [{"p": "A patient distrusts friends and colleagues, reads hidden hostile motives into innocent remarks, and keeps grudges for years. Which personality disorder is this?", "o": ["Paranoid", "Schizoid", "Avoidant", "Dependent"], "a": 0}]}, {"t": "Schizoid personality disorder", "feat": ["Social isolation مع self-sufficiency", "Indifference للـpraise & criticism & مشاعر الآخرين", "يختار solitary activities & jobs", "Poor social skills"], "q": [{"p": "Social isolation with self-sufficiency and indifference to praise or criticism is the picture of:", "o": ["Schizoid personality disorder", "Histrionic personality disorder", "Dependent personality disorder", "Borderline personality disorder"], "a": 0}]}, {"t": "Schizotypal personality disorder", "feat": ["Odd patterns of thinking، speech، belief، behavior، appearance", "Unusual perceptual experiences (bodily illusions)", "Superstitious thinking أو ادعاء clairvoyance", "Idea of reference"], "q": [{"p": "Odd thinking, superstitious beliefs, claims of clairvoyance and ideas of reference point to:", "o": ["Schizotypal", "Schizoid", "Paranoid", "Narcissistic"], "a": 0}]}, {"t": "Antisocial personality disorder", "feat": ["Violation of rights of others & conflicts with law", "Lack of remorse & guilt؛ lack of loyalty (lying، exploiting)", "Failure to learn from experience؛ impulsivity & failure to plan", "Tendency to violence & consistent irresponsibility — diagnosis not made before 18"], "q": [{"p": "A 20-year-old repeatedly lies, exploits others, has no remorse and keeps breaking the law. The diagnosis is:", "o": ["Antisocial personality disorder", "Borderline personality disorder", "Narcissistic personality disorder", "OCPD"], "a": 0}]}, {"t": "Borderline personality disorder (BPD)", "feat": ["Instability of mood، interpersonal relationships & self-image", "Impulsivity with self-damaging behavior؛ recurrent self-mutilation أو suicidal gestures", "Chronic emptiness & efforts to avoid abandonment", "Stress-related paranoid ideation؛ defense: splitting، acting out، projective identification"], "q": [{"p": "A young woman alternates between idealizing and devaluing her therapist, cuts herself, feels empty and panics at the thought of being left. Which personality disorder?", "o": ["Borderline", "Histrionic", "Dependent", "Avoidant"], "a": 0}]}, {"t": "Histrionic personality disorder", "feat": ["Attention seeking behavior (verbal & nonverbal)", "Excessive superficial emotions (shallow & shifting)", "Self-dramatization & exaggeration؛ provocative & seductive behavior", "Suggestibility مع superficial thinking"], "q": [{"p": "Attention seeking, dramatic shallow emotions, provocative behaviour and suggestibility describe:", "o": ["Histrionic personality disorder", "Narcissistic personality disorder", "Borderline personality disorder", "Schizotypal personality disorder"], "a": 0}]}, {"t": "Narcissistic personality disorder", "feat": ["Exaggerated self-esteem & superiority", "Constant seeking of admiration (مش attention بس)", "Preoccupation with entitlement، success & power؛ unrealistic fantasies", "Exploitative، envious، hypersensitive to criticism، lacks empathy؛ fragile self-esteem"], "q": [{"p": "A man talks only about his superiority, needs constant admiration, exploits colleagues and cannot tolerate any criticism. He has:", "o": ["Narcissistic personality disorder", "Histrionic personality disorder", "Antisocial personality disorder", "OCPD"], "a": 0}]}, {"t": "Avoidant personality disorder", "feat": ["Social inhibition، feelings of inadequacy & hypersensitivity to negative evaluation (4 من المعايير)", "يتجنب أنشطة فيها interpersonal contact خوفًا من criticism أو rejection", "Restraint في العلاقات الحميمة خوفًا من ridicule؛ inhibited في المواقف الجديدة", "شايف نفسه socially inept أو inferior"], "q": [{"p": "A student avoids all group work because he is sure people will criticize him, and sees himself as inferior. This is:", "o": ["Avoidant personality disorder", "Schizoid personality disorder", "Dependent personality disorder", "Paranoid personality disorder"], "a": 0}]}, {"t": "Dependent personality disorder", "feat": ["Pervasive dependence & clinging & fear of separation (5 من المعايير)", "Difficulty making decisions بدون excessive advice & reassurance", "Difficulty expressing disagreement خوفًا من loss of support", "Feels helpless when alone؛ seeks a new relationship urgently when one ends"], "q": [{"p": "A woman cannot make any decision without reassurance, agrees with everyone to keep their support, and feels helpless alone. The diagnosis is:", "o": ["Dependent personality disorder", "Avoidant personality disorder", "Borderline personality disorder", "Histrionic personality disorder"], "a": 0}]}, {"t": "Obsessive compulsive personality disorder (OCPD)", "feat": ["Preoccupation with orderliness، perfectionism & interpersonal control (4 من 8)", "Perfectionism بيعطل إتمام المهام؛ devotion مفرط للعمل", "Inflexibility & scrupulousness؛ reluctance to delegate", "Miserly spending؛ rigidity & stubbornness"], "q": [{"p": "A man spends hours on details so that the task is never finished, refuses to delegate, and is rigid and stingy. This is:", "o": ["OCPD", "OCD", "Paranoid personality disorder", "Narcissistic personality disorder"], "a": 0}]}]}, {"id": "K02", "part": 2, "title": "سيناريوهات الشخصيات · «دي شخصية إيه؟»", "sub": "8 حالات", "icon": "؟", "blocks": [{"t": "Scenario: the suspicious neighbour", "feat": ["راجل بيشك في كل الناس، بيفسر كلام عادي إنه مؤامرة عليه، وبيمسك في الإهانة سنين"], "q": [{"p": "A 40-year-old man suspects that his neighbours conspire against him, reads hidden meanings into ordinary remarks, and never forgives an insult. Which personality?", "o": ["Paranoid", "Schizotypal", "Antisocial", "Avoidant"], "a": 0}]}, {"t": "Scenario: the loner", "feat": ["شاب بيعيش لوحده، مفيش أصدقاء، مش متأثر بمدح ولا نقد، وبيفضل شغل فردي"], "q": [{"p": "A young man lives alone, has no friends, is unmoved by praise or blame and prefers solitary work. Which personality?", "o": ["Schizoid", "Avoidant", "Dependent", "Paranoid"], "a": 0}]}, {"t": "Scenario: the odd talker", "feat": ["بنت بتتكلم بطريقة غريبة، عندها أفكار خرافية وإنها تعرف الغيب، وحاسة إن كلام الناس عنها"], "q": [{"p": "A girl speaks in an odd way, believes she can read the future, and feels that strangers' remarks refer to her. Which personality?", "o": ["Schizotypal", "Schizoid", "Histrionic", "OCPD"], "a": 0}]}, {"t": "Scenario: the law breaker", "feat": ["مريض عنده 22 سنة، بيكدب ويستغل الناس، مفيش ندم، ومتعود على العنف ومش بيتعلم من التجربة"], "q": [{"p": "A 22-year-old lies, exploits people, feels no remorse, is violent and never learns from experience. Which personality?", "o": ["Antisocial", "Narcissistic", "Borderline", "Paranoid"], "a": 0}]}, {"t": "Scenario: the crisis of abandonment", "feat": ["مريضة علاقاتها متقلبة، بتهدد بالانتحار لما حد يسيبها، وبتقطع في نفسها، وحاسة بفراغ"], "q": [{"p": "A patient's relationships swing between idealization and hate, she threatens suicide when someone leaves, and cuts herself. Which personality?", "o": ["Borderline", "Histrionic", "Dependent", "Narcissistic"], "a": 0}]}, {"t": "Scenario: the centre of attention", "feat": ["ست بتتكلم وتتظاهر وتتمايل لجذب الانتباه، ومشاعرها سطحية ومتغيرة، وسريعة التأثر"], "q": [{"p": "A woman talks and dresses to be noticed, her emotions are shallow and shift quickly, and she is highly suggestible. Which personality?", "o": ["Histrionic", "Narcissistic", "Borderline", "Dependent"], "a": 0}]}, {"t": "Scenario: the star", "feat": ["دكتور شايف نفسه الأعلى دايمًا، عايز إعجاب مستمر، بيستغل الناس، وبينهار من أي نقد"], "q": [{"p": "A doctor sees himself as superior, demands constant admiration, exploits others and collapses at any criticism. Which personality?", "o": ["Narcissistic", "Histrionic", "Antisocial", "Paranoid"], "a": 0}]}, {"t": "Scenario: the avoider", "feat": ["طالب بيعتذر عن أي شغل جماعي لأنه متأكد إنه هيتنقد، وشايف نفسه أقل من زمايله"], "q": [{"p": "A student refuses group work because he is certain of criticism and feels inferior to classmates. Which personality?", "o": ["Avoidant", "Schizoid", "Dependent", "Schizotypal"], "a": 0}]}]}, {"id": "K03", "part": 2, "title": "الانتحار · Suicide", "sub": "الأرقام و risk factors", "icon": "SU", "blocks": [{"t": "Suicide: the numbers in the introduction", "feat": ["800,000 حالة انتحار سنويًا في العالم", "حالة انتحار كل 40 ثانية", "الرجال بينتحروا 3 أضعاف الستات، والستات بيحاولوا 4 أضعاف", "أشهر الطرق: pesticide self-poisoning، hanging، firearms"], "q": [{"p": "According to the book's introduction, how many people die by suicide every year?", "o": ["About 800,000", "About 100,000", "About 2 million", "About 500,000"], "a": 0}]}, {"t": "Suicide: risk factors", "feat": ["Gender & method؛ religion قد تكون protective؛ marital status", "Physical health (pain، chronic أو terminal illness)؛ socio-economic extremes", "Mental illness: depression، bipolar، schizophrenia، substance dependence، borderline & antisocial", "Hopelessness، previous attempt، family history، occupation، access to lethal means"], "q": [{"p": "Which of these is a suicide risk factor in the book?", "o": ["Previous suicide attempt", "Married status", "Middle social class", "Being employed"], "a": 0}]}]}, {"id": "K04", "part": 2, "title": "ECT · before / during / after", "sub": "قبل وأثناء وبعد", "icon": "EC", "blocks": [{"t": "ECT: before the session", "feat": ["Pretreatment evaluation: physical، neurologic & preanesthesia examination + complete medical history", "Labs: blood & urine chemistries، chest x-ray، ECG", "مراجعة الـindications والـrelative contraindications قبل الجلسة"], "q": [{"p": "Which investigation is part of the ECT pretreatment evaluation?", "o": ["Chest x-ray and ECG", "Brain biopsy", "Liver biopsy", "Lumbar puncture for every patient"], "a": 0}]}, {"t": "ECT: during the session", "feat": ["Premedication + muscarinic anticholinergic drugs", "Anesthesia & muscle relaxants", "Electrode placement: bilateral bifrontotemporal أو unilateral على nondominant frontotemporal area"], "q": [{"p": "ECT treatment requires all of the following during the procedure EXCEPT:", "o": ["A muscle relaxant", "Anaesthesia", "A muscarinic anticholinergic premedication", "A lumbar puncture"], "a": 2}]}, {"t": "ECT: after the session", "feat": ["Bilateral = أسرع therapeutic response؛ unilateral = أقل cognitive adverse effects", "مفيش absolute contraindications؛ relative: raised intracranial pressure، recent stroke، recent MI", "ECT سريعة التأثير — في postpartum psychosis بتخلي الأم تقدر ترعى طفلها"], "q": [{"p": "Which electrode placement gives less marked cognitive adverse effects?", "o": ["Unilateral placement", "Bilateral placement", "Both are equal", "Neither has cognitive effects"], "a": 0}]}]}, {"id": "K05", "part": 2, "title": "الفوبيا · أنواعها وتعريفاتها", "sub": "3 أنواع", "icon": "PH", "blocks": [{"t": "Phobia 1: agoraphobia", "feat": ["Fear & avoidance من أماكن أو مواقف يصعب الهروب منها أو مفيش فيها مساعدة لو حصل panic attack", "غالبًا comorbid مع panic disorder", "التشخيص بيشترط إن القلق restricted لـ: crowds، public places، travelling away from home، travelling alone"], "q": [{"p": "Agoraphobia is characterized by fear and avoidance of:", "o": ["Places or situations from which escape may be difficult or help may not be available", "Speaking in public only", "Specific objects such as blood or heights", "Being separated from loved ones"], "a": 0}]}, {"t": "Phobia 2: social phobia", "feat": ["Persistent fear من social situations اللي فيها exposure لناس غريبة أو possible scrutiny", "خوف إنه يتهزأ أو يحرج نفسه (blushing، shaking، vomiting)", "irrational fear من public situations: speaking، eating in public، using public bathrooms (shy bladder)"], "q": [{"p": "Fear of being humiliated or embarrassed in social situations, including using public bathrooms, is:", "o": ["Social phobia", "Agoraphobia", "Specific phobia", "Separation anxiety"], "a": 0}]}, {"t": "Phobia 3: specific phobia", "feat": ["Fear من specific people، objects أو situations (flying، heights، animals، blood)", "مستمر وثابت consistently & persistently", "Massive anxiety عند التعرض & avoidance at all costs"], "q": [{"p": "Fear of flying, heights, animals or blood that is persistent and avoided at all costs is:", "o": ["Specific phobia", "Social phobia", "Agoraphobia", "Panic disorder"], "a": 0}]}, {"t": "The three types of phobia", "feat": ["Agoraphobia، social phobia، specific phobias", "كل نوع له تعريفه المختلف", "الـphobias بتتعالج بـCBT مع graded exposure"], "q": [{"p": "How many types of phobic disorders does the book describe?", "o": ["Three", "Two", "Four", "Five"], "a": 0}]}]}, {"id": "K06", "part": 2, "title": "OCD · التعريف", "sub": "obsession و compulsion", "icon": "OC", "blocks": [{"t": "OCD: definition", "feat": ["Condition characterized by obsessions و/أو compulsions", "الشخص حاسس إنه مضطر يعملها حسب قواعد معينة", "الهدف: منع imagined dreaded event"], "q": [{"p": "OCD is a condition characterized by obsessions and/or compulsions that the person feels driven to perform:", "o": ["According to specific rules to prevent an imagined dreaded event", "Only during a manic episode", "Only in response to a delusion", "Without any distress"], "a": 0}]}, {"t": "Compulsion: definition", "feat": ["Repetitive actions أو mental events", "المريض مضطر يعملها لتخفيف distress اللي سببه الـobsession", "أو لمنع feared consequence من الحدوث"], "q": [{"p": "A compulsion is best defined as:", "o": ["Repetitive actions or mental events performed to relieve obsession distress or prevent a feared consequence", "A fixed false belief that conflicts with reality", "Perception without an external stimulus", "An ego-syntonic persistent idea"], "a": 0}]}]}, {"id": "K07", "part": 2, "title": "المزاج · Depression و Mania", "sub": "clinical features", "icon": "MD", "blocks": [{"t": "Depression: the diagnostic core", "feat": ["5 أو أكثر من 9 أعراض في نفس الأسبوعين", "Depressed mood معظم اليوم + markedly diminished interest or pleasure", "الأعراض بتسبب clinically significant distress أو impairment", "مش attributable لـsubstance أو medical condition"], "q": [{"p": "How many symptoms of the nine are needed for a major depressive episode?", "o": ["Five or more in the same 2-week period", "Three in the same week", "Nine in the same month", "Four in the same 2 weeks"], "a": 0}]}, {"t": "Depression: recognising severity", "feat": ["الكتاب بيشترط 5 من 9 أعراض في أسبوعين (مفيش تقسيم mild/moderate/severe بالنص)", "الأعراض الأولى: depressed mood & loss of interest/pleasure", "ECT في severe depression اللي مش بتستجيب للعلاج أو مش بتتحمل الـside effects"], "q": [{"p": "In this book, the distinguishing feature of a major depressive episode is:", "o": ["Five or more symptoms in the same 2-week period", "Two symptoms for 6 months", "One symptom for a month", "Three symptoms for a year"], "a": 0}]}, {"t": "Mania: clinical features", "feat": ["Elevated، expansive أو irritable mood؛ inflated self-esteem أو grandiosity", "Decreased need for sleep (3 ساعات)؛ pressure of talk؛ flight of ideas", "Distractibility؛ increase in goal-directed activity؛ high-risk activities", "Mania: psychosis + 7 أيام؛ hypomania: no psychosis + 4 أيام"], "q": [{"p": "Which feature belongs to a manic episode?", "o": ["Decreased need for sleep with feeling rested after 3 hours", "Hypersomnia with 12 hours of sleep", "Loss of interest in all activities", "Social withdrawal and mutism"], "a": 0}]}]}, {"id": "K08", "part": 2, "title": "اضطرابات القلق · Anxiety", "sub": "clinical features", "icon": "AN", "blocks": [{"t": "Panic disorder", "feat": ["Recurrent episodic severe panic attacks بتحصل unpredictably", "Palpitations، sweating، trembling، breathlessness، choking، chest pain، dizziness، paresthesia، fear of dying", "الattack دقايق؛ anticipatory fear ممكن يتطور", "DSM-5: شهر على الأقل من persistent worry أو maladaptive change بعد الـattacks"], "q": [{"p": "Panic attacks typically last:", "o": ["A few minutes", "Several hours", "A whole day", "At least one week"], "a": 0}]}, {"t": "Generalized anxiety disorder (GAD)", "feat": ["Generalized، persistent، excessive worry عن عدد من الأحداث لمدة 6 شهور أو أكثر", "Subjective apprehension، increased vigilance، restlessness، sleep difficulty", "Motor tension (tremor، hyperactive reflexes) & autonomic hyperactivity", "صعب التحكم فيه وبيعمل impairment"], "q": [{"p": "GAD is diagnosed when excessive worry lasts at least:", "o": ["6 months", "1 month", "2 weeks", "1 year"], "a": 0}]}, {"t": "Separation anxiety disorder", "feat": ["Fear of separation من loved ones غير commensurate مع النمو", "3 أعراض على الأقل: anxiety عند الفراق، worry عن harm، nightmares، physical symptoms", "أكثر من شهر لو أقل من 18 سنة، وأكثر من 6 شهور لو adult"], "q": [{"p": "In a child under 18, separation anxiety disorder requires symptoms for more than:", "o": ["1 month", "6 months", "2 weeks", "1 year"], "a": 0}]}, {"t": "Selective mutism", "feat": ["Consistent failure to speak في social situations معينة (زي المدرسة) رغم الكلام في مواقف تانية", "بيعطل educational/occupational achievement أو social communication", "المدة شهر على الأقل (مش أول شهر دراسي بس)"], "q": [{"p": "Selective mutism lasts at least:", "o": ["1 month", "6 months", "1 week", "1 year"], "a": 0}]}]}, {"id": "K09", "part": 2, "title": "العضوي · Dementia و Delirium", "sub": "clinical features", "icon": "OR", "blocks": [{"t": "Dementia", "feat": ["Progressive diminution of cognitive function مع stable level of consciousness", "Impairment في 2 أو أكثر من cognitive domains، وعادة irreversible", "Sundowners' syndrome: الأعراض بتسوء بالليل", "Alzheimer most common، وبعده vascular"], "q": [{"p": "Dementia is best defined as:", "o": ["Generalized decline of intellect, memory and personality without impairment of consciousness", "Acute confusion with fluctuating consciousness", "A delusion lasting one month", "A personality disorder appearing in adulthood"], "a": 0}]}, {"t": "Delirium", "feat": ["Disturbance in attention & awareness بيتقلب في الشدة خلال اليوم", "Disturbance إضافي في cognition (memory، disorientation، language، perception)", "Acute & reversible في الغالب؛ الأعلى في المستشفى", "Risk factors: extremes of age، preexisting dementia، previous delirium، blind/deaf، alcohol أو BDZ"], "q": [{"p": "The most important feature of delirium is:", "o": ["Impairment of consciousness with fluctuating attention", "Stable consciousness with progressive memory loss", "Fixed false beliefs", "Social isolation"], "a": 0}]}]}, {"id": "K10", "part": 2, "title": "الفصام والذهان · Schizophrenia", "sub": "clinical features", "icon": "SZ", "blocks": [{"t": "Schizophrenia: positive vs negative symptoms", "feat": ["Positive: delusions، hallucinations، disorganized speech، disorganized behavior، catatonia", "Negative: flattened affect، anhedonia، reduced speech، avolition", "Cognitive: attention، working memory، executive function، lack of insight"], "q": [{"p": "Which of these is a negative symptom of schizophrenia?", "o": ["Flattened affect", "Hallucinations", "Delusions", "Disorganized speech"], "a": 0}]}, {"t": "Delusional disorder", "feat": ["≥ 1 month systematized delusion(s)", "عادة مفيش prominent أو sustained hallucinations", "المزاج consistent مع محتوى الـdelusion", "Types: persecutory، grandiose، jealous، erotomaniac، somatic، mixed"], "q": [{"p": "Delusional disorder requires delusions for at least:", "o": ["One month", "Six months", "Two weeks", "One year"], "a": 0}]}, {"t": "Schizophreniform & schizoaffective & brief psychotic disorder", "feat": ["Schizophreniform: نفس أعراض schizophrenia بس أقل من 6 شهور", "Schizoaffective: schizophrenia + mood disorder، psychosis أسبوعين على الأقل بدون mood episode", "Brief psychotic disorder: sudden onset، أقل من شهر، complete remission"], "q": [{"p": "A patient has the defining symptoms of schizophrenia for four months. The diagnosis is:", "o": ["Schizophreniform disorder", "Schizophrenia", "Brief psychotic disorder", "Delusional disorder"], "a": 0}]}, {"t": "Postpartum psychosis", "feat": ["Onset خلال 4 أسابيع بعد الولادة؛ 1 في 500 ولادة", "Affective psychosis 70%؛ يبدأ 2-4 أيام بعد الولادة", "Disturbed mood، perplexity، excitement، excessive guilt، suicidal & infanticidal threats", "Treatment: hospitalization، ECT، antipsychotics (risperidone)"], "q": [{"p": "Postpartum psychosis begins most commonly:", "o": ["2-4 days after delivery", "4 weeks after delivery", "2 weeks after delivery", "3 months after delivery"], "a": 0}]}, {"t": "Schizophrenia: prognosis", "feat": ["Good: late onset، acute onset، precipitating factor، good premorbid personality، mood symptoms، positive symptoms، good support", "Bad: young onset، insidious onset، low IQ، many relapses، negative symptoms، poor compliance، high EE", "High EE = أكثر من 35 ساعة/أسبوع من over-involvement & criticism & hostility"], "q": [{"p": "Which is a GOOD prognostic factor in schizophrenia?", "o": ["Acute onset with an obvious precipitating factor", "Insidious onset", "Predominantly negative symptoms", "High expressed emotion in the family"], "a": 0}]}]}, {"id": "K11", "part": 2, "title": "السوماتوفورم · Somatoform", "sub": "clinical features", "icon": "SO", "blocks": [{"t": "Somatization disorder", "feat": ["سنتين على الأقل من multiple physical symptoms بدون physical explanation (ICD-10)", "Gastrointestinal & skin complaints الأكثر شيوعًا", "أكثر في الستات، وبيبدأ قبل 30 سنة؛ وممكن multiple operations", "العلاج يبدأ باستبعاد كل organic illnesses"], "q": [{"p": "Somatization disorder requires multiple physical symptoms with no physical explanation for at least:", "o": ["2 years", "6 months", "1 month", "5 years"], "a": 0}]}, {"t": "Hypochondriacal disorder", "feat": ["Non-delusional preoccupation باحتمالية مرض خطير رغم medical reassurance", "أكثر في الرجال وفي health workers", "Dysmorphophobia مرتبط بيه: preoccupation بـimagined defect في الشكل"], "q": [{"p": "Hypochondriacal disorder is:", "o": ["A non-delusional preoccupation with the possibility of serious illness despite reassurance", "A fixed delusion of having cancer", "Deliberate production of symptoms for gain", "Fear of leaving the house"], "a": 0}]}, {"t": "Dissociative (conversion) disorder", "feat": ["Physical symptoms (neurological غالبًا) بدون pathology", "علاقة واضحة بـstressful events أو disturbed relationships", "Dissociative convulsions، amnesia، limb weakness، blindness", "Primary gain & secondary gain"], "q": [{"p": "Dissociative (conversion) disorders are characterized by:", "o": ["Physical symptoms in the absence of pathology, related to stressful events", "Multiple physical symptoms for two years", "Preoccupation with serious illness", "Fixed false beliefs"], "a": 0}]}]}, {"id": "K12", "part": 2, "title": "الأدوية · Psychopharmacology", "sub": "side effects و levels", "icon": "RX", "blocks": [{"t": "Antipsychotics: side effects", "feat": ["Autonomic: dry mouth، constipation، urinary retention، orthostatic hypotension", "EPSE: parkinsonism، dystonia، akathisia، NMS", "Metabolic & endocrine: weight gain، diabetes، galactorrhea ± amenorrhea", "Allergic: cholestatic jaundice، agranulocytosis"], "q": [{"p": "Which is an extrapyramidal side effect of antipsychotics?", "o": ["Acute dystonia", "Galactorrhea", "Weight gain", "Cholestatic jaundice"], "a": 0}]}, {"t": "Antidepressants: serotonin syndrome", "feat": ["Agitation، confusion، rapid heart rate، high blood pressure، dilated pupils", "Muscle twitching أو rigidity، heavy sweating، fever", "بيحصل من دمج antidepressants أو overdose — محتاج تدخل فوري"], "q": [{"p": "Serotonin syndrome includes all of the following EXCEPT:", "o": ["Bradycardia with hypothermia", "Agitation and confusion", "Muscle rigidity and fever", "Dilated pupils"], "a": 0}]}, {"t": "Mood stabilizers: lithium", "feat": ["Therapeutic 0.6-1.2 mEq/L؛ prophylaxis 0.6-1 mEq/L؛ toxic أكثر من 2 mEq/L", "Neurological (tremor، weakness)، renal (polyuria، polydipsia)، endocrine (goiter، hypothyroidism)", "Cardiac T-wave depression؛ GI upset؛ teratogenic"], "q": [{"p": "Lithium is considered toxic at a serum level of:", "o": ["More than 2 mEq/L", "More than 1 mEq/L", "More than 0.6 mEq/L", "More than 3 mEq/L"], "a": 0}]}]}, {"id": "K13", "part": 2, "title": "الطوارئ · Emergency psychiatry", "sub": "overdose · hanging · sedation", "icon": "EM", "blocks": [{"t": "Emergency: attempted overdose", "feat": ["تحديد نوع وكمية الأقراص والـtimeframe", "لو unconscious أو drowsy → transfer فوري لـemergency", "ممنوع تحريض القيء؛ activated charcoal لو متاح", "لو paracetamol → level بعد 4 ساعات من الـingestion"], "q": [{"p": "In an attempted overdose, which action is CORRECT?", "o": ["Arrange immediate transfer if the patient is drowsy or unconscious", "Induce vomiting to empty the stomach", "Give milk and observe at home", "Wait 24 hours before any blood test"], "a": 0}]}, {"t": "Emergency: attempted hanging", "feat": ["اسند وزن المريض وافك الـligature", "نزّله على سطح مستوٍ مع stabilization للرقبة وابدأ ABC", "100% O2 & airway management أولوية", "Cervical spine injury لو فيه focal deficit أو drop كبير"], "q": [{"p": "The first priority in attempted hanging is:", "o": ["Support the weight, release the ligature and secure the airway with 100% O2", "Give activated charcoal", "Start antipsychotics", "Ask the family to watch the patient"], "a": 0}]}, {"t": "Emergency: rapid tranquillization", "feat": ["Oral lorazepam 1-2 mg؛ psychotic: + haloperidol 10-20 mg أو chlorpromazine 50-100 mg", "IM lorazepam؛ ممنوع IM lorazepam خلال ساعة من IM olanzapine", "Do not mix drugs in the same syringe؛ ولا دواين من نفس الـclass", "Monitor respiration، pulse & BP خلال ساعة وبعدها"], "q": [{"p": "Which is a rule of rapid tranquillization?", "o": ["Do not use two different drugs of the same class", "Mix the drugs in one syringe", "Always start with IV haloperidol", "Sedate every agitated patient routinely"], "a": 0}]}]}, {"id": "K14", "part": 2, "title": "الضبط والعزل · Restraints", "sub": "types و guidelines", "icon": "RS", "blocks": [{"t": "Restraints: the types", "feat": ["Physical (manual) restraint — holding", "Mechanical restraint — handcuffs أو معدات", "Chemical restraint — دواء للسيطرة على السلوك (rapid tranquillization)", "Seclusion — supervised confinement & isolation في مكان ممنوع يخرج منه"], "q": [{"p": "Handcuffs used in a high secure hospital are an example of:", "o": ["Mechanical restraint", "Chemical restraint", "Seclusion", "Physical holding"], "a": 0}]}, {"t": "Restraints: guidelines & risks", "feat": ["Least restrictive device؛ مش للعقاب؛ written policy", "Observation كل 15 دقيقة؛ في four-point كل طرف يتفك كل 15 دقيقة", "Padding للـcuffs يمنع skin breakdown؛ تمرين الطرف & ambulation", "Risks: falls، strangulation، pressure sores، loss of dignity، constipation"], "q": [{"p": "How often should a restrained patient be observed?", "o": ["Every 15 minutes", "Every hour", "Every 4 hours", "Once per shift"], "a": 0}]}]}]};
+const LET = ['A','B','C','D'];
+let STATE = {}, PERM = {};
+try { STATE = JSON.parse(localStorage.getItem('psy_numbers_v1') || '{}'); } catch(e) { STATE = {}; }
+function save(){ try { localStorage.setItem('psy_numbers_v1', JSON.stringify(STATE)); } catch(e){} }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function counts(){
+  let ok=0, no=0;
+  for (const k in STATE){ if (STATE[k]===1) ok++; else if (STATE[k]===0) no++; }
+  return {ok:ok, no:no, done:ok+no, total:DATA.nq};
+}
+function paint(){
+  const c = counts();
+  document.getElementById('sCorrect').textContent = c.ok;
+  document.getElementById('sWrong').textContent = c.no;
+  const pct = DATA.nq ? Math.round(c.done*100/DATA.nq) : 0;
+  document.getElementById('sRemain').textContent = (100-pct)+'%';
+  document.getElementById('progFill').style.width = pct+'%';
+  document.getElementById('pctBadge').textContent = pct+'%';
+  document.getElementById('prog-bar').style.width = pct+'%';
+}
+function mark(qid, ok){ STATE[qid] = ok ? 1 : 0; save(); paint(); }
+
+const PARTS = {
+  1: {name:'الجزء الأول · كل رقم وأسئلته'},
+  2: {name:'الجزء الثاني · النقاط المهمة'}
+};
+
+const RTL_CH = /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
+const LTR_CH = /[A-Za-z\u00C0-\u024F]/;
+function dirOf(txt){
+  for (const ch of txt){ if (RTL_CH.test(ch)) return 'rtl'; if (LTR_CH.test(ch)) return 'ltr'; }
+  return null;
+}
+function autoDir(root){
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  const seen = new Set(); let node;
+  while ((node = walker.nextNode())){
+    const txt = (node.nodeValue || '').trim();
+    if (!txt) continue;
+    const d = dirOf(txt); if (!d) continue;
+    const el = node.parentElement;
+    if (!el || seen.has(el)) continue;
+    if (el.closest('nav')) continue;
+    seen.add(el);
+    if (el.children.length === 0) el.setAttribute('dir', d);
+    const ta = getComputedStyle(el).textAlign;
+    if (ta !== 'center') el.style.textAlign = (d === 'rtl' ? 'right' : 'left');
+  }
+}
+
+function buildPicker(){
+  let out = '';
+  [1,2].forEach(p=>{
+    out += '<div class="part-h"><span class="pn">PART '+p+'</span> '+PARTS[p].name+'</div>';
+    DATA.sections.filter(s=>s.part===p).forEach(s=>{
+      const n = s.blocks.reduce((a,b)=>a+b.q.length,0);
+      const cnt = (p===1 ? s.blocks.length+' figures · '+n+' questions' : s.blocks.length+' كارت · '+n+' سؤال');
+      const ar = /[\u0600-\u06FF]/.test(s.title);
+      const dr = ar ? 'rtl' : 'ltr';
+      const ta = ar ? 'right' : 'left';
+      out += '<button class="lec-card" data-id="'+s.id+'"><span class="ic">'+s.icon+'</span>'+
+             '<span class="tt" dir="'+dr+'" style="text-align:'+ta+'">'+esc(s.title)+
+             '<span class="sub2" dir="'+dr+'" style="text-align:'+ta+'">'+esc(s.sub+' · '+cnt)+'</span></span>'+
+             '<span class="go">←</span></button>';
+    });
+  });
+  document.getElementById('picker').innerHTML = out;
+  document.querySelectorAll('.lec-card').forEach(el=>el.addEventListener('click',()=>open(el.dataset.id)));
+}
+
+function open(id){
+  const s = DATA.sections.find(x=>x.id===id); if(!s) return;
+  document.getElementById('picker').style.display='none';
+  document.getElementById('sheet').style.display='block';
+  document.getElementById('sheetTitle').textContent = s.title;
+  document.body.classList.add('sheet-open');
+  renderSection(s);
+  window.scrollTo(0,0);
+}
+function back(){
+  document.getElementById('sheet').style.display='none';
+  document.getElementById('picker').style.display='flex';
+  document.body.classList.remove('sheet-open');
+  document.getElementById('sheetTitle').textContent='';
+  window.scrollTo(0,0);
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function blockHTML(b, sid, bi){
+  let qs = '';
+  b.q.forEach((q, qi)=>{
+    const qid = sid+'-'+bi+'-'+qi;
+    const st = STATE[qid];
+    const done = (st !== undefined);
+    let body = '';
+    const perm = shuffle(q.o.map((_,i)=>i));
+    PERM[qid] = perm;
+    const correctRendered = perm.indexOf(q.a);
+    body += '<div class="opts"'+(done?' style="pointer-events:none"':'')+'>'+perm.map((oi,pos)=>{
+      let cls = 'opt';
+      if (done) cls += (pos===correctRendered ? ' correct' : ' dim');
+      return '<div class="'+cls+'" data-qid="'+qid+'" data-oi="'+pos+'"><span class="opt-letter">'+LET[pos]+'</span><span class="opt-text">'+esc(q.o[oi])+'</span></div>';
+    }).join('')+'</div>';
+    const ansCls = done ? (st ? 'ok' : 'no') : '';
+    body += '<div class="ans '+(done?'show ':'')+ansCls+'" id="ans-'+qid+'"><span class="lbl">الإجابة</span>'+esc(q.o[q.a])+'</div>';
+    qs += '<div class="q" id="q-'+qid+'"><div class="q-t">'+esc(q.p)+'</div>'+body+'</div>';
+  });
+  let h = '<div class="fig"><div class="fig-h"><div class="fig-t">'+esc(b.t)+'</div>';
+  if (b.nums){
+    const arr = Array.isArray(b.nums) ? b.nums : [b.nums];
+    const nums = arr.map(v=>'<span class="fig-n">'+esc(v)+'</span>').join('');
+    h += '<div class="fig-nums"><span class="fig-nlab">'+esc(b.nl||'الرقم')+'</span>'+nums+'</div>';
+  }
+  h += '</div>';
+  if (b.feat){ h += '<div class="feat"><ul>'+b.feat.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul></div>'; }
+  return h + qs + '</div>';
+}
+
+function renderSection(s){
+  const c = document.getElementById('content');
+  const order = shuffle(s.blocks.map((_,i)=>i));
+  let out = '';
+  order.forEach(bi=>{ out += blockHTML(s.blocks[bi], s.id, bi); });
+  c.innerHTML = out;
+  wire(c);
+  autoDir(c);
+  autoDir(document.getElementById('sheetTitle').parentElement);
+}
+
+function wire(root){
+  root.querySelectorAll('.opt').forEach(el=>{
+    el.addEventListener('click',()=>{ revealMCQ(el.dataset.qid, +el.dataset.oi, root); });
+  });
+}
+
+function revealMCQ(qid, oi, root){
+  const s = findQ(qid); if(!s) return;
+  const q = s.q;
+  const perm = PERM[qid] || q.o.map((_,i)=>i);
+  const correctRendered = perm.indexOf(q.a);
+  const box = document.getElementById('q-'+qid);
+  const opts = box.querySelectorAll('.opt');
+  opts.forEach((el,i)=>{
+    el.style.pointerEvents='none';
+    if (i===correctRendered) el.classList.add('correct');
+    else if (i===oi) el.classList.add('wrong');
+    else el.classList.add('dim');
+  });
+  const a = document.getElementById('ans-'+qid);
+  a.classList.add('show');
+  const ok = oi===correctRendered;
+  a.classList.add(ok?'ok':'no');
+  a.querySelector('.lbl').textContent = ok ? 'إجابة صح ✓' : 'الإجابة الصح';
+  mark(qid, ok);
+}
+
+function findQ(qid){
+  const p = qid.split('-');
+  const s = DATA.sections.find(x=>x.id===p[0]);
+  if (!s) return null;
+  const b = s.blocks[+p[1]];
+  return b ? {b:b, q:b.q[+p[2]]} : null;
+}
+
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  themeBtn.textContent = t==='dark' ? '☀' : '☾';
+  localStorage.setItem('psy_numbers_theme', t);
+}
+themeBtn.addEventListener('click',()=>{
+  const cur = document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+  applyTheme(cur);
+});
+applyTheme(localStorage.getItem('psy_numbers_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+document.getElementById('backBtn').addEventListener('click', back);
+
+autoDir(document.body);
+buildPicker(); paint();
+</script>
+</body>
+</html>
