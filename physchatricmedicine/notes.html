@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طب نفسي · النقاط والأرقام — GHAITH TEAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#0f766e;--accent-light:#14b8a6;--accent-dark:#134e4a;--accent-glow:rgba(15,118,110,.18);
+  --c2:#4338ca;--c3:#d97706;--c4:#e11d48;
+  --grad:linear-gradient(135deg,#134e4a 0%,#0f766e 35%,#4338ca 75%,#312e81 100%);
+  --bg:#f4f9f8;--bg2:#e6f1ef;--card:#fff;--text:#10262a;--text2:#41585b;--text3:#738b8e;
+  --bc:rgba(15,70,70,.12);--r:16px;--tr:all .25s ease;
+  --success:#16a34a;--danger:#dc2626;--warn:#d97706;
+  --shadow:0 3px 14px rgba(15,70,70,.06);--shadow-lg:0 10px 34px rgba(15,70,70,.16);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#08161a;--bg2:#0f2227;--card:#142a30;--text:#e8f5f3;--text2:#b5d0cd;--text3:#7f9c99;
+  --bc:rgba(255,255,255,.1);--accent:#2dd4bf;--accent-light:#5eead4;--accent-dark:#0f766e;
+  --accent-glow:rgba(45,212,191,.2);--c2:#818cf8;--c3:#fbbf24;--c4:#fb7185;
+  --shadow:0 3px 14px rgba(0,0,0,.35);--shadow-lg:0 12px 40px rgba(0,0,0,.5);
+}}
+:root[data-theme="dark"]{
+  --bg:#08161a;--bg2:#0f2227;--card:#142a30;--text:#e8f5f3;--text2:#b5d0cd;--text3:#7f9c99;
+  --bc:rgba(255,255,255,.1);--accent:#2dd4bf;--accent-light:#5eead4;--accent-dark:#0f766e;
+  --accent-glow:rgba(45,212,191,.2);--c2:#818cf8;--c3:#fbbf24;--c4:#fb7185;
+  --shadow:0 3px 14px rgba(0,0,0,.35);--shadow-lg:0 12px 40px rgba(0,0,0,.5);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo','Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.8;transition:background .3s,color .3s}
+
+nav{
+  position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:60px;background:var(--bg);border-bottom:1px solid var(--bc);backdrop-filter:blur(12px);
+}
+.nav-back{display:flex;align-items:center;gap:7px;text-decoration:none;font-size:12px;font-weight:700;color:var(--text2);background:var(--card);border:1px solid var(--bc);border-radius:50px;padding:6px 13px;transition:var(--tr)}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.nav-brand{display:flex;align-items:center;gap:9px;font-family:'Outfit',sans-serif;font-weight:900;font-size:15px}
+.nav-logo-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#0f766e,#4338ca);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--bc);background:var(--card);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center}
+
+.hero-band{background:var(--grad);padding:38px 20px 42px;text-align:center;color:#fff}
+.hero-band-icon{width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px}
+.hero-band h1{font-family:'Outfit',sans-serif;font-size:clamp(24px,5vw,34px);font-weight:900}
+.hero-band p{font-family:'Outfit',sans-serif;font-size:13px;opacity:.9;margin-top:2px}
+
+.shell{max-width:760px;margin:0 auto;padding:20px 16px 70px}
+
+/* PICKER */
+.picker{display:flex;flex-direction:column;gap:10px}
+.lec-card{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+  background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:15px 16px;
+  box-shadow:var(--shadow);transition:var(--tr);font-family:inherit;color:var(--text);
+}
+.lec-card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-lg)}
+.lec-card .ic{width:44px;height:44px;border-radius:12px;background:var(--bg2);border:1px solid var(--bc);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 44px}
+.lec-card .tt{flex:1;font-family:'Outfit',sans-serif;font-weight:800;font-size:15.5px;line-height:1.4}
+.lec-card .cnt{font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:var(--text3);background:var(--bg2);border:1px solid var(--bc);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.lec-card .go{color:var(--text3);font-size:16px}
+.lec-card.all{border-color:transparent;background:linear-gradient(135deg,var(--accent),var(--c2));color:#fff;box-shadow:0 6px 18px var(--accent-glow)}
+.lec-card.all .ic{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3)}
+.lec-card.all .cnt{background:rgba(255,255,255,.22);border-color:transparent;color:#fff}
+.lec-card.all .go{color:#fff}
+
+/* SHEET */
+.sheet-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.back-chip{display:inline-flex;align-items:center;gap:7px;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;color:var(--text2);background:var(--card);border:1px solid var(--bc);border-radius:50px;padding:6px 13px;cursor:pointer;transition:var(--tr)}
+.back-chip:hover{color:var(--accent);border-color:var(--accent)}
+.sheet-title{font-family:'Outfit',sans-serif;font-size:13px;font-weight:900;color:var(--text3)}
+
+.sec-head{display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:14px;color:#fff;
+  font-family:'Outfit',sans-serif;font-weight:900;font-size:16px;background:linear-gradient(135deg,var(--accent),var(--c2));margin:22px 0 12px}
+.sec-head:first-child{margin-top:0}
+
+.essay-card{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px}
+.q-text{direction:ltr;text-align:left;font-family:'Outfit',sans-serif;font-weight:700;font-size:15.5px;line-height:1.65;padding:14px 16px;color:var(--text);background:rgba(15,118,110,.07);border-left:4px solid var(--accent)}
+.reveal{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 28px);margin:12px 14px;
+  font-family:'Cairo',sans-serif;font-size:13.5px;font-weight:800;border-radius:12px;padding:10px 16px;
+  border:1px solid var(--bc);background:var(--bg2);color:var(--text);cursor:pointer;transition:var(--tr);
+}
+.reveal:hover{border-color:var(--accent);color:var(--accent)}
+.reveal.open{background:linear-gradient(135deg,var(--accent),var(--c2));border-color:transparent;color:#fff}
+.ans{padding:0 16px 14px;display:none}
+.ans.show{display:block}
+.ans ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.ans li{position:relative;padding-left:22px;font-family:'Outfit',sans-serif;font-size:14.5px;line-height:1.6;color:var(--text)}
+.ans li::before{content:'';position:absolute;left:6px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.pgline{margin-top:12px;font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:700;color:var(--text3);border-top:1px dashed var(--bc);padding-top:9px}
+
+footer{background:var(--bg2);border-top:1px solid var(--bc);padding:20px;text-align:center;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700}
+.footer-brand span{color:var(--accent)}
+.footer-tg{display:block;margin-top:6px;font-size:12px;color:#229ED9;text-decoration:none}
+
+@media (max-width:480px){
+  nav{padding:0 12px}
+  .nav-brand span{display:none}
+  .shell{padding:16px 12px 60px}
+  .hero-band{padding:30px 16px 34px}
+  .lec-card{padding:13px 14px;gap:12px}
+  .lec-card .tt{font-size:14.5px}
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo','Outfit',sans-serif;background:var(--bg);color:var(--text);
+  min-height:100vh;overflow-x:hidden;line-height:1.8;transition:background .3s,color .3s;
+}
+
+/* PROGRESS TOP */
+#prog-bar{
+  position:fixed;top:0;right:0;height:3px;width:0;z-index:999;
+  background:linear-gradient(270deg,var(--accent),var(--c3),var(--c4),var(--c2));
+  transition:width .2s;
+}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:60px;background:var(--bg);border-bottom:1px solid var(--bc);
+  backdrop-filter:blur(12px);
+}
+.nav-back{
+  display:flex;align-items:center;gap:7px;text-decoration:none;font-size:12px;font-weight:700;
+  color:var(--text2);background:var(--card);border:1px solid var(--bc);border-radius:50px;
+  padding:6px 13px;transition:var(--tr);
+}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.nav-brand{display:flex;align-items:center;gap:9px;font-family:'Outfit',sans-serif;font-weight:900;font-size:15px;color:var(--text)}
+.nav-logo-icon{
+  width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#0f766e,#4338ca);
+  color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;
+}
+.nav-right{display:flex;align-items:center;gap:8px}
+.shuffle-btn{
+  font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;color:var(--text2);
+  background:var(--card);border:1px solid var(--bc);border-radius:50px;padding:6px 13px;
+  cursor:pointer;transition:var(--tr);
+}
+.shuffle-btn:hover{color:var(--c2);border-color:var(--c2)}
+.theme-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--bc);background:var(--card);
+  cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;
+}
+
+/* HERO */
+.hero-band{background:var(--grad);padding:38px 20px 42px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.hero-band-icon{
+  width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.18);
+  border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;
+  font-size:32px;margin:0 auto 12px;
+}
+.hero-band h1{font-family:'Outfit',sans-serif;font-size:clamp(24px,5vw,34px);font-weight:900}
+.hero-band p{font-family:'Outfit',sans-serif;font-size:13px;opacity:.9;margin-top:2px}
+.hero-band-meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.meta-pill{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:50px;
+  padding:5px 14px;font-size:12px;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px;
+}
+
+/* LECTURE CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+  border:1.5px solid var(--bc);background:var(--card);color:var(--text2);font-family:'Cairo',sans-serif;
+  font-size:11.5px;font-weight:700;cursor:pointer;transition:var(--tr);line-height:1.5}
+.chip:hover{border-color:var(--c2);color:var(--c2);transform:translateY(-1px)}
+.chip .cnt{font-family:'Outfit',sans-serif;font-size:10.5px;font-weight:800;padding:0 6px;border-radius:999px;
+  background:var(--bg2);border:1px solid var(--bc);color:var(--text3)}
+.chip.on{background:linear-gradient(135deg,var(--accent),var(--c2));border-color:transparent;color:#fff;box-shadow:0 6px 16px var(--accent-glow)}
+.chip.on .cnt{background:rgba(255,255,255,.22);border-color:transparent;color:#fff}
+.chip.rand{border-style:dashed}
+.q-topic{font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:800;color:var(--text2);
+  background:var(--card);border:1px solid var(--bc);border-radius:50px;padding:2px 10px}
+
+/* SHELL */
+.shell{max-width:760px;margin:0 auto;padding:22px 16px 70px}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-box{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat-box .val{font-family:'Outfit',sans-serif;font-size:22px;font-weight:900;line-height:1.3}
+.stat-box .lbl{font-size:11px;font-weight:700;color:var(--text3)}
+.stat-correct{color:var(--success)}
+.stat-wrong{color:var(--danger)}
+.stat-remain{color:var(--c2)}
+
+/* PROGRESS STRIP */
+.prog-strip{
+  display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bc);
+  border-radius:var(--r);padding:10px 14px;margin-bottom:16px;box-shadow:var(--shadow);
+}
+.prog-label{font-size:12px;font-weight:800;color:var(--text2);white-space:nowrap}
+.prog-track{flex:1;height:8px;border-radius:50px;background:var(--bg2);overflow:hidden}
+.prog-fill{height:100%;width:0;border-radius:50px;background:linear-gradient(90deg,var(--accent),var(--c2));transition:width .25s}
+.timer-badge{
+  display:flex;align-items:center;gap:6px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:900;
+  color:var(--text);background:var(--bg2);border:1px solid var(--bc);border-radius:50px;padding:4px 12px;white-space:nowrap;
+}
+.timer-badge.warn{color:#fff;background:var(--c3);border-color:var(--c3)}
+.timer-badge.danger{color:#fff;background:var(--c4);border-color:var(--c4)}
+
+/* QUESTION CARD */
+.q-card{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.q-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg2);border-bottom:1px solid var(--bc)}
+.q-num{font-family:'Outfit',sans-serif;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--accent),var(--c2));border-radius:50px;padding:3px 12px}
+.q-text{
+  direction:ltr;text-align:left;font-family:'Outfit',sans-serif;font-weight:700;font-size:15.5px;
+  line-height:1.65;padding:14px 16px;color:var(--text);background:rgba(15,118,110,.07);
+  border-bottom:1px solid var(--bc);border-left:4px solid var(--accent);
+}
+.options{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bc);
+  border-radius:12px;padding:11px 13px;cursor:pointer;transition:var(--tr);
+}
+.opt:hover{border-color:var(--accent);background:var(--bg2)}
+.opt.disabled{cursor:default}
+.opt.disabled:hover{border-color:var(--bc);background:var(--card)}
+.opt-letter{
+  flex:0 0 32px;height:32px;border-radius:50%;background:var(--bg2);border:1px solid var(--bc);
+  display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;
+  font-size:13px;font-weight:900;color:var(--text2);
+}
+.opt-text{direction:ltr;text-align:left;font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;color:var(--text);line-height:1.55}
+.opt.correct{border-color:var(--success);background:rgba(22,163,74,.1)}
+.opt.correct .opt-letter{background:var(--success);border-color:var(--success);color:#fff}
+.opt.wrong{border-color:var(--danger);background:rgba(220,38,38,.1)}
+.opt.wrong .opt-letter{background:var(--danger);border-color:var(--danger);color:#fff}
+
+/* ركز مع غيث */
+.ans-bar{
+  margin:12px 14px 2px;padding:12px 14px;border-radius:12px;
+  background:rgba(217,119,6,.09);border:1px solid rgba(217,119,6,.28);
+  direction:rtl;text-align:right;
+}
+.ans-bar .gh-t{font-family:'Outfit',sans-serif;font-size:13px;font-weight:900;color:var(--c3)}
+.ans-bar .gh-ar{margin-top:4px;font-size:14px;color:var(--text);line-height:1.9}
+
+/* BUTTONS */
+.nav-btns{display:flex;justify-content:flex-start;gap:10px;padding:4px 14px 16px}
+.btn{
+  font-family:'Cairo','Outfit',sans-serif;font-size:13.5px;font-weight:800;border-radius:12px;
+  padding:11px 18px;border:1px solid var(--bc);background:var(--card);color:var(--text);
+  cursor:pointer;transition:var(--tr);display:inline-flex;align-items:center;gap:8px;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-next{background:linear-gradient(135deg,var(--accent),var(--c2));border-color:transparent;color:#fff;box-shadow:0 6px 18px var(--accent-glow)}
+.btn-skip{color:var(--text2)}
+.btn-retry{background:rgba(217,119,6,.12);border-color:rgba(217,119,6,.35);color:var(--c3)}
+.btn-home{color:var(--text2)}
+
+/* OVERLAY */
+.answer-overlay{
+  position:fixed;left:50%;top:50%;z-index:1000;transform:translate(-50%,-50%) scale(.9);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  background:var(--card);border:1px solid var(--bc);border-radius:20px;box-shadow:var(--shadow-lg);
+  padding:24px 30px;text-align:center;min-width:250px;max-width:86vw;
+}
+.answer-overlay.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.answer-overlay .ao-icon{font-size:30px;line-height:1;margin-bottom:10px}
+.answer-overlay .ao-title{font-size:21px;font-weight:900;letter-spacing:.2px;line-height:1.4}
+.answer-overlay.ok .ao-title{color:var(--success)}
+.answer-overlay.no .ao-title{color:var(--danger)}
+.answer-overlay .ao-sub{margin-top:8px;font-size:12px;font-weight:600;color:var(--text3);line-height:1.7}
+
+/* BALLOONS */
+#balloons{position:fixed;inset:0;pointer-events:none;z-index:1001;overflow:hidden}
+.balloon{position:absolute;bottom:-70px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;animation:fly 1.9s ease-out forwards}
+.balloon::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:24px;background:rgba(0,0,0,.18)}
+@keyframes fly{to{transform:translateY(-120vh) rotate(8deg);opacity:0}}
+
+/* RESULT */
+.result-hero{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);padding:26px 18px;text-align:center;box-shadow:var(--shadow)}
+.score-ring{position:relative;width:130px;height:130px;margin:0 auto}
+.score-ring svg{width:130px;height:130px;transform:rotate(-90deg)}
+.score-ring .ring-bg{fill:none;stroke:var(--bg2);stroke-width:9}
+.score-ring .ring-fill{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .9s ease}
+.score-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:36px;font-weight:900}
+.score-pct{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-family:'Outfit',sans-serif;font-size:12px;font-weight:800;color:var(--text3)}
+.result-grade{font-size:19px;font-weight:900;margin-top:12px}
+.result-sub{font-size:12.5px;color:var(--text3);margin-top:4px}
+.result-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.result-stats .rs{background:var(--bg2);border-radius:12px;padding:10px 6px}
+.result-stats .rs .n{font-family:'Outfit',sans-serif;font-size:19px;font-weight:900}
+.result-stats .rs .l{font-size:11px;color:var(--text3);font-weight:700}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.report-item{background:var(--card);border:1px solid var(--bc);border-radius:12px;padding:11px 13px;margin-bottom:9px}
+.report-item.ok{border-right:4px solid var(--success)}
+.report-item.no{border-right:4px solid var(--danger)}
+.ri-q{direction:ltr;text-align:left;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;line-height:1.6}
+.ri-row{direction:ltr;text-align:left;font-size:12.5px;color:var(--text2);margin-top:6px;font-family:'Outfit',sans-serif}
+.ri-badge{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:6px;font-family:'Cairo',sans-serif}
+.ri-yours{background:rgba(220,38,38,.14);color:var(--danger)}
+.ri-right{background:rgba(22,163,74,.14);color:var(--success)}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--bc);padding:20px;text-align:center;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700}
+.footer-brand{color:var(--text)}
+.footer-brand span{color:var(--accent)}
+.footer-tg{display:block;margin-top:6px;font-size:12px;color:#229ED9;text-decoration:none}
+
+@media (max-width:480px){
+  nav{padding:0 12px}
+  .nav-brand span{display:none}
+  .shell{padding:16px 12px 60px}
+  .hero-band{padding:30px 16px 34px}
+  .stat-box .val{font-size:19px}
+  .result-actions .btn{flex:1;justify-content:center}
+}
+
+
+/* FIGURE BLOCK */
+.fig{background:var(--card);border:1px solid var(--bc);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+.fig-h{display:block;padding:13px 15px;background:rgba(15,118,110,.06);border-bottom:1px solid var(--bc)}
+.fig-t{direction:ltr;text-align:left;font-family:'Outfit',sans-serif;font-weight:800;font-size:15px;line-height:1.5;color:var(--text)}
+.fig-nums{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px;direction:rtl;justify-content:flex-start}
+.fig-nlab{font-family:'Cairo',sans-serif;font-size:10.5px;font-weight:800;color:var(--text3);direction:rtl}
+.fig-n{flex:0 1 auto;max-width:100%;font-family:'Outfit',sans-serif;font-weight:900;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--c2));border-radius:9px;padding:4px 11px;direction:ltr;text-align:left;line-height:1.45;overflow-wrap:anywhere}
+.q{padding:12px 15px;border-top:1px dashed var(--bc)}
+.q:first-of-type{border-top:none}
+.q-t{direction:ltr;text-align:left;font-family:'Outfit',sans-serif;font-weight:700;font-size:14.5px;line-height:1.6;color:var(--text)}
+.q-num{display:inline-block;font-family:'Outfit',sans-serif;font-size:10.5px;font-weight:900;color:#fff;background:var(--text3);border-radius:6px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.opt{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bc);border-radius:11px;padding:9px 11px;cursor:pointer;transition:var(--tr);direction:ltr;text-align:left}
+.opt:hover{border-color:var(--accent);background:var(--bg2)}
+.opt-letter{flex:0 0 24px;height:24px;border-radius:50%;background:var(--bg2);border:1px solid var(--bc);display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:900;color:var(--text2)}
+.opt-text{font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;color:var(--text);line-height:1.5}
+.opt.correct{border-color:var(--success);background:rgba(22,163,74,.10)}
+.opt.correct .opt-letter{background:var(--success);border-color:var(--success);color:#fff}
+.opt.wrong{border-color:var(--danger);background:rgba(220,38,38,.10)}
+.opt.wrong .opt-letter{background:var(--danger);border-color:var(--danger);color:#fff}
+.opt.dim{opacity:.55}
+.showbtn{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:800;border-radius:10px;padding:7px 14px;border:1px dashed var(--bc);background:var(--bg2);color:var(--text2);cursor:pointer;transition:var(--tr)}
+.showbtn:hover{border-color:var(--accent);color:var(--accent)}
+.ans{display:none;margin-top:10px;padding:10px 12px;border-radius:11px;background:var(--bg2);border:1px solid var(--bc);direction:ltr;text-align:left;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;color:var(--text);line-height:1.55}
+.ans.show{display:block}
+.ans.ok{border-color:rgba(22,163,74,.45);background:rgba(22,163,74,.10)}
+.ans.no{border-color:rgba(220,38,38,.45);background:rgba(220,38,38,.10)}
+.ans .lbl{display:block;font-family:'Cairo',sans-serif;font-size:10.5px;font-weight:800;color:var(--text3);margin-bottom:2px;direction:rtl;text-align:right}
+.grade{display:flex;gap:8px;margin-top:9px}
+.grade button{flex:1;font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:800;border-radius:10px;padding:8px 10px;cursor:pointer;border:1px solid var(--bc);background:var(--card);color:var(--text2);transition:var(--tr)}
+.grade button.yes:hover{border-color:var(--success);color:var(--success)}
+.grade button.no:hover{border-color:var(--danger);color:var(--danger)}
+.prog-strip{direction:rtl}
+.prog-track{direction:ltr}
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bc);border-radius:12px;overflow:hidden;margin:10px 0 4px;font-family:'Outfit',sans-serif}
+.tbl th{background:var(--bg2);text-align:left;font-size:11px;font-weight:900;letter-spacing:.4px;color:var(--text2);padding:8px 11px;border-bottom:1px solid var(--bc);direction:ltr}
+.tbl td{padding:9px 11px;border-bottom:1px solid var(--bc);font-size:13.5px;line-height:1.5;color:var(--text);direction:ltr;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.num{font-weight:800;color:var(--accent)}
+.lk{background:var(--card);border:1px solid var(--bc);border-radius:12px;padding:11px 13px;margin-bottom:9px;box-shadow:var(--shadow)}
+.lk-pair{font-family:'Outfit',sans-serif;font-size:15px;font-weight:900;color:var(--accent);direction:ltr;text-align:left;line-height:1.4}
+.lk-what{font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:700;color:var(--text3);margin-top:2px;direction:ltr;text-align:left}
+.lk-diff{font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:600;color:var(--text);margin-top:5px;direction:ltr;text-align:left;line-height:1.55}
+.hook{margin:10px 0 4px;padding:11px 13px;border-radius:12px;background:rgba(217,119,6,.09);border:1px solid rgba(217,119,6,.28);direction:rtl;text-align:right;font-family:'Cairo',sans-serif;font-size:13.5px;line-height:1.95;color:var(--text)}
+.hook b{font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:900;color:var(--c3);display:block;margin-bottom:3px;direction:rtl}
+.grp{margin:16px 0 8px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:900;color:var(--text2)}
+.part-h{display:flex;align-items:center;gap:9px;margin:26px 0 12px;font-family:'Outfit',sans-serif;font-size:17px;font-weight:900;color:var(--text)}
+.part-h .pn{font-size:11px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--accent),var(--c2));border-radius:8px;padding:3px 9px}
+.part-h:first-child{margin-top:0}
+.lec-card .tt{min-width:0}
+.lec-card .sub2{display:block;font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;color:var(--text3);margin-top:2px;line-height:1.4}
+.lec-card .ic{font-family:'Outfit',sans-serif;font-weight:900;font-size:15px;color:var(--accent)}
+.lec-line{display:flex;align-items:center;gap:9px;margin:22px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--accent);font-family:'Outfit',sans-serif;font-size:15.5px;font-weight:900;color:var(--text)}
+.lec-line .cnt{font-size:11px;font-weight:800;color:var(--text3);background:var(--bg2);border-radius:999px;padding:2px 9px}
+body.sheet-open .hero-band{display:none}
+@media (max-width:480px){
+  .fig-t{font-size:14px}
+  .fig-n{font-size:13px;padding:4px 10px}
+  .opt-text{font-size:13.5px}
+  .q-t{font-size:14px}
+  .tbl td{font-size:13px;padding:8px 9px}
+}
+
+
+.hero-band h1,.hero-band p{direction:rtl}
+.part-h{direction:rtl}
+.lec-card .ic{font-family:'Outfit',sans-serif;font-weight:900;font-size:14px;color:var(--accent)}
+.sheet-title{direction:rtl}
+.nb{padding:13px 15px;border-top:1px dashed var(--bc)}
+.nb:first-of-type{border-top:none}
+.nb-h{display:flex;align-items:center;gap:8px;font-family:'Cairo',sans-serif;font-weight:800;font-size:14.5px;color:var(--text);direction:rtl}
+.nb-h .nbc{font-family:'Outfit',sans-serif;font-size:11px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--accent),var(--c2));border-radius:999px;padding:1px 9px}
+.nbl{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.nbl li{position:relative;padding-right:15px;font-family:'Cairo','Outfit',sans-serif;font-size:13.5px;line-height:1.85;color:var(--text)}
+.nbl li::before{content:'';position:absolute;right:3px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.nitem{padding:9px 0;border-bottom:1px solid var(--bc)}
+.nitem:last-child{border-bottom:none}
+.nitem .fig-nums{margin:0 0 5px}
+.ntxt{font-family:'Cairo','Outfit',sans-serif;font-size:13.5px;line-height:1.8;color:var(--text2);direction:rtl;text-align:right}
+.back-chip{white-space:nowrap}
+.lec-sub{font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;color:var(--text3);direction:rtl;text-align:right;margin-top:3px}
+</style>
+</head>
+
+<div id="prog-bar" style="width:0%"></div>
+<nav>
+  <a href="https://gaith-team.github.io/exam/physchatricmedicine/Previousyears.html" class="nav-back">← رجوع</a>
+  <div class="nav-brand"><div class="nav-logo-icon">GT</div><span>GHAITH TEAM</span></div>
+  <button class="theme-btn" id="themeBtn">☾</button>
+</nav>
+<div class="hero-band">
+  <div class="hero-band-icon" style="font-family:Outfit,sans-serif;font-weight:900;font-size:26px">PS</div>
+  <h1>طب نفسي · النقاط والأرقام</h1>
+  <p>Reading notes · Neuropsychiatry Module</p>
+  <div class="hero-band-meta" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+    <div class="meta-pill">12 محاضرة</div>
+    <div class="meta-pill">103 رقم</div>
+    <div class="meta-pill">165 نقطة</div>
+  </div>
+</div>
+<div class="shell">
+  <div id="picker" class="picker"></div>
+  <div id="sheet" style="display:none">
+    <div class="sheet-top">
+      <button class="back-chip" id="backBtn">← كل المحاضرات</button>
+      <div class="sheet-title" id="sheetTitle"></div>
+    </div>
+    <div id="content"></div>
+  </div>
+</div>
+<footer>
+  <div class="footer-brand">GHAITH <span>TEAM</span></div>
+  <a href="https://t.me/nursing2bu" target="_blank" class="footer-tg">@nursing2bu</a>
+</footer>
+
+<script>
+const DATA = [{"id": "L01", "title": "1) Introduction and Symptomatology", "points": ["Hallucination: perception في غياب external stimulus، وممكن في أي sensory modality (visual, auditory, olfactory, gustatory, tactile).", "Hypnagogic hallucination بتحصل وأنت بتنام، & hypnopompic وأنت صاحي، والاتنين considered normal phenomena.", "Illusion: distortion of perception، يعني misinterpretation of a stimulus. وحدها مش indicative of psychopathology لأنها ممكن تحصل بدون psychiatric disorder، وممكن تكون auditory أو visual.", "Delusion: fixed, false belief بتتعارض مع الواقع، unshakable، وبتفضل حتى مع contrary evidence. فيه non-bizarre (ممكن تحصل في الحقيقة) & bizarre (مستحيلة).", "أنواع delusions: grandiosity & erotomania (delusion of love) في mania؛ persecutory & hypochondriacal & reference & nihilism & delusions of guilt في depression & schizophrenia.", "Obsession: pathological persistence of an irresistible thought/feeling/idea/image/impulse، مش بتتشال من الوعي بالمنطق، associated with anxiety، & against one's will. وصفاتها: recurrent idea، ego dystonic (distressing)، المريض شايفها wrong & senseless، irresistible.", "Preoccupation: quantitative difference from normal idea، persistent معظم الوقت (day and night)، مش distressing (ego-syntonic)، وبتسمح له يخطط لعمله.", "Disorders of control: thought reading، thought broadcasting (passive، مش إرادية)، thought insertion (أفكار مزروعة من outside force وبيغيب sense of ownership)، thought withdrawal.", "Disorders of tempo: flight of ideas في mania، وslowing/inhibition of thinking في depression.", "Disorders of continuity: perseveration (بيعيد نفس الكلام/السلوك)، thought blocking (sudden arrest للفكرة وتسيب blank).", "Disorders of form: circumstantiality (تفاصيل كتير بس بيوصل للهدف)، tangentiality (تفاصيل كتير & مش بيوصل)، derailment، loss of association & incoherent speech (word salad)، poverty of content، neologism.", "Pleasant emotions: euphoria، elation (infectious للآخرين)، exaltation (elation شديد + grandiosity)، ecstasy (tranquility and power، في hysteria & epilepsy).", "Unpleasant: grief (بعد loss of a beloved person)، depression، anhedonia (loss of pleasure، في depression & schizophrenia)، anxiety (apprehension + autonomic overactivity).", "Apathy: emotional expression & experiences الاتنين affected. Indifference: expression abolished بس experiences مش affected.", "Neurosis vs psychosis: psychosis = severe، loss of contact with reality، loss of insight، hallucination & delusion، harm high، محتاج hospitalization & antipsychotics؛ neurosis = mild، reality preserved، insightful، مفيش hallucination/delusion إلا في severe cases، والعلاج psychotherapy & anxiolytics & antidepressants."], "nums": [{"p": ["4 أنواع"], "t": "المحاضرة دي مفهاش أرقام إحصائية؛ الأرقام الوحيدة فيها هي أرقام التقسيم (5 sensory modalities، 4 disorders of thinking، 4 أنواع delusions في mania/erotomania...)."}], "defs": ["Hallucination: perception in the absence of external stimulus.", "Illusion: a distortion of perception، أي misinterpretation of a stimulus.", "Delusion: fixed, false beliefs that conflict with reality، unshakable، وبتستمر رغم contrary evidence.", "Obsession: pathological persistence of an irresistible thought, feeling, idea, image, or impulse that cannot be eliminated from consciousness by logical effort، associated with anxiety & against one's will.", "Preoccupation: ego-syntonic idea، persistent، مش distressing."], "traps": ["سؤال تعريف: hallucination ولا illusion؟ (الفرق: مفيش stimulus خالص = hallucination؛ فيه stimulus واتفسر غلط = illusion).", "سؤال مقارنة: circumstantiality (بتوصل للهدف) ضد tangentiality (مش بتوصل).", "سؤال: الفرق بين apathy & indifference، وبين preoccupation & obsession (ego-syntonic ضد ego-dystonic).", "جدول neurosis & psychosis بيتسأل عليه كـcompare."]}, {"id": "L02", "title": "2) Mood Disorders", "points": ["Major Depressive Disorder: خمسة أو أكثر من الأعراض في نفس 2-week period، وبتمثل change from previous functioning.", "الأعراض التسعة: depressed mood معظم اليوم؛ markedly diminished interest or pleasure؛ weight loss/weight gain (تغيير أكثر من 5% من وزن الجسم في شهر) أو تغير الشهية؛ insomnia أو hypersomnia؛ psychomotor agitation or retardation؛ fatigue or loss of energy؛ feelings of worthlessness أو excessive guilt؛ recurrent thoughts of death أو suicidal ideation/attempt/plan.", "وبعدين: الأعراض بتسبب clinically significant distress أو impairment؛ والحالة مش attributable لـ substance أو medical condition.", "Prognostic factors عالية الخطر لمستقبل episodes: incomplete symptomatic remission، early age of onset، poor social support، poor physical health، comorbid substance misuse، comorbid personality disorder.", "Treatment: pharmacotherapy، psychotherapy، & ECT في severe depression اللي مش بتستجيب للعلاج الطبي أو مش قادرة تتحمل side effects.", "Bipolar I: manic symptoms لمدة ٧ أيام، & depression common بس not required. Bipolar II: hypomanic symptoms لمدة ٤ أيام، & depression required for diagnosis.", "Manic episode criteria: elevated/expansive/irritable mood؛ inflated self-esteem أو grandiosity؛ decreased need for sleep (بيرتاح بعد ٣ ساعات)؛ more talkative/pressure of talk؛ flight of ideas؛ distractibility؛ increase in goal-directed activity؛ excessive involvement في activities عالية الخطر.", "Mania vs hypomania: psychosis (mood congruent delusions of grandiosity & hallucinations) في mania & لا في hypomania؛ المدة ٧ أيام ضد ٤ أيام؛ impairment أكثر في mania؛ insight غالبًا absent في mania & present في hypomania.", "Management: mood stabilizers (lithium، valproate، carbamazepine، oxcarbazepine، lamotrigine)، antipsychotics (haloperidol 1st؛ olanzapine & quetiapine & risperidone 2nd)، & antidepressants ممكن ت precipitates mania فمينفعش تتكتب من غير antimanic/mood stabilizer، ولو المريض كان على antidepressant وقت بداية manic episode يتوقف."], "nums": [{"p": ["٥ أعراض"], "t": "٥ أعراض أو أكثر من 9 في نفس الأسبوعين."}, {"p": ["2"], "t": "2-week period (مدة التشخيص)."}, {"p": ["5%"], "t": "أكثر من 5% من وزن الجسم في الشهر (weight change)."}, {"p": ["٣ ساعات"], "t": "٣ ساعات نوم بيرتاح بعدها (decreased need for sleep في mania)."}, {"p": ["3.8%", "5%"], "t": "3.8% من السكان بيعانوا من depression، منهم 5% من البالغين."}, {"p": ["50%", "2:1"], "t": "الاكتئاب أكثر شيوعًا في الستات بحوالي 50% (2:1)."}, {"p": ["0.3%"], "t": "12-month prevalence للـ bipolar internationally = 0.3%."}, {"p": ["1:1"], "t": "متوسط age at onset للـ bipolar = mid-20s، & female to male ratio 1:1."}, {"p": ["7 أيام", "4 أيام"], "t": "Bipolar I: 7 أيام. Bipolar II: 4 أيام."}], "defs": ["Depression: prolonged low mood & sadness، إحساس إن حياته useless ومفيش happiness، مع strong feeling of hopelessness & emptiness & numbness.", "Clinical features of depression = الأعراض التسعة اللي فوق؛ أهمهم depressed mood & loss of interest/pleasure.", "Manic episode: persistently elevated, expansive, or irritable mood + inflated self-esteem/grandiosity + decreased need for sleep + pressure of talk + flight of ideas + distractibility + increased goal-directed activity + high-risk activities."], "traps": ["سؤال: إمتى نقول MDD؟ (٥ من ٩ في أسبوعين + distress/impairment + مش بسبب substance أو medical condition).", "سؤال: الفرق بين bipolar I & II (7 أيام mania بدون شرط depression ضد ٤ أيام hypomania مع depression).", "سؤال: ليه مينفعش antidepressant لوحده في bipolar؟ (ممكن ت precipitates mania).", "ملاحظة مهمة: الكتاب مبيقسّمش الاكتئاب لـ mild/moderate/severe بمقاييس؛ اللي فيه إن ECT للـ severe depression اللي مش بتستجيب للعلاج، & severe أو psychotic depressive illness في chapter Psychiatry and Physical Illness."]}, {"id": "L03", "title": "3) Anxiety Disorders", "points": ["Anxiety: unpleasant emotional state فيها subjective fear & bodily discomfort & physical symptoms، مع feeling of impending threat or death. الفرق عن fear إن fear استجابة مناسبة لـ known threat، أما anxiety فاستجابة لـ threat unknown أو vague أو conflictual.", "11 diagnostic types للـ anxiety disorders في DSM-5: separation anxiety، selective mutism، specific phobia، social anxiety (social phobia)، panic disorder، agoraphobia، GAD، substance/medication-induced، due to another medical condition، other specified، unspecified.", "Etiology: biological (excessive autonomic reaction & increased sympathetic tone، زيادة catecholamines، decreased GABA، alterations in serotonergic & dopaminergic activity، amygdala hyperactivity في social anxiety)؛ genetics (first degree relatives at risk، & panic attacks بتتداخل مع depression بحوالي 50%، وGAD & depression genetically related)؛ stress (financial problems، chronic disease، childhood abuse & separations).", "Medical causes لازم تتفصل: neurologic (cerebral neoplasms، trauma، cerebrovascular disease، encephalitis، epilepsy)، systemic (hypoxia، cardiovascular disease، pulmonary insufficiency، anemia)، endocrine (thyroid، parathyroid، adrenal، pheochromocytoma)، inflammatory (lupus، rheumatoid arthritis)، miscellaneous (hypoglycemia، malignancies، premenstrual syndrome، febrile illnesses)، toxic (alcohol & drug withdrawal).", "Separation anxiety disorder: خوف من separation عن loved ones غير commensurate مع النمو؛ ٣ أعراض على الأقل، لمدة أكثر من شهر لو أقل من 18 سنة، وأكثر من 6 شهور لو adult.", "Selective mutism: failure consistent للكلام في social situations معينة (زي المدرسة) رغم إنه بيتكلم في مواقف تانية، ومدة الاضطراب شهر على الأقل.", "Panic disorder: recurrent episodic severe panic attacks بتحصل unpredictably؛ الأعراض: palpitations/tachycardia، sweating، trembling، breathlessness، choking، chest pain، nausea، dizziness، paresthesia، chills & hot flushes، derealization/depersonalization، fear of losing control أو dying. Attacks بتاخد دقايق بس، وممكن يحصل anticipatory fear. DSM-5 بيشترط بعدها شهر على الأقل من persistent worry أو maladaptive behavioral change.", "GAD: anxiety/worry معمم ومستمر ومفرط عن عدد من الأحداث، صعب يتحكم فيه، لمدة 6 شهور أو أكثر؛ معاه subjective apprehension، increased vigilance، restlessness، sleeping difficulties، motor tension، autonomic hyperactivity.", "Phobic disorders تلاتة: agoraphobia، social phobia، specific phobias.", "Agoraphobia: خوف & avoidance من أماكن أو مواقف يصعب الهروب منها أو مفيش فيها مساعدة لو حصل panic attack؛ والتشخيص بيشترط إن القلق restricted لـ: crowds، public places، travelling away from home، travelling alone.", "Social phobia: persistent fear من social situations اللي بيتعرض فيها لناس غريبة أو possible scrutiny، وخوف إنه يتهزأ أو يحرج نفسه (blushing، shaking، vomiting). irrational fear من public situations (speaking/eating in public، using public bathrooms \"shy bladder\")، وممكن معاها panic attacks؛ بتبدأ غالبًا في early teens.", "Specific phobia: خوف من specific people أو objects أو situations (flying، heights، animals، blood)، مستمر وثابت، مع massive anxiety عند التعرض & avoidance at all costs.", "Treatment: SSRIs (sertraline، paroxetine، citalopram) — بعض المرضى خصوصًا panic disorder بيحصل initial increase in anxiety، وبيتحكم فيها بالbenzodiazepines لحد ما SSRI يشتغل خلال 2 إلى 4 أسابيع؛ TCAs (imipramine، clomipramine) مش first-line بسبب side effects؛ CBT هو mainstay للـ phobias مع graded exposure، breathing techniques & relaxation.", "Anxiolytics: acute anxiety → benzodiazepines (oral أو parenteral)، ولو فيه mania أو psychosis يبقى benzodiazepine + antipsychotic. Chronic anxiety → antidepressants (SSRIs/SNRIs)، benzodiazepines long-term، buspirone (FDA-approved لـ GAD)، mirtazapine (محدود بسبب sedation & زيادة الشهية والوزن).", "Benzodiazepines: anxiolytic، sedative/hypnotic، muscle relaxant، anticonvulsant؛ بتشتغل عن طريق enhancing GABA neurotransmission؛ high-potency & short half-life أكثر عرضة للـ dependence & withdrawal؛ short half-life (أقل من 12 ساعة): lorazepam، temazepam، lormetazepam؛ long-acting: diazepam، chlordiazepoxide، alprazolam، clonazepam، وهي الأفضل للـ anxiety بسبب مشاكل dependence. Side effects: ataxia، drowsiness، falls (خصوصًا المسنين)، confused thinking، amnesia، وبتأثر على القيادة والمعدات الخطرة.", "Beta-blockers: بتخفف autonomic symptoms (tachycardia)، وأحسن استخدام للي عنده palpitation أو tremor خصوصًا في social situations؛ propranolol 20–40 mg three times a day."], "nums": [{"p": ["11 نوع"], "t": "11 نوع تشخيصي للـ anxiety disorders في DSM-5."}, {"p": ["1 من كل 4"], "t": "1 من كل 4 أشخاص (one in four) استوفى معايير اضطراب قلق واحد على الأقل — & anxiety disorders هي most common group of psychiatric disorders."}, {"p": ["50%"], "t": "التداخل الوراثي بين panic attacks & depression حوالي 50%."}, {"p": ["3 أعراض", "18 سنة", "6 شهور"], "t": "Separation anxiety: 3 أعراض على الأقل، أكثر من شهر لو أقل من 18 سنة، وأكثر من 6 شهور لو adult."}, {"p": [], "t": "Selective mutism: شهر على الأقل."}, {"p": [], "t": "Panic disorder: attack دقايق، وبعدها شهر على الأقل worry."}, {"p": ["6 شهور"], "t": "GAD: 6 شهور أو أكثر."}, {"p": ["2"], "t": "SSRI بياخد 2 إلى 4 أسابيع لظهور تأثيره."}, {"p": ["12 ساعة"], "t": "Benzodiazepines short half-life = أقل من 12 ساعة."}, {"p": ["20–40 mg"], "t": "Propranolol 20–40 mg three times a day."}], "defs": ["Anxiety: unpleasant emotional state involving subjective fear, bodily discomfort, and physical symptoms، مع feeling of impending threat or death.", "Fear: appropriate response to a known threat. Anxiety: response to a threat that is unknown, vague, or conflictual.", "Agoraphobia: fear and avoidance of places or situations from which escape may be difficult or in which help may not be available in the event of having a panic attack.", "Social phobia: persistent fear of social situations in which the individual is exposed to unfamiliar people or to possible scrutiny by others and fears that he or she will be humiliated or embarrassed.", "Specific phobias: fear of specific people, objects, or situations، مستمر، مع massive anxiety عند التعرض & avoidance at all costs."], "traps": ["سؤال مضمون: الأنواع التلاتة للـ phobia & تعريف كل واحد (agoraphobia / social phobia / specific phobia).", "سؤال: الفرق بين anxiety & fear في سطر واحد.", "سؤال: الـ4 مواقف اللي بتتشخص بيها agoraphobia (crowds، public places، travelling away from home، travelling alone).", "سؤال: مدة GAD (6 شهور) & مدة separation anxiety (شهر للطفل / 6 شهور للبالغ) & مدة selective mutism (شهر)."]}, {"id": "L04", "title": "4) Obsessive Compulsive Disorder", "points": ["OCD بيتميز بـobsessions و/أو compulsions، بياخدوا وقت كبير وبيعملوا distress & impairment واضح.", "Obsessions: intrusive & repetitive thoughts، urges، أو mental images صعب التحكم فيها، غالبًا بدون purpose واضح ومعاها distress.", "Compulsions: repetitive actions أو mental events المريض حاسس إنه مضطر يعملها عشان يخفف distress اللي سببه obsession أو يمنع feared consequence؛ وممكن كمان avoidance behaviors للمواقف اللي بتثير obsession.", "أمثلة obsessions: fear of contamination، disturbing sexual thoughts، religious/blasphemous thoughts، fear of aggression أو harm، extreme worry something is not complete، extreme concern with order/symmetry/exactness، fear of losing something important، وأفكار/صور/كلمات/موسيقى تبدو meaningless.", "أمثلة compulsions: excessive hand washing/showering، repeated cleaning، ordering & arranging، checking locks/switches/appliances، seeking approval & reassurance، rituals related to numbers (counting، repeating، عمل الشيء عدد معين من المرات زي 3 مرات).", "Etiology: genetic predisposition مع heritability حوالي 48%، بتقل لـ35% لو اعتبرنا maternal effects؛ neurotransmitter pathways: serotonin، dopamine، glutamate؛ gene SLC1A1 (neuronal glutamate transporter EAAT3) candidate؛ & CSTC loop (cortico-striato-thalamo-cortical) هو الأساس الشبكي للاضطراب.", "DSM-5 TR (APA 2022) حط OCD تحت obsessive-compulsive and related disorders ومعاه: BDD، hoarding disorder، trichotillomania، excoriation (skin-picking)، substance/medication-induced، due to another medical condition، other specified، unspecified.", "Trichotillomania: شد الشعر من scalp أو eyelashes أو eyebrows أو أي جزء، غالبًا لتخفيف anxiety، وممكن يعمل bald patches.", "Skin picking (excoriation): حك/خربشة/عصر الجلد بشكل مستمر، ممكن يسيب scar أو tissue damage، وبيحصل لتقليل fear أو anxiety.", "Olfactory reference syndrome: اعتقاد irrationaL إنه بيطلع ريحة كريهة رغم إنه مش صحيح، مع سلوكيات زي الاستحمام الزائد وتنظيف الأسنان وشم نفسه، وممكن social isolation & social phobia.", "Hoarding disorder: acquisition & inability to discard worthless items رغم إنها بتبان بلا قيمة؛ & animal hoarding = عدد حيوانات أكبر من قدرته على الرعاية مع denial.", "BDD: preoccupation بـdefect في الشكل غير ملحوظ أو بسيط للآخرين + repetitive behaviors (mirror checking، grooming، skin picking، reassurance) أو mental acts (مقارنة شكله بالآخرين) + distress/impairment + مش better explained بـeating disorder. Specifiers: muscle dysmorphia؛ وdegree of insight (good/fair، poor، absent/delusional).", "Comorbidity: depression، ADD/ADHD، anxiety، Asperger، eating disorders، Tourette syndrome.", "Treatment: pharmacological — clomipramine (TCA) & SSRIs (citalopram، fluoxetine، fluvoxamine، sertraline، paroxetine)؛ side effects ممكن توقف الدواء: nausea، sexual dysfunction، sedation، weight gain، ونادرًا akathisia & bleeding. Non-pharmacological — ERP: psychoeducation، 24-hour obsession and compulsion symptom log بعد Y-BOCS، بناء hierarchy للـ triggers متدرجة من 0 لـ100 بفترات 10 نقاط، exposure متدرج، وساعة ERP يوميًا على الأقل. TMS: low-frequency (1 Hz) على pre-supplementary motor area، وhigh-frequency (20 Hz) deep TMS على anterior cingulate في resistant OCD."], "nums": [{"p": ["1%", "3%"], "t": "OCD بيصيب 1% إلى 3% من الأفراد throughout their lifetime."}, {"p": ["10"], "t": "WHO بتعتبر OCD واحدة من 10 most disabling conditions."}, {"p": ["48%", "35%"], "t": "heritability حوالي 48%، وبتقل لـ35% مع maternal effects."}, {"p": ["2022"], "t": "DSM-5 TR اتنشرت سنة 2022."}, {"p": ["24"], "t": "24-hour symptom log، ومقياس triggers من 0 لـ100 بفترات 10 نقاط."}, {"p": [], "t": "ساعة ERP يوميًا على الأقل."}, {"p": ["1 Hz", "20 Hz"], "t": "TMS: 1 Hz للـ pre-SMA، و20 Hz deep TMS للـ anterior cingulate."}], "defs": ["OCD: condition characterized by obsessions and/or compulsions that the person feels driven to perform according to specific rules in order to prevent an imagined dreaded event.", "Obsessions: intrusive and repetitive thoughts, urges, or mental images that are challenging to control، غالبًا بدون purpose واضح ومعاها distress.", "Compulsion: repetitive actions or mental events that individuals with OCD feel compelled to perform to alleviate the distress caused by the obsessions or to prevent a feared consequence from occurring."], "traps": ["سؤال تعريف مباشر: OCD & compulsion — الاتنين بيتسألوا بنص الكتاب.", "سؤال: الفرق بين obsession & compulsion (فكرة ضد فعل/طقس).", "سؤال: أمثلة على compulsions الرقمية (counting، repeating، عمل الشيء 3 مرات).", "سؤال: أول خطوة في علاج OCD (psychoeducation + ERP) & أنواع TMS."]}, {"id": "L05", "title": "5) Organic Brain Disorder (Dementia & Delirium)", "points": ["Dementia: progressive diminution of cognitive function مع stable level of consciousness، مع impairment في 2 أو أكثر من cognitive domains (memory، executive functions، attention، language، social cognition، psychomotor speed، visuoperceptual/visuospatial)، وعادة irreversible.", "Cognitive impairment مش attributable لـ normal aging، وبت interfer significantly مع independence في activities of daily living؛ وسببها neurological أو medical condition، trauma، nutritional deficiency، chronic use of substances/medications، أو exposure to heavy metals أو toxins.", "فيه relative preservation of procedural memory، & sundowners' syndrome = worsening الأعراض بالليل.", "Causes: Alzheimer (most common)، vascular dementia، Lewy body، frontotemporal، dementia due to parkinsonism، substance & alcohol abuse، head trauma.", "Alzheimer: most common form of dementia؛ mental & behavioral symptoms زي depressed mood & apathy في البداية، وبعدين psychotic symptoms، irritability، aggression، confusion، gait & mobility abnormalities، seizures؛ onset early أقل من 65 سنة، late أكثر من 65 (most common).", "Vascular dementia: second most common؛ بسبب cerebrovascular disease (ischemic أو hemorrhagic)؛ decline خصوصًا في speed of information processing، complex attention، frontal-executive functioning، والمهارات الحركية affected.", "Lewy body dementia: abnormal alpha-synuclein folding & aggregation مع Lewy bodies في cortex & brainstem؛ cognitive deficits مع visual hallucinations & REM sleep behavior disorder.", "Frontotemporal dementia: بيصيب frontal & temporal lobes؛ personality & behavioral changes مع language deficits.", "Delirium criteria: disturbance in attention (reduced ability to direct, focus, sustain, shift attention) & awareness؛ change from baseline وبيتقلب في الشدة خلال اليوم؛ disturbance إضافي في cognition (memory، disorientation، language، visuospatial، perception)؛ مش better explained بـneurocognitive disorder تاني ومش في سياق severely reduced arousal (coma)؛ وفيه evidence إنه direct physiological consequence لـ medical condition أو substance intoxication/withdrawal أو toxin.", "Delirium بيحصل أكتر في المستشفى من المجتمع، وgenerally acute reversible disorder.", "Risk factors: extremities of age، preexisting dementia، past history of delirium، blind or deaf، alcohol أو BDZ dependency.", "Causes: substance induced (intoxication أو withdrawal)؛ medical (endocrine، metabolic، neurological، organ failure)؛ medication-induced.", "Types: hyperactive (hyperactive psychomotor activity مع mood lability، agitation، رفض التعاون)، hypoactive (sluggishness & lethargy توصل لـ stupor)، mixed (normal level أو fluctuating).", "Investigation: routine labs (CBC، RBS، LFT، KFT، electrolytes، ESR، CRP)؛ instrumental (CT brain، MRI brain، lumbar puncture، echo، ECG، CT chest)؛ toxicology screening."], "nums": [{"p": ["15%", "53%", "70%", "87%"], "t": "Delirium في 15%–53% من المسنين postoperatively، و70%–87% من اللي في intensive care."}, {"p": [], "t": "Delirium prevalence عند دخول المستشفى أعلى من المجتمع."}, {"p": ["2"], "t": "Dementia: 2 أو أكثر من cognitive domains لازم يكونوا affected."}, {"p": ["65 سنة"], "t": "Alzheimer onset: early أقل من 65 سنة، late أكثر من 65 سنة (most common)."}, {"p": ["70%", "20%", "10%", "5%"], "t": "نسب أنواع الديمنشيا (من جدول الكتاب): Alzheimer 60–70% من حالات dementia، vascular 10–20%، frontotemporal 10%، Lewy body 5%، other dementias 5%."}], "defs": ["Dementia: generalized decline of intellect, memory, and personality, without impairment of consciousness, leading to functional impairment.", "Delirium: abrupt change in brain function بيسبب mental confusion & emotional disruption، وأهم feature فيه impairment of consciousness.", "الفرق الجوهري: dementia = stable level of consciousness & onset تدريجي؛ delirium = disturbed attention & awareness بتتقلب خلال اليوم & onset حاد."], "traps": ["سؤال مقارنة delirium ضد dementia (onset، consciousness، attention، reversibility، sleep-wake).", "سؤال: أنواع delirium التلاتة وأشهر risk factors.", "سؤال: most common & second most common cause of dementia (Alzheimer ثم vascular).", "سؤال: أعراض Lewy body المميزة (visual hallucinations + REM sleep behavior disorder)."]}, {"id": "L06", "title": "6) Schizophrenia and Other Psychotic Disorders", "points": ["Psychosis: abnormal state بيتأثر فيه higher functions of the mind؛ perceptions، thought processes، beliefs، emotions بيبان إنهم disconnected from reality، والأعراض ممكن تيجي وتwent. بتحصل في 3 phases: prodromal، acute، recovery.", "Positive symptoms: delusions، hallucinations، disorganized speech (loose association)، disorganized behavior (مش goal-directed، زي خلع الهدوم في أتوبيس عام، أو الضحك في غير وقته، أو strange postures)، catatonia (immobile أو moving all over، صمت لساعات، أو تكرار كل حاجة بتتقال).", "Negative symptoms: flattened affect، anhedonia، reduced speech، lack of initiative (avolition).", "Cognitive symptoms: difficulty maintaining attention، memory problems (working memory)، difficulty planning & structuring activities (reduced executive function)، lack of insight — ومش بتستخدم لتشخيص schizophrenia.", "Spectrum: schizophreniform (نفس أعراض schizophrenia بس أقل من 6 شهور)؛ schizoaffective (features of schizophrenia + mood disorder، ولازم psychosis لمدة أسبوعين على الأقل وهو مش في episode، وأعراض mood موجودة أكثر من نصف المدة)؛ delusional disorder (delusion واحد على الأقل لمدة شهر، ومتطابقش criteria schizophrenia، والimpairment بسبب delusion بس)؛ brief psychotic disorder (sudden onset، أقل من شهر، وبعدها complete remission).", "DSM-IV subtypes: paranoid (positive symptoms خصوصًا delusion & auditory hallucinations)، disorganized، catatonic، undifferentiated، residual.", "Causes: genetic، antenatal & perinatal، biological، history of abuse أو neglect، psychological (stressful life events؛ high expressed emotion = over-involvement & critical comments & hostility من الأهل أكثر من 35 ساعة في الأسبوع ↑ خطر relapse).", "Neurobiological: dopamine hypothesis (زيادة dopamine activity في mesolimbic & mesocortical pathways)؛ serotonin hypothesis؛ glutamate hypothesis (hyperactivity → neurotoxicity، وhypoactivity لأن phencyclidine glutamate antagonist بيعمل syndrome شبه schizophrenia)؛ GABA hypothesis (loss of inhibitory GABAergic neurons).", "Management: bio-psycho-social & multidisciplinary؛ hospitalization في acute phase عشان توضيح التشخيص (استبعاد organic causes)، السيطرة على السلوك المضطرب، حماية المريض والآخرين (close 1:1 nurse observation)، & ECT للـ catatonic type واللي معاهم depression والحالات المقاومة.", "First generation antipsychotics: D2 blockade في mesolimbic pathway، والتأثير ممكن ياخد 6 أسابيع. Side effects: nigrostriatal → EPSE (hypercholinergic، وبتتعالج anticholinergics مش dopaminergic)؛ tuberoinfundibular → hyperprolactinemia (gynecomastia & amenorrhea)؛ mesocortical → reduced concentration & low initiation & lack of motivation & restricted affect؛ anticholinergic (dry mouth، constipation، urinary retention، blurred vision، closed-angle glaucoma)؛ antiadrenergic (postural hypotension)؛ antihistaminic (sedation).", "Second generation: dopamine + serotonin 5HT2 blockade؛ أكثر specificity للـ mesolimbic → أقل EPSE؛ و5HT2 blockade في mesocortical بتحسن negative symptoms؛ لكن high risk of metabolic syndrome.", "Long-term side effects: weight gain (most common long-term adverse effect of atypicals)، metabolic syndrome (obesity، hypertriglyceridemia، low HDL، hypertension، hyperglycemia — خصوصًا clozapine & olanzapine)، hyperprolactinemia (أعلى في 1st generation؛ quetiapine ~neutral؛ aripiprazole بيقلل prolactin)، hematological (mild leukopenia شائعة، agranulocytosis & neutropenia نادرة وأعلى خطر مع clozapine)، seizures (clozapine أعلى خطر، olanzapine عالي، risperidone & typical moderate، quetiapine low)، cardiovascular (orthostatic hypotension، tachycardia، QTc prolongation).", "Dystonic reactions وعلاجها: benztropine 1–2 mg slow IV أو diphenhydramine؛ الاستجابة غالبًا بعد 5 دقايق والخلاص في 15 دقيقة؛ تتكرر بعد 10 دقايق لو IV؛ للأطفال IM أو IV benztropine 0.02 mg/kg بحد أقصى 1 mg، ونستنى 30 دقيقة للتكرار لو IM؛ ولو مفيش تحسن التشخيص غالبًا غلط.", "Course & prognosis: المريض ممكن يتعافى من acute psychotic phase لكن الرجوع الكامل لمستوى الأداء الطبيعي نادر؛ & course غالبًا acute exacerbations مع residual impairment متزايد، & longitudinal course downhill.", "Good prognostic factors: late onset، acute onset، obvious precipitating factors، good premorbid personality، presence of mood symptoms، positive symptoms، good support. Bad: young age at onset، insidious onset، no precipitating factors، poor premorbid personality، low IQ، many relapses، no remission in 3 years، poor compliance، negative symptoms، poor support، family history، high EE.", "Psychosocial treatment: family therapy & education، supportive therapy، rehabilitation (social skills، illness-management skills، vocational، token economy).", "Delusional disorder: delusion واحد أو أكثر systematized لمدة شهر على الأقل؛ عادة مفيش prominent أو sustained hallucinations؛ المزاج consistent مع محتوى delusion. الأنواع: persecutory، grandiose، jealous، erotomaniac، somatic، mixed، unspecified. العلاج: antipsychotics oral أو depot (clopixol 200 mg/month) لو مش ملتزم، ومعاه insight-oriented & supportive & cognitive therapy.", "Postpartum psychosis: onset خلال 4 أسابيع بعد الولادة؛ uncommon؛ most common form affective psychosis؛ بيبدأ 2–٤ أيام بعد الولادة؛ أكثر في primiparous واللي عندها family history أو previous major psychiatric disorders. Clinical features: disturbed mood، perplexity، excitement، restlessness أو withdrawal، excessive guilt، disturbed thinking، suicidal & infanticidal threats. Treatment: hospitalization، ECT (تأثيرها السريع بيخلي الأم تقدر ترعى طفلها)، antipsychotics زي risperidone."], "nums": [{"p": ["1%"], "t": "Worldwide lifetime prevalence حوالي 1%، و2 مليون حالة جديدة كل سنة."}, {"p": ["20"], "t": "Incidence حوالي 20 لكل 100,000 في السنة."}, {"p": ["1%"], "t": "lifetime risk حوالي 1%."}, {"p": ["35 سنة"], "t": "أكثر شيوعًا بين 15–35 سنة؛ & paranoid type onset متأخر عن الأنواع التانية."}, {"p": ["1:1", "28 سنة", "32 سنة"], "t": "Sex ratio 1:1؛ median age at onset: ذكور 28 سنة، إناث 32 سنة."}, {"p": ["14%", "46%", "10%", "5%"], "t": "Morbid risk: 14% child of one schizophrenic parent، 46% child of two schizophrenic parents، 10% sibling، 5% parents."}, {"p": ["35 ساعة"], "t": "High expressed emotion أكثر من 35 ساعة في الأسبوع ↑ خطر relapse."}, {"p": ["2"], "t": "D2 blockade ممكن ياخد 6 أسابيع لظهور التأثير."}, {"p": ["5%", "3 شهور"], "t": "Weight gain: 5% في أول 3 شهور أو 0.5 زيادة في BMI."}, {"p": ["4%"], "t": "Clozapine: seizures up to 4% في المراهقين."}, {"p": ["3 years"], "t": "No remission in 3 years = bad prognostic factor."}, {"p": ["200 mg"], "t": "Delusional disorder: شهر على الأقل؛ clopixol 200 mg/month."}, {"p": ["70%", "25%", "5%", "4 mg", "1 in 500"], "t": "Postpartum psychosis: 1 in 500 birth، affective psychosis 70%، يبدأ 2–٤ أيام بعد الولادة، schizophrenia-like 25%، delirium في 5%، risperidone 4 mg."}, {"p": ["1–2 mg", "0.02 mg/kg", "1 mg", "5 دقايق", "10 دقايق"], "t": "Dystonia treatment: benztropine 1–2 mg، استجابة 5 دقايق، حرية في 15 دقيقة، تكرار بعد 10 دقايق (IV)، أطفال 0.02 mg/kg بحد أقصى 1 mg، وانتظار 30 دقيقة لو IM."}], "defs": ["Psychosis: abnormal state in which the higher functions of the mind are disrupted، وperceptions، thought processes، beliefs & emotions بيبان إنهم disconnected from reality.", "Schizophrenia: psychotic disorder بأعراض psychosis مع positive، negative، & cognitive symptoms، & course غالبًا exacerbations مع residual impairment.", "Delusional disorder: ≥ 1-month systematized delusion(s) بدون prominent أو sustained hallucinations، والمزاج consistent مع محتوى delusion."], "traps": ["سؤال: أعراض positive ضد negative (delusions/hallucinations/disorganized ضد flattened affect/anhedonia/reduced speech/avolition).", "سؤال: prognosis good ضد bad — بيتجاب كـlist & high EE & negative symptoms من أهم bad.", "سؤال: أنواع delusional disorder & مدة الشهر.", "سؤال: postpartum psychosis — 1 in 500، 2–٤ أيام، وECT كأسرع علاج."]}, {"id": "L07", "title": "7) Psychosomatic & Somatoform Disorders", "points": ["Psychiatric morbidity (dementia، delirium، depression، anxiety) موجودة في نسبة كبيرة من inpatients بغض النظر عن التشخيص الأساسي.", "بعض personality traits بت worsen outcome؛ مثال: Type D personalities (pessimism، worry، social inhibition) بيعملوا أسوأ بعد myocardial infarction.", "CBT ممكن يساعد الناس تتعايش مع المرض وعلاجه.", "Dementia ممكن تظهر أول مرة أثناء hospitalization؛ ومرتبطة بـincreased length of hospital stay & early detection بيحسن خطة discharge.", "أعراض المرض العضوي الخطير (lethargy، poor sleep، reduced appetite) صعب تتفصل عن depression؛ والتركيز يكون على emotional features (anhedonia، guilt، hopelessness)؛ & ECT ممكن تنقذ الحياة في severe أو psychotic depressive illness عند المريض العضوي خصوصًا مع suicidal risk.", "Somatoform disorders: نسبة كبيرة من GP attendees عندها somatoform disorders، ومنها somatization disorder & hypochondriacal disorder.", "Somatization disorder (ICD-10): سنتين على الأقل من multiple physical symptoms بدون physical explanation؛ المريض بيرفض باستمرار إن مفيش سبب عضوي، وsocial & family functioning متأثرين. Gastrointestinal & skin complaints الأكثر شيوعًا؛ أكثر في الستات، وبيبدأ عادة قبل 30 سنة؛ وممكن يعمل multiple operations. المريض مش واعي بوعي conscious لأصل الأعراض. العلاج يبدأ باستبعاد كل organic illnesses.", "Hypochondriacal disorder: non-delusional preoccupation باحتمالية مرض خطير (سرطان، مرض قلب) رغم medical reassurance؛ أكثر في الرجال وفي اللي عندهم احتكاك بالأمراض (health workers). Dysmorphophobia مرتبط بيه: preoccupation مفرطة بـimagined أو barely noticeable defects في الشكل، وممكن يعمل avoidance، وكثير بيعتبروه على spectrum مع OCD.", "Treatment: CBT هو mainstay للـ somatoform disorders مع التركيز على psychosocial مش physical symptoms؛ وSSRIs ممكن تفيد في dysmorphophobia.", "Dissociative (conversion) disorders: أعراض physical (neurological غالبًا) بدون pathology وليها علاقة واضحة بـstressful events أو disturbed relationships؛ ومنها motor & sensory deficits (limb weakness، numbness، blindness)، dissociative convulsions (non-epileptic seizures)، dissociative amnesia.", "Primary gain: الفكرة التحليلية إن الذكريات المؤلمة بتتقصى عن الوعي وبتتحول لأعراض جسدية مقبولة؛ وsecondary gain: مكسب زي sympathy أو avoidance of family conflict.", "Management: التأكد إن مفيش organic basis، علاج أي mood disorder، واستكشاف secondary gain مع المريض والأهل.", "Dissociative disorders بتختلف عن somatization إنها أكثر عرضًا بـsigns مش symptoms بس، وغالبًا acute."], "nums": [{"p": ["45%"], "t": "Psychiatric morbidity في 25–45% من inpatients."}, {"p": ["30%"], "t": "حتى 30% من acute medical patients عندهم بعض cognitive deficits."}, {"p": [], "t": "ربع (a quarter) من GP attendees عندهم somatoform disorders."}, {"p": ["30 سنة"], "t": "Somatization disorder: سنتين على الأقل من الأعراض، وبيبدأ عادة قبل 30 سنة."}, {"p": ["50%"], "t": "Dissociative convulsions: 9–50% من المرضى المحولين لمراكز epilepsy متخصصة."}, {"p": ["4%", "30%"], "t": "Dissociative disorders: 4% إلى 30% من neurology outpatients."}], "defs": ["Somatization disorder: at least two years of multiple physical symptoms with no physical explanation، مع رفض مستمر لرأي الأطباء.", "Hypochondriacal disorder: non-delusional preoccupation with the possibility of serious illness despite medical reassurance.", "Dissociative disorders: physical (almost always neurological) symptoms occur in the absence of pathology ولها علاقة واضحة بـstressful events."], "traps": ["سؤال: الفرق بين somatization disorder & hypochondriacal disorder (أعراض متعددة ضد preoccupation بمرض معين).", "سؤال: تعريف conversion disorder & primary/secondary gain.", "سؤال: مين أكتر عرضة لـ hypochondriasis؟ (الرجال & health workers)."]}, {"id": "L08", "title": "8) Psychopharmacology", "points": ["دخول chlorpromazine سنة 1952 غيّر علاج الاضطرابات النفسية.", "Ideal psychotropic drug: بيعالج pathology، بيفيد كل المرضى، بدون side effects أو toxicity، rapid onset، بدون dependence أو withdrawal، بدون tolerance، مش lethal في overdose، ويستخدم inpatient & outpatient.", "Classification: antipsychotics، antidepressants، mood stabilizing agents، anti-anxiety & hypnotics.", "Antipsychotics indications: functional disorders (schizophrenia، delusional disorder)، mood disorder (mania)، child psychiatric disorders (ADHD، autism، enuresis، conduct disorder)، neurotic & other psychiatric disorders (anorexia nervosa)، organic psychiatric disorders (delirium، dementia).", "Typical: phenothiazine (CPZ)، thioxanthines، butyrophenones (haloperidol)، di-phenyl-butyl-piperidines (pimozide)، indolic derivatives، di-benzoxazepines (loxapine). Atypical: clozapine، amisulpride، risperidone، olanzapine، quetiapine، aripiprazole.", "Side effects of antipsychotics: autonomic (dry mouth، constipation، urinary retention، impotence، orthostatic hypotension)؛ EPSE (parkinsonian syndrome، dystonia، akathisia، NMS)؛ metabolic & endocrine (weight gain، diabetes، galactorrhea مع أو بدون amenorrhea)؛ allergic (cholestatic jaundice، agranulocytosis)؛ cardiac، ocular، dermatological.", "Antidepressants indications: depression؛ other psychiatric disorders (OCD، PTSD، alcohol dependence، panic attack)؛ child psychiatric (ADHD، enuresis)؛ medical disorders (chronic pain، migraine، peptic ulcer).", "Classes: SSRI (sertraline)، TCA (amitriptyline)، SNRI (duloxetine، venlafaxine)، وMAOI أقل استخدامًا.", "Side effects: nausea & vomiting، sexual dysfunction (reduced libido، difficulty achieving orgasm، erectile dysfunction)، diarrhea أو constipation، dry mouth، sleep problems، dizziness، weight gain (خصوصًا TCA & paroxetine)، headaches. Serious: suicidal thoughts، serotonin syndrome (agitation، confusion، rapid heart rate، high blood pressure، dilated pupils، muscle twitching أو rigidity، heavy sweating، fever — محتاج تدخل فوري)، mania أو hypomania في bipolar، QT prolongation.", "Mood stabilizers indications: acute mania، prophylaxis للـ BPAD، schizoaffective disorders، neurological (paroxysmal pain syndrome)، seizures. Drugs: lithium، valproate، carbamazepine، lamotrigine.", "Lithium side effects: neurological (tremor، muscular weakness، neurotoxicity)، renal (polyuria، polydipsia)، cardiovascular (T-wave depression)، endocrine (goiter، hypothyroidism، weight gain)، GI (nausea، vomiting، diarrhea، metallic taste)، وأثناء الحمل والرضاعة (teratogenicity، secreted in milk).", "Valproate: nausea، sedation، tremor، weight gain، thrombocytopenia، menstrual disturbances، hair loss؛ وأخطر (لكن uncommon): hepatic toxicity & acute hemorrhagic pancreatitis؛ & overdose بيتعالج dialysis.", "Carbamazepine: drowsiness، dizziness، nausea، headache، fatigue، ataxia، blurred/double vision؛ serious: agranulocytosis، thrombocytopenia، anemia، liver toxicity، skin reactions، Stevens-Johnson syndrome، hyponatremia.", "Anti-anxiety & hypnosedatives indications: GAD، panic disorder، insomnia، narcoanalysis، premedication in anesthesia. Classification: barbiturates (phenobarbital، thiopentone) & non-barbiturates (benzodiazepines: midazolam، alprazolam، diazepam، clonazepam؛ وغير benzodiazepine: ethanol، chloral hydrate، propranolol). Side effects: nausea، vomiting، weakness، epigastric pain، vertigo، impotence، sedation، dry mouth، irritability، dis-inhibited behavior، dependence & withdrawal."], "nums": [{"p": ["1952"], "t": "chlorpromazine سنة 1952."}, {"p": ["0.6–1.2 mEq/L", "0.6–1 mEq/L", "2 mEq/L"], "t": "Lithium: therapeutic level 0.6–1.2 mEq/L، prophylaxis 0.6–1 mEq/L، toxic أكثر من 2 mEq/L."}], "defs": ["Serotonin syndrome: rare but potentially life-threatening condition بسبب زيادة serotonin في المخ، غالبًا من دمج antidepressants أو overdose؛ أعراضه: agitation، confusion، rapid heart rate، high blood pressure، dilated pupils، muscle twitching أو rigidity، heavy sweating، fever.", "NMS (neuroleptic malignant syndrome): neurological disorder بسبب dopamine antagonist، بيحصل عادة في أول أسبوعين من العلاج لكن ممكن في أي وقت؛ معاه hyperthermia، sweating، tachycardia، rigidity، & elevated creatine phosphokinase."], "traps": ["سؤال مضمون: lithium levels (therapeutic / prophylaxis / toxic).", "سؤال: serotonin syndrome أعراضه وسببه، والفرق عنه NMS.", "سؤال: أخطر side effect للـ valproate وعلاج overdose (dialysis).", "سؤال: تصنيف antipsychotics لـ typical & atypical بأسماء الأدوية."]}, {"id": "L09", "title": "9) Suicide and ECT", "points": ["Suicidal ideation: thought of serving as the agent of one's own death؛ seriousness بتختلف حسب specificity الخطط & degree of intent.", "Suicide attempt: self-injurious behavior with a nonfatal outcome مع evidence إن الشخص كان عايز يموت.", "Suicide: self-inflicted death مع evidence إن الشخص كان عايز يموت.", "أشهر طرق الانتحار: pesticide self-poisoning، hanging، firearms.", "Risk factors: gender (الرجال بينتحروا 3 أضعاف الستات، والستات بيحاولوا 4 أضعاف الرجال)؛ method (الرجال بيستخدموا firearms & hanging، والستات overdose)؛ religion (ممكن تكون protective)؛ marital status (أعلى في single/divorced/separated)؛ physical health (مرض عضوي أو جراحي خصوصًا مع pain أو chronic/terminal illness)؛ socio-economic status (أعلى في الطبقات الأعلى والأدنى عن الوسطى)؛ mental illness (depression، bipolar، schizophrenia، substance dependence، personality disorders خصوصًا borderline & antisocial، anxiety disorders)؛ وغيرها: unemployment، hopelessness، rescue unlikely، hoarding pills، access to lethal agents، family history، occupation (dentist، physician، nurse، scientist، police officer، farmer)، previous attempt، childhood abuse.", "Management: ممنوع تسيب المريض لوحده وإزالة الأدوات الخطرة؛ تقييم إذا كانت المحاولة planned أو impulsive وتحديد lethality & chances of discovery & reaction to being saved؛ عدم افتراض إن الأهل هيقدروا يراقبوا 24 ساعة، ولو محتاج يبقى admission؛ اكتشاف وعلاج الاضطرابات النفسية؛ والانتباه إن نسبة كبيرة من اللي بينتحروا كانوا زاروا GP في أسابيع قليلة قبلها.", "Prevention: تقليل access للوسائل، early identification & treatment، follow-up & community support.", "ECT indications: MDD (أشهر indication، خصوصًا اللي فشلوا في medication trials والمريض المنتحر)؛ manic episodes في bipolar؛ schizophrenia (positive symptoms marked & catatonia)؛ other (catatonia، stupor، NMS، intractable seizure disorders، Parkinson's disease)؛ past history of poor response to psychotropics أو good response to ECT؛ failure to respond to pharmacotherapy في episode الحالي.", "Pretreatment evaluation: physical، neurologic، & preanesthesia examinations، complete medical history، وlabs (blood & urine chemistries، chest x-ray، ECG).", "Procedure: premedication، muscarinic anticholinergic drugs، anesthesia، & muscle relaxants.", "Electrode placement: bilateral (bifrontotemporal، ومركز كل electrode حوالي 1 inch فوق midpoint لخط وهمي من tragus لـ external canthus) أو unilateral (electrode على nondominant frontotemporal area). Bilateral = أسرع therapeutic response؛ unilateral = أقل cognitive adverse effects.", "Contraindications: مفيش absolute contraindications؛ relative المهمة: raised intracranial pressure، recent stroke، recent myocardial infarction."], "nums": [{"p": ["800,000"], "t": "حوالي 800,000 شخص بيموتوا بالانتحار كل سنة."}, {"p": ["40"], "t": "حالة انتحار كل 40 ثانية."}, {"p": ["3 أضعاف", "4 أضعاف"], "t": "الرجال بينتحروا 3 أضعاف الستات، والستات بيحاولوا 4 أضعاف الرجال."}, {"p": ["1 inch"], "t": "Bilateral ECT: مركز الelectrode حوالي 1 inch فوق midpoint الخط من tragus لـ external canthus."}], "defs": ["Suicidal ideation: thought of serving as the agent of one's own death.", "Suicide attempt: self-injurious behavior with a nonfatal outcome accompanied by evidence that the person intended to die.", "Suicide: self-inflicted death with evidence that the person intended to die."], "traps": ["سؤال: ECT قبل / أثناء / بعد — قبل: pretreatment evaluation (physical، neurologic، preanesthesia، labs، ECG)؛ أثناء: premedication & anticholinergic & anesthesia & muscle relaxant & electrode placement؛ بعد: أقل cognitive adverse effects مع unilateral، وECT سريعة التأثير.", "سؤال: أشهر indication للـ ECT (MDD) & contraindications (مفيش absolute، & relative التلاتة).", "سؤال: نسبة الرجال والستات في الانتحار (3 أضعاف / 4 أضعاف) — بيتلخبطوا في الامتحان.", "ملاحظة: الكتاب بيدي prevalence worldwide (800,000 حالة سنويًا & حالة كل 40 ثانية) لكنه مبيذكرش rank للانتحار بين أسباب الوفاة؛ متخترعش رقم من برة الكتاب."]}, {"id": "L10", "title": "10) Emergency Psychiatry", "points": ["Attempted overdose في الأقسام: غالبًا تجميع أدوية موصوفة أو إدخال أقراص؛ والمريض ممكن يقول للـ nursing staff أو يبان drowsy. لازم تحديد نوع وكمية الأقراص، & timeframe، ولو فاقد الوعي أو drowsy → transfer فوري لـ emergency medical services مع إبلاغ الفريق الطبي بالتشخيص والحالة النفسية والوضع القانوني (informal/formal).", "لو المريض asymptomatic بس فيه احتمال significant overdose → transfer فوري؛ ممنوع تحريض القيء؛ ولو متاح activated charcoal بجرعة واحدة.", "لو asymptomatic & overdose غير محتمل → مراقبة لصيقة (general observations، level of consciousness، nausea/vomiting). لو paracetamol أو salicylate → تحاليل (FBC، U&Es، LFTs، HCO3، INR) وطلب level بعد 4 ساعات من ingestion للـ paracetamol؛ ولو أدوية نفسية تانية → levels عاجلة (lithium، anticonvulsants).", "Deliberate self-harm: غالبًا إصابات سطحية (scratching، cutting، burning) وبتتعالج بهدوء على ward لتجنب secondary reinforcement؛ الإصابات الأكبر (stabbing، deep lacerations) تتحول لـ emergency، وكذلك لو مش قادر تخيط، أو الجرح في الوجه/مناطق حساسة، أو المريض بلع/أدخل أجسام حادة، أو شرب مواد كيميائية.", "Attempted hanging: غالبًا cerebral hypoxia بسبب asphyxiation مش spinal cord injury؛ على المشهد: اسند وزن المريض، افك/اقطع ligature، نزّله على سطح مستوٍ مع external stabilization للرقبة وابدأ ABC، و100% O2، وintubation لو متاح ومستدعي، وتقييم الوعي وفحص عصبي كامل وإصابة الأنسجة الرخوة في الرقبة، ونقل سريع.", "Attempted asphyxiation: شيل المصدر (ligature، polythene bag)، 100% O2، ونقل فوري لو anoxia مطولة أو impaired conscious level.", "بعد الحدث: تقييم mental state وsuicide risk، وتحديد level of observation وإبلاغ الفريق وتسجيله في الملف (من timed checks كل 15 دقيقة لحد staff على مرمى يد من المريض 24 ساعة)؛ & critical incident review للفريق بعد الأحداث الصعبة (مش لتوزيع اللوم).", "Severe behavioural disturbance: تغير حاد نوعي في السلوك (shouting، screaming، aggressive outbursts، threats)؛ والأسباب: acute confusional states، drug/alcohol intoxication، acute symptoms of psychiatric disorder، challenging behaviour في brain-injured أو LD، وسلوك غير مرتبط باضطراب نفسي (personality disorder أو situational stressors).", "General approach: تحديد السياق، البحث عن اضطراب نفسي أو عضوي، وتحديد triggers. الإدارة: لو سبب عضوي → علاج delirium & ممكن sedative؛ لو سبب نفسي → pharmacological management & compulsory detention ومراجعة خطة المراقبة؛ ولو مفيش سبب → security أو police.", "Rapid tranquillization (جرعات لشاب سليم وسبق له antipsychotics؛ النصف أو أقل للمسنين وأصحاب الأمراض العضوية & antipsychotic-naïve): أول خط — non-psychotic: oral lorazepam؛ psychotic: oral lorazepam + oral antipsychotic (haloperidol أو chlorpromazine). تاني خط — IM lorazepam؛ psychotic: IM lorazepam + IM haloperidol، أو IM olanzapine (ممنوع IM lorazepam خلال ساعة من IM olanzapine)، أو IM chlorpromazine، أو IM zuclopenthixol acetate (Clopixol acuphase). ظروف استثنائية: IV diazepam ببطء مع توفر flumazenil، أو IV haloperidol.", "مخاطر rapid tranquillization: over-sedation، airway compromise، cardiovascular/respiratory collapse، تفاعل مع أدوية، ضرر بالعلاقة العلاجية، وأمراض عضوية أخرى (QTc).", "Do's & don'ts: اتبع local protocols، سجل كل قرار، low threshold للاستشارة، اكتب oral & IM doses منفصلين، ممنوع استخدام دواين من نفس class، وسجل أقصى جرعة يومية وعدد المرات، وممنوع خلط الأدوية في نفس السرنجة.", "Aftercare: مراقبة respiration & pulse & blood pressure خلال ساعة من إعطاء الدواء وبعدها بانتظام؛ ومراقبة EPSE خصوصًا acute dystonia & احتمال NMS؛ والتذكر إن وفيات حصلت أثناء emergency restraint."], "nums": [{"p": ["50 g"], "t": "Activated charcoal: جرعة واحدة 50 g مع ماء."}, {"p": ["4 ساعات"], "t": "Paracetamol level: 4 ساعات بعد ingestion."}, {"p": ["100%"], "t": "Oxygen: 100% O2 في hanging & asphyxiation."}, {"p": ["15 دقيقة"], "t": "Observation: من كل 15 دقيقة لحد staff على مرمى يد 24 ساعة/يوم."}, {"p": ["1–2 mg", "10–20 mg", "50–100 mg", "25–100 mg", "50–150 mg"], "t": "Rapid tranquillization: oral lorazepam 1–2 mg؛ haloperidol 10–20 mg؛ chlorpromazine 50–100 mg؛ IM lorazepam 1–2 mg؛ IM chlorpromazine 25–100 mg؛ zuclopenthixol acetate 50–150 mg تتكرر كل 2–3 أيام بحد أقصى 400 mg؛ IV diazepam 10 mg؛ IV haloperidol 2–10 mg بحد أقصى يومي 18 mg؛ وممنوع IM lorazepam خلال ساعة من IM olanzapine."}, {"p": [], "t": "المراقبة بعد الدواء: خلال ساعة."}], "defs": ["Severe behavioural disturbance: qualitative acute change in a person's normal behaviour، بيظهر أساسًا كسلوك معادٍ للمجتمع (shouting، screaming، increased activity، aggressive outbursts، threatening violence).", "Rapid tranquillization: استخدام دواء مهدئ بسرعة للسيطرة على السلوك المضطرب الخطير."], "traps": ["سؤال: أول حاجة تعملها في attempted overdose (نوع وكمية الدواء + timeframe + transfer لو متأثر).", "سؤال: ممنوعات — تحريض القيء، خلط الأدوية في سرنجة واحدة، دواين من نفس class، IM lorazepam خلال ساعة من IM olanzapine.", "سؤال: جرعات rapid tranquillization (الأرقام دي بيتجاب منها).", "سؤال: إدارة attempted hanging بالترتيب."]}, {"id": "L11", "title": "11) Personality Disorders", "points": ["Personality: patterns of thinking, emotion, motivation, and behavior activated in particular circumstances، enduring over one's lifetime، بتتكون في early adulthood وثابتة نسبيًا، مع maturation & modification تحت تأثير life events & environment & learning.", "Personality disorder: deviation of personality from social & cultural expectations؛ lifelong pervasive pathological patterns في thinking، emotion، interpersonal functioning، impulse control؛ بتعمل functional impairment أو significant distress؛ والسن أكثر من 18 سنة (21 سنة).", "Clusters: A (Odd thinking) = schizoid، paranoid، schizotypal؛ B (Dramatic behavior) = borderline، antisocial، narcissistic، histrionic؛ C (Fearful) = avoidant، dependent، obsessive compulsive.", "Paranoid: excessive mistrust/suspiciousness من دوافع الآخرين حتى الأصدقاء بدون أساس كافٍ، وbearing grudges مستمر (insults، slights، injuries)؛ coping: guarded & protective of autonomy مع arrogant belief in superiority؛ defenses: splitting، denial، projection، projective identification؛ concern: exploitation & betrayal؛ treatment: psychotherapy + antipsychotics (olanzapine 10 mg).", "Schizoid: social isolation مع self-sufficiency، indifference للـ praise & criticism & مشاعر الآخرين، اختيار solitary activities & jobs، poor social skills.", "Schizotypal: odd patterns في thinking، speech، belief، behavior، appearance؛ unusual perceptual experiences (bodily illusions)؛ superstitious thinking أو ادعاء clairvoyance؛ idea of reference.", "Borderline (BPD): pervasive instability، 5 من 9: instability of affect/mood؛ intense inappropriate anger outbursts (± destructive behavior)؛ instability of interpersonal relationships؛ impulsivity with self-damaging behavior؛ recurrent self-mutilating/suicidal behavior؛ unstable self-image & identity disturbance؛ chronic emptiness؛ efforts to avoid abandonment؛ stress-related paranoid ideation. Defenses: splitting، acting out، projective identification. DBT هو العلاج النفسي المفضل.", "Histrionic: attention seeking (verbal & nonverbal)؛ excessive superficial emotions (shallow & shifting)؛ self-dramatization & exaggeration؛ provocative & seductive behavior؛ suggestibility مع superficial thinking. Defenses: repression، dissociation، sexualization، regression.", "Narcissistic: exaggerated self-esteem & superiority؛ constant seeking of admiration (مش attention بس)؛ preoccupation with entitlement، success، power؛ excessive unrealistic fantasies؛ concern about appearance مش essence؛ exploitative، envious، hypersensitive to criticism، lacks empathy؛ fragile self-esteem. Defenses: idealization، projection.", "Antisocial: violation of rights of others & conflicts with law؛ lack of remorse & guilt؛ lack of loyalty (lying، exploiting)؛ failure to learn from experience؛ impulsivity & failure to plan؛ tendency to violence؛ consistent irresponsibility. Diagnosis not made before age 18. Defenses: splitting، isolation of affect، acting out.", "Dependent: pervasive dependence & clinging & fear of separation، 5 من: صعوبة اتخاذ قرارات بدون advice & reassurance؛ محتاج حد يتحمل المسؤولية؛ صعوبة التعبير عن الاختلاف خوفًا من فقدان الدعم؛ صعوبة عمل حاجات لوحده؛ بيعمل حاجات unpleasant عشان يحصل على دعم؛ discomfort أو helplessness لما يكون لوحده؛ بيدور بسرعة على علاقة جديدة بعد انتهاء واحدة؛ preoccupation بخوف إنه يتساب.", "Avoidant: social inhibition، feelings of inadequacy، hypersensitivity to negative evaluation، 4 من: تجنب أنشطة فيها interpersonal contact خوفًا من criticism أو rejection؛ مش مستعد يتورط إلا لو متأكد إنه محبوب؛ restraint في العلاقات الحميمة خوفًا من ridicule؛ preoccupation بالانتقاد أو الرفض؛ inhibited في المواقف الجديدة بسبب inadequacy؛ شايف نفسه socially inept أو inferior؛ reluctant يخد risks أو أنشطة جديدة.", "OCPD: preoccupation with orderliness، perfectionism، interpersonal control على حساب flexibility & openness & efficiency، ٤ من ٨: تفاصيل وقواعد بتضيع الهدف؛ perfectionism يعطل إتمام المهام؛ devotion مفرط للعمل؛ inflexibility & scrupulousness؛ عدم القدرة على التخلص من أشياء بلا قيمة؛ reluctance to delegate؛ miserly spending؛ rigidity & stubbornness. Treatment: psychotherapy، وclomipramine أو SSRI."], "nums": [{"p": ["18 سنة", "21 سنة"], "t": "سن التشخيص: أكثر من 18 سنة (21 سنة)."}, {"p": ["2%", "2:1", "5 من 9"], "t": "BPD: 5 من 9 معايير؛ prevalence 2% من السكان؛ Women:Men = 2:1."}, {"p": ["18 سنة"], "t": "Antisocial: التشخيص مش بيتعمل قبل 18 سنة."}, {"p": ["4 من 8"], "t": "Dependent: 5 معايير. Avoidant: 4 معايير. OCPD: 4 من 8."}], "defs": ["Personality disorder: deviation of personality from social and cultural expectations، lifelong pervasive pathological patterns of thinking, emotion, interpersonal functioning, and impulse control، بتعمل functional impairment أو significant distress.", "Cluster A = odd thinking، Cluster B = dramatic behavior، Cluster C = fearful.", "BPD = pervasive pattern of instability in a variety of contexts (affect، relationships، self-image، impulse control)."], "traps": ["سؤال scenario: «دي شخصية إيه؟» — وصف features ويختار النوع. المفتاح: paranoid (mistrust/grudges)، schizoid (isolation/indifference)، schizotypal (odd thinking/superstitious/idea of reference)، antisocial (violates rights/no remorse/not before 18)، borderline (instability/emptiness/abandonment/self-harm)، histrionic (attention seeking/seductive/shallow emotions)، narcissistic (admiration/entitlement/lacks empathy)، avoidant (fears criticism/inferiority)، dependent (needs others to decide/clinging)، OCPD (perfectionism/orderliness/rigidity).", "سؤال prevalence: BPD = 2% & Women:Men 2:1.", "سؤال: الفرق بين OCPD & OCD، وبين avoidant & schizoid (الاتنين isolation بس السبب مختلف).", "سؤال: أنسب علاج لـ BPD (DBT) & لـ OCPD (clomipramine/SSRI + psychotherapy)."]}, {"id": "L12", "title": "12) Restraints and Seclusions", "points": ["Management of aggressive behavior — Assuring safety: أمان المريض والطبيب والفريق والمرضى، البحث الروتيني عن أسلحة أو أدوات مؤذية، والحفاظ على مسافة آمنة.", "Approaching agitated/violent patients: معرفة key points عن المريض، تجهيز البيئة (security on standby)، التعامل مع agitation مباشرة بدل التركيز على الشكوى الأساسية، وإعطاء تعليمات واضحة (اقعد في مكان معين، وطّي صوتك، حط الكرسي).", "Dealing with escalation: أولوية clinician دايمًا هي سلامته الشخصية.", "Restrictive practice: إجبار شخص على عمل حاجة مش عايزها أو منعه من حاجة عايزها (زي منعه يخرج أو يستخدم الإنترنت أو التليفون).", "Restrictive interventions: observation، seclusion، manual restraint، mechanical restraint، chemical restraint (ومنها rapid tranquillization).", "أنواع restraint: physical (holding/manual)، mechanical (handcuffs أو معدات، في high secure hospitals أو النقل بينها)، chemical (دواء موصوف وبيتعطى للسيطرة على السلوك المضطرب/العنيف)، & seclusion (supervised confinement & isolation بعيد عن المرضى في مكان ممنوع يخرج منه).", "Pharmacotherapy: acute phase (غالبًا في ED) الهدف إزالة السلوك العدواني لأمان المريض والفريق، والأدوية sedating مش تأثير نوعي على العدوان، وparentral (IV/IM) زي benzodiazepines (midazolam، diazepam) & antipsychotics (haloperidol). Chronic phase: sedation side effect غير مقبول، واختيار الدواء حسب الحالة الأساسية.", "Dangers of emergency sedation: ممكن تخفي علامات مرض أساسي (intracranial hematoma)، suppression للـ protective reflexes (gag & cough)، respiratory depression واحتياج intubation & IPPV، adverse cardiovascular events (hypotension، arrhythmias) خصوصًا في struggling hypoxic، وside effects كل دواء.", "Care after rapid tranquillization: مراقبة vital signs، وتوفر pulse oximeter لحد ما المريض يبقى active، ومراقبة أكثر كثافة لو نايم/مهدأ، أو أعطى IV، أو بيستخدم مواد أو كحول، أو عنده comorbid medical disorder أو أدوية متزامنة.", "Guidelines: تُطبق بعناية من غير إيذاء، ممنوع تستخدم للعقاب، استخدام least restrictive device، اتباع written policy، تلبية كل احتياجات المريض، ملاحظة المريض كل 15 دقيقة، ومراعاة الحالة الطبية/النفسية.", "Nursing: padding للـ cuff restraints يمنع skin breakdown؛ تمرين الطرف المقيد وambulation على فترات؛ في four-point restraint كل طرف يتفك أو يترخى كل 15 دقيقة؛ السحب التدريجي من seclusion أو restraint؛ وعدم تحميل المريض guilt بعد الفك.", "Risks: falls، strangulation، loss of muscle tone، pressure sores، decreased mobility، agitation، reduced bone mass، stiffness، frustration، loss of dignity، incontinence & constipation.", "Violence risk factors: static (prior history of violence، male sex، younger adult age، lower intelligence، history of military service/weapons training، dysfunctional family، childhood abuse) & dynamic (substance abuse، persecutory delusions، command hallucinations، nonadherence، impulsivity، homicidally، depression، hopelessness، suicidality).", "Indications for hospitalization: أمان المريض والفريق، بيئة هادية (single room، minimal stimulation، observation منتظمة لتجنب reinforcement للـ persecutory delusions)، تقييم جيد، حماية الأهل، ومتابعة أدوية antipsychotics."], "nums": [{"p": ["15 دقيقة"], "t": "ملاحظة المريض المقيد كل 15 دقيقة."}, {"p": ["15 دقيقة"], "t": "في four-point restraint: كل طرف يتفك أو يترخى كل 15 دقيقة."}], "defs": ["Restrictive practice: making someone do something they don't want to do or stopping someone doing something they want to do.", "Seclusion: the supervised confinement and isolation of a patient, away from other patients, in an area from which the patient is prevented from leaving.", "Chemical restraint: use of medication prescribed and administered for the purpose of controlling or subduing disturbed/violent behavior (rapid tranquillization)."], "traps": ["سؤال: أنواع restraint الأربعة & تعريف seclusion.", "سؤال: guidelines — least restrictive، مش للعقاب، كل 15 دقيقة.", "سؤال: مخاطر emergency sedation & care بعد rapid tranquillization.", "سؤال: static ضد dynamic risk factors للعنف."]}];
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+const RTL_CH = /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
+const LTR_CH = /[A-Za-z\u00C0-\u024F]/;
+function dirOf(t){ for (const ch of t){ if (RTL_CH.test(ch)) return 'rtl'; if (LTR_CH.test(ch)) return 'ltr'; } return null; }
+function autoDir(root){
+  if(!root) return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null); const seen=new Set(); let n;
+  while((n=w.nextNode())){
+    const t=(n.nodeValue||'').trim(); if(!t) continue;
+    const d=dirOf(t); if(!d) continue;
+    const el=n.parentElement; if(!el||seen.has(el)) continue;
+    if(el.closest('nav')) continue;
+    seen.add(el);
+    if(el.children.length===0) el.setAttribute('dir',d);
+    const ta=getComputedStyle(el).textAlign;
+    if(ta!=='center') el.style.textAlign=(d==='rtl'?'right':'left');
+  }
+}
+function buildPicker(){
+  let out='';
+  DATA.forEach((l,i)=>{
+    out+='<button class="lec-card" data-id="'+l.id+'"><span class="ic">'+l.id.slice(1)+'</span>'+
+         '<span class="tt" dir="rtl" style="text-align:right">'+esc(l.title)+
+         '<span class="sub2" dir="rtl" style="text-align:right">'+l.points.length+' نقطة · '+l.nums.length+' رقم · '+l.defs.length+' تعريف · '+l.traps.length+' مصيدة</span></span>'+
+         '<span class="go">←</span></button>';
+  });
+  document.getElementById('picker').innerHTML=out;
+  document.querySelectorAll('.lec-card').forEach(el=>el.addEventListener('click',()=>openL(el.dataset.id)));
+}
+function openL(id){
+  const l=DATA.find(x=>x.id===id); if(!l) return;
+  document.getElementById('picker').style.display='none';
+  document.getElementById('sheet').style.display='block';
+  document.getElementById('sheetTitle').textContent=l.title;
+  document.body.classList.add('sheet-open');
+  const c=document.getElementById('content');
+  let h='<div class="fig"><div class="fig-h"><div class="fig-t">'+esc(l.title)+'</div>'+
+        '<div class="lec-sub">'+l.points.length+' نقطة · '+l.nums.length+' رقم · '+l.defs.length+' تعريف · '+l.traps.length+' مصيدة</div></div>';
+  h+='<div class="nb"><div class="nb-h">نقاط مهمة <span class="nbc">'+l.points.length+'</span></div><ul class="nbl">'+
+     l.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div>';
+  h+='<div class="nb"><div class="nb-h">الأرقام <span class="nbc">'+l.nums.reduce((a,x)=>a+x.p.length,0)+'</span></div>'+
+     l.nums.map(x=>{ const pills=(x.p||[]).map(v=>'<span class="fig-n">'+esc(v)+'</span>').join('');
+        return '<div class="nitem">'+(pills?'<div class="fig-nums"><span class="fig-nlab">الرقم</span>'+pills+'</div>':'')+
+               '<div class="ntxt">'+esc(x.t)+'</div></div>'; }).join('')+'</div>';
+  h+='<div class="nb"><div class="nb-h">التعريفات والـclinical features <span class="nbc">'+l.defs.length+'</span></div><ul class="nbl">'+
+     l.defs.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div>';
+  h+='<div class="nb"><div class="nb-h">مصايد وأسئلة متوقعة <span class="nbc">'+l.traps.length+'</span></div><ul class="nbl">'+
+     l.traps.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div>';
+  h+='</div>';
+  c.innerHTML=h;
+  autoDir(c);
+  autoDir(document.getElementById('sheetTitle').parentElement);
+  window.scrollTo(0,0);
+}
+function back(){
+  document.getElementById('sheet').style.display='none';
+  document.getElementById('picker').style.display='flex';
+  document.body.classList.remove('sheet-open');
+  document.getElementById('sheetTitle').textContent='';
+  window.scrollTo(0,0);
+}
+const themeBtn=document.getElementById('themeBtn');
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  themeBtn.textContent=t==='dark'?'☀':'☾';
+  localStorage.setItem('psy_notes_theme',t);
+}
+themeBtn.addEventListener('click',()=>{
+  const cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; applyTheme(cur);
+});
+applyTheme(localStorage.getItem('psy_notes_theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+document.getElementById('backBtn').addEventListener('click',back);
+autoDir(document.body); buildPicker();
+</script>
+</body>
+</html>
