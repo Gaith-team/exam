@@ -161,10 +161,19 @@ let questions, i, correct, wrong, answers, wrongSet, answered, t0, tick;
 
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 
+// shuffle the options of a question at run time; the correct answer index follows its text
+function shuffledQ(q){
+  if (q.sec === 'tf' || !q.o || q.o.length < 3) return q;
+  const idx = q.o.map((_, k) => k);
+  shuffle(idx);
+  const o = idx.map(k => q.o[k]);
+  return Object.assign({}, q, {o: o, a: idx.indexOf(q.a)});
+}
+
 function buildPool(){
-  const mcq = QUESTIONS.filter(q=>q.sec==='mcq');
+  const mcq = QUESTIONS.filter(q=>q.sec==='mcq').map(shuffledQ);
   const tf  = QUESTIONS.filter(q=>q.sec==='tf');
-  const cs  = QUESTIONS.filter(q=>q.sec==='case');
+  const cs  = QUESTIONS.filter(q=>q.sec==='case').map(shuffledQ);
   // keep case questions in their original order (grouped), shuffle the cases as blocks
   const blocks = [];
   let cur = null;
