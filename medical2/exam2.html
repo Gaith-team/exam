@@ -158,10 +158,16 @@ let questions, i, correct, wrong, answers, wrongSet, answered, t0, tick;
 
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 
+function shuffleOpts(q){
+  const idx = q.o.map((_,k)=>k);
+  shuffle(idx);
+  return {...q, o: idx.map(k=>q.o[k]), a: idx.indexOf(q.a)};
+}
+
 function buildPool(){
-  const mcq = QUESTIONS.filter(q=>q.sec==='mcq');
+  const mcq = QUESTIONS.filter(q=>q.sec==='mcq').map(shuffleOpts);
   const tf  = QUESTIONS.filter(q=>q.sec==='tf');
-  const cs  = QUESTIONS.filter(q=>q.sec==='case');
+  const cs  = QUESTIONS.filter(q=>q.sec==='case').map(shuffleOpts);
   // keep case questions in their original order (grouped), shuffle the cases as blocks
   const blocks = [];
   let cur = null;
