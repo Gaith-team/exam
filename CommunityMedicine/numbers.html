@@ -460,16 +460,47 @@ const PARTS = {
   2: {name:'الجزء الثاني · تجميعة فترات الحضانة'},
   3: {name:'الجزء الثالث · الأرقام المتشابهة'}
 };
+/* ---------- automatic per-element direction ---------- */
+const RTL_CH = /[֐-׿؀-ۿ܀-ݏހ-޿יִ-﷿ﹰ-﻿]/;
+const LTR_CH = /[A-Za-zÀ-ɏḀ-ỿ]/;
+function dirOf(txt){
+  for (const ch of txt){
+    if (RTL_CH.test(ch)) return 'rtl';
+    if (LTR_CH.test(ch)) return 'ltr';
+  }
+  return null;
+}
+function autoDir(root){
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  const seen = new Set();
+  let node;
+  while ((node = walker.nextNode())){
+    const txt = (node.nodeValue || '').trim();
+    if (!txt) continue;
+    const d = dirOf(txt);
+    if (!d) continue;
+    const el = node.parentElement;
+    if (!el || seen.has(el)) continue;
+    if (el.closest('nav')) continue;          /* nav chrome keeps its designed order */
+    seen.add(el);
+    const hasKids = el.children.length > 0;
+    if (!hasKids) el.setAttribute('dir', d);   /* flipping dir on a flex row would reorder its children */
+    const ta = getComputedStyle(el).textAlign;
+    if (ta !== 'center') el.style.textAlign = (d === 'rtl' ? 'right' : 'left');
+  }
+}
+
 function buildPicker(){
   let out = '';
   [1,2,3].forEach(p=>{
     out += '<div class="part-h"><span class="pn">PART '+p+'</span> '+PARTS[p].name+'</div>';
     DATA.sections.filter(s=>s.part===p).forEach(s=>{
       const n = s.part===1 ? s.blocks.reduce((a,b)=>a+b.q.length,0)
-              : s.part===2 ? (s.blocks[0]?s.blocks[0].q.length:0)
+              : s.part===2 ? s.blocks.reduce((a,b)=>a+b.q.length,0)
               : 0;
       const cnt = s.part===1 ? (s.blocks.length+' figures · '+n+' questions')
-                : s.part===2 ? ('11 periods · '+n+' questions')
+                : s.part===2 ? (s.blocks.length+' periods · '+n+' questions')
                 : (s.groups.length+' groups');
       out += '<button class="lec-card" data-id="'+s.id+'"><span class="ic">'+s.icon+'</span>'+
              '<span class="tt">'+esc(s.title)+'<span class="sub2">'+esc(s.sub)+' · '+cnt+'</span></span>'+
@@ -478,6 +509,7 @@ function buildPicker(){
   });
   document.getElementById('picker').innerHTML = out;
   document.querySelectorAll('.lec-card').forEach(b=>b.addEventListener('click',()=>open(b.dataset.id)));
+  autoDir(document.getElementById('picker'));
 }
 function open(id){
   const s = DATA.sections.find(x=>x.id===id);
@@ -493,6 +525,7 @@ function back(){
   document.getElementById('picker').style.display='flex';
   document.body.classList.remove('sheet-open');
   window.scrollTo({top:0,behavior:'smooth'});
+  autoDir(document.getElementById('picker'));
 }
 document.getElementById('backBtn').addEventListener('click', back);
 
@@ -580,6 +613,8 @@ function renderSection(s){
   }
   c.innerHTML = out;
   wire(c);
+  autoDir(c);
+  autoDir(document.getElementById('sheetTitle').parentElement);
 }
 
 function wire(root){
@@ -653,6 +688,7 @@ themeBtn.addEventListener('click',()=>{
 });
 applyTheme(localStorage.getItem('epi_numbers_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 
+autoDir(document.body);
 buildPicker(); paint();
 </script>
 </body>
