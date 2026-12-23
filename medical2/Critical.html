@@ -39,6 +39,7 @@ nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-i
 .exam-picker a { flex:1; min-width:64px; text-align:center; text-decoration:none; padding:10px 6px; border-radius:12px; border:1px solid var(--bc); background:var(--card); color:var(--text2); font-size:13px; font-weight:800; transition:var(--tr); }
 .exam-picker a:hover { border-color:var(--accent); color:var(--accent); }
 .exam-picker a.active { background:linear-gradient(135deg,var(--accent-dark),var(--accent)); color:#fff; border-color:transparent; }
+.crit-label { text-align:center; font-size:13px; font-weight:800; color:var(--text2); letter-spacing:.2px; margin:-4px 0 14px; }
 .stats-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:14px; }
 .stat-box { background:var(--card); border:1px solid var(--bc); border-radius:var(--r); padding:11px 8px; text-align:center; }
 .stat-box .val { font-size:19px; font-weight:900; }
@@ -120,7 +121,7 @@ footer { background:var(--bg2); border-top:1px solid var(--bc); padding:20px 22p
 
 <div class="hero-band">
   <div class="hero-band-icon">🩺</div>
-  <h1 id="examTitle">Critical and Emergency Nursing — امتحان 1</h1>
+  <h1 id="examTitle">Critical and Emergency Nursing — شامل 1</h1>
   <p>NUR 221 · شامل المنهج كله · أسئلة متوقعة وتفاصيل وأرقام من الكتاب</p>
   <div class="hero-band-meta">
     <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">--</span></div>
@@ -131,6 +132,7 @@ footer { background:var(--bg2); border-top:1px solid var(--bc); padding:20px 22p
 
 <div class="shell">
   <div class="exam-picker" id="picker"></div>
+  <div class="crit-label">تمريض كريتكال نظري</div>
   <div class="stats-row">
     <div class="stat-box"><div class="val stat-correct" id="sCorrect">0</div><div class="lbl">✔ صحيح</div></div>
     <div class="stat-box"><div class="val stat-wrong" id="sWrong">0</div><div class="lbl">✖ خطأ</div></div>
@@ -350,7 +352,7 @@ function renderPicker(){
   const p = document.getElementById('picker');
   let h = '';
   for (let n=1;n<=2;n++){
-    h += `<a href="#" onclick="selectExam(${n});return false;" class="${n===EXAM_N?'active':''}">امتحان ${n}</a>`;
+    h += `<a href="#" onclick="selectExam(${n});return false;" class="${n===EXAM_N?'active':''}">شامل ${n}</a>`;
   }
   p.innerHTML = h;
 }
@@ -359,7 +361,7 @@ function selectExam(n){
   if (n === EXAM_N) return;
   EXAM_N = n;
   QUESTIONS = BANKS[n];
-  document.getElementById('examTitle').textContent = 'Critical and Emergency Nursing — امتحان ' + n;
+  document.getElementById('examTitle').textContent = 'Critical and Emergency Nursing — شامل ' + n;
   renderPicker();
   init();
   window.scrollTo(0, 0);
