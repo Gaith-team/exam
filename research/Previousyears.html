@@ -433,7 +433,8 @@ function skip() {
   next();
 }
 function next() {
-  if (i < questions.length - 1) { i++; render(); window.scrollTo({top: 0, behavior: 'smooth'}); }
+  const y = window.scrollY;
+  if (i < questions.length - 1) { i++; render(); window.scrollTo({top: y, behavior: 'instant'}); }
   else finish();
 }
 function finish() {
@@ -489,12 +490,13 @@ function finish() {
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 function retryWrong() {
+  const y = window.scrollY;
   const pool = [...wrongSet];
   questions = shuffle(pool).map(shuffleOptions); i = 0; correct = 0; wrong = 0;
   answers = new Array(questions.length).fill(null);
   wrongSet = []; answered = 0; timeLeft = totalTime;
   startTimer(); render();
-  window.scrollTo({top: 0, behavior: 'smooth'});
+  window.scrollTo({top: y, behavior: 'instant'});
 }
 const LECTURES = [
   { n:1, t:'Introduction to nursing research' },
