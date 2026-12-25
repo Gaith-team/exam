@@ -90,7 +90,7 @@ nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-i
 .opt.wrong { border-color:var(--danger); border-left-color:var(--danger); background:rgba(220,38,38,.07); }
 .opt.wrong .opt-letter { background:var(--danger); color:#fff; border-color:var(--danger); }
 .opt.disabled { pointer-events:none; }
-.feedback-bar { margin:14px 18px; padding:11px 16px; border-radius:8px; display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; animation:popIn .35s ease; }
+.feedback-bar { margin:14px 18px; padding:11px 16px; border-radius:8px; display:flex; align-items:center; gap:10px; justify-content:center; text-align:center; font-size:14px; font-weight:700; animation:popIn .35s ease; }
 @keyframes popIn { from{transform:translateY(8px);opacity:0} to{transform:none;opacity:1} }
 .feedback-bar.ok { background:rgba(21,128,61,.1); color:var(--success); border:1px solid rgba(21,128,61,.25); }
 .feedback-bar.no { background:rgba(220,38,38,.08); color:var(--danger); border:1px solid rgba(220,38,38,.2); }
@@ -342,12 +342,19 @@ function choose(v) {
     ${i < questions.length - 1 ? '<i class="fa-solid fa-arrow-left"></i> السؤال التالي' : '<i class="fa-solid fa-flag-checkered"></i> إنهاء الامتحان'}
   </button>`;
 }
+function pinQuestion(){
+  const card = document.querySelector('.q-card'); if (!card) return;
+  const strip = document.querySelector('.prog-strip');
+  const off = strip ? strip.getBoundingClientRect().height + 12 : 12;
+  const y = card.getBoundingClientRect().top + window.scrollY - off;
+  window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+}
 function skip() {
   if (answers[i] === null) { answers[i] = -1; answered++; wrongSet.push(questions[i]); wrong++; updateTop(); }
   next();
 }
 function next() {
-  if (i < questions.length - 1) { i++; render(); window.scrollTo({top: 0, behavior: 'smooth'}); }
+  if (i < questions.length - 1) { i++; render(); pinQuestion(); }
   else finish();
 }
 function finish() {
