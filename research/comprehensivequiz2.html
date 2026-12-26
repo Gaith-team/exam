@@ -327,6 +327,43 @@ footer {
   text-decoration:none; color:#229ED9; font-size:12px; font-weight:600;
 }
 
+
+/* SET PICKER */
+.set-picker {
+  background:var(--card); border:1px solid var(--bc); border-radius:var(--r);
+  padding:13px; margin-bottom:16px;
+  box-shadow:0 2px 8px rgba(99,102,241,.08);
+}
+.set-picker-title {
+  font-size:12px; font-weight:700; color:var(--text3);
+  margin-bottom:9px; display:flex; align-items:center; gap:6px;
+}
+.set-btns { display:flex; flex-direction:column; gap:8px; }
+.set-btn {
+  display:flex; align-items:center; gap:9px; text-align:right;
+  padding:11px 13px; border-radius:12px; cursor:pointer; width:100%;
+  border:1.5px solid var(--bc); background:var(--bg);
+  font-family:'Cairo',sans-serif; font-size:13px; font-weight:700; color:var(--text);
+  transition:var(--tr);
+}
+.set-btn:hover { border-color:var(--accent); background:var(--accent-glow); }
+.set-btn.active { border-color:var(--accent); background:var(--accent-glow); color:var(--accent-dark); box-shadow:0 2px 10px var(--accent-glow); }
+.set-btn i { color:var(--accent); font-size:13px; }
+.set-btn .sb-badge {
+  margin-left:auto; flex-shrink:0;
+  font-size:11px; font-weight:900; color:#fff;
+  background:var(--grad-main); border-radius:50px; padding:2px 9px;
+}
+.set-btn.active .sb-badge { background:var(--grad-btn); }
+
+/* explanation inside the final report */
+.ri-exp {
+  margin-top:9px; padding:9px 11px; border-radius:9px;
+  background:rgba(99,102,241,.06); border-left:3px solid var(--accent);
+}
+.ri-exp .ri-badge { background:rgba(99,102,241,.12); color:var(--accent); }
+.ri-exptext { font-size:12px; color:var(--text2); line-height:1.7; margin-top:6px; }
+
 @media(max-width:480px) {
   nav { padding:0 14px; }
   .shell { padding:16px 14px 60px; }
@@ -355,15 +392,29 @@ footer {
   <div class="orb2"></div>
   <div class="hero-band-icon">🧑‍🔬</div>
   <h1>Research</h1>
-  <p>إمتحان شامل 2 عالمنهج</p>
+  <p id="heroSub">إمتحان شامل 2 عالمنهج</p>
   <div class="hero-band-meta">
     <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">-- Questions</span></div>
-    <div class="meta-pill"><i class="fa-solid fa-clock"></i> 40 Minutes</div>
-    <div class="meta-pill"><i class="fa-solid fa-shuffle"></i> Randomized</div>
+    <div class="meta-pill"><i class="fa-solid fa-clock"></i> <span id="timePill">40 Minutes</span></div>
+    <div class="meta-pill"><i class="fa-solid fa-shuffle"></i> <span id="modePill">Randomized</span></div>
   </div>
 </div>
 
 <div class="shell">
+  <div class="set-picker">
+    <div class="set-picker-title"><i class="fa-solid fa-layer-group"></i> اختار مجموعة الأسئلة</div>
+    <div class="set-btns">
+      <button class="set-btn active" id="setBtn1" onclick="switchSet('set1')">
+        <i class="fa-solid fa-list-check"></i> إمتحان شامل 2 عالمنهج
+        <span class="sb-badge" id="setBadge1">--</span>
+      </button>
+      <button class="set-btn" id="setBtn2" onclick="switchSet('set2')">
+        <i class="fa-solid fa-book-open"></i> أسئلة الفاينال + تفسير من الكتاب
+        <span class="sb-badge" id="setBadge2">--</span>
+      </button>
+    </div>
+  </div>
+
   <div class="stats-row">
     <div class="stat-box"><div class="val stat-correct" id="sCorrect">0</div><div class="lbl">✔ Correct</div></div>
     <div class="stat-box"><div class="val stat-wrong"   id="sWrong">0</div><div class="lbl">✖ Wrong</div></div>
@@ -468,6 +519,99 @@ const RAW_QUESTIONS = [
 
 {t:"Generalization means the findings can apply to:",o:["One participant only","The researcher","A wider population","One hospital only"],a:2}
 ]; 
+/* ============ SET 2: أسئلة الفاينال (من الملف اللي بعته) + تفسير كل سؤال من الكتاب ============ */
+const RAW_QUESTIONS_FINAL = [
+{t:"Attributes of a person or object that take different values are:",o:["Settings","Samples","Variables","Aims"],a:2,exp:"الكتاب بيعرّف الـ variables إنها attributes of a person or object that varies أو بتاخد قيم مختلفة، زي الـ body temperature والـ age والـ heart rate (ص 5)."},
+{t:"A subset of the population selected to participate is the:",o:["Sample","Setting","Study","Group of raters"],a:0,exp:"الـ sample هي subset من الـ population بيختارها الباحث عشان تشارك في الدراسة (ص 6)."},
+{t:"A written account of what scholars have published on a topic is a:",o:["Research design","Code of ethics","Case series","Literature review"],a:3,exp:"الكتاب بيعرّف الـ literature review إنها an account of what has been published on a topic by accredited scholars and researchers (ص 7)."},
+{t:"In the word RESEARCHER, H stands for:",o:["Helpful","Honest","Hardworking","Humble"],a:1,exp:"الكتاب بيحلل كلمة RESEARCHER كخصائص للباحث الجيد: Research oriented، Efficient، Scientific، Effective، Active، Resourceful، Creative، Honest، Economical، Religious. يبقى الـ H هي Honest (ص 9)."},
+{t:"Research based on direct experience or observation is:",o:["Cyclical","Analytical","Empirical","Critical"],a:2,exp:"من خصائص الـ high-quality research: الـ empirical، يعني البحث مبني على direct experience أو observation من الباحث نفسه (ص 9)."},
+{t:"Which is a purpose of nursing research?",o:["Link theory and practice","Replace clinical judgment","Reduce nursing autonomy","Avoid theory testing"],a:0,exp:"من أغراض الـ nursing research اللي عدّها الكتاب: provide a link between theory & practice (ص 8)."},
+{t:"Numerical data are the basis of which research?",o:["Qualitative","Historical","Ethnographic","Quantitative"],a:3,exp:"الـ quantitative research هي formal, objective, systematic process بتستخدم numerical data عشان تجيب معلومات عن العالم (ص 12)."},
+{t:"Which research develops a theory from the collected data?",o:["Phenomenological","Grounded theory","Historical","Correlational"],a:1,exp:"الـ grounded theory studies هي اللي بتتجمع فيها البيانات وتتحلل، وبعدين تتطور theory grounded in the data (ص 14)."},
+{t:"Which research examines documents from past events?",o:["Ethnographic","Exploratory","Historical","Descriptive"],a:2,exp:"الـ historical research بتفحص أحداث الماضي من خلال الوثائق اللي من الفترة دي، عشان تفهم الأسباب والعوامل حوالين الحدث (ص 14)."},
+{t:"Data collected directly by the researcher come from:",o:["Primary sources","Secondary sources","Library searches","Published reviews"],a:0,exp:"الـ primary data sources هي المعلومات اللي بيجمعها ويعالجها الباحث بنفسه مباشرة، زي الـ observations والـ surveys والـ interviews (ص 59)."},
+{t:"A facilitated group interview of people with something in common is:",o:["Structured interview","Questionnaire","Participant observation","Focus group"],a:3,exp:"الـ focus group هي facilitated group interview لأشخاص عندهم حاجة مشتركة، والهدف جمع perspectives و opinions مجتمعة (ص 69)."},
+{t:"The respondent reads questions and answers in writing in a:",o:["Telephone interview","Questionnaire","Focus group","Observation"],a:1,exp:"في الـ questionnaire الـ respondent بيقرا الأسئلة على الفورم ويدّي الإجابة كتابةً (ص 66)."},
+{t:"Consistency between two equivalent versions of a test is:",o:["Test-retest","Inter-rater","Parallel-forms reliability","Internal consistency"],a:2,exp:"الـ parallel-forms reliability هي الـ consistency بين نسختين مختلفتين من نفس الاختبار والمفروض إنهم equivalent (ص 80)."},
+{t:"Fair distribution of nursing time among patients reflects:",o:["Justice","Fidelity","Veracity","Autonomy"],a:0,exp:"من التطبيقات السريرية للـ justice في الكتاب: distributing nursing time fairly across all assigned patients (ص 88)."},
+{t:"Safeguarding private health information is:",o:["Veracity","Beneficence","Justice","Confidentiality"],a:3,exp:"الـ confidentiality معناها safeguarding private patient health information من أي disclosure غير مسموح (ص 88)."},
+{t:"The word ethics comes from a Greek word meaning:",o:["Law","Character or custom","Care","Truth"],a:1,exp:"الكتاب بيقول إن ethics كلمة فلسفية أصلها من الكلمة اليونانية etho، ومعناها character أو custom (ص 86)."},
+{t:"Accepting responsibility for one's actions and omissions is:",o:["Fidelity","Advocacy","Accountability","Competence"],a:2,exp:"الـ accountability هي قبول المسؤولية الشخصية الكاملة عن الأفعال والقرارات والـ omissions المهنية (ص 88)."},
+{t:"Maintaining lifelong learning and updated skills is:",o:["Competence","Collaboration","Health equity","Disclosure"],a:0,exp:"الـ competence في «Nurses and Practice» معناها maintaining lifelong learning وتحديث المهارات عشان تقديم evidence-based care (ص 90)."},
+{t:"Which is NOT an element of research design?",o:["Subjects (who)","Time (when)","Setting (where)","Publisher's profit"],a:3,exp:"عناصر الـ research design في الكتاب خمسة: description of subjects (who)، observations of variable (what)، measures of time (when)، selection of setting (where)، و role of the investigator. مفيش حاجة اسمها publisher's profit (ص 35-36)."},
+{t:"Freedom of data collection from the researcher's personal prejudice is:",o:["Generalization","Objectivity","Feasibility","Clarity"],a:1,exp:"أول خصائص الـ good research design هي الـ objectivity: إن الـ personal prejudices والتفضيلات بتاعة الباحث ما تلوثش جمع البيانات وتحليلها (ص 35)."},
+{t:"Which is a role of nurses in research?",o:["Changing results","Ignoring findings","Patient advocate during studies","Consenting for all patients"],a:2,exp:"من أدوار الممرضين في البحث اللي عدّها الكتاب: Patient/Client Advocate during Studies (ص 15)."},
+{t:"In the nursing process, which step follows assessment?",o:["Diagnosis","Planning","Implementation","Evaluation"],a:0,exp:"الكتاب بيقول إن خطوات الـ nursing process هي assessment، diagnosis، plan، implementation، evaluation، modification. يبقى بعد الـ assessment يجي الـ diagnosis (ص 10)."},
+{t:"Which is a source of research problems?",o:["Random guessing only","Page numbering","Sample coding","Deductions from theory"],a:3,exp:"من مصادر الـ research problems في الكتاب: الـ literature review والـ past researches، deductions of theory، personal experiences، daily problem، research questions and results، funding agencies (ص 22)."},
+{t:"\"What is the level of burden in stroke caregivers?\" is a:",o:["Cause-effect question","Descriptive question","Relationship question","Null hypothesis"],a:1,exp:"الكتاب بيحط المثال ده بالحرف كمثال على الـ descriptive question، اللي بتوصف phenomenon أو concept أو variable أو population (ص 24)."},
+{t:"\"What is the relationship between burden and quality of life?\" is a:",o:["Descriptive question","Causal question","Relationship question","Hypothesis"],a:2,exp:"نفس السؤال ده موجود في الكتاب كمثال على الـ relationship question، اللي بتقيس طبيعة العلاقة بين المتغيرات (ص 24)."},
+{t:"A good hypothesis must identify at least:",o:["Two variables","One variable","Three groups","Five outcomes"],a:0,exp:"من خصائص الـ good hypothesis: Identifies at least two variables (ص 28)."},
+{t:"Height in centimeters is which type of variable?",o:["Categorical","Discrete","Nominal group","Continuous"],a:3,exp:"الـ height in centimeters مثال الكتاب على الـ continuous variable، اللي بتقدر تقيسها بدقة أكتر وأكتر (ص 26)."},
+{t:"In qualitative research, variables are:",o:["Narrow and numeric","Abstract and general","Always controlled","Always discrete"],a:1,exp:"الكتاب بيقول إنه في الـ qualitative research المتغيرات more abstract وبتتعرّف في terms أوسع وأكثر عمومية، مش أرقام ضيقة زي الـ quantitative (ص 25)."},
+{t:"The type of question can be chosen by first knowing the:",o:["Page count","Journal fee","Type of research (quantitative or qualitative)","Sample names"],a:2,exp:"الكتاب بيقول إن معرفة نوع البحث اللي عايز تعمله (quantitative أو qualitative) بتساعد في تحديد أفضل نوع للـ research question (ص 23-24)."},
+{t:"Factors in selecting a problem that cover time, funding and access are:",o:["Feasibility","Relevance","Clarity","Ethics"],a:0,exp:"الـ feasibility في اختيار المشكلة بتشمل تقييم توفر الموارد: time، funding، access to data or participants (ص 20)."},
+{t:"Which is a purpose of research design?",o:["Increase bias","Hide methods","Avoid data analysis","Reduce errors and bias"],a:3,exp:"من أغراض الـ research design: eliminate bias and reduce of errors (ص 35)."},
+{t:"Case reports are useful mainly because they:",o:["Prove causation","Give first clues about a new disease","Give incidence rates","Avoid all selection bias"],a:1,exp:"من مزايا الـ case reports إنها بتنبّه المجتمع الطبي لأول حالة من حالة ممكن تبقى مهمة ولسه ظاهرة، وبتدي أول clues عن risks أو etiologies أوسع (ص 41)."},
+{t:"Cross-sectional studies are also called:",o:["Incidence studies","Retrospective studies","Prevalence studies","Trials"],a:2,exp:"الـ cross-sectional study بتتسمى كمان prevalence study، والكتاب بيوصفها إنها snapshot of a population في وقت معين (ص 41)."},
+{t:"Analytic non-experimental studies aim to:",o:["Analyze associations for cause and effect","Manipulate variables","Randomize subjects","Only list cases"],a:0,exp:"الـ analytic non-experimental research بتحلل الـ associations عشان تكتشف cause and effect relationships، من غير ما الباحث يتحكم في المتغيرات (ص 40)."},
+{t:"Which is an advantage of cohort studies?",o:["Cheap and fast","Ideal for rare diseases","No loss of subjects","Can yield many outcomes"],a:3,exp:"من مزايا الـ cohort study إنها can yield many outcomes، زي الـ incidence rate و rate of complication و death rate (ص 43)."},
+{t:"Which is an advantage of case-control studies?",o:["Give prevalence","Can examine multiple factors for one disease","No recall problem","Good for rare exposures"],a:1,exp:"من مزايا الـ case-control study إنها can examine multiple etiologic factors for a single disease (ص 42)."},
+{t:"Which step comes after searching for existing literature?",o:["Writing up","Conceptual framework","Reviewing the selected literature","Theoretical framework"],a:2,exp:"خطوات الـ literature review في الكتاب: 1) Search for existing literature، 2) Review the literature selected، وبعدها الـ theoretical framework والـ conceptual framework والكتابة (ص 50-51)."},
+{t:"Organizing literature by publication dates is:",o:["Chronological order","Topical order","Funnel order","Problem-solution order"],a:0,exp:"الـ chronological order معناها تنظيم الأدبيات حسب تواريخ نشر البحث (ص 53)."},
+{t:"Which observation uses mechanical or electronic recording without the observer?",o:["Direct","Participant","Uncontrolled","Indirect"],a:3,exp:"الـ indirect observation مفيش فيها presence جسدي للباحث، والتسجيل بيتم بأجهزة ميكانيكية أو إلكترونية (ص 62)."},
+{t:"Which interview lets respondents answer freely in their own words?",o:["Structured","Unstructured","Closed","Standardized"],a:1,exp:"في الـ unstructured interview الـ respondents أحرار يجاوبوا بأي طريقة يختاروها وبكلماتهم (ص 64)."},
+{t:"An advantage of telephone interviewing is:",o:["Reaches people without phones","No bias","Faster than other methods","Allows very long questions"],a:2,exp:"من مزايا الـ telephone interviewing: faster than other methods (ص 65)."},
+{t:"Which is an essential of a good questionnaire?",o:["Avoid vague expressions","Start with hardest items","Focus on sensitive items","Omit instructions"],a:0,exp:"من essentials الـ good questionnaire: vague expressions should be avoided (ص 68)."},
+{t:"A disadvantage of questionnaires is:",o:["Very high cost","Few people reached","Cannot be quantified","No way to verify truthfulness"],a:3,exp:"من عيوب الـ questionnaire: there is no way to tell how truthful a respondent is being (ص 69)."},
+{t:"Results matching a gold standard measured at the same time is:",o:["Predictive validity","Concurrent validity","Face validity","Content validity"],a:1,exp:"الـ concurrent validity معناها إن النتايج بتتوافق مع gold standard test اتاخد في نفس الوقت (ص 75)."},
+{t:"An entrance exam score that forecasts later performance shows:",o:["Concurrent validity","Discriminant validity","Predictive validity","Face validity"],a:2,exp:"الـ predictive validity معناها إن النتايج بتتنبأ بدقة بالأداء أو الـ outcomes في المستقبل، وده بالظبط اللي بيعمله entrance exam (ص 75)."},
+{t:"The extent to which a tool measures the theoretical concept is:",o:["Construct validity","External validity","Test-retest reliability","Feasibility"],a:0,exp:"الـ construct validity هي extent اللي الأداة بتقيس بيه الـ theoretical concept المقصود (ص 74)."},
+{t:"A leading or double-barreled item is which validity factor?",o:["Selection bias","Attrition","Practice effect","Flawed test items"],a:3,exp:"الـ flawed test items في الكتاب معناها استخدام أسئلة ambiguous أو double-barreled أو leading، وده من عوامل الـ instrument اللي بتأثر على الـ validity (ص 76)."},
+{t:"Differential drop-out in a longitudinal study is:",o:["Testing effect","Attrition (mortality)","Social desirability","Selection of setting"],a:1,exp:"الـ participant attrition (mortality) هي اختلاف معدلات الانسحاب في الدراسات الطولية، وده بيخلي عينة الـ post-test مختلفة عن الـ pre-test (ص 77)."},
+{t:"Higher expectations leading to better performance is the:",o:["Hawthorne effect","Practice effect","Pygmalion effect","Recall bias"],a:2,exp:"الكتاب بيقول: الـ Pygmalion effect (الـ Rosenthal effect) ظاهرة نفسية بتخلي التوقعات الأعلى من الشخص تزوّد أداءه (ص 78)."},
+{t:"A very short interval in test-retest mainly risks:",o:["Memory bias","Real trait change","Attrition","Cultural bias"],a:0,exp:"في تصميم الـ test-retest، الكتاب بيقول إن الـ short gaps بين الاختبارين بتعرّض للـ memory bias، والـ long gaps بتسمح بتغير حقيقي في الـ trait (ص 81)."},
+{t:"An uncontrolled third variable affecting the outcome threatens:",o:["Face validity","Page layout","Parallel forms","Internal validity"],a:3,exp:"الـ confounding variables هي متغيرات خارجية مش متحكم فيها وبتأثر على النتيجة، والكتاب بيقول إنها بتضر الـ internal validity (ص 77)."},
+{t:"Which consent component includes risks, benefits and procedures?",o:["Competence","Disclosure","Voluntariness","Understanding"],a:1,exp:"من مكونات الـ informed consent: الـ disclosure، واللي بيشمل طبيعة البحث والهدف، مدة المشاركة، الإجراءات، الفوايد المتوقعة، والمخاطر والـ stresses (ص 92)."},
+{t:"Which is under \"Nurses and the Profession\"?",o:["Informed consent","Personal health","Knowledge development","Respect for dignity"],a:2,exp:"تحت «Nurses and the Profession» الكتاب بيحط: Knowledge Development (البحث والـ quality improvement والـ evidence-based guidelines)، Professional Standards، Workplace Environment (ص 91)."},
+{t:"Which is under \"Nurses and Global Society\"?",o:["Environmental stewardship","Standard of care","Competence","Confidentiality"],a:0,exp:"تحت «Nurses and Global Society / Co-workers» الكتاب بيحط: Collaboration، Health Equity & Justice، Environmental Stewardship (ص 91)."},
+{t:"Which improves ecological realism?",o:["An artificial laboratory only","Fewer participants","Settings that mimic real-world conditions","Removing the sample"],a:2,exp:"الـ ecological realism معناها تصميم بيئة البحث والمهام والقياسات بحيث تحاكي الظروف الطبيعية الواقعية بدل الـ artificial laboratory (ص 79)."},
+
+{t:"A dependent variable is also called the outcome variable.",o:["True","False"],a:0,exp:"الكتاب بيقول إن الـ dependent variable هي الـ outcome variable، أو المتغير اللي بيعتمد على غيره (ص 5)."},
+{t:"Experimental research is highly controlled.",o:["True","False"],a:0,exp:"الـ experimental research في الكتاب هي objective, systematic, highly controlled investigation للتنبؤ والتحكم في الظواهر (ص 13)."},
+{t:"Qualitative research is mainly based on numerical data.",o:["True","False"],a:1,exp:"الكتاب بيقول العكس: الـ qualitative research هي systematic, subjective approach توصف التجارب، والـ numerical data هي أساس الـ quantitative research (ص 12)."},
+{t:"A research question guides only quantitative studies.",o:["True","False"],a:1,exp:"الكتاب بيقول إن الـ research question بتقدر توجه الاتنين: quantitative و qualitative studies (ص 22)."},
+{t:"Closed-ended response options should not overlap.",o:["True","False"],a:0,exp:"من شروط الـ closed-ended questions إن قائمة الردود تشمل كل الردود الممكنة وإن معنى الردود should not overlap (ص 67)."},
+{t:"Focus groups are analyzed thematically.",o:["True","False"],a:0,exp:"الـ focus group responses في الكتاب بتتكتب في categories وبتتحلل thematically (ص 69)."},
+{t:"Observation explains why people behave as they do.",o:["True","False"],a:1,exp:"من عيوب الـ observation إنها does not increase understanding of why people behave the way they do، يعني مش بتفسر ليه الناس بتتصرف كده (ص 63)."},
+{t:"Personal interviews are cheap and quick.",o:["True","False"],a:1,exp:"الكتاب بيقول العكس: من عيوب الـ personal interview إنها costly و more time consuming (ص 64)."},
+{t:"Newspapers are secondary sources.",o:["True","False"],a:0,exp:"الـ newspapers من أمثلة الـ secondary sources في الكتاب، لأنها مش مكتوبة بواسطة الباحث الأصلي (ص 49)."},
+{t:"Quasi-experimental studies always use random assignment.",o:["True","False"],a:1,exp:"الـ quasi-experimental design فيها loss of randomization، والكتاب بيقول بالحرف: No random assignment of participant (ص 40)."},
+{t:"Piloting items helps improve reliability.",o:["True","False"],a:0,exp:"من طرق تحسين الـ reliability في الكتاب: pilot test items عشان تكتشف وتعيد صياغة الأسئلة الـ ambiguous أو الـ double-barreled (ص 81)."},
+{t:"Random sampling helps prevent selection bias.",o:["True","False"],a:0,exp:"الـ random sampling في الكتاب بتتضمن إن كل فرد له فرصة متساوية في الاختيار، وده بيمنع الـ selection bias (ص 78)."},
+{t:"Reliability mainly aims to remove systematic error.",o:["True","False"],a:1,exp:"الكتاب بيقول العكس: الـ reliability هدفها minimize random variation أو noise، والـ validity هي اللي هدفها minimize systematic error (ص 82)."},
+{t:"Research is a cyclical process.",o:["True","False"],a:0,exp:"الـ cyclical من خصائص الـ high-quality research: البحث عملية بتبدأ بمشكلة وتنتهي بمشكلة (ص 9)."},
+{t:"Participants may be promised unlikely benefits to encourage consent.",o:["True","False"],a:1,exp:"الـ voluntariness بتشترط إن الموافقة تكون خالية من أي coercion أو promises of benefits unlikely to result from participation (ص 93)."}
+];
+
+/* ============ SETS ============ */
+const SETS = {
+  set1: { pool: RAW_QUESTIONS,       minutes: 35, shuffle: true,  timeLabel: '35 Minutes', modeLabel: 'Randomized',
+          heroSub: "إمتحان شامل 2 عالمنهج" },
+  set2: { pool: RAW_QUESTIONS_FINAL, minutes: 60, shuffle: false, timeLabel: '60 Minutes', modeLabel: 'بالترتيب زي ما هي',
+          heroSub: 'أسئلة الفاينال — كل سؤال مع تفسيره من الكتاب' }
+};
+let activeSet = 'set1';
+
+function switchSet(key) {
+  if (!SETS[key] || key === activeSet) return;
+  activeSet = key;
+  document.getElementById('setBtn1').classList.toggle('active', key === 'set1');
+  document.getElementById('setBtn2').classList.toggle('active', key === 'set2');
+  init(SETS[key].pool);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 /* ============ SHUFFLE OPTIONS ============ */
 function shuffleOptions(q) {
   const correctText = q.o[q.a];
@@ -493,16 +637,27 @@ function shuffle(arr) {
 }
 
 function prepareQuestions(pool) {
+  if (SETS[activeSet] && SETS[activeSet].shuffle === false) {
+    return pool.map(q => ({ t: q.t, o: [...q.o], a: q.a, exp: q.exp || null }));
+  }
   return shuffle([...pool]).map(q => shuffleOptions(q));
 }
 
 function init(pool) {
+  const cfg = SETS[activeSet] || SETS.set1;
+  totalTime = cfg.minutes * 60;
   questions = prepareQuestions(pool);
   i = 0; correct = 0; wrong = 0;
   answers = new Array(questions.length).fill(null);
   wrongSet = []; answered = 0;
   timeLeft = totalTime;
   document.getElementById('totalBadge').textContent = questions.length + ' Questions';
+  document.getElementById('timePill').textContent = cfg.timeLabel;
+  document.getElementById('modePill').textContent = cfg.modeLabel;
+  document.getElementById('heroSub').textContent = cfg.heroSub;
+  document.getElementById('timerBadge').className = 'timer-badge';
+  document.getElementById('timerTxt').textContent =
+    Math.floor(totalTime / 60) + ':' + (totalTime % 60 < 10 ? '0' : '') + (totalTime % 60);
   startTimer();
   render();
 }
@@ -578,7 +733,7 @@ function choose(v) {
   if (q.exp) {
     const exp = document.createElement('div');
     exp.className = 'explanation'; exp.style.display = 'block';
-    exp.innerHTML = '<b>💬 Explanation:</b> ' + q.exp;
+    exp.innerHTML = '<b>💬 التفسير من الكتاب:</b> ' + q.exp;
     fb.after(exp);
   }
 
@@ -627,6 +782,7 @@ function finish() {
       ${!ok ? `
         <div class="ri-row"><span class="ri-badge ri-yours">Your Answer</span> ${answers[idx] >= 0 ? q.o[answers[idx]] : 'Skipped'}</div>
         <div class="ri-row"><span class="ri-badge ri-right">Correct</span> ${q.o[q.a]}</div>` : ''}
+      ${q.exp ? `<div class="ri-exp"><span class="ri-badge">التفسير من الكتاب</span><div class="ri-exptext">${q.exp}</div></div>` : ''}
     </div>`;
   }).join('');
 
@@ -658,7 +814,7 @@ function finish() {
     </div>
     <div class="result-actions">
       ${wrongSet.length ? `<button class="btn btn-retry" onclick="retryWrong()"><i class="fa-solid fa-rotate-right"></i> Retry Wrong (${wrongSet.length})</button>` : ''}
-      <button class="btn btn-home" onclick="init(RAW_QUESTIONS)"><i class="fa-solid fa-shuffle"></i> New Random Exam</button>
+      <button class="btn btn-home" onclick="init(SETS[activeSet].pool)"><i class="fa-solid fa-shuffle"></i> ${SETS[activeSet].shuffle ? 'New Random Exam' : 'ابدأ المجموعة دي من الأول'}</button>
       <a href="https://gaith-team.github.io/exam/" class="btn btn-home" style="text-decoration:none;"><i class="fa-solid fa-house"></i> Back to Subjects</a>
     </div>
     <div style="margin-top:28px">
@@ -672,7 +828,7 @@ function finish() {
 
 function retryWrong() {
   const pool = wrongSet.map(q => {
-    const raw = RAW_QUESTIONS.find(r => r.t === q.t);
+    const raw = SETS[activeSet].pool.find(r => r.t === q.t);
     return raw || q;
   });
   questions = prepareQuestions(pool);
@@ -695,7 +851,9 @@ function applyTheme(t) {
 applyTheme(theme);
 themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
 
-init(RAW_QUESTIONS);
+document.getElementById('setBadge1').textContent = RAW_QUESTIONS.length;
+document.getElementById('setBadge2').textContent = RAW_QUESTIONS_FINAL.length;
+init(SETS[activeSet].pool);
 </script>
 </body>
 </html>
