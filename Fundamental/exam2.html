@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAITH TEAM – Fundamentals of Nursing Exam 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Multi-color gradient palette: teal → violet → rose */
+  --c1: #0ea5e9;   /* sky blue */
+  --c2: #6366f1;   /* indigo */
+  --c3: #a855f7;   /* violet */
+  --c4: #ec4899;   /* pink */
+
+  --accent:       #6366f1;
+  --accent-light: #a5b4fc;
+  --accent-dark:  #4338ca;
+  --accent-glow:  rgba(99,102,241,0.18);
+
+  --grad-main: linear-gradient(135deg, #0ea5e9, #6366f1, #a855f7);
+  --grad-btn:  linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+  --grad-hero: linear-gradient(135deg, #0c4a6e, #312e81, #581c87);
+
+  --bg:   #f5f3ff;
+  --bg2:  #ede9fe;
+  --card: #ffffff;
+  --text: #1e1b4b;
+  --text2:#3730a3;
+  --text3:#6b7280;
+  --bc:   rgba(99,102,241,0.15);
+  --success:#16a34a;
+  --danger: #dc2626;
+  --warn:   #d97706;
+  --r:      16px;
+  --tr:     all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"] {
+  --bg:   #0f0c29; --bg2:#1e1b4b; --card:#252065;
+  --text: #e0e7ff; --text2:#a5b4fc; --text3:#818cf8;
+  --bc:   rgba(165,180,252,0.15);
+  --accent-glow: rgba(165,180,252,0.18);
+}
+
+body {
+  font-family:'Cairo',sans-serif;
+  background:var(--bg); color:var(--text);
+  min-height:100vh; overflow-x:hidden;
+  transition:background .4s,color .4s;
+}
+
+/* Rainbow progress bar */
+#prog-bar {
+  position:fixed; top:0; left:0; height:3px; z-index:999;
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4));
+  transition:width .2s;
+}
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 28px; height:64px;
+  background:rgba(245,243,255,.95); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bc); transition:var(--tr);
+}
+[data-theme="dark"] nav { background:rgba(15,12,41,.97); }
+
+.nav-back {
+  display:flex; align-items:center; gap:7px;
+  color:var(--text2); text-decoration:none; font-size:13px; font-weight:700;
+  padding:7px 13px; border-radius:8px; border:1px solid var(--bc);
+  background:var(--card); transition:var(--tr);
+}
+.nav-back:hover { color:var(--accent); border-color:var(--accent); transform:translateX(-3px); }
+.nav-brand { display:flex; align-items:center; gap:9px; font-size:15px; font-weight:900; color:var(--text); }
+.nav-logo-icon {
+  width:34px; height:34px; border-radius:8px;
+  background:var(--grad-main);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:12px; font-weight:900;
+}
+.nav-right { display:flex; align-items:center; gap:8px; }
+.theme-btn {
+  width:38px; height:38px; border-radius:50%; border:1px solid var(--bc);
+  background:var(--card); cursor:pointer; font-size:15px;
+  display:flex; align-items:center; justify-content:center; transition:var(--tr);
+}
+.theme-btn:hover { border-color:var(--accent); transform:rotate(20deg); }
+
+/* HERO */
+.hero-band {
+  margin-top:64px;
+  background:var(--grad-hero);
+  padding:40px 24px 36px; text-align:center;
+  position:relative; overflow:hidden;
+}
+.hero-band::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 700px 220px at 50% 100%, rgba(99,102,241,.25) 0%, transparent 70%);
+}
+.hero-band::after {
+  content:''; position:absolute; top:-50px; right:-50px;
+  width:200px; height:200px; border-radius:50%;
+  background:rgba(168,85,247,.12);
+}
+/* Floating color orbs */
+.hero-band .orb1 {
+  position:absolute; width:120px; height:120px; border-radius:50%;
+  background:radial-gradient(circle, rgba(14,165,233,.3), transparent 70%);
+  top:10px; left:10%; pointer-events:none;
+}
+.hero-band .orb2 {
+  position:absolute; width:80px; height:80px; border-radius:50%;
+  background:radial-gradient(circle, rgba(236,72,153,.25), transparent 70%);
+  bottom:10px; right:15%; pointer-events:none;
+}
+.hero-band-icon {
+  width:68px; height:68px; border-radius:20px;
+  background:rgba(255,255,255,.15); backdrop-filter:blur(8px);
+  display:flex; align-items:center; justify-content:center;
+  font-size:30px; margin:0 auto 14px; border:1.5px solid rgba(255,255,255,.3);
+  position:relative; z-index:1;
+}
+.hero-band h1 { font-size:clamp(20px,4vw,30px); font-weight:900; color:#fff; margin-bottom:6px; position:relative; z-index:1; }
+.hero-band p  { font-size:13px; color:rgba(255,255,255,.8); position:relative; z-index:1; }
+.hero-band-meta {
+  display:flex; justify-content:center; gap:14px; margin-top:20px;
+  flex-wrap:wrap; position:relative; z-index:1;
+}
+.meta-pill {
+  background:rgba(255,255,255,.15); backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.3); border-radius:50px;
+  padding:6px 16px; font-size:12px; font-weight:700; color:#fff;
+  display:flex; align-items:center; gap:6px;
+}
+
+/* SHELL */
+.shell { max-width:560px; margin:0 auto; padding:24px 20px 80px; }
+
+/* STATS */
+.stats-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:16px; }
+.stat-box {
+  background:var(--card); border:1px solid var(--bc); border-radius:var(--r);
+  padding:12px 10px; text-align:center;
+  box-shadow:0 2px 8px rgba(99,102,241,.08);
+}
+.stat-box .val { font-size:20px; font-weight:900; }
+.stat-box .lbl { font-size:11px; color:var(--text3); margin-top:2px; }
+.stat-correct { color:var(--success); }
+.stat-wrong   { color:var(--danger); }
+.stat-remain  { color:var(--accent); }
+
+/* PROGRESS STRIP */
+.prog-strip {
+  background:var(--card); border:1px solid var(--bc); border-radius:var(--r);
+  padding:14px 16px; margin-bottom:16px;
+  display:flex; align-items:center; gap:14px;
+  box-shadow:0 2px 8px rgba(99,102,241,.08);
+}
+.prog-label { font-size:13px; font-weight:700; color:var(--text2); white-space:nowrap; }
+.prog-track { flex:1; height:8px; background:var(--bg2); border-radius:8px; overflow:hidden; }
+.prog-fill {
+  height:100%; width:0%;
+  background:var(--grad-main);
+  border-radius:8px; transition:width .4s;
+}
+.timer-badge {
+  min-width:64px; height:36px; border-radius:18px;
+  background:var(--bg2); border:1px solid var(--bc);
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:900; color:var(--text);
+  gap:5px; padding:0 12px; flex-shrink:0;
+}
+.timer-badge.warn   { color:var(--warn);   border-color:rgba(217,119,6,.3);   background:rgba(217,119,6,.08); }
+.timer-badge.danger { color:var(--danger); border-color:rgba(220,38,38,.3);   background:rgba(220,38,38,.08); animation:pulse .8s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.6} }
+
+/* QUESTION CARD */
+.q-card {
+  background:var(--card); border:1px solid var(--bc);
+  border-radius:20px; overflow:hidden;
+  box-shadow:0 4px 24px rgba(99,102,241,.12);
+}
+.q-header {
+  background:var(--grad-main);
+  padding:10px 18px;
+  display:flex; align-items:center; gap:8px;
+}
+.q-num {
+  background:rgba(255,255,255,.2); border-radius:8px;
+  padding:3px 10px; font-size:11px; font-weight:700; color:#fff;
+}
+.q-text {
+  padding:22px 18px 14px; font-size:15px; font-weight:700; color:var(--text);
+  line-height:1.65; border-bottom:1px solid var(--bc);
+}
+.options { padding:14px 18px 18px; display:flex; flex-direction:column; gap:10px; }
+
+.opt {
+  display:flex; align-items:center; gap:12px;
+  padding:14px 16px; border-radius:12px;
+  border:1.5px solid var(--bc); background:var(--bg);
+  cursor:pointer; font-size:14px; font-weight:600; color:var(--text);
+  transition:var(--tr); user-select:none;
+}
+.opt:hover:not(.disabled) {
+  border-color:var(--accent); background:var(--accent-glow);
+  transform:translateX(3px);
+}
+.opt-letter {
+  width:28px; height:28px; border-radius:8px; flex-shrink:0;
+  background:var(--bg2); border:1px solid var(--bc);
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:900; color:var(--text3);
+  transition:var(--tr);
+}
+.opt.correct { border-color:var(--success); background:rgba(22,163,74,.08); }
+.opt.correct .opt-letter { background:var(--success); color:#fff; border-color:var(--success); }
+.opt.wrong   { border-color:var(--danger);  background:rgba(220,38,38,.07); }
+.opt.wrong .opt-letter   { background:var(--danger);  color:#fff; border-color:var(--danger); }
+.opt.disabled { pointer-events:none; }
+
+/* FEEDBACK */
+.feedback-bar {
+  margin:14px 18px; padding:12px 16px; border-radius:12px;
+  display:flex; align-items:center; gap:10px;
+  font-size:14px; font-weight:700;
+  animation:popIn .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn { from{transform:scale(.8);opacity:0} to{transform:scale(1);opacity:1} }
+.q-card .answer-feedback { height:54px; box-sizing:border-box; visibility:hidden; }
+.q-card .answer-feedback.revealed { visibility:visible; }
+.q-card .answer-explanation { display:block; visibility:hidden; }
+.q-card .answer-explanation.revealed { visibility:visible; }
+#app { overflow-anchor:none; }
+.feedback-bar.ok { background:rgba(22,163,74,.1);  color:var(--success); border:1px solid rgba(22,163,74,.25); }
+.feedback-bar.no { background:rgba(220,38,38,.08); color:var(--danger);  border:1px solid rgba(220,38,38,.2); }
+.feedback-icon { font-size:20px; }
+
+.explanation {
+  margin:0 18px 14px; padding:12px 14px;
+  background:rgba(99,102,241,.06);
+  border-radius:10px; border-right:3px solid var(--accent);
+  font-size:13px; color:var(--text2); line-height:1.6; display:none;
+  direction:rtl; text-align:right;
+}
+
+/* NAV BTNS */
+.nav-btns { padding:4px 18px 18px; display:flex; gap:10px; }
+.btn {
+  flex:1; padding:13px; border:none; border-radius:12px;
+  font-size:14px; font-weight:900; cursor:pointer;
+  font-family:'Cairo',sans-serif; transition:var(--tr);
+  display:flex; align-items:center; justify-content:center; gap:7px;
+}
+.btn-next {
+  background:var(--grad-btn); color:#fff;
+  box-shadow:0 4px 14px var(--accent-glow);
+}
+.btn-next:hover { transform:translateY(-2px); box-shadow:0 6px 20px var(--accent-glow); }
+.btn-skip {
+  background:var(--bg2); color:var(--text2); border:1px solid var(--bc);
+  flex:0 0 auto; padding:13px 18px;
+}
+.btn-skip:hover { border-color:var(--warn); color:var(--warn); }
+
+/* RESULTS */
+.result-hero {
+  text-align:center; padding:36px 20px 28px;
+  background:var(--card); border-radius:20px;
+  border:1px solid var(--bc); margin-bottom:20px;
+  box-shadow:0 4px 24px rgba(99,102,241,.12);
+}
+.score-ring {
+  width:110px; height:110px; border-radius:50%; margin:0 auto 18px;
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; border:5px solid var(--bg2); position:relative;
+}
+.score-ring svg { position:absolute; inset:-5px; width:calc(100% + 10px); height:calc(100% + 10px); transform:rotate(-90deg); }
+.score-ring circle { fill:none; stroke-width:5; stroke-linecap:round; }
+.ring-bg   { stroke:var(--bg2); }
+.ring-fill { stroke:url(#ringGrad); transition:stroke-dashoffset 1s ease; }
+.score-num { font-size:28px; font-weight:900; color:var(--text); }
+.score-pct { font-size:12px; color:var(--text3); }
+.result-grade { font-size:22px; font-weight:900; margin-bottom:6px; }
+.result-sub   { font-size:14px; color:var(--text2); }
+.result-stats {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:20px;
+}
+.rs { background:var(--bg2); border-radius:10px; padding:12px 8px; text-align:center; }
+.rs .n { font-size:20px; font-weight:900; }
+.rs .l { font-size:11px; color:var(--text3); }
+
+.report-item {
+  background:var(--card); border:1px solid var(--bc); border-radius:14px;
+  padding:16px; margin-bottom:10px; border-left:4px solid var(--bc);
+}
+.report-item.ok { border-left-color:var(--success); }
+.report-item.no { border-left-color:var(--danger); }
+.report-item .ri-q { font-size:13px; font-weight:700; margin-bottom:8px; }
+.report-item .ri-row {
+  display:flex; align-items:center; gap:8px;
+  font-size:12px; margin-top:5px; color:var(--text2);
+}
+.ri-badge { padding:2px 8px; border-radius:6px; font-weight:700; font-size:11px; flex-shrink:0; }
+.ri-yours { background:rgba(220,38,38,.1); color:var(--danger); }
+.ri-right { background:rgba(22,163,74,.1);  color:var(--success); }
+
+.result-actions { display:flex; flex-direction:column; gap:10px; margin-top:20px; }
+.btn-retry { background:var(--grad-btn); color:#fff; }
+.btn-retry:hover { transform:translateY(-2px); box-shadow:0 6px 20px var(--accent-glow); }
+.btn-home { background:var(--bg2); color:var(--text); border:1px solid var(--bc); }
+.btn-home:hover { border-color:var(--accent); color:var(--accent); }
+
+footer {
+  background:var(--bg2); border-top:1px solid var(--bc);
+  padding:22px 24px; display:flex; align-items:center;
+  justify-content:space-between; flex-wrap:wrap; gap:10px;
+}
+.footer-brand { font-size:14px; font-weight:700; }
+.footer-brand span {
+  background:var(--grad-main); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.footer-tg {
+  display:flex; align-items:center; gap:5px;
+  text-decoration:none; color:#229ED9; font-size:12px; font-weight:600;
+}
+
+
+/* explanation inside the final report */
+.ri-exp {
+  margin-top:9px; padding:9px 11px; border-radius:9px;
+  background:rgba(99,102,241,.06); border-right:3px solid var(--accent);
+  direction:rtl; text-align:right;
+}
+.ri-exptext { font-size:12px; color:var(--text2); line-height:1.7; }
+
+@media(max-width:480px) {
+  nav { padding:0 14px; }
+  .shell { padding:16px 14px 60px; }
+  .nav-brand span { display:none; }
+  .hero-band { padding:30px 16px 28px; }
+}
+</style>
+</head>
+<body>
+
+<div id="prog-bar" style="width:0%"></div>
+
+<nav>
+  <a href="https://gaith-team.github.io/exam/" class="nav-back"><i class="fa-solid fa-arrow-left"></i> Back</a>
+  <div class="nav-brand">
+    <div class="nav-logo-icon">GT</div>
+    <span>GHAITH TEAM</span>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn">🌙</button>
+  </div>
+</nav>
+
+<div class="hero-band">
+  <div class="orb1"></div>
+  <div class="orb2"></div>
+  <div class="hero-band-icon"><i class="fa-solid fa-stethoscope"></i></div>
+  <h1>Fundamentals of Nursing</h1>
+  <p id="heroSub">إمتحان شامل 2 — كل المحاضرات</p>
+  <div class="hero-band-meta">
+    <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">-- Questions</span></div>
+  </div>
+</div>
+
+<div class="shell">
+  <div class="stats-row">
+    <div class="stat-box"><div class="val stat-correct" id="sCorrect">0</div><div class="lbl">✔ Correct</div></div>
+    <div class="stat-box"><div class="val stat-wrong"   id="sWrong">0</div><div class="lbl">✖ Wrong</div></div>
+    <div class="stat-box"><div class="val stat-remain"  id="sRemain">--%</div><div class="lbl">⏳ Remaining</div></div>
+  </div>
+
+  <div class="prog-strip">
+    <div class="prog-label" id="progLabel">Question 1</div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+
+  <div id="app"></div>
+</div>
+
+<footer>
+  <div class="footer-brand">GAITH <span>TEAM</span></div>
+  <a href="https://t.me/nursing2bu" target="_blank" class="footer-tg">
+    <i class="fa-brands fa-telegram"></i> @nursing2bu
+  </a>
+</footer>
+
+<script>
+/* ============ QUESTIONS: أسئلة الفاينال + تفسير كل سؤال من الكتاب ============ */
+const RAW_QUESTIONS_FINAL = [
+  {"t": "Clara Barton is best known for:", "o": ["Founding the American Red Cross", "Establishing the International Council of Nurses", "Being the first head nurse in Egypt", "Founding the National League for Nursing"], "a": 0, "exp": "Clara Barton حملت حملة لإنشاء الـ American Red Cross لتقديم disaster relief للجنود وأسرهم، وفي 1881 اتأسست الجمعية وبقيت هي أول رئيسة ليها وقادتها 23 سنة. (ص 17-18)"},
+  {"t": "Which nurse is known as the \"Mother of Public Health Nursing\"?", "o": ["Linda Richards", "Lillian Wald", "Agnes Elizabeth Jones", "Florence Nightingale"], "a": 1, "exp": "Lillian Wald معروفة بـ \"Mother of Public Health Nursing\"، واتولدت 1867 في Ohio، وحطت nurses في public schools وساعدت في الـ National Organization for Public Health Nursing. (ص 18)"},
+  {"t": "The main goal of the American Nurses Association was to:", "o": ["Achieve licensure for nurses", "Set standards for nursing education", "Represent nurses worldwide", "Provide disaster relief"], "a": 0, "exp": "الكتاب بيحدد إن هدف الـ American Nurses Association كان تحقيق الـ licensure للممرضين، أما standards for nursing education فهي وظيفة الـ National League for Nursing. (ص 18)"},
+  {"t": "A nurse is best defined as a person who:", "o": ["Works in a hospital for more than five years", "Has completed a program of basic, generalized nursing and is authorized by the appropriate regulatory authority to practice", "Has a master's degree in any specialty", "Volunteers to care for family members"], "a": 1, "exp": "تعريف الـ nurse عند الكتاب: شخص اتعلّم واتصرح له من الـ appropriate regulatory authority إنه يمارس التمريض في بلده، بعد ما يخلص program of basic, generalized nursing. (ص 19)"},
+  {"t": "According to the Patient's Bill of Rights, the patient has the right to:", "o": ["Refuse treatment and be informed of the medical consequences", "Demand specific medications", "Refuse to pay hospital charges", "Keep hospital records at home"], "a": 0, "exp": "من حقوق المريض في الـ Patient's Bill of Rights حقه يرفض الـ treatment ويتعرف على الـ medical consequences لقراره، وكمان حقه يفهم التشخيص والعلاج والـ prognosis. (ص 24)"},
+  {"t": "Alcohol-based hand rubs are appropriate when:", "o": ["Hands are visibly soiled with blood", "Hands are not visibly soiled", "The patient has C. difficile infection", "Hands are contaminated with spores"], "a": 1, "exp": "الـ alcohol-based rubs (≥60% ethanol/isopropanol) بتستخدم لما الإيد مش visibly soiled؛ أما لو متسخة ظاهريًا أو بعد التعامل مع spores زي C. difficile فلازم soap and water. (ص 41)"},
+  {"t": "A callus is best described as:", "o": ["A deep groove between the toes caused by dryness", "A thickened portion of epidermis (keratotic material) caused by pressure from shoes", "A painful wart on the sole caused by HPV", "An infection caused by a fungus"], "a": 1, "exp": "الـ callus هو thickened portion of epidermis (keratotic material)، غالبًا painless وflat وبيظهر على الجزء السفلي أو الجانبي من القدم فوق bony prominence، والسبب pressure من الجزء. (ص 48)"},
+  {"t": "A corn is a keratosis caused by:", "o": ["Fungal infection of the skin", "Friction and pressure from a shoe", "Human papillomavirus", "Deficiency of vitamin D"], "a": 1, "exp": "الـ corn هو keratosis ناتج عن friction and pressure من shoe، وبيظهر عادة على الـ toe وخصوصًا الرابع أو الخامس وفوق bony prominence زي joint. (ص 48)"},
+  {"t": "When performing perineal care for a female client, the nurse should wash:", "o": ["From back to front", "From front to back", "In circular movements only", "Only with alcohol"], "a": 1, "exp": "في الـ perineal care للأنثى الاتجاه front to back، وللذكر retract foreskin ثم تنظيف ثم إرجاعه، والهدف منع urinary tract infections والحفاظ على الكرامة. (ص 50)"},
+  {"t": "Comatose patients need frequent instillation of lubricants or eye drops because:", "o": ["They have excessive tear production", "They lack the blink reflex, which can lead to corneal abrasions", "They cannot swallow fluids", "They are usually allergic to light"], "a": 1, "exp": "الـ comatose patients عندهم special eye care needs لأنهم فقدوا الـ blink reflex، فمحتاجين frequent instillations من lubricants أو eye drops لمنع الـ corneal abrasions. (ص 50)"},
+  {"t": "Tachycardia is defined as a heart rate:", "o": ["Less than 60 beats per minute", "More than 100 beats per minute", "Between 60 and 100 beats per minute", "More than 120 beats per minute only in the elderly"], "a": 1, "exp": "الـ tachycardia هي أكثر من 100 beats per minute، والـ bradycardia أقل من 60. الـ normal heart rate للكبار 60-100، والمتوسط 80 b/min. (ص 68)"},
+  {"t": "The apical pulse is best described as:", "o": ["Located at the antecubital space and used for blood pressure", "Located at the apex of the heart in the fifth intercostal space, with a stronger beat, and most used in infants and children", "Located at the back of the knee", "Located on the upper surface of the foot"], "a": 1, "exp": "الـ apical pulse بيتقاس بالـ stethoscope على apex of the heart في الـ fifth intercostal، ونبضه أقوى وأسهل في القياس، وأكتر استخدامًا في الأطفال والرضع. أما الـ antecubital space فهو مكان الـ brachial pulse. (ص 70)"},
+  {"t": "Hyperpyrexia means body temperature above:", "o": ["37.3 C", "38.3 C", "39.3 C", "40.6 C"], "a": 3, "exp": "الـ hyperpyrexia هي إن حرارة الجسم تزيد عن 40.6 C. أما low grade fever فحوالي 37.3-38.3، والـ moderate 38.3-39.3، والـ high-grade (pyrexia) 39.3-40.5. (ص 60)"},
+  {"t": "During the termination stage of fever, \"crisis\" means the temperature:", "o": ["Falls gradually over days or weeks", "Falls quickly over a period of a few hours", "Rises suddenly", "Stays elevated for days"], "a": 1, "exp": "الـ crisis هي إن الحرارة تنزل بسرعة في خلال كام ساعة، أما الـ lysis فهي النزول التدريجي على مدى أيام أو أسابيع (short lysis حوالي 3 أيام، وlong lysis من 7 إلى 10 أيام). (ص 61)"},
+  {"t": "An oxygen saturation level below 90 percent is considered low and is called:", "o": ["Hypoxia", "Hypoxemia", "Hypercapnia", "Apnea"], "a": 1, "exp": "الـ normal arterial oxygen saturation 97-100%، ولو نزل تحت 90% بيتسمى hypoxemia، وتحت 80% ممكن يأثر على وظائف الأعضاء زي المخ والقلب. (ص 74)"},
+  {"t": "The nursing process is defined as:", "o": ["A medical protocol for prescribing drugs", "A systematic method of giving humanistic care that focuses on achieving outcomes in a cost-effective manner", "A list of nursing diagnoses approved by NANDA", "A method used only in emergency situations"], "a": 1, "exp": "الـ nursing process هو systematic method لتقديم humanistic care بيركز على تحقيق outcomes بطريقة cost-effective، وهو الطريقة اللي بتستخدمها الممرضة عشان تخطط وتقدم الرعاية. (ص 78)"},
+  {"t": "Hourly assessment of a client's fluid intake and urinary output in the ICU is an example of:", "o": ["Initial nursing assessment", "Problem-focused assessment", "Emergency assessment", "Follow-up assessment"], "a": 1, "exp": "الـ problem-focused assessment بيحدد حالة مشكلة معينة اتحددت في assessment سابق، ومثاله في الكتاب hourly assessment للـ fluid intake وurinary output في الـ ICU. (ص 80)"},
+  {"t": "Which of the following is objective (overt) data?", "o": ["The patient says \"I have a headache\"", "The patient reports nausea", "A blood pressure reading of 150/90", "The patient describes feeling anxious"], "a": 2, "exp": "الـ objective data (signs أو overt data) هي بيانات قابلة للملاحظة والقياس من خلال observation والـ physical examination والتحاليل، زي blood pressure أو edema أو x-ray. أما كلام المريض عن الصداع أو الغثيان فهو subjective (covert) data. (ص 82)"},
+  {"t": "Nursing diagnoses are formulated according to the taxonomy of:", "o": ["WHO", "NANDA International", "American Red Cross", "National League for Nursing"], "a": 1, "exp": "الـ NANDA (North American Nursing Diagnosis Association) International هي المنظمة الرسمية المسؤولة عن تطوير taxonomy الـ nursing diagnoses وصياغتها بشكل مقبول للدراسة. (ص 85)"},
+  {"t": "During evaluation, if the goal has been partially met, the nurse should:", "o": ["Stop all nursing activities", "Reassess the situation and change the plan of care accordingly", "Ignore the result and continue the same plan", "Record the goal as met"], "a": 1, "exp": "في الـ evaluation لو الهدف اتحقق جزئيًا أو ما اتحققش، لازم الممرضة تعيد الـ assessment وتغيّر الـ plan of care على الأساس ده، وممكن تتحدد مشاكل جديدة وتبدأ العملية من جديد. (ص 91)"},
+  {"t": "Potter & Perry define health as:", "o": ["A state of complete absence of symptoms", "A dynamic state in which the individual adapts to changes in the internal and external environment to maintain a continuous state of well-being", "An inherited biological trait", "A condition that can only be assessed by a physician"], "a": 1, "exp": "تعريف Potter & Perry للـ health: dynamic state بيحاول فيه الفرد يتكيف مع التغييرات في الـ internal and external environment عشان يحافظ على continuous state of well-being. (ص 93)"},
+  {"t": "Screening mammograms and blood pressure checkups are examples of:", "o": ["Primary prevention", "Secondary prevention", "Tertiary prevention", "Health promotion"], "a": 1, "exp": "الـ Secondary prevention هدفها early detection and prompt intervention لإيقاف تقدم المرض وتقليل المضاعفات، وأمثلتها screening mammograms وblood pressure checkups وwound care وmedication administration. (ص 100)"},
+  {"t": "Which of the following is a characteristic of rehabilitation?", "o": ["Disabilities rather than abilities are emphasized", "It begins only after discharge from hospital", "The patient must be an active participant in goal setting and in the process", "It focuses only on physical functioning"], "a": 2, "exp": "من خصائص الـ rehabilitation إن الـ abilities مش disabilities هي اللي بتتركز عليها، وتبدأ من أول contact مع المريض، والهدف رجوعه للاستقلالية بأسرع وقت، ولازم المريض يكون active participant في تحديد الأهداف وفي العملية نفسها. (ص 104)"},
+  {"t": "An illness whose cause is unexplained is called:", "o": ["Idiopathic illness", "Congenital disorder", "Hereditary illness", "Secondary illness"], "a": 0, "exp": "الـ idiopathic illness هي اللي سببها غير معروف (unexplained)، والعلاج فيها بيركز على تخفيف الـ signs and symptoms لأن الـ etiology مجهولة. (ص 105)"},
+  {"t": "The Health Belief Model explains health behaviors based on:", "o": ["Agent, host, and environment interaction", "Individual perceptions of disease susceptibility, severity, benefits, and barriers to care", "The stage of illness the person is in", "The level of physical fitness only"], "a": 1, "exp": "الـ Health Belief Model بيشرح ويتوقع الـ health compliance والسلوكيات على أساس إدراك الفرد لـ disease susceptibility والـ severity والـ benefits والـ barriers to care. (ص 98)"},
+  {"t": "Medical asepsis (clean technique) includes procedures used to:", "o": ["Destroy all microorganisms from an area", "Reduce the number of microorganisms and prevent their spread", "Sterilize surgical instruments by steam", "Protect only the nurse's hands"], "a": 1, "exp": "الـ medical asepsis أو clean technique بتشمل الإجراءات اللي بتقلل عدد الـ microorganisms وتمنع انتشارها، أما الـ surgical asepsis فبتدمر كل الميكروبات في المنطقة. (ص 109)"},
+  {"t": "According to the guidelines for maintaining a sterile field, a sterile object becomes unsterile when:", "o": ["It stays in its package", "It is touched by a nonsterile object", "It is placed above waist level", "It is handled with sterile gloves"], "a": 1, "exp": "الـ sterile object بيبقى غير معقم لو لمسه nonsterile object، وكمان لو اتتبل (dry sterile object loses sterility if wet)، والمنطقة اللي حوالي الحواف بـ inch بتعتبر contaminated، والأشياء تحت الـ waist بتعتبر unsterile. (ص 109)"},
+  {"t": "Which of the following diseases is transmitted by the droplet route?", "o": ["Pulmonary tuberculosis", "Influenza type B", "C. difficile colitis", "Scabies"], "a": 1, "exp": "الأمراض اللي بتنتقل بالـ droplet زي pneumonias وpertussis وdiphtheria وinfluenza type B وmumps وmeningitis، والـ droplets بتتولد من الكحة والعطس والكلام أو إجراءات زي tracheal suctioning. (ص 123)"},
+  {"t": "Sterilization is a process by which all forms of microbial life, including spores, are destroyed; in ambulatory care it is most commonly accomplished by:", "o": ["Wiping with detergent", "Steam under pressure", "Alcohol hand rub", "Ultraviolet light only"], "a": 1, "exp": "الـ sterilization بتدمر كل أشكال الحياة الميكروبية بما فيها bacteria وviruses وspores وfungi، وأكثر طريقة شائعة في الـ ambulatory health care هي steam under pressure. (ص 120)"},
+  {"t": "The Infection Control Team (ICT) consists of:", "o": ["The hospital administrator and the director of nursing", "The infection control doctor and the infection control nurse, responsible for day-to-day running of the program", "The pharmacy and housekeeping representatives", "The occupational health physician only"], "a": 1, "exp": "الـ Infection Control Team بتتكون من الـ infection control doctor (ICD) والـ infection control nurse (ICN)، وهي المسؤولة عن الـ day-to-day running للـ infection control program، أما الـ ICC فبتضم الإدارة ورئيسها ICD أو hospital microbiologist. (ص 124)"},
+  {"t": "The four techniques used in physical examination are:", "o": ["Inspection, palpation, percussion, auscultation", "Inspection, olfaction, percussion, auscultation", "Palpation, percussion, olfaction, inspection", "Auscultation, olfaction, palpation, inspection"], "a": 0, "exp": "الـ physical examination فيه 4 techniques: inspection (بالنظر)، palpation (باللمس)، percussion (بالطرق)، auscultation (بالسمع)، والـ olfaction (الشم) بتستخدم كمان في الـ assessment لكنها مش من الأربعة الأساسية. (ص 129)"},
+  {"t": "When auscultating body sounds with a stethoscope, the diaphragm should be:", "o": ["Held lightly over the clothing", "Held firmly against the client's skin, not through clothing", "Warmed and placed on the clothing", "Used only over the abdomen"], "a": 1, "exp": "قواعد الـ auscultation: diaphragm بيتحط firmly against client's skin وليس through clothing، ولو استخدمت الـ bell فبضغط أقل، ولازم تدفئها في إيدك الأول، وتركز على الأصوات. (ص 133)"},
+  {"t": "According to the principles for accurate palpation, tender areas are:", "o": ["Palpated first", "Palpated last", "Never palpated", "Palpated with deep pressure only"], "a": 1, "exp": "من مبادئ الـ palpation: الأظافر تكون قصيرة، نبدأ بـ light ثم deep، والـ tender areas بتتحسس آخر حاجة، ونسأل المريض يتنفس ببطء وعمق لزيادة ارتخاء العضلات. (ص 130)"},
+  {"t": "During lower extremity assessment, the dorsalis pedis pulse is checked:", "o": ["At the back of the knee", "On the inner aspect of the ankle", "Between the big toe and the middle toe", "In the middle of the groin"], "a": 2, "exp": "الـ dorsalis pedis pulse بيتحسس بين الـ big toe والـ middle toe، وبنأكد إن الـ rhythm منتظم والـ intensity طبيعية والـ symmetry موجودة. (ص 139-140)"},
+  {"t": "Percussion is performed to determine:", "o": ["The client's level of consciousness", "The size, consistency, and borders of body organs and the presence or absence of fluid", "The oxygen saturation", "The deep tendon reflexes"], "a": 1, "exp": "الـ percussion هي طريقة tapping بأصابع أو أدوات صغيرة لتحديد size وconsistency وborders الأعضاء، ووجود أو عدم وجود fluid في مناطق الجسم، والصوت الناتج بيدل على نوع النسيج. (ص 131)"},
+  {"t": "Communication is defined as:", "o": ["Sending orders from the nurse to the patient", "The process of exchanging information, ideas, thoughts, feelings or messages between two or more people to achieve mutual understanding", "Writing medical notes in the client's file", "A one-way process that ends when the message is sent"], "a": 1, "exp": "الـ communication هي عملية تبادل information وideas وthoughts وfeelings أو messages بين شخصين أو أكثر من خلال verbal أو non-verbal أو written أو غيرها من الأشكال، بهدف تحقيق mutual understanding. (ص 142)"},
+  {"t": "Any external or internal interference that can disrupt the communication process is called:", "o": ["Feedback", "Context", "Noise", "Channel"], "a": 2, "exp": "الـ Noise هو أي interference خارجي أو داخلي ممكن يعطل الـ communication، وبيشمل physical noise (أصوات خلفية)، psychological noise (stress)، semantic noise (لغة غامضة)، وtechnological noise زي ضعف الإنترنت. (ص 144)"},
+  {"t": "Which element of therapeutic communication allows the patient time to think, express feelings, or continue speaking?", "o": ["Silence", "Clear and simple language", "Feedback", "Respect"], "a": 0, "exp": "من عناصر الـ therapeutic communication الـ Silence: إن الممرضة تدي المريض فترات مناسبة من السكوت عشان يفكر أو يعبّر عن مشاعره أو يكمل كلامه. (ص 147-148)"},
+  {"t": "Therapeutic communication is characterized by all of the following EXCEPT:", "o": ["It is purposeful and goal-directed", "It is client-focused", "It is nonjudgmental", "It is based on the nurse's personal opinions"], "a": 3, "exp": "خصائص الـ therapeutic communication إنها purposeful وgoal-directed، وعندها well-defined boundaries، وclient-focused، وnonjudgmental، وبتستخدم well-planned, selected techniques. (ص 146)"},
+  {"t": "Personal space in communication refers to:", "o": ["The physical distance maintained between people during communication", "The size of the patient's room", "The time allowed for the interview", "The number of visitors allowed"], "a": 0, "exp": "الـ Personal space هي المسافة الجسدية اللي بتتحفظ بين الناس أثناء التواصل، والمسافة المناسبة بتخلي المريض مرتاح وآمن ومحترم، وبتختلف حسب الثقافة والعلاقة والموقف. (ص 146)"},
+  {"t": "In health care, documentation should include all of the following EXCEPT:", "o": ["Changes in the client's condition", "The administration of treatments and diagnostic procedures", "The client's response to an intervention", "The nurse's personal opinion about the client's family"], "a": 3, "exp": "الـ documentation في الرعاية الصحية لازم تشمل التغيرات في حالة المريض، وإعطاء العلاجات والإجراءات التشخيصية، واستجابة المريض للتدخل، وشكاوى المريض أو أسرته، وبتكون objective بدون آراء شخصية. (ص 150)"},
+  {"t": "Which documentation method organizes information according to discipline (nursing, medicine, physiotherapy)?", "o": ["Narrative notes", "Source-oriented record", "Problem-oriented medical record", "Focus charting"], "a": 1, "exp": "الـ Source-Oriented Record بيتم ترتيب المعلومات فيه حسب الـ discipline، وكل قسم بيكتب ملاحظاته، وده بيسهل إيجاد معلومة معينة لكن ممكن يسبب fragmentation للرعاية. (ص 151)"},
+  {"t": "The Kardex (nursing care summary) is:", "o": ["A legal consent form", "A quick reference tool summarizing patient information such as diagnosis, treatments, medications, diet and activity", "A form for reporting incidents", "The final discharge summary"], "a": 1, "exp": "الـ Kardex هو quick reference tool بيلخص معلومات المريض: diagnosis وtreatments وmedications وdiet وactivity وخطة الرعاية، وبيتحفظ غالبًا في الـ nurse's station لسهولة الوصول. (ص 153)"},
+  {"t": "Which form tracks fluids taken in (oral, IV, tube feeding) and fluids lost (urine, vomit, drains)?", "o": ["Medication administration record", "Intake and output (I&O) sheet", "Admission form", "Consent form"], "a": 1, "exp": "الـ Intake and Output (I&O) Sheet بيتابع السوائل الداخلة (oral وIV وtube feeding) والخارجة (urine وvomit وdrains)، وهو أساسي لمتابعة الـ fluid balance. (ص 156)"},
+  {"t": "Which of the following is a principle of documentation?", "o": ["Use any abbreviation you prefer", "Correct errors properly and sign each entry", "Write in pencil so errors can be erased", "Document only abnormal findings in all systems"], "a": 1, "exp": "من مبادئ الـ documentation: التوثيق بدقة واكتمال، كتابة التاريخ والوقت، استخدام النماذج المناسبة، تحديد هوية المريض، الكتابة بالحبر، استخدام standard abbreviations، التهجئة الصحيحة، الكتابة المقروءة، تصحيح الأخطاء بطريقة صحيحة، والـ sign each entry. (ص 150)"},
+  {"t": "Nursing data refers to:", "o": ["Information that has been interpreted", "Unarranged raw facts that are separate units and lack interpretation", "Synthesized knowledge", "Clinical decisions"], "a": 1, "exp": "الـ nursing data هي unarranged raw facts، وحدات منفصلة بدون interpretation، وبتشكل الأساس لنظام معلومات التمريض. (ص 158)"},
+  {"t": "Which of the following is a benefit of health information technology (HIT)?", "o": ["Increasing paperwork", "Preventing medical errors and reducing health care costs", "Replacing all nurses", "Limiting access to care"], "a": 1, "exp": "من فوائد الـ HIT: تحسين جودة الرعاية، منع medical errors، تقليل التكاليف، زيادة الكفاءة الإدارية، تقليل paperwork، توسيع الوصول للرعاية، الاكتشاف المبكر للأمراض المعدية، ومتابعة الأمراض المزمنة. (ص 161)"},
+  {"t": "Telenursing is:", "o": ["Using technology to provide nursing services through computers and mobile devices", "A type of nursing documentation form", "A classification system for nursing diagnoses", "A method for sterilizing equipment"], "a": 0, "exp": "الـ Telenursing بتستخدم التكنولوجيا لتقديم خدمات التمريض من خلال الكمبيوتر والأجهزة المحمولة. (ص 159)"},
+  {"t": "Which of the following is a challenge of nursing informatics?", "o": ["Excessive number of qualified informatics nurses", "Lack of a curriculum that includes standard nursing informatics competencies", "Too much clinical experience in informatics", "Availability of unlimited resources"], "a": 1, "exp": "من تحديات الـ nursing informatics: مستوى الفهم والتطبيق محدود، نقص الموارد السريرية اللي عندها خبرة informatics، نقص المتخصصين اللي يفهموا تعقيدات النظم، وعدم وجود curriculum بيشمل standard competencies. (ص 161)"},
+  {"t": "According to the book, robotics in nursing:", "o": ["Will completely replace nurses, pharmacists and surgical technicians", "Can help with staff shortages to a small degree but will not replace them", "Are used only in nursing education", "Have no role in health care"], "a": 1, "exp": "الـ Robots ممكن تساعد في نقص الطاقم (staff shortages) بدرجة صغيرة، لكنها مش هتحل محل الممرضة أو الصيدلي أو الفني الجراحي. (ص 160)"},
+  {"t": "Sleep is best defined as:", "o": ["A state of complete wakefulness with high muscle tone", "A normal body process and a state of altered consciousness in which the individual experiences minimal physical activity and a general slowing of body processes", "A state of relaxation and calmness only", "A period of increased metabolic rate"], "a": 1, "exp": "الـ Sleep عملية طبيعية للجسم، وهي state of altered consciousness بتحصل فيها minimal physical activity وgeneral slowing للعمليات الفسيولوجية. أما الـ Rest فهي state of relaxation and calmness للعقل والجسم. (ص 164)"},
+  {"t": "Which structure helps regulate sleep and sets the biological clock?", "o": ["The pituitary gland", "The hypothalamus", "The medulla oblongata", "The thyroid gland"], "a": 1, "exp": "الـ hypothalamus بيساعد في تنظيم النوم وبيحدد الـ biological clock اللي بيتحكم في وقت النوم والصحو. (ص 165)"},
+  {"t": "Hypersomnia is an alteration in sleep pattern characterized by:", "o": ["Chronic inability to sleep", "Excessive sleep, especially in the daytime", "Stopping of airflow during sleep", "Sleepwalking"], "a": 1, "exp": "الـ Hypersomnia هي alteration في نمط النوم بصفة excessive sleep خصوصًا في النهار، وبيتذكر معاها narcolepsy في نفس البند. (ص 168)"},
+  {"t": "Polysomnography combines three diagnostic studies, which are:", "o": ["Electroencephalogram, electro-oculogram, and electromyogram", "Electrocardiogram, blood pressure, and pulse oximetry", "CBC, blood glucose, and electrolytes", "CT scan, MRI, and X-ray"], "a": 0, "exp": "الـ polysomnography بتتعمل في sleep center بواسطة respiratory therapist، وبتجمع electroencephalogram (موجات المخ) وelectro-oculogram (حركة العين) وelectromyogram (الحركة العضلية)، ومعاها pulse oximetry وECG لتقييم sleep apnea وrestless leg syndrome وbruxism. (ص 171)"},
+  {"t": "Which environmental measure helps a patient fall asleep and stay asleep?", "o": ["A warm, brightly lit room", "A cool room with comfortable temperature and limited light at bedtime", "Watching TV in bed", "Drinking coffee before bed"], "a": 1, "exp": "الكتاب بيقول إن الـ cool room أكثر ملاءمة للدخول في النوم والاستمرار فيه، ومعاها تقليل الضوء وقت النوم لأن الإضاءة بتأثر على melatonin، وتجنب الأجهزة الإلكترونية قبل النوم لأنها stimulating. (ص 173-174)"},
+  {"t": "Pharmacokinetics refers to:", "o": ["The study of poisons", "The absorption, distribution, metabolism, and excretion of a drug in living organisms", "The study of natural drug sources", "The biochemical effects of drugs on living organisms"], "a": 1, "exp": "الـ pharmacokinetics بتشير لـ absorption وdistribution وmetabolism وexcretion للدواء داخل الجسم. أما pharmacodynamics فهي الدراسة للـ biochemical and physical effects وآليات عمل الدواء. (ص 179)"},
+  {"t": "Treatment of a severe anaphylactic reaction includes:", "o": ["Continuing the drug and giving an antihistamine only", "Discontinuing the medication and administering epinephrine, IV fluids, steroids and antihistamines", "Giving the same drug in a larger dose", "Only observing the patient"], "a": 1, "exp": "الـ anaphylactic reaction هي severe allergic reaction وممكن تكون fatal، وعلاجها: إيقاف الدواء وإعطاء epinephrine وIV fluids وsteroids وantihistamines. (ص 180)"},
+  {"t": "Sublingual and buccal routes are indicated for medications with:", "o": ["High first-pass metabolism that need to avoid clearance by the liver", "Very large volumes", "Irritating effect on the stomach", "Slow onset of action required"], "a": 0, "exp": "الـ sublingual وbuccal routes بتستخدم للأدوية اللي عندها high first-pass metabolism ومحتاجة تتجنب الـ clearance بواسطة الـ liver، وميزتها rapid absorption وrapid onset. (ص 190)"},
+  {"t": "After an intramuscular injection, the response to the medication is usually observed within:", "o": ["1-2 minutes", "15-20 minutes", "One hour", "6 hours"], "a": 1, "exp": "الكتاب بيحدد تقييم استجابة الدواء حسب الـ route: الـ IV بيتلاحظ في دقائق، والـ IM في 15-20 دقيقة، والـ oral في خلال ساعة. (ص 186)"},
+  {"t": "Non-compliance is defined as:", "o": ["Forgetting to bring the medication to hospital", "A deliberate misuse of the drug regimen", "Refusing a drug because of an allergy", "Taking the drug with food"], "a": 1, "exp": "الـ Non-compliance في الكتاب معناها deliberate misuse للـ drug regimen، وهي واحدة من الـ nursing diagnoses المحتملة للمريض اللي بياخد دواء. (ص 206)"},
+  {"t": "Mobility is defined as:", "o": ["A reduction or complete loss of the ability to move independently", "The ability of a person to move freely and independently from one position or place to another", "Restricting the patient to bed for therapeutic reasons", "Permanent shortening of muscle fibers"], "a": 1, "exp": "الـ Mobility هي قدرة الشخص على الحركة بحرية وبشكل مستقل من وضع أو مكان لآخر، زي الـ turning in bed والـ sitting at the bedside، وبتعتمد على functional musculoskeletal وnervous systems. (ص 211)"},
+  {"t": "A contracture is:", "o": ["A permanent shortening of a muscle, tendon, or other tissue that can restrict joint movement", "A temporary loss of muscle tone", "An inflammation of the joint", "A fracture of a long bone"], "a": 0, "exp": "الـ Contracture هي permanent shortening لعضلة أو وتر أو نسيج تاني، وبتقيد حركة الـ joint، وسببها الشائع هو الوضعية الثابتة لفترة طويلة بدون adequate range-of-motion exercises. (ص 215)"},
+  {"t": "Renal calculi in an immobilized client are caused mainly by:", "o": ["Excessive fluid intake", "Altered calcium metabolism and the resulting hypercalcemia", "Repeated urinary catheterization", "Increased physical activity"], "a": 1, "exp": "الـ Renal calculi هي calcium stones بتتكون في الـ renal pelvis وبتعدي في الـ ureters، والسبب في المريض غير المتحرك هو altered calcium metabolism والـ hypercalcemia الناتجة عنه، والـ urinary stasis بتزود خطر الـ UTI والـ calculi. (ص 216)"},
+  {"t": "Resistive exercises are:", "o": ["Carried out entirely by the nurse", "Active exercises performed by the patient by pulling or pushing an opposing force to increase muscle power", "Performed by the patient with assistance from the nurse", "Used only for comatose patients"], "a": 1, "exp": "الـ Resistive exercises هي active exercises بيعملها المريض بسحب أو دفع opposing force عشان يزود muscle power. (ص 218)"},
+  {"t": "When increasing activity gradually for a patient who has been on bed rest, the correct sequence is:", "o": ["Walking → standing → sitting → bed", "Bed → sitting → standing → transferring → walking", "Standing → walking → sitting → transferring", "Transferring → bed → walking → standing"], "a": 1, "exp": "الزيادة التدريجية للنشاط بتبدأ Bed ثم Sitting ثم Standing ثم Transferring ثم Walking، والتقدم بيكون حسب tolerance والحالة السريرية. (ص 221)"},
+  {"t": "Approximately what proportion of total body water is intracellular fluid (ICF)?", "o": ["One-fourth", "One-third", "One-half", "Two-thirds"], "a": 3, "exp": "الـ total body water بيتقسم لقسمين: الـ ICF وبيشكل 2/3 من سوائل الجسم، والـ ECF وبيشكل 1/3، والـ ECF نفسه بيتقسم لـ intravascular وinterstitial وtranscellular. (ص 227)"},
+  {"t": "Osmosis is the process by which fluid moves across a semipermeable membrane from:", "o": ["An area of high solute concentration to an area of low solute concentration", "An area of low solute concentration to an area of high solute concentration", "An area of high hydrostatic pressure to low hydrostatic pressure", "An area of lower concentration to higher concentration with ATP"], "a": 1, "exp": "الـ Osmosis هي حركة السائل عبر semipermeable membrane من منطقة solute concentration أقل لمنطقة أعلى، وبتستمر لحد ما التركيز يتساوى على الجانبين. أما الـ diffusion فمن تركيز أعلى لأقل، والـ filtration حسب الـ hydrostatic pressure. (ص 230)"},
+  {"t": "Oncotic (colloid osmotic) pressure is generated mainly by:", "o": ["Sodium ions in the interstitial space", "Plasma proteins, particularly albumin", "Glucose in the blood", "Potassium inside the cells"], "a": 1, "exp": "الـ oncotic pressure أو colloid osmotic pressure بتتولد أساسًا من plasma proteins وخصوصًا albumin، وبتسحب الماء ناحية الـ intravascular space، عكس الـ hydrostatic pressure اللي بتدفع السائل خارج الـ capillaries. (ص 232)"},
+  {"t": "Aldosterone is a hormone made by cells in the adrenal cortex that:", "o": ["Reabsorbs Na+ into the blood and excretes K+ into the urine", "Excretes Na+ into the urine and reabsorbs K+", "Decreases urine output by acting on the collecting tubules", "Increases perspiration"], "a": 0, "exp": "الـ Aldosterone بتعمله خلايا الـ adrenal cortex، وبيتحكم في مستويات Na+ وK+ في الـ extracellular fluids: بيعيد امتصاص Na+ للدم وفي نفس الوقت يطرد K+ في البول. (ص 237)"},
+  {"t": "Which finding is commonly associated with fluid volume excess (FVE)?", "o": ["Sunken eyes", "Crackles on auscultation", "Dry and sticky mucous membranes", "Poor skin turgor"], "a": 1, "exp": "الـ crackles على الـ auscultation من علامات الـ FVE، ومعاها distended neck vein وedema في الساق والـ sacrum وbounding pulse وdistended abdomen. أما sunken eyes وdry mucous membranes وpoor turgor فمن علامات الـ FVD. (ص 240)"},
+  {"t": "Which of the following is a characteristic of normal urine?", "o": ["Specific gravity 1.005-1.030", "pH 8.5", "Cloudy and turbid", "Strong ammoniacal odor when fresh"], "a": 0, "exp": "من خصائص البول الطبيعي: كمية 1200-1800 cc/24h، لون clear straw أو amber yellow، transparency، ريحة aromatic، pH 5.5-6.5، وspecific gravity من 1.005 إلى 1.030. أما الريحة الـ ammoniacal فبتحصل للبول القديم بسبب تحلل الـ urea إلى ammonia. (ص 250)"},
+  {"t": "Nocturia is:", "o": ["Painful or difficult urination", "The need to get up from sleep in order to void", "Involuntary loss of urine at night by children", "Voiding at frequent intervals during the day"], "a": 1, "exp": "الـ Nocturia هي الحاجة للقيام من النوم عشان التبول، أما الـ enuresis فهي involuntary loss of urine at night (bed wetting) خصوصًا عند الأطفال، والـ dysuria هي difficulty أو pain في التبول. (ص 251)"},
+  {"t": "The presence of albumin in the urine is called:", "o": ["Hematuria", "Pyuria", "Albuminuria", "Glycosuria"], "a": 2, "exp": "الـ Albuminuria هي وجود albumin في البول، وبتكون عادة symptom of kidney disease. والـ hematuria وجود دم، والـ pyuria وجود pus غالبًا من bacterial infection، والـ glycosuria وجود سكر. (ص 251-252)"},
+  {"t": "Overflow voiding, eliminating 25 to 50 ml of urine at frequent intervals, is a sign of:", "o": ["Urinary incontinence", "Urinary retention with an over-distended bladder", "Polyuria", "Dysuria"], "a": 1, "exp": "في الـ urinary retention بيحصل impaired emptying للمثانة والبول يتراكم والمثانة تتوسع، والمريض ممكن يعمل overflow voiding أو incontinence بكميات 25-50 ml على فترات متقاربة. (ص 253-254)"},
+  {"t": "Which measure helps a patient with urinary retention to void?", "o": ["Giving large amounts of IV fluids quickly", "Listening to the sound of running water and providing privacy", "Applying cold to the perineum", "Keeping the patient in a flat supine position"], "a": 1, "exp": "من إجراءات تشجيع التبول في الـ urinary retention: توفير الخصوصية، مساعدة المريض يقعد، سماع صوت الماء الجاري، ماء دافي على المنطقة الفرجية أو حمام دافي، warm bedpan، قربة ماء دافي على أسفل البطن، ووضع إيد المريض في ماء دافي، والـ catheterization لو الإجراءات دي ما نجحتش. (ص 259)"},
+  {"t": "Constipation is best described as:", "o": ["A disease that requires surgery", "A decreased frequency of bowel movements with prolonged or difficult passage of dry hard stool accompanied by pain; it is a symptom not a disease", "The passage of excessively liquid unformed stools", "An accumulation of gas in the stomach"], "a": 1, "exp": "الـ Constipation هي decreased frequency للتبرز مع prolonged أو difficult passage لـ dry hard stool ومعاها pain، والكتاب بيأكد إنها symptom مش disease. (ص 267)"},
+  {"t": "Fecal impaction is:", "o": ["A mass or collection of hardened feces in the folds of the rectum that cannot be expelled", "Excessive formation of gas in the intestine", "A dilated vein in the anal canal", "A viral infection of the bowel"], "a": 0, "exp": "الـ Fecal impaction هي تراكم fecal material بيعمل hard mass في الـ rectum وممكن يمنع مرور الـ normal stool، وسببها عادة poor defecation habits أو unrelieved constipation، وعلاماتها distended abdomen وrectal pain ونزول small amount of liquid stool. (ص 268-269)"},
+  {"t": "Intestinal distention (flatulence) is characterized by:", "o": ["A distended abdomen that gives a drum-like sound upon percussion", "Bright red blood in the stool", "A hard mass in the rectum", "Loss of voluntary control of defecation"], "a": 0, "exp": "الـ Intestinal distention أو flatulence هي excessive formation وaccumulation للغازات في الأمعاء أو المعدة، وعلاماتها distended abdomen بصوت drum-like على الـ percussion، وcolicky pain، وshortness of breath وdyspnea. (ص 269-270)"},
+  {"t": "The initial symptom of small bowel obstruction is usually:", "o": ["Crampy pain that is wavelike and colicky", "Painless rectal bleeding", "Chronic constipation for months", "A hard mass in the rectum"], "a": 0, "exp": "في الـ small bowel obstruction الأعراض الأولية عادة crampy pain wavelike وcolicky، والمريض ممكن يمرر blood وmucus بدون fecal matter أو flatus، وبيحصل vomiting، ولو الانسداد كامل ممكن يحصل fecal vomiting وhypovolemic shock. (ص 271-272)"},
+  {"t": "Guaiac testing of stool is used to:", "o": ["Detect hidden (occult) blood", "Measure stool pH", "Identify parasites only", "Measure fecal fat"], "a": 0, "exp": "من الـ common bowel tests: direct visualization بالـ fiber optic endoscopy، وUGI endoscopy، وcolonoscopy، وfecal specimens للـ ova and parasites، والـ Guaiac testing للكشف عن hidden (occult) blood. (ص 278)"},
+  {"t": "Maslow's cognitive needs center on:", "o": ["Appreciation of beauty and form", "Knowledge and the desire to learn and know things about the world", "Financial security", "Physical safety"], "a": 1, "exp": "الـ Cognitive needs بتركز على المعرفة، وإن الشخص عايز يتعلم ويعرف حاجات عن عالمه ومكانه فيه. أما الـ aesthetic needs فبتخص appreciation of beauty and form. (ص 32)"},
+  {"t": "Aesthetic needs in Maslow's extended hierarchy address:", "o": ["The appreciation of beauty and form", "The need for shelter and food", "The need to help others find meaning", "The need for financial security"], "a": 0, "exp": "الـ Aesthetic needs بتخص appreciation of beauty and form، والناس ممكن تحققها بالاستمتاع أو الإبداع في الموسيقى والفن والأدب وغيرها من أشكال التعبير. (ص 33)"},
+  {"t": "Which of the following is included in Maslow's physiological needs?", "o": ["Friendship and social acceptance", "Shelter and avoidance of pain", "Recognition and appreciation", "Self-realization"], "a": 1, "exp": "الـ Physiological needs بتشمل water وfood وair وelimination وrest وsleep وtemperature maintenance وavoidance of pain وshelter. (ص 30)"},
+  {"t": "In Anthony Robbins' list, the need to be special and worthy of attention is:", "o": ["Certainty", "Significance", "Contribution", "Love and connection"], "a": 1, "exp": "الـ Significance عند Robbins هي الحاجة إن الشخص يكون special وworthy of attention. والـ Certainty هي الأمان والثبات، والـ Contribution هي العطاء والخدمة لما هو أبعد من الذات. (ص 35)"},
+  {"t": "Which of the following appears in the book's \"Other Classification for Human Needs\"?", "o": ["Spiritual needs", "Cognitive needs", "Aesthetic needs", "Transcendence needs"], "a": 0, "exp": "التصنيف التاني للاحتياجات في الكتاب: physiological، safety، psychological، social، spiritual needs. أما cognitive وaesthetic وtranscendence فهي من إضافات ماسلو الثمانية. (ص 35)"}
+];
+
+/* ============ SETS ============ */
+const SETS = {
+  set1: { pool: RAW_QUESTIONS_FINAL, shuffle: true, heroSub: 'إمتحان شامل 2 — كل المحاضرات' }
+};
+let activeSet = 'set1';
+
+/* ============ SHUFFLE OPTIONS ============ */
+function shuffleOptions(q) {
+  const indexed = q.o.map((text, originalIndex) => ({ text, isCorrect: originalIndex === q.a }));
+  for (let i = indexed.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+  }
+  return {
+    t: q.t,
+    o: indexed.map(item => item.text),
+    a: indexed.findIndex(item => item.isCorrect),
+    exp: q.exp || null
+  };
+}
+
+/* ============ ENGINE ============ */
+let questions, i, correct, wrong, answers, wrongSet, answered;
+const LETTERS = ['A','B','C','D','E','F'];
+
+function escapeHtml(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function shuffle(arr) {
+  for (let k = arr.length - 1; k > 0; k--) {
+    const j = Math.floor(Math.random() * (k + 1));
+    [arr[k], arr[j]] = [arr[j], arr[k]];
+  }
+  return arr;
+}
+
+function prepareQuestions(pool) {
+  const randomizedOrder = shuffle(pool.slice());
+  return randomizedOrder.map(q => shuffleOptions(q));
+}
+
+function init(pool) {
+  const cfg = SETS[activeSet] || SETS.set1;
+  questions = prepareQuestions(pool);
+  i = 0; correct = 0; wrong = 0;
+  answers = new Array(questions.length).fill(null);
+  wrongSet = []; answered = 0;
+  document.getElementById('totalBadge').textContent = questions.length + ' Questions';
+  document.getElementById('heroSub').textContent = cfg.heroSub;
+  render();
+}
+
+function updateTop() {
+  const total = questions.length;
+  document.getElementById('sCorrect').textContent = correct;
+  document.getElementById('sWrong').textContent   = wrong;
+  document.getElementById('sRemain').textContent  = Math.round(((total - answered) / total) * 100) + '%';
+  document.getElementById('progLabel').textContent = 'Question ' + (i + 1) + ' / ' + total;
+  document.getElementById('progFill').style.width  = ((i + 1) / total * 100) + '%';
+  document.getElementById('prog-bar').style.width  = ((i + 1) / total * 100) + '%';
+}
+
+function render() {
+  updateTop();
+  const q = questions[i];
+  document.getElementById('app').innerHTML = `
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-num">Question ${i + 1} / ${questions.length}</div>
+      </div>
+      <div class="q-text">${escapeHtml(q.t)}</div>
+      <div class="options">
+        ${q.o.map((o, idx) => `
+          <div class="opt" id="opt${idx}" onclick="choose(${idx})">
+            <div class="opt-letter">${LETTERS[idx] || idx+1}</div>${escapeHtml(o)}
+          </div>`).join('')}
+      </div>
+      <div class="feedback-bar answer-feedback" aria-hidden="true"></div>
+      <div class="explanation answer-explanation" aria-hidden="true">${escapeHtml(q.exp || '')}</div>
+      <div class="nav-btns">
+        <button class="btn btn-skip" onclick="skip()"><i class="fa-solid fa-forward"></i> Skip</button>
+      </div>
+    </div>`;
+}
+
+function choose(v) {
+  if (answers[i] !== null) return;
+  answers[i] = v; answered++;
+  const q = questions[i];
+  const ok = v === q.a;
+  ok ? correct++ : wrong++;
+  updateTop();
+
+  q.o.forEach((_, idx) => {
+    const el = document.getElementById('opt' + idx);
+    el.classList.add('disabled');
+    if (idx === q.a) el.classList.add('correct');
+    else if (idx === v) el.classList.add('wrong');
+  });
+
+  const card = document.querySelector('.q-card');
+  const fb = card.querySelector('.answer-feedback');
+  fb.className = 'feedback-bar answer-feedback ' + (ok ? 'ok' : 'no') + ' revealed';
+  fb.setAttribute('aria-hidden', 'false');
+  fb.innerHTML = ok
+    ? `<span class="feedback-icon">🎉</span><span>عسل جدا ، اللهم بارك</span>`
+    : `<span class="feedback-icon">😕</span><span>ركز يا سكر</span>`;
+
+
+  const exp = card.querySelector('.answer-explanation');
+  exp.classList.add('revealed');
+  exp.setAttribute('aria-hidden', 'false');
+
+  card.querySelector('.nav-btns').innerHTML = `
+    <button class="btn btn-next" onclick="next()">
+      ${i < questions.length - 1
+        ? '<i class="fa-solid fa-arrow-right"></i> Next Question'
+        : '<i class="fa-solid fa-flag-checkered"></i> Finish Exam'}
+    </button>`;
+}
+
+function skip() {
+  if (answers[i] === null) { answers[i] = -1; answered++; wrong++; updateTop(); }
+  next();
+}
+
+function next() {
+  if (i < questions.length - 1) { i++; render(); }
+  else finish();
+}
+
+function finish() {
+  const total = questions.length;
+  const score = Math.round((correct / total) * 100);
+
+  const wrongItems = [];
+  questions.forEach((q, idx) => {
+    if (answers[idx] !== q.a) wrongItems.push({...q, myAns: answers[idx]});
+  });
+  wrongSet = [...new Map(wrongItems.map(q => [q.t, q])).values()];
+
+  let grade, gradeColor;
+  if      (score >= 90) { grade = '🥇 Excellent';     gradeColor = 'var(--success)'; }
+  else if (score >= 75) { grade = '🥈 Very Good';      gradeColor = 'var(--accent)'; }
+  else if (score >= 60) { grade = '🥉 Good';           gradeColor = 'var(--warn)'; }
+  else                  { grade = '📚 Needs Review';   gradeColor = 'var(--danger)'; }
+
+  const circ  = 2 * Math.PI * 45;
+  const offset = circ - (score / 100) * circ;
+
+  const reportHTML = questions.map((q, idx) => {
+    const ok = answers[idx] === q.a;
+    return `<div class="report-item ${ok ? 'ok' : 'no'}">
+      <div class="ri-q">${ok ? '✅' : '❌'} ${escapeHtml(q.t)}</div>
+      ${!ok ? `
+        <div class="ri-row"><span class="ri-badge ri-yours">Your Answer</span> ${escapeHtml(answers[idx] >= 0 ? q.o[answers[idx]] : 'Skipped')}</div>
+        <div class="ri-row"><span class="ri-badge ri-right">Correct</span> ${escapeHtml(q.o[q.a])}</div>` : ''}
+      ${q.exp ? `<div class="ri-exp"><div class="ri-exptext">${escapeHtml(q.exp)}</div></div>` : ''}
+    </div>`;
+  }).join('');
+
+  document.getElementById('prog-bar').style.width = '100%';
+  document.getElementById('app').innerHTML = `
+    <div class="result-hero">
+      <div class="score-ring">
+        <svg viewBox="0 0 110 110">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#0ea5e9"/>
+              <stop offset="50%"  stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#ec4899"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg"   cx="55" cy="55" r="45" stroke-dasharray="${circ}" stroke-dashoffset="0"/>
+          <circle class="ring-fill" cx="55" cy="55" r="45" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" id="ringFill"/>
+        </svg>
+        <div class="score-num">${score}</div>
+        <div class="score-pct">%</div>
+      </div>
+      <div class="result-grade" style="color:${gradeColor}">${grade}</div>
+      <div class="result-sub">You answered ${answered} out of ${total} questions</div>
+      <div class="result-stats">
+        <div class="rs"><div class="n" style="color:var(--success)">${correct}</div><div class="l">Correct</div></div>
+        <div class="rs"><div class="n" style="color:var(--danger)">${wrong}</div><div class="l">Wrong</div></div>
+        <div class="rs"><div class="n" style="color:var(--accent)">${total-answered<0?0:total-answered}</div><div class="l">Unanswered</div></div>
+      </div>
+    </div>
+    <div class="result-actions">
+      ${wrongSet.length ? `<button class="btn btn-retry" onclick="retryWrong()"><i class="fa-solid fa-rotate-right"></i> Retry Wrong (${wrongSet.length})</button>` : ''}
+      <button class="btn btn-home" onclick="init(SETS[activeSet].pool)"><i class="fa-solid fa-shuffle"></i> ${SETS[activeSet].shuffle ? 'New Random Exam' : 'ابدأ المجموعة دي من الأول'}</button>
+      <a href="https://gaith-team.github.io/exam/" class="btn btn-home" style="text-decoration:none;"><i class="fa-solid fa-house"></i> Back to Subjects</a>
+    </div>
+    <div style="margin-top:28px">
+      <div style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--text2)">📋 Detailed Report</div>
+      ${reportHTML}
+    </div>`;
+
+  setTimeout(() => { document.getElementById('ringFill').style.strokeDashoffset = offset; }, 100);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function retryWrong() {
+  const pool = wrongSet.map(q => {
+    const raw = SETS[activeSet].pool.find(r => r.t === q.t);
+    return raw || q;
+  });
+  questions = prepareQuestions(pool);
+  i = 0; correct = 0; wrong = 0;
+  answers = new Array(questions.length).fill(null);
+  wrongSet = []; answered = 0;
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* THEME */
+const themeBtn = document.getElementById('themeBtn');
+let theme = localStorage.getItem('theme') || 'light';
+function applyTheme(t) {
+  theme = t;
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : '');
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', t);
+}
+applyTheme(theme);
+themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+
+init(SETS[activeSet].pool);
+</script>
+</body>
+</html>
+
