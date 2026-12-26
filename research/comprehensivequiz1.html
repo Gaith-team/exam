@@ -241,8 +241,9 @@ nav {
 .explanation {
   margin:0 18px 14px; padding:12px 14px;
   background:rgba(99,102,241,.06);
-  border-radius:10px; border-left:3px solid var(--accent);
+  border-radius:10px; border-right:3px solid var(--accent);
   font-size:13px; color:var(--text2); line-height:1.6; display:none;
+  direction:rtl; text-align:right;
 }
 
 /* NAV BTNS */
@@ -328,41 +329,13 @@ footer {
 }
 
 
-/* SET PICKER */
-.set-picker {
-  background:var(--card); border:1px solid var(--bc); border-radius:var(--r);
-  padding:13px; margin-bottom:16px;
-  box-shadow:0 2px 8px rgba(99,102,241,.08);
-}
-.set-picker-title {
-  font-size:12px; font-weight:700; color:var(--text3);
-  margin-bottom:9px; display:flex; align-items:center; gap:6px;
-}
-.set-btns { display:flex; flex-direction:column; gap:8px; }
-.set-btn {
-  display:flex; align-items:center; gap:9px; text-align:right;
-  padding:11px 13px; border-radius:12px; cursor:pointer; width:100%;
-  border:1.5px solid var(--bc); background:var(--bg);
-  font-family:'Cairo',sans-serif; font-size:13px; font-weight:700; color:var(--text);
-  transition:var(--tr);
-}
-.set-btn:hover { border-color:var(--accent); background:var(--accent-glow); }
-.set-btn.active { border-color:var(--accent); background:var(--accent-glow); color:var(--accent-dark); box-shadow:0 2px 10px var(--accent-glow); }
-.set-btn i { color:var(--accent); font-size:13px; }
-.set-btn .sb-badge {
-  margin-left:auto; flex-shrink:0;
-  font-size:11px; font-weight:900; color:#fff;
-  background:var(--grad-main); border-radius:50px; padding:2px 9px;
-}
-.set-btn.active .sb-badge { background:var(--grad-btn); }
-
 /* explanation inside the final report */
 .ri-exp {
   margin-top:9px; padding:9px 11px; border-radius:9px;
-  background:rgba(99,102,241,.06); border-left:3px solid var(--accent);
+  background:rgba(99,102,241,.06); border-right:3px solid var(--accent);
+  direction:rtl; text-align:right;
 }
-.ri-exp .ri-badge { background:rgba(99,102,241,.12); color:var(--accent); }
-.ri-exptext { font-size:12px; color:var(--text2); line-height:1.7; margin-top:6px; }
+.ri-exptext { font-size:12px; color:var(--text2); line-height:1.7; }
 
 @media(max-width:480px) {
   nav { padding:0 14px; }
@@ -401,20 +374,6 @@ footer {
 </div>
 
 <div class="shell">
-  <div class="set-picker">
-    <div class="set-picker-title"><i class="fa-solid fa-layer-group"></i> اختار مجموعة الأسئلة</div>
-    <div class="set-btns">
-      <button class="set-btn active" id="setBtn1" onclick="switchSet('set1')">
-        <i class="fa-solid fa-list-check"></i> إمتحان شامل 1 عالمنهج
-        <span class="sb-badge" id="setBadge1">43</span>
-      </button>
-      <button class="set-btn" id="setBtn2" onclick="switchSet('set2')">
-        <i class="fa-solid fa-book-open"></i> أسئلة الفاينال + تفسير من الكتاب
-        <span class="sb-badge" id="setBadge2">70</span>
-      </button>
-    </div>
-  </div>
-
   <div class="stats-row">
     <div class="stat-box"><div class="val stat-correct" id="sCorrect">0</div><div class="lbl">✔ Correct</div></div>
     <div class="stat-box"><div class="val stat-wrong"   id="sWrong">0</div><div class="lbl">✖ Wrong</div></div>
@@ -438,94 +397,7 @@ footer {
 </footer>
 
 <script>
-const RAW_QUESTIONS = [
-{t:"Which of the following best defines nursing research?",o:["A method of patient treatment","A systematic inquiry to develop nursing knowledge","A hospital management strategy","A nursing education program"],a:1},
-
-{t:"The variable that is affected by another variable is called:",o:["Independent variable","Extraneous variable","Dependent variable","Control variable"],a:2},
-
-{t:"Which of the following is an example of an independent variable?",o:["Pain level","Quality of life","Educational program","Patient satisfaction"],a:2},
-
-{t:"One criterion of good research is that it should be:",o:["Biased","Replicable","Complicated","Expensive"],a:1},
-
-{t:"The purpose of nursing research is to:",o:["Increase hospital costs","Support evidence-based practice","Reduce patient care","Replace clinical judgment"],a:1},
-
-{t:"Which step comes first in the research process?",o:["Literature review","Data analysis","Identify the problem","Conclusion"],a:2},
-
-{t:"A research problem should address:",o:["A knowledge gap","A personal opinion","A hospital rule","A statistical formula"],a:0},
-
-{t:"Which is NOT a source of a research problem?",o:["Previous studies","Existing theories","Daily experiences","Personal hobbies only"],a:3},
-
-{t:"Research objectives should be:",o:["SMART","Complicated","General only","Impossible to measure"],a:0},
-
-{t:"The letter 'R' in SMART objectives stands for:",o:["Researchable","Relevant","Reliable","Reported"],a:1},
-
-{t:"A research question should be:",o:["Broad and vague","Specific and answerable","Based on opinion","Very difficult to understand"],a:1},
-
-{t:"Which type of research question investigates relationships between variables?",o:["Descriptive","Relationship","Historical","Evaluative"],a:1},
-
-{t:"A hypothesis is:",o:["A proven fact","A prediction of relationships","A literature review","A research design"],a:1},
-
-{t:"The hypothesis that predicts no relationship between variables is:",o:["Directional hypothesis","Complex hypothesis","Simple hypothesis","Null hypothesis"],a:3},
-
-{t:"A simple hypothesis involves:",o:["One independent and one dependent variable","Three variables","Multiple outcomes only","No variables"],a:0},
-
-{t:"Which type of hypothesis predicts the direction of the relationship?",o:["Null","Associative","Directional","Complex"],a:2},
-
-{t:"The literature review helps the researcher to:",o:["Identify research gaps","Select participants","Analyze data","Write recommendations"],a:0},
-
-{t:"A primary source in literature review is:",o:["Dictionary","Original research article","Textbook","Encyclopedia"],a:1},
-
-{t:"One pitfall of literature review is:",o:["Using updated references","Omission of recent work","Logical organization","Identifying gaps"],a:1},
-
-{t:"Research design refers to:",o:["A statistical test","A sampling method","The blueprint of the study","A research question"],a:2},
-
-{t:"The major purpose of research design is to:",o:["Increase sample size","Answer the research question accurately","Reduce references","Improve writing style"],a:1},
-
-{t:"Which research design is used to determine cause and effect?",o:["Descriptive","Correlational","Experimental","Retrospective"],a:2},
-
-{t:"Random assignment is a feature of:",o:["True experimental design","Descriptive design","Correlational design","Cross-sectional design"],a:0},
-
-{t:"Quasi-experimental studies differ from true experiments because:",o:["They use no variables","They lack complete randomization","They have no intervention","They have no participants"],a:1},
-
-{t:"Non-experimental research:",o:["Manipulates variables","Uses interventions","Observes variables naturally","Requires random assignment"],a:2},
-
-{t:"Descriptive research aims mainly to:",o:["Establish causality","Describe phenomena","Test treatments","Compare interventions"],a:1},
-
-{t:"Cross-sectional studies collect data:",o:["Over many years","At one point in time","After intervention only","Before intervention only"],a:1},
-
-{t:"Longitudinal studies are useful for studying:",o:["Changes over time","Single events","Immediate outcomes only","Historical records"],a:0},
-
-{t:"Correlational research examines:",o:["Cause-effect relationships","Variable relationships","Interventions","Treatment effectiveness"],a:1},
-
-{t:"Sampling is:",o:["Studying all members of a population","Selecting a representative group","Collecting data","Analyzing results"],a:1},
-
-{t:"The first step in sampling is to identify:",o:["The questionnaire","The population","The hypothesis","The statistics"],a:1},
-
-{t:"A sample should:",o:["Represent the population","Be larger than the population","Contain all population members","Exclude important groups"],a:0},
-
-{t:"Why is sampling commonly used?",o:["It is more expensive","It saves time and cost","It increases bias","It replaces data analysis"],a:1},
-
-{t:"The target population refers to:",o:["The selected sample","All individuals of interest","The researcher","The study setting"],a:1},
-
-{t:"Which characteristic is essential for a good research question?",o:["Ambiguity","Specificity","Complex wording","Personal opinion"],a:1},
-
-{t:"The aim of the study is:",o:["The overall purpose","The sample size","The research tool","The statistical method"],a:0},
-
-{t:"Research objectives are derived from:",o:["References","Research aim","Sample","Budget"],a:1},
-
-{t:"A good hypothesis should be:",o:["Testable","Unclear","Impossible to measure","Based on assumptions only"],a:0},
-
-{t:"Which research design is most suitable for describing nurses' knowledge about infection control?",o:["Experimental","Descriptive","Quasi-experimental","Longitudinal"],a:1},
-
-{t:"The relationship between nurses' knowledge and performance is best studied using:",o:["Correlational design","Experimental design","Case study","Historical study"],a:0},
-
-{t:"Research findings should be:",o:["Biased","Hidden","Clearly reported","Based on opinions"],a:2},
-
-{t:"A good research problem should be:",o:["Ethical and researchable","Impossible to solve","Based on rumors","Very broad"],a:0},
-
-{t:"The best title for a descriptive study usually begins with:",o:["Effect of","Relationship between","Assessment of","Comparison of"],a:2}
-]; 
-/* ============ SET 2: أسئلة الفاينال (من الملف اللي بعته) + تفسير كل سؤال من الكتاب ============ */
+/* ============ QUESTIONS: أسئلة الفاينال + تفسير كل سؤال من الكتاب ============ */
 const RAW_QUESTIONS_FINAL = [
 {t:"Individuals who provide information directly in a study are called:",o:["Investigators","Respondents","Raters","Consultants"],a:1,exp:"الكتاب بيقول إن الأشخاص اللي بيدّوا معلومات مباشرة في الدراسة هما الـ subjects أو study participants، ومعروفين كمان باسم respondents (ص 5)."},
 {t:"The variable believed to cause or influence another is the:",o:["Dependent variable","Outcome variable","Independent variable","Discrete variable"],a:2,exp:"الـ independent variable هو المتغير اللي بنعتقد إنه بيسبب أو بيأثر في متغير تاني، زي ما الـ lung cancer بيعتمد على الـ smoking (ص 5)."},
@@ -602,21 +474,10 @@ const RAW_QUESTIONS_FINAL = [
 
 /* ============ SETS ============ */
 const SETS = {
-  set1: { pool: RAW_QUESTIONS,       minutes: 35, shuffle: true,  timeLabel: '35 Minutes', modeLabel: 'Randomized',
-          heroSub: 'إمتحان شامل 1 عالمنهج' },
-  set2: { pool: RAW_QUESTIONS_FINAL, minutes: 60, shuffle: false, timeLabel: '60 Minutes', modeLabel: 'بالترتيب زي ما هي',
-          heroSub: 'أسئلة الفاينال — كل سؤال مع تفسيره من الكتاب' }
+  set1: { pool: RAW_QUESTIONS_FINAL, minutes: 60, shuffle: false, timeLabel: '60 Minutes', modeLabel: 'بالترتيب زي ما هي',
+          heroSub: 'إمتحان شامل 1 عالمنهج' }
 };
 let activeSet = 'set1';
-
-function switchSet(key) {
-  if (!SETS[key] || key === activeSet) return;
-  activeSet = key;
-  document.getElementById('setBtn1').classList.toggle('active', key === 'set1');
-  document.getElementById('setBtn2').classList.toggle('active', key === 'set2');
-  init(SETS[key].pool);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
 
 /* ============ SHUFFLE OPTIONS ============ */
 function shuffleOptions(q) {
@@ -740,7 +601,7 @@ function choose(v) {
   if (q.exp) {
     const exp = document.createElement('div');
     exp.className = 'explanation'; exp.style.display = 'block';
-    exp.innerHTML = '<b>💬 التفسير من الكتاب:</b> ' + q.exp;
+    exp.innerHTML = q.exp;
     fb.after(exp);
   }
 
@@ -789,7 +650,7 @@ function finish() {
       ${!ok ? `
         <div class="ri-row"><span class="ri-badge ri-yours">Your Answer</span> ${answers[idx] >= 0 ? q.o[answers[idx]] : 'Skipped'}</div>
         <div class="ri-row"><span class="ri-badge ri-right">Correct</span> ${q.o[q.a]}</div>` : ''}
-      ${q.exp ? `<div class="ri-exp"><span class="ri-badge">التفسير من الكتاب</span><div class="ri-exptext">${q.exp}</div></div>` : ''}
+      ${q.exp ? `<div class="ri-exp"><div class="ri-exptext">${q.exp}</div></div>` : ''}
     </div>`;
   }).join('');
 
@@ -858,8 +719,6 @@ function applyTheme(t) {
 applyTheme(theme);
 themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
 
-document.getElementById('setBadge1').textContent = RAW_QUESTIONS.length;
-document.getElementById('setBadge2').textContent = RAW_QUESTIONS_FINAL.length;
 init(SETS[activeSet].pool);
 </script>
 </body>
