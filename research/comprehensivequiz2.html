@@ -241,8 +241,9 @@ nav {
 .explanation {
   margin:0 18px 14px; padding:12px 14px;
   background:rgba(99,102,241,.06);
-  border-radius:10px; border-left:3px solid var(--accent);
+  border-radius:10px; border-right:3px solid var(--accent);
   font-size:13px; color:var(--text2); line-height:1.6; display:none;
+  direction:rtl; text-align:right;
 }
 
 /* NAV BTNS */
@@ -328,41 +329,13 @@ footer {
 }
 
 
-/* SET PICKER */
-.set-picker {
-  background:var(--card); border:1px solid var(--bc); border-radius:var(--r);
-  padding:13px; margin-bottom:16px;
-  box-shadow:0 2px 8px rgba(99,102,241,.08);
-}
-.set-picker-title {
-  font-size:12px; font-weight:700; color:var(--text3);
-  margin-bottom:9px; display:flex; align-items:center; gap:6px;
-}
-.set-btns { display:flex; flex-direction:column; gap:8px; }
-.set-btn {
-  display:flex; align-items:center; gap:9px; text-align:right;
-  padding:11px 13px; border-radius:12px; cursor:pointer; width:100%;
-  border:1.5px solid var(--bc); background:var(--bg);
-  font-family:'Cairo',sans-serif; font-size:13px; font-weight:700; color:var(--text);
-  transition:var(--tr);
-}
-.set-btn:hover { border-color:var(--accent); background:var(--accent-glow); }
-.set-btn.active { border-color:var(--accent); background:var(--accent-glow); color:var(--accent-dark); box-shadow:0 2px 10px var(--accent-glow); }
-.set-btn i { color:var(--accent); font-size:13px; }
-.set-btn .sb-badge {
-  margin-left:auto; flex-shrink:0;
-  font-size:11px; font-weight:900; color:#fff;
-  background:var(--grad-main); border-radius:50px; padding:2px 9px;
-}
-.set-btn.active .sb-badge { background:var(--grad-btn); }
-
 /* explanation inside the final report */
 .ri-exp {
   margin-top:9px; padding:9px 11px; border-radius:9px;
-  background:rgba(99,102,241,.06); border-left:3px solid var(--accent);
+  background:rgba(99,102,241,.06); border-right:3px solid var(--accent);
+  direction:rtl; text-align:right;
 }
-.ri-exp .ri-badge { background:rgba(99,102,241,.12); color:var(--accent); }
-.ri-exptext { font-size:12px; color:var(--text2); line-height:1.7; margin-top:6px; }
+.ri-exptext { font-size:12px; color:var(--text2); line-height:1.7; }
 
 @media(max-width:480px) {
   nav { padding:0 14px; }
@@ -401,20 +374,6 @@ footer {
 </div>
 
 <div class="shell">
-  <div class="set-picker">
-    <div class="set-picker-title"><i class="fa-solid fa-layer-group"></i> اختار مجموعة الأسئلة</div>
-    <div class="set-btns">
-      <button class="set-btn active" id="setBtn1" onclick="switchSet('set1')">
-        <i class="fa-solid fa-list-check"></i> إمتحان شامل 2 عالمنهج
-        <span class="sb-badge" id="setBadge1">--</span>
-      </button>
-      <button class="set-btn" id="setBtn2" onclick="switchSet('set2')">
-        <i class="fa-solid fa-book-open"></i> أسئلة الفاينال + تفسير من الكتاب
-        <span class="sb-badge" id="setBadge2">--</span>
-      </button>
-    </div>
-  </div>
-
   <div class="stats-row">
     <div class="stat-box"><div class="val stat-correct" id="sCorrect">0</div><div class="lbl">✔ Correct</div></div>
     <div class="stat-box"><div class="val stat-wrong"   id="sWrong">0</div><div class="lbl">✖ Wrong</div></div>
@@ -438,88 +397,7 @@ footer {
 </footer>
 
 <script>
-const RAW_QUESTIONS = [
-{t:"According to the course, research is divided into:",o:["Basic and applied","Qualitative and quantitative","Re-search and Search","Experimental and non-experimental"],a:2},
-
-{t:"The term 'search' means:",o:["To collect data only","To prove a hypothesis","To look for something carefully and test it","To write a report"],a:2},
-
-{t:"Which of the following is considered processed data?",o:["Facts","Observations","Information","Measurements"],a:2},
-
-{t:"Bias in research refers to:",o:["Accurate measurement","Influence that distorts findings","Random assignment","Ethical approval"],a:1},
-
-{t:"Which of the following is NOT a purpose of nursing research?",o:["Improve quality of care","Develop evidence-based practice","Increase patient harm","Solve nursing problems"],a:2},
-
-{t:"Good research should be:",o:["Replicable","Personal","Subjective","Confidential only"],a:0},
-
-{t:"Which characteristic of high-quality research means findings can be applied to other settings?",o:["Reliability","Generalizability","Feasibility","Objectivity"],a:1},
-
-{t:"A nurse attending research conferences is performing which role?",o:["Data collector","Research consumer","Research participant","Statistician"],a:1},
-
-{t:"Clinical research mainly focuses on:",o:["Hospital budgets","Biological and behavioral investigations","Nursing schedules","Teaching methods only"],a:1},
-
-{t:"Health systems research examines:",o:["Drug composition","Availability and quality of healthcare services","Cell biology","Human anatomy"],a:1},
-
-{t:"Which step follows identifying the problem in the research process?",o:["Data analysis","Determine the study purpose","Conclusion","Publication"],a:1},
-
-{t:"The review of literature helps researchers to:",o:["Ignore previous findings","Understand existing knowledge","Reduce sample size","Avoid hypotheses"],a:1},
-
-{t:"A protocol differs from a thesis because it:",o:["Contains results","Is written after data collection","Represents a future plan","Contains conclusions"],a:2},
-
-{t:"The title of a research proposal should be:",o:["In question form","Long and detailed","Clear and understandable","Written in abbreviations"],a:2},
-
-{t:"Which section expresses the magnitude of the problem?",o:["References","Introduction","Results","Appendix"],a:1},
-
-{t:"In proposal critique, references should be:",o:["Old only","Alphabetically arranged","Without authors","Unpublished only"],a:1},
-
-{t:"The significance of the study is usually added at the end of:",o:["Methodology","Introduction","Results","References"],a:1},
-
-{t:"Research questions in descriptive studies are usually based on:",o:["Hypotheses","Objectives","Statistical tests","Sampling methods"],a:1},
-
-{t:"A good research problem should contribute to:",o:["Existing body of research","Personal opinions","Administrative reports","Financial gain"],a:0},
-
-{t:"Which source of research problems comes from everyday nursing situations?",o:["Theories","Daily problems","Technology","Literature"],a:1},
-
-{t:"Research objectives are generally written using:",o:["Past tense","Action verbs","Statistical symbols","Questions only"],a:1},
-
-{t:"Which phrase is suitable for a research aim?",o:["This study aims to evaluate...","Data were analyzed...","The results showed...","The sample consisted of..."],a:0},
-
-{t:"A research question is derived mainly from:",o:["References","Research problem","Budget","Population"],a:1},
-
-{t:"Which is a characteristic of a good research question?",o:["Broad scope","Feasible to answer","Opinion-based","Very complex wording"],a:1},
-
-{t:"A descriptive question mainly seeks to:",o:["Determine cause","Describe a phenomenon","Predict outcomes","Test interventions"],a:1},
-
-{t:"An associative hypothesis predicts:",o:["No relationship","A relationship between variables","A treatment effect only","Random differences"],a:1},
-
-{t:"A complex hypothesis includes:",o:["One variable","No variables","Two or more variables","One dependent variable only"],a:2},
-
-{t:"A non-directional hypothesis predicts:",o:["Positive relationship only","Negative relationship only","A relationship without specifying direction","No relationship"],a:2},
-
-{t:"One function of a hypothesis is to:",o:["Guide the investigation","Replace objectives","Determine sample size","Analyze data"],a:0},
-
-{t:"Which is NOT a characteristic of a good hypothesis?",o:["Testable","Conceptually clear","Based on opinion only","Operationalized"],a:2},
-
-{t:"Literature review is best defined as:",o:["A summary of existing knowledge","A statistical procedure","A sampling strategy","A questionnaire"],a:0},
-
-{t:"Which source is considered secondary literature?",o:["Original study report","Research article","Dictionary","Experimental findings"],a:2},
-
-{t:"The first step in conducting a literature review is:",o:["Write conclusions","Search existing literature","Analyze data","Select statistics"],a:1},
-
-{t:"A conceptual framework is mainly developed from:",o:["Theoretical framework","Results","Recommendations","Budget"],a:0},
-
-{t:"Organizing literature by publication dates is called:",o:["Topical order","Problem-cause-solution","Chronological order","Specific-general order"],a:2},
-
-{t:"Which is a pitfall of literature review?",o:["Identifying gaps","Recent references","Insufficient information","Logical progression"],a:2},
-
-{t:"Research design is often called:",o:["Research blueprint","Research sample","Research outcome","Research objective"],a:0},
-
-{t:"One purpose of research design is to:",o:["Increase bias","Minimize waste of time and money","Avoid planning","Reduce validity"],a:1},
-
-{t:"Neutrality in research design means:",o:["Research free from bias","No sample selection","No data analysis","No variables"],a:0},
-
-{t:"Generalization means the findings can apply to:",o:["One participant only","The researcher","A wider population","One hospital only"],a:2}
-]; 
-/* ============ SET 2: أسئلة الفاينال (من الملف اللي بعته) + تفسير كل سؤال من الكتاب ============ */
+/* ============ QUESTIONS: أسئلة الفاينال + تفسير كل سؤال من الكتاب ============ */
 const RAW_QUESTIONS_FINAL = [
 {t:"Attributes of a person or object that take different values are:",o:["Settings","Samples","Variables","Aims"],a:2,exp:"الكتاب بيعرّف الـ variables إنها attributes of a person or object that varies أو بتاخد قيم مختلفة، زي الـ body temperature والـ age والـ heart rate (ص 5)."},
 {t:"A subset of the population selected to participate is the:",o:["Sample","Setting","Study","Group of raters"],a:0,exp:"الـ sample هي subset من الـ population بيختارها الباحث عشان تشارك في الدراسة (ص 6)."},
@@ -596,21 +474,10 @@ const RAW_QUESTIONS_FINAL = [
 
 /* ============ SETS ============ */
 const SETS = {
-  set1: { pool: RAW_QUESTIONS,       minutes: 35, shuffle: true,  timeLabel: '35 Minutes', modeLabel: 'Randomized',
-          heroSub: "إمتحان شامل 2 عالمنهج" },
-  set2: { pool: RAW_QUESTIONS_FINAL, minutes: 60, shuffle: false, timeLabel: '60 Minutes', modeLabel: 'بالترتيب زي ما هي',
-          heroSub: 'أسئلة الفاينال — كل سؤال مع تفسيره من الكتاب' }
+  set1: { pool: RAW_QUESTIONS_FINAL, minutes: 60, shuffle: false, timeLabel: '60 Minutes', modeLabel: 'بالترتيب زي ما هي',
+          heroSub: 'إمتحان شامل 2 عالمنهج' }
 };
 let activeSet = 'set1';
-
-function switchSet(key) {
-  if (!SETS[key] || key === activeSet) return;
-  activeSet = key;
-  document.getElementById('setBtn1').classList.toggle('active', key === 'set1');
-  document.getElementById('setBtn2').classList.toggle('active', key === 'set2');
-  init(SETS[key].pool);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
 
 /* ============ SHUFFLE OPTIONS ============ */
 function shuffleOptions(q) {
@@ -733,7 +600,7 @@ function choose(v) {
   if (q.exp) {
     const exp = document.createElement('div');
     exp.className = 'explanation'; exp.style.display = 'block';
-    exp.innerHTML = '<b>💬 التفسير من الكتاب:</b> ' + q.exp;
+    exp.innerHTML = q.exp;
     fb.after(exp);
   }
 
@@ -782,7 +649,7 @@ function finish() {
       ${!ok ? `
         <div class="ri-row"><span class="ri-badge ri-yours">Your Answer</span> ${answers[idx] >= 0 ? q.o[answers[idx]] : 'Skipped'}</div>
         <div class="ri-row"><span class="ri-badge ri-right">Correct</span> ${q.o[q.a]}</div>` : ''}
-      ${q.exp ? `<div class="ri-exp"><span class="ri-badge">التفسير من الكتاب</span><div class="ri-exptext">${q.exp}</div></div>` : ''}
+      ${q.exp ? `<div class="ri-exp"><div class="ri-exptext">${q.exp}</div></div>` : ''}
     </div>`;
   }).join('');
 
@@ -851,8 +718,6 @@ function applyTheme(t) {
 applyTheme(theme);
 themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
 
-document.getElementById('setBadge1').textContent = RAW_QUESTIONS.length;
-document.getElementById('setBadge2').textContent = RAW_QUESTIONS_FINAL.length;
 init(SETS[activeSet].pool);
 </script>
 </body>
