@@ -234,6 +234,11 @@ nav {
   animation:popIn .4s cubic-bezier(.34,1.56,.64,1);
 }
 @keyframes popIn { from{transform:scale(.8);opacity:0} to{transform:scale(1);opacity:1} }
+.q-card .answer-feedback { height:54px; box-sizing:border-box; visibility:hidden; }
+.q-card .answer-feedback.revealed { visibility:visible; }
+.q-card .answer-explanation { display:block; visibility:hidden; }
+.q-card .answer-explanation.revealed { visibility:visible; }
+#app { overflow-anchor:none; }
 .feedback-bar.ok { background:rgba(22,163,74,.1);  color:var(--success); border:1px solid rgba(22,163,74,.25); }
 .feedback-bar.no { background:rgba(220,38,38,.08); color:var(--danger);  border:1px solid rgba(220,38,38,.2); }
 .feedback-icon { font-size:20px; }
@@ -369,7 +374,6 @@ footer {
   <div class="hero-band-meta">
     <div class="meta-pill"><i class="fa-solid fa-list-ol"></i> <span id="totalBadge">-- Questions</span></div>
     <div class="meta-pill"><i class="fa-solid fa-clock"></i> <span id="timePill">40 Minutes</span></div>
-    <div class="meta-pill"><i class="fa-solid fa-shuffle"></i> <span id="modePill">Randomized</span></div>
   </div>
 </div>
 
@@ -474,7 +478,7 @@ const RAW_QUESTIONS_FINAL = [
 
 /* ============ SETS ============ */
 const SETS = {
-  set1: { pool: RAW_QUESTIONS_FINAL, minutes: 60, shuffle: false, timeLabel: '60 Minutes', modeLabel: 'الأسئلة بالترتيب والاختيارات عشوائية',
+  set1: { pool: RAW_QUESTIONS_FINAL, minutes: 60, shuffle: false, timeLabel: '60 Minutes',
           heroSub: 'إمتحان شامل 2 عالمنهج' }
 };
 let activeSet = 'set1';
@@ -512,8 +516,8 @@ function shuffle(arr) {
 }
 
 function prepareQuestions(pool) {
-  // Keep the supplied question order; shuffle only the choices for each run.
-  return pool.map(q => shuffleOptions(q));
+  const randomizedOrder = shuffle(pool.slice());
+  return randomizedOrder.map(q => shuffleOptions(q));
 }
 
 function init(pool) {
@@ -526,7 +530,6 @@ function init(pool) {
   timeLeft = totalTime;
   document.getElementById('totalBadge').textContent = questions.length + ' Questions';
   document.getElementById('timePill').textContent = cfg.timeLabel;
-  document.getElementById('modePill').textContent = cfg.modeLabel;
   document.getElementById('heroSub').textContent = cfg.heroSub;
   document.getElementById('timerBadge').className = 'timer-badge';
   document.getElementById('timerTxt').textContent =
@@ -573,6 +576,8 @@ function render() {
             <div class="opt-letter">${LETTERS[idx] || idx+1}</div>${escapeHtml(o)}
           </div>`).join('')}
       </div>
+      <div class="feedback-bar answer-feedback" aria-hidden="true"></div>
+      <div class="explanation answer-explanation" aria-hidden="true">${escapeHtml(q.exp || '')}</div>
       <div class="nav-btns">
         <button class="btn btn-skip" onclick="skip()"><i class="fa-solid fa-forward"></i> Skip</button>
       </div>
@@ -594,19 +599,18 @@ function choose(v) {
     else if (idx === v) el.classList.add('wrong');
   });
 
-  const fb = document.createElement('div');
-  fb.className = 'feedback-bar ' + (ok ? 'ok' : 'no');
+  const card = document.querySelector('.q-card');
+  const fb = card.querySelector('.answer-feedback');
+  fb.className = 'feedback-bar answer-feedback ' + (ok ? 'ok' : 'no') + ' revealed';
+  fb.setAttribute('aria-hidden', 'false');
   fb.innerHTML = ok
     ? `<span class="feedback-icon">🎉</span><span>عسل جدا ، اللهم بارك</span>`
     : `<span class="feedback-icon">😕</span><span>ركز يا سكر</span>`;
 
-  const card = document.querySelector('.q-card');
-  card.querySelector('.options').after(fb);
 
-  const exp = document.createElement('div');
-  exp.className = 'explanation'; exp.style.display = 'block';
-  exp.textContent = q.exp || `الإجابة الصحيحة: ${q.o[q.a]}`;
-  fb.after(exp);
+  const exp = card.querySelector('.answer-explanation');
+  exp.classList.add('revealed');
+  exp.setAttribute('aria-hidden', 'false');
 
   card.querySelector('.nav-btns').innerHTML = `
     <button class="btn btn-next" onclick="next()">
@@ -622,7 +626,7 @@ function skip() {
 }
 
 function next() {
-  if (i < questions.length - 1) { i++; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+  if (i < questions.length - 1) { i++; render(); }
   else finish();
 }
 
@@ -726,3 +730,4 @@ init(SETS[activeSet].pool);
 </script>
 </body>
 </html>
+
