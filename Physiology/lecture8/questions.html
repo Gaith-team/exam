@@ -94,26 +94,15 @@ var TF=[
 {t: "The urethra is the only urologic organ that is significantly different between males and females.", o: ["True", "False"], a: 0}
 ];
 
-var CASE=[
-{t: "A 4-year-old boy wets the bed and passes urine involuntarily, especially at night. The term for this is:", o: ["Nocturia", "Urgency", "Dysuria", "Enuresis"], a: 3},
-{t: "A 25-year-old woman complains of burning and pain every time she passes urine. This is called:", o: ["Dysuria", "Polyuria", "Anuria", "Nocturia"], a: 0},
-{t: "A 40-year-old man with a kidney stone passes bright red urine. The term for blood in the urine is:", o: ["Diuresis", "Pyuria", "Hematuria", "Oliguria"], a: 2},
-{t: "A 60-year-old woman suddenly feels a very strong need to void and cannot reach the bathroom in time. The sensation she describes is:", o: ["Enuresis", "Dysuria", "Urgency", "Frequency"], a: 2},
-{t: "A 35-year-old man passes normal volumes of urine but has to go many times during the day and night. This is:", o: ["Polyuria", "Urgency", "Retention", "Frequency"], a: 3},
-{t: "A patient in kidney failure produces less than 50 mL of urine over 24 hours. This is:", o: ["Anuria", "Oliguria", "Polyuria", "Dysuria"], a: 0},
-{t: "A woman in late pregnancy reports passing urine much more often than before. According to the chapter, the cause is:", o: ["Severe dehydration", "Compression of the bladder by the enlarging uterus, reducing its capacity", "A urinary tract infection", "A kidney stone"], a: 1},
-{t: "A young woman is told she is at increased risk of urinary tract infections. The anatomical reason given in the chapter is that her urethra is:", o: ["The same as in males", "Wider than the ureter", "Shorter and closer to the rectum", "Longer and closer to the bladder"], a: 2},
-{t: "An older man is unable to void, his bladder overfills, and voluntary control then fails so that he passes urine involuntarily. This is:", o: ["Oliguria", "Urgency", "Nocturia", "Urinary incontinence"], a: 3},
-{t: "A patient's 24-hour urine output is 3 liters. This is called:", o: ["Polyuria (diuresis)", "Oliguria", "Anuria", "Dysuria"], a: 0}
-];
-MCQ.forEach(function(q){q.k='MCQ'});TF.forEach(function(q){q.k='T/F'});CASE.forEach(function(q){q.k='Case'});
+
+MCQ.forEach(function(q){q.k='MCQ'});TF.forEach(function(q){q.k='T/F'});
 var app=document.getElementById('app'),mode='all',shuf=false,qs=[],i=0,sc=0,wr=[],lock=false,sec=0,tm;
 function sh(a){a=a.slice();for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1)),t=a[j];a[j]=a[k];a[k]=t}return a}
 function home(){clearInterval(tm);document.getElementById('pb').style.width='0';
-app.innerHTML='<div class="card"><div class="row" style="margin-bottom:14px"><button class="chip'+(mode=='all'?' on':'')+'" data-m="all">All</button><button class="chip'+(mode=='MCQ'?' on':'')+'" data-m="MCQ">MCQ</button><button class="chip'+(mode=='T/F'?' on':'')+'" data-m="T/F">True / False</button><button class="chip'+(mode=='Case'?' on':'')+'" data-m="Case">Case</button></div><div class="row" style="margin-bottom:18px"><button class="chip'+(shuf?' on':'')+'" id="sf">🔀 Shuffle questions</button></div><div class="row"><button class="btn" id="go">Start Quiz</button></div></div>';
+app.innerHTML='<div class="card"><div class="row" style="margin-bottom:14px"><button class="chip'+(mode=='all'?' on':'')+'" data-m="all">All (50)</button><button class="chip'+(mode=='MCQ'?' on':'')+'" data-m="MCQ">MCQ</button><button class="chip'+(mode=='T/F'?' on':'')+'" data-m="T/F">True / False</button></div><div class="row" style="margin-bottom:18px"><button class="chip'+(shuf?' on':'')+'" id="sf">🔀 Shuffle questions</button></div><div class="row"><button class="btn" id="go">Start Quiz</button></div></div>';
 app.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mode=b.dataset.m;home()}});
 document.getElementById('sf').onclick=function(){shuf=!shuf;home()};
-document.getElementById('go').onclick=function(){start(mode=='all'?MCQ.concat(TF).concat(CASE):mode=='MCQ'?MCQ:mode=='TF'?TF:CASE)}}
+document.getElementById('go').onclick=function(){start(mode=='all'?MCQ.concat(TF):mode=='MCQ'?MCQ:TF)}}
 function start(list){qs=shuf?sh(list):list.slice();i=0;sc=0;wr=[];sec=0;clearInterval(tm);tm=setInterval(function(){sec++;var e=document.getElementById('tt');if(e)e.textContent=fm(sec)},1000);show()}
 function fm(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
 function show(){lock=false;var q=qs[i];document.getElementById('pb').style.width=(i/qs.length*100)+'%';
