@@ -95,27 +95,15 @@ var TF=[
 {t:"The main bulk of absorption occurs in the large intestine.",o:["True","False"],a:1},
 {t:"Secretin increases intestinal motility.",o:["True","False"],a:1}
 ];
-/* ===== Case questions (10) - clinical scenarios, graded ===== */
-var CASE=[
-{t:"A 45-year-old man with a duodenal ulcer is given a drug that strongly suppresses gastric acid secretion. Which gastric function will be most directly impaired by the loss of acid?",o:["Activation of pepsinogen into pepsin","Storage of food in the proximal unit","Secretion of intrinsic factor","Receptive relaxation of the stomach"],a:0},
-{t:"A 60-year-old woman received radiotherapy to the head and neck, and her salivary glands are badly damaged. She now has great difficulty in swallowing and in speaking. Which salivary function explains her complaint?",o:["The digestive function of salivary amylase","The lubricant function due to mucous","The excretory function of heavy metals","The antimicrobial action of saliva"],a:1},
-{t:"A 30-year-old woman has pernicious anemia with a low serum vitamin B12, although her diet is adequate. Which gastric secretion is most likely deficient?",o:["Gastric lipase","Intrinsic factor","Soluble mucous","Rennin"],a:1},
-{t:"A 55-year-old man has obstruction of the common bile duct by a stone. Which of the following will be most affected?",o:["Digestion of starch in the mouth","Absorption of fat-soluble vitamins","Secretion of gastric HCl","Absorption of water in the proximal colon"],a:1},
-{t:"A patient on prolonged broad-spectrum antibiotics develops a bleeding tendency due to vitamin K deficiency. The best explanation is that the antibiotic:",o:["Increases gastric emptying","Kills the intestinal flora that synthesize vitamin K","Decreases bile salt secretion","Increases intestinal motility"],a:1},
-{t:"A 40-year-old man has repeated vomiting for three days, with loss of large amounts of gastric HCl. Which of the following is most likely to be affected?",o:["Absorption of iron and calcium","Absorption of vitamin B12","Emulsification of fats","Synthesis of bile pigments"],a:0},
-{t:"A patient notices that after a fatty meal his stomach feels full for much longer than after a carbohydrate meal. This is because:",o:["Fats increase gastric emptying","Carbohydrates are evacuated more rapidly than fats","Fats are evacuated more rapidly than carbohydrates","Fluidity of the meal has no effect on emptying"],a:1},
-{t:"A 25-year-old man is involved in a road traffic accident and is in a state of fear and severe pain. What is the expected effect on his gastric emptying and intestinal motility?",o:["Gastric emptying and intestinal motility both increase","Gastric emptying decreases and intestinal motility decreases","Gastric emptying increases and intestinal motility decreases","No change in either"],a:1},
-{t:"A patient has a large part of the lower (distal) small intestine removed surgically. Which function will be most affected?",o:["Secretion of intrinsic factor","Absorption of nutrients","Storage of feces","Secretion of gastric HCl"],a:1},
-{t:"A 3-month-old infant is fed on milk. Which gastric enzyme transforms the milk into a solid state so that it stays longer in the stomach?",o:["Pepsinogen","Rennin","Gastric lipase","Salivary amylase"],a:1}
-];
-MCQ.forEach(function(q){q.k='MCQ'});TF.forEach(function(q){q.k='T/F'});CASE.forEach(function(q){q.k='Case'});
+
+MCQ.forEach(function(q){q.k='MCQ'});TF.forEach(function(q){q.k='T/F'});
 var app=document.getElementById('app'),mode='all',shuf=false,qs=[],i=0,sc=0,wr=[],lock=false,sec=0,tm;
 function sh(a){a=a.slice();for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1)),t=a[j];a[j]=a[k];a[k]=t}return a}
 function home(){clearInterval(tm);document.getElementById('pb').style.width='0';
-app.innerHTML='<div class="card"><div class="row" style="margin-bottom:14px"><button class="chip'+(mode=='all'?' on':'')+'" data-m="all">All</button><button class="chip'+(mode=='MCQ'?' on':'')+'" data-m="MCQ">MCQ</button><button class="chip'+(mode=='T/F'?' on':'')+'" data-m="T/F">True / False</button><button class="chip'+(mode=='Case'?' on':'')+'" data-m="Case">Case</button></div><div class="row" style="margin-bottom:18px"><button class="chip'+(shuf?' on':'')+'" id="sf">🔀 Shuffle questions</button></div><div class="row"><button class="btn" id="go">Start Quiz</button></div></div>';
+app.innerHTML='<div class="card"><div class="row" style="margin-bottom:14px"><button class="chip'+(mode=='all'?' on':'')+'" data-m="all">All (50)</button><button class="chip'+(mode=='MCQ'?' on':'')+'" data-m="MCQ">MCQ</button><button class="chip'+(mode=='T/F'?' on':'')+'" data-m="T/F">True / False</button></div><div class="row" style="margin-bottom:18px"><button class="chip'+(shuf?' on':'')+'" id="sf">🔀 Shuffle questions</button></div><div class="row"><button class="btn" id="go">Start Quiz</button></div></div>';
 app.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mode=b.dataset.m;home()}});
 document.getElementById('sf').onclick=function(){shuf=!shuf;home()};
-document.getElementById('go').onclick=function(){start(mode=='all'?MCQ.concat(TF,CASE):mode=='MCQ'?MCQ:mode=='Case'?CASE:TF)}}
+document.getElementById('go').onclick=function(){start(mode=='all'?MCQ.concat(TF):mode=='MCQ'?MCQ:TF)}}
 function start(list){qs=shuf?sh(list):list.slice();i=0;sc=0;wr=[];sec=0;clearInterval(tm);tm=setInterval(function(){sec++;var e=document.getElementById('tt');if(e)e.textContent=fm(sec)},1000);show()}
 function fm(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
 function show(){lock=false;var q=qs[i];document.getElementById('pb').style.width=(i/qs.length*100)+'%';
